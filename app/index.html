@@ -451,7 +451,7 @@ button, input, select { font-family: inherit; }
   .ajuda { left: 12px; top: auto; bottom: 4px; max-width: 80%; font-size: 11px; } .movel:has(.etapas) .ajuda, .movel:has(.escondidas:not([hidden])) .ajuda { display: none; } .pe-cena { left: 6px; right: 6px; bottom: 6px; }
   .controles { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 12px; min-height: 0; padding: 3px 10px; border-width: 1px 0 0; border-radius: 0; } .controles .reg { display: block; font-size: 11px; line-height: 1.2; } .controles input { display: block; width: 92px; height: 26px; }
   .liga { flex-wrap: nowrap; } .liga button { width: 44px; padding: 0; justify-content: center; } .liga span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .liga .ic { width: 19px; height: 19px; }
-  .painel { display: flex; flex-direction: column; flex: none; height: 36%; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 -4px 18px rgba(22,24,29,.14); z-index: 4; overflow: hidden; } [data-gaveta="0"] .painel { height: 96px; } [data-gaveta="2"] .painel { height: 62%; } [data-gaveta="2"] .etapas { display: none; }
+  .painel { display: flex; flex-direction: column; flex: none; height: 39%; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 -4px 18px rgba(22,24,29,.14); z-index: 4; overflow: hidden; } [data-gaveta="0"] .painel { height: 96px; } [data-gaveta="2"] .painel { height: 62%; } [data-gaveta="2"] .etapas { display: none; }
   .alca { display: block; flex: none; width: 100%; height: 22px; min-height: 22px !important; border: 0; background: none; touch-action: none; cursor: grab; } .alca::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: #cfc6b5; margin: 0 auto; }
   .rolo { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .ficha { margin: 0 10px 10px; width: auto; max-height: none; overflow: visible; box-shadow: none; border-color: #ecc999; background: #fffaf2; }
@@ -2837,7 +2837,7 @@ function montarMontagem() {
   palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && !g.anda && g.placa) { vaiPara(g.placa); return; } if (g && g.andou < 4 && !g.anda && g.alvo) { marca(M.caixas[+g.alvo.dataset.i]); rolaFicha(); } if (!dedos.size) g = null; };
   palco.onpointercancel = e => { dedos.delete(e.pointerId); if (!dedos.size) g = null; };
   // celular: a lista e uma gaveta que sobe com o dedo; o toque na alca tambem troca a altura
-  const alca = el('.alca'), painel = el('.painel'), alturas = () => { const h = el('.movel-in').clientHeight; return [96, h * 0.36, h * 0.62]; }; let puxa = null;
+  const alca = el('.alca'), painel = el('.painel'), alturas = () => { const h = el('.movel-in').clientHeight; return [96, h * 0.39, h * 0.62]; }; let puxa = null;
   const poe = k => { cena.gaveta = k; el('.movel-in').dataset.gaveta = k; painel.style.height = ''; };
   alca.onpointerdown = e => { puxa = { y: e.clientY, h: painel.offsetHeight, andou: 0 }; alca.setPointerCapture(e.pointerId); };
   alca.onpointermove = e => { if (!puxa) return; puxa.andou = Math.max(puxa.andou, Math.abs(e.clientY - puxa.y)); const [a, , b] = alturas(); if (puxa.andou > 4) painel.style.height = Math.max(a, Math.min(b, puxa.h + puxa.y - e.clientY)) + 'px'; };
