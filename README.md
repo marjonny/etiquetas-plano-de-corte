@@ -16,6 +16,8 @@ O número da máquina vem do "item" da planilha por uma de duas regras: item mai
 
 A aba "Móvel montado" deduz a montagem de caixas simples (base, laterais, réguas ou tampo, prateleiras, divisória, fundo e portas) pelas medidas e, com o arquivo da máquina, pelos furos. Ela separa o que foi conferido do que é suposição e lista as peças que ficaram de fora. Gavetas entram quando as frentes e as caixas fecham com os vãos, inclusive atrás da porta (com as réguas em pé que servem de calço). Portas podem ter mais de um andar. Divisória baixa vai entre a base e a prateleira de cima dela; se prateleiras inteiras cruzarem a divisória, a página avisa para confirmar o encaixe. Dá para ver só a caixa, o móvel completo ou uma gaveta.
 
+Quando o projeto tem dois ou mais módulos da mesma altura e profundidade, a primeira opção da lista é o "Móvel inteiro": os módulos lado a lado, com o controle "Separar os módulos" e uma folha própria. As réguas avulsas entram como moldura em volta só se todas fecharem a conta; se não, ficam de fora. O QR e a conferência continuam por módulo.
+
 A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
 
 ## Planilhas de outros programas
