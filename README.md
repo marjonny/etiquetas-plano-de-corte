@@ -33,6 +33,8 @@ Solte o `.rar` inteiro que o Promob gera (pacote do Smart Cabinets). A página a
 - **Peças:** medida, material, fita e a cor dela (só sai na etiqueta quando não é a da chapa). O número é o do romaneio; o ID e o módulo são os do Promob.
 - **Furos:** face da frente, verso e topo. X e Y contam do canto da peça; no rasgo, a medida da largura é a linha do meio da serra. Furo de 1 mm é só marca.
 - **Montagem:** cada peça tem o lugar gravado no projeto (`montado`, `ambiente`), então nada é deduzido. O campo `pos` da peça é a caixa dela na casa; `giro`, para que lado o módulo olha; `dob`, para que lado a porta olha e onde está a dobradiça (pelos furos de caneco).
+- **Letras (`gruposPromob`):** os módulos são juntados pela letra do móvel. Primeiro vale a letra que o Promob põe no nome do módulo ou da peça (`A_PNL`); sem letra, a peça vai para o móvel em que mais encosta (até 10 mm) e isso aparece como suposição. Os rodapés formam um grupo próprio, com o móvel que fica em cima de cada um. Projeto sem letras continua com a lista.
+- **Etapas:** rodapés, balcões, aéreos e acabamentos. É uma sugestão, a página diz isso.
 - **Ferragens:** no projeto inteiro, a lista do almoxarifado; em cada módulo, a conta pelos furos.
 - **QR:** leva o lugar das peças, e o furo de topo vai com 5 números. Os QR antigos continuam abrindo.
 - **O que não traz:** mapa das chapas. Só o `..._CORTECLOUD.json`, sozinho, dá as etiquetas, sem ID, QR nem montagem.
