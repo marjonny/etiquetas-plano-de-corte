@@ -18,3 +18,8 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 - Anexar a mesma lista exportada de novo troca a anterior e mantém o arquivo da máquina ligado.
 - O arquivo da máquina só é ligado se as medidas e os IDs dos furos do verso conferirem.
 - "FURAR VERSO" sai pela coluna UsiB da planilha ou pelo programa do verso.
+
+## QR Code
+
+- Folha de montagem: o QR grande leva o móvel inteiro (medidas, furos, nome do projeto e do módulo; sem o campo Cliente) dentro do próprio link, depois do `#`. Essa parte não é enviada ao servidor. O celular guarda o móvel.
+- Etiqueta: o QR pequeno leva só o ID da peça e a destaca no móvel já lido. Sai apenas nas peças que entram no desenho. Pode ser desligado em Configurações.

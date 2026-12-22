@@ -170,6 +170,9 @@ button, input, select { font-family: inherit; }
 .diag { position: absolute; left: 65mm; top: 7.8mm; width: 23.5mm; height: 22.5mm; }
 .logo { position: absolute; left: 45mm; top: 31.3mm; height: 13.6mm; width: 44mm; object-fit: contain; }
 
+.qr { position: absolute; left: 74.2mm; top: 30.6mm; width: 14.4mm; height: 14.4mm; }
+.logo.com-qr { width: 28.4mm; }
+
 /* numero da maquina e furo no verso, na etiqueta */
 .c6.dupla .idm { right: 22mm; }
 .c6.dupla .rot-v.m { left: 22mm; border-right: 0.4mm solid #000; }
@@ -244,6 +247,9 @@ button, input, select { font-family: inherit; }
 #montagem .folha .notas { width: 72mm; flex: none; font-size: 7pt; line-height: 1.35; }
 #montagem .folha .notas b { display: block; margin: 0 0 0.6mm; }
 #montagem .folha .notas p { margin-bottom: 1.8mm; }
+#montagem .folha .qr-movel { display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm; font-size: 8pt; }
+#montagem .folha .qr-movel svg { width: 44mm; height: 44mm; flex: none; }
+.cena .ajuda b { color: var(--grafite); font-size: 14px; }
 @media (max-width: 900px) {
   .movel { padding: 0 16px; }
   .movel-in { grid-template-columns: 1fr; }
@@ -365,6 +371,7 @@ button, input, select { font-family: inherit; }
 
     <h3 class="eyebrow">Impressão</h3>
     <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno dos adesivos (teste em papel comum)</label>
+    <label class="check"><input type="checkbox" id="comQR" checked> QR Code na etiqueta (abre o móvel no celular com a peça destacada)</label>
     <label class="check"><input type="checkbox" id="ordemCorte" checked> Etiquetas na ordem do corte, quando houver arquivo da máquina</label>
 
     <h3 class="eyebrow">Folha de adesivos (mm)</h3>
@@ -472,7 +479,7 @@ function salvar() {
   const foi = gravar(CHAVE, JSON.stringify({
     seq: seqPlanilha, vista, pular: $('pular').value,
     cena: Object.assign({}, cena, { sel: null }),
-    planilhas: planilhas.map(({ id, nome, cliente, pecas }) => ({ id, nome, cliente, pecas })),
+    planilhas: planilhas.map(({ id, nome, cliente, pecas, qr }) => ({ id, nome, cliente, pecas, qr })),
     maquinas: maquinas.map(({ id, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, nome, chapas, versos, falhas, estranhos, escolha })),
   }));
   $('avisoSalvar').hidden = foi;
@@ -569,11 +576,11 @@ function vincular() {
   for (const m of maquinas) { m.plan = null; m.candidatas = []; }
   const liga = (m, pl, c) => { pl.maq = m; pl.casou = c; m.plan = pl; m.escolha = pl.id; }; // a ligacao feita fica valendo
   for (const m of maquinas) {
-    const pl = planilhas.find(p => p.id === m.escolha && !p.maq);
+    const pl = planilhas.find(p => p.id === m.escolha && !p.maq && !p.qr);
     if (pl) { const c = casar(pl, m); if (c.ok) liga(m, pl, c); }
   }
   for (const m of maquinas) if (!m.plan) {
-    const ops = planilhas.filter(p => !p.maq).map(p => ({ p, c: casar(p, m) }));
+    const ops = planilhas.filter(p => !p.maq && !p.qr).map(p => ({ p, c: casar(p, m) }));
     const boas = ops.filter(o => o.c.ok);
     if (boas.length === 1) liga(m, boas[0].p, boas[0].c);
     else { m.candidatas = boas.map(o => o.p); m.melhor = ops.sort((a, b) => b.c.hits - a.c.hits)[0]; }
@@ -591,7 +598,12 @@ function renderPlanilhas() {
     b.querySelector('button').onclick = () => { if (p && !planilhas.includes(p)) planilhas.push(p); if (m && !maquinas.includes(m)) maquinas.push(m); b.hidden = true; atualizar(); };
     clearTimeout(tirar.t); tirar.t = setTimeout(() => { b.hidden = true; }, 15000);
   };
-  for (const p of planilhas) {
+  for (const p of planilhas) if (p.qr) {
+    const d = document.createElement('div'); d.className = 'chip';
+    d.innerHTML = `<span class="arq">${esc(p.nome)}</span><b>${p.pecas.length} peças, pelo QR Code</b><button class="tirar" title="Tirar este móvel" aria-label="Tirar este móvel">×</button>`;
+    d.querySelector('.tirar').onclick = () => tirar(p.nome, p, null);
+    area.appendChild(d);
+  } else {
     const n = p.pecas.reduce((s, x) => s + x.qtdN, 0);
     const d = document.createElement('div');
     d.className = 'chip' + (p.naoImprime ? ' fora-imp' : '');
@@ -637,7 +649,9 @@ function atualizar() {
   const tem = planilhas.length + maquinas.length > 0;
   $('vazio').hidden = tem; $('barra').hidden = !tem;
   $('abas').hidden = !tem;
-  $('abaEtiquetas').hidden = $('abaMontagem').hidden = !planilhas.length; $('abaMapas').hidden = !maquinas.length;
+  const comLista = planilhas.some(p => !p.qr);
+  $('abaMontagem').hidden = !planilhas.length; $('abaEtiquetas').hidden = !comLista; $('dica').hidden = !comLista && !maquinas.length;
+  if (planilhas.length && !comLista && vista === 'etiquetas') vista = 'montagem'; $('abaMapas').hidden = !maquinas.length;
   if (!planilhas.length) vista = maquinas.length ? 'mapas' : 'etiquetas'; else if (!maquinas.length && vista === 'mapas') vista = 'etiquetas';
   document.title = planilhas.length ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte · MOB CORTES';
   montarJa();
@@ -720,7 +734,7 @@ function campo(cls, rot, val) {
   return `<div class="cx ${cls}"><div class="rot">${rot}</div><div class="val${quebra ? ' quebra' : ''}"${quebra ? '' : ` style="font-size:${tam(val, 42.5, 10)}pt"`}>${esc(val)}</div></div>`;
 }
 
-function miolo(p, n, total, logo) {
+function miolo(p, n, total, logo, qr) {
   const comp = fmt(p.comp), larg = fmt(p.larg);
   return `
   <div class="moldura">
@@ -740,7 +754,7 @@ function miolo(p, n, total, logo) {
     <div class="comp"><span class="rot">COMPRIMENTO:</span> <b style="font-size:${tam(comp, 15.5, 13)}pt">${comp}</b></div>
     <div class="larg"><span class="rot">LARGURA:</span> <b style="font-size:${tam(larg, 13, 11)}pt">${larg}</b></div>
     ${diagrama(p)}
-    ${logo ? `<img class="logo" src="${esc(logo)}" alt="">` : ''}
+    ${logo ? `<img class="logo${qr ? ' com-qr' : ''}" src="${esc(logo)}" alt="">` : ''}${qr || ''}
   </div>`;
 }
 
@@ -789,7 +803,7 @@ function desenharTela() {
   $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem' }[vista];
   $('usados').hidden = vista !== 'etiquetas';
   if (vista === 'montagem') { montarMontagem(); return; }
-  const pecas = planilhas.filter(pl => !pl.naoImprime).flatMap(pl => {
+  const pecas = planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(pl => {
     const c = pl.casou;
     let lista = pl.pecas;
     if (c && $('ordemCorte').checked) lista = [...lista].sort((a, b) => (c.ordem.get(a) ?? 1e9) - (c.ordem.get(b) ?? 1e9));
@@ -815,6 +829,8 @@ function desenharTela() {
   const offX = (c.w - BASE_W * escala) / 2, offY = (c.h - BASE_H * escala) / 2;
   const contorno = $('contorno').checked;
 
+  // QR so nas pecas que estao no desenho do movel
+  const noDesenho = new Set($('comQR').checked ? planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(modulosDe).flatMap(m => (deduzir(m).caixas || []).map(c => c.p.idPeca)).filter(i => /^\d+$/.test(i)) : []);
   const posicoes = Array(pular).fill(null).concat(unidades);
   let folha = null, nFolhas = 0;
   posicoes.forEach((u, i) => {
@@ -825,7 +841,7 @@ function desenharTela() {
     d.style.cssText = lugar(c, pos);
     if (u) {
       const { p, n, k } = u;
-      d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, n, conta.get(p.pl), logo)}</div>`;
+      d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, n, conta.get(p.pl), logo, noDesenho.has(p.idPeca) ? qrPeca(p.idPeca) : '')}</div>`;
       d.dataset.k = k; d.dataset.ids = `${p.maq || (p.semMaq ? p.item : '')}|${p.idPeca}`; d.dataset.t = p.peca + ' ' + p.modulo;
       if (marcadas.has(k)) d.classList.add('marcada');
       tecla(d); d.setAttribute('aria-pressed', marcadas.has(k)); d.setAttribute('aria-label', `Marcar para imprimir: ${p.peca}`);
@@ -861,6 +877,7 @@ window.addEventListener('afterprint', () => { if (mexeu) { mexeu = false; montar
 async function imprimir() {
   if (esperaMontar) montarJa();
   await Promise.all([...document.querySelectorAll('.folha img')].map(i => i.complete ? 0 : i.decode().catch(() => 0)));
+  await qrPronto;
   window.print();
 }
 
@@ -911,6 +928,7 @@ const TIPOS = [['gaveta', /gavet/], ['lateral', /^lateral/], ['base', /^base/], 
   ['fundo', /^fundo/], ['prateleira', /^prateleira/], ['divisoria', /^divis/], ['porta', /porta/]];
 const tipoDe = p => (TIPOS.find(([, r]) => r.test(sem(p.desc))) || ['outra'])[0];
 function furosDe(pl, p) { // posicao de cada furo dentro da peca: c no comprimento, l na largura
+  if (pl.qr) return p.furos || [];
   const cod = pl.casou && pl.casou.codDe.get(p), out = [];
   if (!cod) return out;
   for (const ch of pl.maq.chapas) {
@@ -923,6 +941,7 @@ function furosDe(pl, p) { // posicao de cada furo dentro da peca: c no comprimen
   for (const v of pl.maq.versos) if (v.cod === cod) out.push(...v.furos);
   return out;
 }
+const temMaq = pl => !!(pl.casou || (pl.qr && pl.qr.maq));
 function modulosDe(pl) {
   const g = new Map();
   for (const p of pl.pecas) { const k = [p.idMod, p.projeto, p.modulo].join('|'); if (!g.has(k)) g.set(k, []); g.get(k).push(p); }
@@ -947,7 +966,7 @@ function deduzir(mod) {
   const ponta = (f, C) => Math.min(f.c, C - f.c);
   // espessura real: programa do verso > prateleira > suposicao
   const nominal = mm(base.material) || 15, serve = v => v >= nominal - 0.3 && v <= nominal + 1.5;
-  const espV = pl.maq ? pl.maq.versos.filter(v => { const x = pl.casou.porCod.get(v.cod); return x && pecas.includes(x) && v.esp && serve(v.esp); }).map(v => v.esp)[0] : null;
+  const espV = pl.maq ? pl.maq.versos.filter(v => { const x = pl.casou.porCod.get(v.cod); return x && pecas.includes(x) && v.esp && serve(v.esp); }).map(v => v.esp)[0] : (pl.qr && pl.qr.esp) || null;
   const espP = por.prateleira.map(p => (base.comp - p.comp) / 2).find(serve);
   if (!espV && espP && Math.abs(espP - nominal - 0.5) > 0.3) sup.push(`Espessura real da chapa de ${fmt(espP)} mm, tirada da prateleira. Se ela tiver folga nas laterais, a altura muda um pouco.`);
   const T = espV || espP || nominal + 0.5;
@@ -1130,8 +1149,8 @@ function deduzir(mod) {
     if (caixas.slice(0, i).some(({ b: B }) => [0, 2, 4].every(k => Math.min(A[k + 1], B[k + 1]) - Math.max(A[k], B[k]) > 0.5))) { fora.push([caixas[i].p, 'bateria em outra peça']); caixas.splice(i, 1); }
   }
   const zs = caixas.flatMap(c => [c.b[4], c.b[5]]);
-  for (const c of caixas) { const cod = pl.casou && pl.casou.codDe.get(c.p); c.num = cod ? String(cod) : pl.casou ? '—' : String(c.p.item); }
-  return { W, H, D, P: Math.max(...zs) - Math.min(...zs), T, caixas, ok, sup, fora, unidades: n };
+  for (const c of caixas) { const cod = pl.qr ? c.p.cod : pl.casou && pl.casou.codDe.get(c.p); c.num = cod ? String(cod) : temMaq(pl) ? '—' : String(c.p.item); }
+  return { W, H, D, P: Math.max(...zs) - Math.min(...zs), T, espV, caixas, ok, sup, fora, unidades: n };
 }
 
 // ---------- movel montado: desenho ----------
@@ -1189,7 +1208,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   while (falta.size) { let i = [...falta].find(i => ![...antes[i]].some(j => falta.has(j)));
     if (i === undefined) { i = [...falta][0]; if (o.conta) o.conta.ciclos++; }
     ordem.push(i); falta.delete(i); }
-  let s = '';
+  let s = '', porCima = '';
   const lim = [1e9, -1e9, 1e9, -1e9];
   for (const i of ordem) {
     const { c, b } = cx[i], dim = [b[1] - b[0], b[3] - b[2], b[5] - b[4]], fino = dim.indexOf(Math.min(...dim));
@@ -1202,6 +1221,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
       if (nv.reduce((v, x, k) => v + x * (cam[k] - pts[0][k]), 0) <= 0) continue;
       const q = pts.map(proj);
       for (const [x, y] of q) { lim[0] = Math.min(lim[0], x); lim[1] = Math.max(lim[1], x); lim[2] = Math.min(lim[2], y); lim[3] = Math.max(lim[3], y); }
+      if (o.sel === c) porCima += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="#e08a1e" fill-opacity=".45" stroke="#8f5510" stroke-width="${(R / 150).toFixed(2)}" stroke-linejoin="round"/>`;
       s += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="${o.sel === c ? '#efc48e' : cor}" stroke="#4d4a45" stroke-width="${(R / 330).toFixed(2)}" stroke-linejoin="round"/>`;
       if (eixo === fino) { // numero deitado na face grande
         const outros = [0, 1, 2].filter(k => k !== eixo), larg3 = Math.hypot(...pts[1].map((v, k) => v - pts[0][k])), alt3 = Math.hypot(...pts[3].map((v, k) => v - pts[0][k]));
@@ -1215,7 +1235,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   }
   const r = R * 1.04 / (o.zoom || 1), mg = R * 0.04;
   const vb = o.justo ? [lim[0] - mg, lim[2] - mg, lim[1] - lim[0] + 2 * mg, lim[3] - lim[2] + 2 * mg] : [-r, -r, 2 * r, 2 * r];
-  return `<svg viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" font-family="Arial, Helvetica, sans-serif">${s}</svg>`;
+  return `<svg viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" font-family="Arial, Helvetica, sans-serif">${s}<g pointer-events="none">${porCima}</g></svg>`;
 }
 const cena = { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null };
 function resumoFora(fora) { // junta pecas iguais: "Regua (2): motivo"
@@ -1241,7 +1261,7 @@ function montarMontagem() {
   if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p></div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
-  const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9)), foraTxt = resumoFora(M.fora), semMaq = !mod.pl.casou;
+  const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9)), foraTxt = resumoFora(M.fora), semMaq = !temMaq(mod.pl);
   const medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, mod.nome].filter(Boolean).join(' · ');
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
   if (cena.modo === 'gaveta' && !temGav) cena.modo = 'tudo';
@@ -1258,6 +1278,7 @@ function montarMontagem() {
       <h3 class="eyebrow">${semMaq ? 'Peças (item da planilha)' : 'Peças (nº da máquina)'}</h3>
       <ul class="pecas" data-parte="caixa">${daCaixa.filter(c => !c.porta).map(linha).join('')}</ul><ul class="pecas" data-parte="porta">${daCaixa.filter(c => c.porta).map(linha).join('')}</ul>
       ${gavetas.map(g => `<details data-g="${g}"><summary>${esc(doGav(g)[0].rot)}</summary><ul class="pecas">${doGav(g).map(linha).join('')}</ul></details>`).join('')}
+      <p style="margin-top:14px"><button class="btn-link" id="copiarLink">Copiar link deste móvel para o montador</button> <span id="copiou" role="status"></span></p>
       <h3 class="eyebrow">Conferido</h3><ul class="prova">${li(M.ok)}</ul>
       ${M.sup.length ? `<h3 class="eyebrow">Suposição, confirme no projeto</h3><ul class="prova duvida">${li(M.sup)}</ul>` : ''}
       ${foraTxt.length ? `<h3 class="eyebrow">Fora do desenho</h3><ul class="prova fora">${li(foraTxt)}</ul>` : ''}
@@ -1266,6 +1287,8 @@ function montarMontagem() {
   ligaEscolha();
   const lis = [...tela.querySelectorAll('.pecas li')], dets = [...tela.querySelectorAll('details')], des = () => {
     tela.querySelector('.desenho').innerHTML = desenhoMovel(M, cena);
+    const c = cena.sel;
+    tela.querySelector('.ajuda').innerHTML = c ? `<b>${esc(c.num)} · ${esc(c.nome)}</b><br>${c.rot ? esc(c.rot) + ' · ' : ''}${fmt(c.p.comp)} × ${fmt(c.p.larg)} mm` : 'Arraste para girar. Toque numa peça para destacar.';
     salvarLogo();
     lis.forEach(el => el.classList.toggle('on', M.caixas[+el.dataset.c] === cena.sel));
   };
@@ -1325,10 +1348,161 @@ function montarMontagem() {
   d.innerHTML = `<div class="m-cab"><div><h2>${esc(titulo)}</h2><p><b>${esc(mod.pl.cliente)}</b>${x0.idMod ? ` · ID módulo ${esc(x0.idMod)}` : ''}</p><p>${medida} (largura × altura × profundidade)${M.unidades > 1 ? ` · ${M.unidades} iguais` : ''}</p></div>${logo ? `<img src="${esc(logo)}" alt="">` : ''}</div>
     <div class="vistas${temGav ? ' quatro' : ''}">${temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa montada', { modo: 'caixa' }) + v([...tiposGav.values()].every(l => l.length % gavetas.length === 0) ? '3. Gaveta separada (todas têm as mesmas medidas)' : `3. ${M.caixas.find(c => c.gav === 0).rot} separada`, { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado') + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
     <div class="m-corpo"><table><thead><tr><th>${semMaq ? 'ITEM' : 'Nº'}</th><th>PEÇA</th><th>C × L (mm)</th><th>FITA</th></tr></thead><tbody>${daCaixa.map(c => `<tr><td>${esc(c.num)}</td><td>${esc(c.nome)}</td><td>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</td><td>${esc(c.p.acab)}</td></tr>`).join('')}${linhasGav}</tbody></table>
-    <div class="notas">${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}</div></div>
+    <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}</div></div>
     <div class="m-rod">Montagem deduzida das medidas${semMaq ? '' : ' e dos furos'}. Confira com o projeto antes de montar.</div>`;
   area.appendChild(d);
+  qrPronto = linkMovel(mod, M).then(link => {
+    const qr = desenhoQR(link), b = tela.querySelector('#copiarLink');
+    d.querySelector('.qr-movel').innerHTML = qr ? `${qr}<div><b>VEJA NO CELULAR</b>Aponte a câmera: o móvel abre em 3D. Depois, o QR de cada etiqueta mostra onde a peça vai.</div>` : 'Móvel grande demais para um QR Code. Use o botão "Copiar link" da página.';
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(link); tela.querySelector('#copiou').textContent = 'Copiado. Cole no WhatsApp.'; }
+      catch { prompt('Copie o link:', link); }
+    };
+  }).catch(() => { d.querySelector('.qr-movel').remove(); tela.querySelector('#copiarLink').hidden = true; });
 }
+
+// ---------- QR Code ----------
+// A folha de montagem leva o movel inteiro no link, depois do "#": essa parte o navegador nao envia ao servidor.
+// A etiqueta leva so o ID da peca; o celular acha no movel que ja foi lido.
+const SITE = location.protocol === 'https:' ? location.origin + location.pathname : 'https://marjonny.github.io/etiquetas-plano-de-corte/';
+let qrPronto = Promise.resolve();
+const QR_EC = { L: [0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30], M: [0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28] };
+const QR_BL = { L: [0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15], M: [0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29] };
+const GF = (() => { const e = [], l = []; let x = 1; for (let i = 0; i < 255; i++) { e[i] = x; l[x] = i; x = x << 1 ^ (x > 127 ? 0x11d : 0); } return { mul: (a, b) => a && b ? e[(l[a] + l[b]) % 255] : 0, e }; })();
+function matrizQR(texto, nivel = 'M', maxV = 27) { // texto = comeco livre + final so de numeros
+  const [, ini, dig] = /^(.*?)(\d*)$/s.exec(texto), by = new TextEncoder().encode(ini);
+  const crus = v => { let r = (16 * v + 128) * v + 64; if (v > 1) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v > 6) r -= 36; } return r >> 3; };
+  let v = 0, bits, cap;
+  for (let k = 1; k <= maxV && !v; k++) {
+    bits = [];
+    const p = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >>> i & 1); };
+    p(4, 4); p(by.length, k < 10 ? 8 : 16); by.forEach(b => p(b, 8));
+    if (dig) { p(1, 4); p(dig.length, k < 10 ? 10 : k < 27 ? 12 : 14); for (let i = 0; i < dig.length; i += 3) { const s = dig.slice(i, i + 3); p(+s, s.length * 3 + 1); } }
+    cap = crus(k) - QR_EC[nivel][k] * QR_BL[nivel][k];
+    if (bits.length <= cap * 8) v = k;
+  }
+  if (!v) return null;
+  for (let i = 0; i < 4 && bits.length < cap * 8; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  const dados = []; for (let i = 0; i < bits.length; i += 8) dados.push(bits.slice(i, i + 8).reduce((a, b) => a << 1 | b));
+  for (let i = 0; dados.length < cap; i++) dados.push(i % 2 ? 0x11 : 0xec);
+  // correcao de erro, em blocos intercalados
+  const nb = QR_BL[nivel][v], ne = QR_EC[nivel][v], tot = crus(v), curtos = nb - tot % nb, tam = Math.floor(tot / nb) - ne;
+  let gen = [1]; for (let i = 0; i < ne; i++) { const g = Array(gen.length + 1).fill(0); gen.forEach((c, j) => { g[j] ^= c; g[j + 1] ^= GF.mul(c, GF.e[i]); }); gen = g; }
+  const blocos = []; let q = 0;
+  for (let i = 0; i < nb; i++) {
+    const d = dados.slice(q, q += tam + (i < curtos ? 0 : 1)), r = [...d, ...Array(ne).fill(0)];
+    for (let j = 0; j < d.length; j++) { const c = r[j]; if (c) gen.forEach((x, k) => { r[j + k] ^= GF.mul(x, c); }); }
+    blocos.push([d, r.slice(d.length)]);
+  }
+  const fim = [];
+  for (let j = 0; j <= tam; j++) for (const [d] of blocos) if (j < d.length) fim.push(d[j]);
+  for (let j = 0; j < ne; j++) for (const [, e] of blocos) fim.push(e[j]);
+  // desenho fixo
+  const n = 17 + 4 * v, M = Array.from({ length: n }, () => Array(n).fill(0)), F = Array.from({ length: n }, () => Array(n).fill(false));
+  const poe = (x, y, c) => { if (x >= 0 && y >= 0 && x < n && y < n) { M[y][x] = c ? 1 : 0; F[y][x] = true; } };
+  for (let i = 0; i < n; i++) { poe(6, i, i % 2 === 0); poe(i, 6, i % 2 === 0); }
+  for (const [cx, cy] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); poe(cx + x, cy + y, d !== 2 && d !== 4); }
+  if (v > 1) {
+    const na = Math.floor(v / 7) + 2, passo = Math.floor((v * 8 + na * 3 + 5) / (na * 4 - 4)) * 2, l = [6];
+    for (let i = 0; i < na - 1; i++) l.splice(1, 0, n - 7 - i * passo);
+    l.forEach((a, i) => l.forEach((b, j) => { if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) return; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) poe(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); }));
+  }
+  const formato = mk => {
+    const d = (nivel === 'L' ? 1 : 0) << 3 | mk; let r = d; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >>> 9) * 0x537;
+    const b = (d << 10 | r) ^ 0x5412, B = i => b >>> i & 1;
+    for (let i = 0; i <= 5; i++) poe(8, i, B(i));
+    poe(8, 7, B(6)); poe(8, 8, B(7)); poe(7, 8, B(8));
+    for (let i = 9; i < 15; i++) poe(14 - i, 8, B(i));
+    for (let i = 0; i < 8; i++) poe(n - 1 - i, 8, B(i));
+    for (let i = 8; i < 15; i++) poe(8, n - 15 + i, B(i));
+    poe(8, n - 8, 1);
+  };
+  formato(0);
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >>> 11) * 0x1f25; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const c = b >>> i & 1, x = n - 11 + i % 3, y = Math.floor(i / 3); poe(x, y, c); poe(y, x, c); } }
+  let i = 0;
+  for (let dir = n - 1; dir > 0; dir -= 2) { if (dir === 6) dir = 5; for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const x = dir - j, y = (dir + 1 & 2) === 0 ? n - 1 - k : k; if (!F[y][x] && i < fim.length * 8) { M[y][x] = fim[i >> 3] >>> (7 - (i & 7)) & 1; i++; } } }
+  const MASC = [(x, y) => (x + y) % 2, (x, y) => y % 2, x => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const aplica = mk => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!F[y][x] && !MASC[mk](x, y)) M[y][x] ^= 1; };
+  const nota = () => { // quanto menor, mais facil de ler
+    let s = 0, pretos = 0;
+    for (const L of [M, M[0].map((_, x) => M.map(l => l[x]))]) for (const l of L) {
+      let c = 0; const t = l.join('');
+      for (let x = 0; x < n; x++) { c = x && l[x] === l[x - 1] ? c + 1 : 1; if (c === 5) s += 3; else if (c > 5) s++; }
+      for (const m of ['10111010000', '00001011101']) for (let k = t.indexOf(m); k >= 0; k = t.indexOf(m, k + 1)) s += 40;
+    }
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { pretos += M[y][x]; if (x && y && M[y][x] === M[y - 1][x] && M[y][x] === M[y][x - 1] && M[y][x] === M[y - 1][x - 1]) s += 3; }
+    return s + Math.floor(Math.abs(pretos * 20 / (n * n) - 10)) * 10;
+  };
+  let melhor = 0, menor = Infinity;
+  for (let mk = 0; mk < 8; mk++) { aplica(mk); formato(mk); const s = nota(); if (s < menor) { menor = s; melhor = mk; } aplica(mk); }
+  aplica(melhor); formato(melhor);
+  return M;
+}
+function svgQR(M, borda, classe) {
+  const n = M.length;
+  let d = '';
+  M.forEach((l, y) => { for (let x = 0; x < n; x++) if (l[x]) { let w = 1; while (l[x + w]) w++; d += `M${x} ${y}h${w}v1h-${w}z`; x += w; } });
+  return `<svg class="${classe}" viewBox="${-borda} ${-borda} ${n + 2 * borda} ${n + 2 * borda}" shape-rendering="crispEdges"><rect x="${-borda}" y="${-borda}" width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+const guardaQR = new Map();
+const qrPeca = id => { if (!guardaQR.has(id)) guardaQR.set(id, svgQR(matrizQR(`${SITE}#p=${id}`, 'L'), 1, 'qr')); return guardaQR.get(id); };
+const desenhoQR = link => { const M = matrizQR(link, 'M', 20) || matrizQR(link, 'L', 27); return M && svgQR(M, 4, ''); };
+
+// bytes <-> algarismos: numero ocupa bem menos no QR do que letra
+const nAlg = k => Math.ceil(k * 8 * Math.log10(2));
+function paraNumeros(u) { let s = ''; for (let i = 0; i < u.length; i += 12) { const p = u.slice(i, i + 12); let v = 0n; for (const b of p) v = v * 256n + BigInt(b); s += v.toString().padStart(nAlg(p.length), '0'); } return s; }
+function deNumeros(s) {
+  const out = [];
+  for (let i = 0; i < s.length; i += 29) { const p = s.slice(i, i + 29); let k = 1; while (k < 12 && nAlg(k) < p.length) k++; let v = BigInt(p); const l = []; for (let j = 0; j < k; j++) { l.unshift(Number(v % 256n)); v /= 256n; } out.push(...l); }
+  return new Uint8Array(out);
+}
+const CAMPOS_QR = ['desc', 'peca', 'acab', 'item', 'idPeca', 'qtdN', 'comp', 'larg', 'material'];
+async function linkMovel(mod, M) { // sem o nome da cliente
+  const { pl, pecas } = mod, x0 = pecas[0], cod = pecas.map(p => pl.qr ? p.cod || 0 : (pl.casou && pl.casou.codDe.get(p)) || 0);
+  const furos = pecas.map(p => furosDe(pl, p).map(f => [f.c, f.l, f.d].map(v => Math.round(v * 100))));
+  const dados = [1, x0.projeto, x0.modulo, x0.idMod, temMaq(pl) ? 1 : 0, M.espV || 0, CAMPOS_QR.map(k => pecas.map(p => p[k])), temMaq(pl) ? cod : 0, furos.some(l => l.length) ? furos : 0];
+  const z = new Uint8Array(await new Response(new Blob([JSON.stringify(dados)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+  return `${SITE}#m=${paraNumeros(z)}`;
+}
+async function lerMovel(numeros) {
+  const [versao, projeto, modulo, idMod, maq, esp, cols, cod, furos] = JSON.parse(new TextDecoder().decode(await descompactar(deNumeros(numeros), 2e6)));
+  if (versao !== 1 || !Array.isArray(cols) || cols.length !== CAMPOS_QR.length || !cols[0].length || cols[0].length > 2000) throw new Error('formato');
+  const n = v => typeof v === 'number' && isFinite(v) ? v : null;
+  const pecas = cols[0].map((_, i) => {
+    const p = Object.fromEntries(CAMPOS_QR.map((k, j) => [k, ['item', 'qtdN', 'comp', 'larg'].includes(k) ? n(cols[j][i]) : String(cols[j][i] ?? '')]));
+    p.item = p.item || i + 1; p.qtdN = Math.min(500, Math.max(1, Math.round(p.qtdN || 1)));
+    return Object.assign(p, { projeto: String(projeto), modulo: String(modulo), idMod: String(idMod), usiB: false, cod: cod ? n(cod[i]) : 0, furos: furos ? furos[i].map(f => ({ c: +f[0] / 100, l: +f[1] / 100, d: +f[2] / 100 })) : [] });
+  });
+  return { nome: String(modulo || projeto || 'Móvel'), cliente: '', pecas, qr: { maq: !!maq, esp: n(esp) || 0 } };
+}
+async function abrirLink() { // chegou pela camera do celular
+  const h = /^#([mp])=(\d+)$/.exec(location.hash);
+  if (!h) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  const aviso = txt => { $('erro').textContent = txt; $('erro').hidden = false; scrollTo(0, 0); };
+  $('erro').hidden = true;
+  const mostra = (pl, id) => {
+    const mod = modulosDe(pl).find(m => m.pecas.some(p => p.idPeca === id)), M = deduzir(mod), c = M.caixas && M.caixas.find(c => c.p.idPeca === id);
+    vista = 'montagem'; Object.assign(cena, { mod: mod.chave, modo: 'tudo', zoom: 1, ex: 0, ab: 0, sel: h[1] === 'p' && c || null });
+    if (cena.sel && c.gav !== undefined) cena.gav = c.gav;
+    atualizar();
+    const alvo = document.querySelector('.movel-in, .sem-montagem'); if (alvo) scrollTo(0, alvo.getBoundingClientRect().top + scrollY - 76);
+    if (h[1] === 'p' && M.caixas && !c) aviso('Esta peça ficou fora do desenho deste móvel.');
+  };
+  if (h[1] === 'p') {
+    const pl = planilhas.find(p => p.pecas.some(x => x.idPeca === h[2]));
+    if (pl) mostra(pl, h[2]); else aviso('Este celular ainda não tem o móvel desta peça. Aponte a câmera primeiro para o QR Code grande da folha de montagem, uma vez só. Depois, o QR das etiquetas funciona.');
+    return;
+  }
+  try {
+    const novo = await lerMovel(h[2]), id = novo.pecas[0].idPeca, ja = planilhas.find(p => p.pecas.some(x => x.idPeca === id));
+    if (ja && !ja.qr) { mostra(ja, id); return; } // aqui ja tem a lista completa
+    if (ja) Object.assign(ja, novo); else planilhas.push(Object.assign({ id: ++seqPlanilha }, novo));
+    mostra(ja || planilhas[planilhas.length - 1], id);
+  } catch { aviso('Não consegui abrir este QR Code. Tente apontar de novo ou atualize o navegador do celular.'); }
+}
+window.addEventListener('hashchange', abrirLink);
 
 // ---------- leitura do arquivo da maquina ----------
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
@@ -1451,9 +1625,9 @@ async function carregar(files) {
     // mesma lista exportada de novo: troca no lugar, sem perder o nome digitado nem a maquina ja ligada
     const ids = new Set(pecas.map(p => p.idPeca).filter(Boolean));
     const velha = planilhas.find(p => { const l = p.pecas.map(x => x.idPeca).filter(Boolean); return l.length && l.filter(x => ids.has(x)).length >= Math.min(l.length, ids.size) / 2; });
-    if (velha && (velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está na página.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
-      if (velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
-      velha.pecas = pecas; velha.nome = curto;
+    if (velha && (velha.qr || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está na página.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
+      if (velha.qr || velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
+      velha.pecas = pecas; velha.nome = curto; delete velha.qr;
       return true;
     }
     planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas });
@@ -1529,6 +1703,8 @@ $('arquivoLogo').onchange = e => {
 };
 for (const k of [...Object.keys(PADRAO), 'pular']) $(k).addEventListener('input', montar);
 $('contorno').onchange = montar;
+$('comQR').checked = ler('comQR') !== 'nao';
+$('comQR').onchange = () => { gravar('comQR', $('comQR').checked ? 'sim' : 'nao'); montar(); };
 $('ordemCorte').checked = ler('ordemCorte') !== 'nao';
 $('ordemCorte').onchange = () => { gravar('ordemCorte', $('ordemCorte').checked ? 'sim' : 'nao'); montar(); };
 $('abaEtiquetas').onclick = () => { vista = 'etiquetas'; montar(); };
@@ -1546,6 +1722,7 @@ $('fecharConfig').onclick = () => abreConfig(false);
 $('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) abreConfig(false); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fundoConfig').hidden) abreConfig(false); });
 renderLogos();
-restaurar();</script>
+restaurar();
+abrirLink();</script>
 </body>
 </html>
