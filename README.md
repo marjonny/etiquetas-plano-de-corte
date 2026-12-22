@@ -1,6 +1,6 @@
 # Etiquetas do Plano de Corte
 
-Abra a página, solte a planilha (CSV da Lista de peças) e, se tiver, o arquivo da máquina (.rar/.zip do plano de corte ou os .nc).
+Abra a página, solte o projeto do Promob (.rar inteiro) ou, do Upmobb, a planilha (CSV da Lista de peças) e, se tiver, o arquivo da máquina (.rar/.zip do plano de corte ou os .nc).
 Os arquivos são lidos no navegador. Com o QR Code ligado, as medidas, os furos e os nomes do projeto e do módulo são salvos online, criptografados e sem o campo Cliente.
 
 Endereço: https://etiquetas-corte.up.railway.app/ (o antigo, no GitHub Pages, redireciona para lá e leva os projetos guardados no navegador).
@@ -25,6 +25,18 @@ Os rasgos e recortes do arquivo da máquina aparecem em azul no mapa das chapas 
 O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só aparece quando a largura e o comprimento da gaveta batem com a ficha do fabricante. As dobradiças sugeridas são as da HD.
 
 A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
+
+## Projeto do Promob
+
+Solte o `.rar` inteiro que o Promob gera (pacote do Smart Cabinets). A página abre o RAR 5 sozinha (`abrirRar`) e lê `INTEGRACAO/INTEGRACAO.dat`, um banco SQLite (`lerBanco`), e o `.promob`, um ZIP (`lerPromob`). Nada sai do navegador.
+
+- **Peças:** medida, material, fita e a cor dela (só sai na etiqueta quando não é a da chapa). O número é o do romaneio; o ID e o módulo são os do Promob.
+- **Furos:** face da frente, verso e topo. X e Y contam do canto da peça; no rasgo, a medida da largura é a linha do meio da serra. Furo de 1 mm é só marca.
+- **Montagem:** cada peça tem o lugar gravado no projeto (`montado`, `ambiente`), então nada é deduzido. O campo `pos` da peça é a caixa dela na casa; `giro`, para que lado o módulo olha; `dob`, para que lado a porta olha e onde está a dobradiça (pelos furos de caneco).
+- **Ferragens:** no projeto inteiro, a lista do almoxarifado; em cada módulo, a conta pelos furos.
+- **QR:** leva o lugar das peças, e o furo de topo vai com 5 números. Os QR antigos continuam abrindo.
+- **O que não traz:** mapa das chapas. Só o `..._CORTECLOUD.json`, sozinho, dá as etiquetas, sem ID, QR nem montagem.
+- **Não sei ler:** RAR antigo (versão 4), com senha, em volumes ou "sólido". A página avisa.
 
 ## Planilhas de outros programas
 
