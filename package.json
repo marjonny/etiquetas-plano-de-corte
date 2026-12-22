@@ -1,0 +1,6 @@
+{
+  "name": "etiquetas-corte",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node servidor.js" }
+}

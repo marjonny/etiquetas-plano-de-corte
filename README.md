@@ -1,7 +1,15 @@
 # Etiquetas do Plano de Corte
 
 Abra a página, solte a planilha (CSV da Lista de peças) e, se tiver, o arquivo da máquina (.rar/.zip do plano de corte ou os .nc).
-Os arquivos são lidos só no navegador; nada é enviado para a internet.
+Os arquivos são lidos no navegador. Com o QR Code ligado, as medidas, os furos e os nomes do projeto e do módulo são salvos online, criptografados e sem o campo Cliente.
+
+Endereço: https://etiquetas-corte.up.railway.app/ (o antigo, no GitHub Pages, redireciona para lá e leva os projetos guardados no navegador).
+
+## Como está montado
+
+- `app/`: a página. `servidor.js`: serve a página e guarda os móveis (Node, sem dependências).
+- `index.html` da raiz: só o redirecionamento do GitHub Pages.
+- Railway: projeto `etiquetas-corte`, disco em `/dados`, variável `PASTA_DADOS=/dados`. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
 
 Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
 O número da máquina é o "item" da planilha mais um deslocamento fixo do projeto. A página descobre o deslocamento pelas medidas e pelo ID dos programas do verso. Se alguma medida não bater, ela avisa e não imprime o número.
@@ -22,4 +30,6 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 ## QR Code
 
 - Folha de montagem: o QR grande leva o móvel inteiro (medidas, furos, nome do projeto e do módulo; sem o campo Cliente) dentro do próprio link, depois do `#`. Essa parte não é enviada ao servidor. O celular guarda o móvel.
-- Etiqueta: o QR pequeno leva só o ID da peça e a destaca no móvel já lido. Sai apenas nas peças que entram no desenho. Pode ser desligado em Configurações.
+- Etiqueta: o QR pequeno leva o código e a chave do móvel salvo online, mais o ID da peça. Abre em qualquer celular, com a peça destacada e a ficha. A chave não vai para o servidor. Sai só nas peças que entram no desenho e pode ser desligado em Configurações.
+- Corrigir ou anexar de novo a mesma lista, no mesmo navegador, atualiza o móvel: a etiqueta já impressa mostra a versão nova. Em outro navegador, nasce outro código.
+- Não mudar o endereço do Railway: ele está impresso nas etiquetas.
