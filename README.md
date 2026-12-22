@@ -6,5 +6,7 @@ Os arquivos são lidos só no navegador; nada é enviado para a internet.
 Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
 O número da máquina é o "item" da planilha mais um deslocamento fixo do projeto. A página descobre o deslocamento pelas medidas e pelo ID dos programas do verso. Se alguma medida não bater, ela avisa e não imprime o número.
 
+A aba "Móvel montado" deduz a montagem de caixas simples (base, laterais, réguas ou tampo, prateleiras, divisória, fundo e portas) pelas medidas e, com o arquivo da máquina, pelos furos. Ela separa o que foi conferido do que é suposição e lista as peças que ficaram de fora. Gavetas ainda não entram no desenho.
+
 Folha padrão: A4, 10 adesivos de 99 x 56 mm (2 colunas x 5 linhas), margens de 6 mm nas laterais e 8 mm em cima e embaixo.
 Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e rodapés.
