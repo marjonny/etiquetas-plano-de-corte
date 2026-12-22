@@ -236,6 +236,10 @@ button, input, select { font-family: inherit; }
 .lado .prova li::before { content: "✓"; position: absolute; left: 0; color: #2c7a4b; font-weight: 700; }
 .lado .prova.duvida li::before { content: "?"; left: 3px; color: var(--cobre); }
 .lado .prova.fora li::before { content: "–"; left: 3px; color: var(--cinza); }
+.lado .ferr li { display: flex; gap: 10px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid #eee6d8; font-weight: 600; }
+.lado .ferr b { min-width: 24px; font-size: 15px; color: var(--cobre-texto); }
+.lado .ferr small { display: block; font-size: 12px; font-weight: 400; color: var(--cinza); }
+.lado.solto { border: 0; padding: 0; }
 .sem-montagem { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 30px; font-size: 14px; line-height: 1.6; }
 .sem-montagem h2 { font-size: 19px; margin-bottom: 8px; }
 #montagem .folha { display: none; }
@@ -244,10 +248,12 @@ button, input, select { font-family: inherit; }
 .vistas svg { width: 100%; height: 62mm; display: block; }
 .vistas figure:first-child svg { height: 82mm; }
 .vistas.quatro figure:first-child { grid-column: auto; }
-.vistas.quatro svg, .vistas.quatro figure:first-child svg { height: 68mm; }
+.vistas.quatro svg, .vistas.quatro figure:first-child svg { height: 61mm; }
 .vistas figcaption { font-size: 8.5pt; font-weight: bold; }
 #montagem .folha .m-corpo { margin-top: 3mm; }
 #montagem .folha .notas { width: 72mm; flex: none; font-size: 7pt; line-height: 1.35; }
+#montagem .folha .ferr-folha { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 6mm; margin-top: 3mm; break-inside: avoid; font-size: 7pt; line-height: 1.35; }
+#montagem .folha .ferr-folha b { display: block; margin: 0 0 0.6mm; }
 #montagem .folha .notas b { display: block; margin: 0 0 0.6mm; }
 #montagem .folha .notas p { margin-bottom: 1.8mm; }
 #montagem .folha .qr-movel { display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm; font-size: 8pt; }
@@ -1122,6 +1128,7 @@ function deduzir(mod) {
   const grupos = [];
   for (const p of pecas) if (tipoDe(p) === 'gaveta') { let g = grupos[grupos.length - 1], s = parte(p, g); if (!g || g[s]) { grupos.push(g = {}); s = parte(p, g); } g[s] = p; }
   const gavs = grupos.flatMap(g => Array(Math.max(1, Math.round(g[Object.keys(g)[0]].qtdN / n))).fill(g));
+  let folgaGav;
   const erroGav = (() => {
     if (!gavs.length) return null;
     if (grupos.some(g => new Set(Object.values(g).map(p => p.qtdN)).size > 1 || new Set(Object.values(g).map(p => (/Gaveta \d+/.exec(p.peca) || [])[0]).filter(Boolean)).size > 1 || g.outra)) return 'não consegui separar as peças de cada gaveta';
@@ -1188,7 +1195,7 @@ function deduzir(mod) {
         if (B) bota(B, [x0 + T, x1 - T, b0 + cy, b0 + cy + B.larg, z0, z0 + T], [0, 0, -D * 0.4]);
       });
     });
-    if (folgaLado !== null) { ok.push(`A caixa da gaveta entra no vão com ${fmt(folgaLado)} mm de cada lado.`); sup.push('A altura da caixa da gaveta em relação à frente.'); }
+    if (folgaLado !== null) { folgaGav = folgaLado; ok.push(`A caixa da gaveta entra no vão com ${fmt(folgaLado)} mm de cada lado.`); sup.push('A altura da caixa da gaveta em relação à frente.'); }
     if (emRasgo) ok.push(`O fundo da gaveta entra ${fmt(emRasgo)} mm no rasgo de cada lateral.`);
     if (gavs.length > 1) sup.push(nc > 1 ? 'A ordem das gavetas: a 1 em cima, e o primeiro grupo da lista na esquerda.' : 'A ordem das gavetas: a 1 em cima.');
     for (const p of semCaixa) fora.push([p, 'a caixa da gaveta não fecha com o vão']);
@@ -1204,7 +1211,7 @@ function deduzir(mod) {
   }
   const zs = caixas.flatMap(c => [c.b[4], c.b[5]]);
   for (const c of caixas) { const cod = pl.qr ? c.p.cod : pl.casou && pl.casou.codDe.get(c.p); c.num = cod ? String(cod) : temMaq(pl) ? '—' : String(c.p.item); }
-  return { W, H, D, P: Math.max(...zs) - Math.min(...zs), T, espV, caixas, ok, sup, fora, unidades: n };
+  return { W, H, D, P: Math.max(...zs) - Math.min(...zs), T, espV, caixas, ok, sup, fora, unidades: n, folgaGav };
 }
 
 // ---------- movel montado: desenho ----------
@@ -1348,6 +1355,59 @@ function resumoFora(fora) { // junta pecas iguais: "Regua (2): motivo"
   for (const [p, motivo, nome] of fora) { const k = (nome || p.desc) + '|' + motivo; g.set(k, (g.get(k) || 0) + 1); }
   return [...g].map(([k, q]) => { const [d, m] = k.split('|'); return `${d}${q > 1 ? ` (${q})` : ''}: ${m}.`; });
 }
+// ---------- ferragens e ferramentas ----------
+// So entra o que da para contar na planilha ou nos furos. O uso do furo e o costume da marcenaria, por isso sai como "provavel";
+// marca, modelo e comprimento nao estao em arquivo nenhum e vao para "confirme".
+function ferragens(mod, M) {
+  const { pl, pecas } = mod, maq = temMaq(pl), itens = [], uso = [], confirme = [];
+  const soma = (l, f = () => 1) => l.reduce((s, p) => s + p.qtdN * f(p), 0), plural = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
+  const do_ = t => pecas.filter(p => tipoDe(p) === t), frenteGav = p => tipoDe(p) === 'gaveta' && /frente/.test(sem(p.desc)) && !/contra/.test(sem(p.desc));
+  const portas = do_('porta'), frentes = pecas.filter(frenteGav), latGav = do_('gaveta').filter(p => /^lateral/.test(sem(p.desc)));
+  const caneco = f => f.d >= 34 && f.d <= 36, furos = new Map(pecas.map(p => [p, furosDe(pl, p)]));
+  const nCan = soma(pecas, p => furos.get(p).filter(caneco).length);
+  if (nCan) itens.push([nCan, nCan === 1 ? 'Dobradiça de caneco de 35 mm, com calço' : 'Dobradiças de caneco de 35 mm, com calço', `${plural(nCan, 'furo', 'furos')} de 35 mm em ${plural(soma(pecas.filter(p => furos.get(p).some(caneco))), 'peça', 'peças')}`]);
+  // furos pequenos: nas portas e frentes, perto do caneco e da dobradica e longe dele e do puxador; na caixa, guia de parafuso
+  const guia = new Map(), outros = new Map(); let nPux = 0, gavGuia = 0;
+  for (const p of pecas) for (const f of furos.get(p)) {
+    if (caneco(f)) continue;
+    const tipo = tipoDe(p);
+    if ((tipo === 'porta' || frenteGav(p)) && f.d <= 10) { if (!furos.get(p).some(g => caneco(g) && Math.hypot(g.c - f.c, g.l - f.l) < 40)) nPux += p.qtdN; }
+    else if (f.d <= 4) { if (tipo === 'gaveta') gavGuia += p.qtdN; else { if (!guia.has(f.d)) guia.set(f.d, new Map()); const g = guia.get(f.d); g.set(p.desc, (g.get(p.desc) || 0) + p.qtdN); } }
+    else outros.set(f.d, (outros.get(f.d) || 0) + p.qtdN);
+  }
+  for (const [d, g] of guia) { const n = [...g.values()].reduce((a, b) => a + b, 0); itens.push([n, n === 1 ? 'Parafuso para MDF' : 'Parafusos para MDF', `um por furo de ${fmt(d)} mm: ${[...g].map(([k, q]) => `${k} ${q}`).join(', ')}${latGav.length ? '. Os das laterais podem ser da corrediça' : ''}`]); }
+  if (gavGuia) itens.push([gavGuia, 'Parafusos nas gavetas', 'um por furo pequeno nas peças de gaveta; podem ser da caixa da gaveta ou da corrediça']);
+  for (const [d, n] of [...outros].sort((a, b) => a[0] - b[0])) itens.push([n, `Furos de ${fmt(d)} mm`, d === 5 ? 'costuma ser pino de prateleira ou calço de dobradiça' : d === 8 ? 'costuma ser cavilha ou bucha' : d === 15 ? 'costuma ser tambor de minifix' : 'não sei qual ferragem vai neles']);
+  const nLat = soma(latGav), pares = nLat / 2;
+  if (nLat && Number.isInteger(pares)) {
+    const comp = [...new Set(latGav.map(p => p.comp).filter(c => c > 0))], tele = M.folgaGav >= 12 && M.folgaGav <= 13.5;
+    itens.push([pares, `${pares === 1 ? 'Par' : 'Pares'} de corrediça${tele ? ', provavelmente telescópica' : ''}`, `um por gaveta. Lateral da gaveta: ${comp.map(fmt).join(' ou ')} mm de comprimento${M.folgaGav !== undefined ? `, com folga de ${fmt(Math.round(M.folgaGav * 100) / 100)} mm de cada lado` : ''}`]);
+    confirme.push('Tipo e comprimento da corrediça' + (M.folgaGav < 12 ? `. A folga de ${fmt(Math.round(M.folgaGav * 100) / 100)} mm de cada lado é menor que a usual da telescópica, cerca de 12,7 mm` : ''));
+  } else if (nLat) confirme.push('Quantidade de corrediças: o número de laterais de gaveta não fecha em pares');
+  const semFuro = do_('fundo').filter(p => !furos.get(p).length && p.comp > 0 && p.larg > 0), contorno = soma(semFuro, p => 2 * (p.comp + p.larg)) / 1000;
+  if (semFuro.length) itens.push(['', 'Pregos ou parafusos pequenos para o fundo', `${plural(soma(semFuro), 'fundo', 'fundos')} sem furo marcado, ${fmt(Math.round(contorno * 10) / 10)} m de contorno`]);
+  // ferramentas: cada uma com o motivo
+  const temGuia = guia.size || gavGuia, latCaixa = do_('lateral').concat(do_('divisoria')), calco = latCaixa.some(p => furos.get(p).some(f => [f.l, p.larg - f.l].some(x => Math.abs(x - 37) <= 2) && furos.get(p).some(g => Math.abs(g.l - f.l) < 1 && Math.abs(Math.abs(g.c - f.c) - 32) < 1))); // calco: dois furos a 32 mm um do outro, a 37 mm da frente
+  if (temGuia || nCan || nLat || portas.length) uso.push(['Parafusadeira com ponteiras', temGuia ? 'parafusos' + (nCan ? ' e dobradiças' : '') : nLat ? 'corrediças' : 'dobradiças']);
+  if (guia.size) uso.push([`Broca de ${[...guia.keys()].map(fmt).join(' e ')} mm`, 'continuar o furo da máquina na beirada da peça vizinha, para não rachar']);
+  if (maq && portas.length && !nCan) uso.push(['Broca de caneco de 35 mm', 'as portas vieram sem o furo da dobradiça, se for porta de abrir']);
+  uso.push(['Trena e esquadro', 'medir as duas diagonais antes de apertar tudo']);
+  if (nCan && !calco || nLat && !maq) uso.push(['Lápis e gabarito', nCan && !calco ? 'marcar o calço da dobradiça: não achei o furo dele nas laterais' : 'marcar a altura das corrediças']);
+  if (semFuro.length) uso.push(['Martelo ou pinador', 'fixar o fundo']);
+  uso.push(['Nível', 'nivelar o móvel no lugar']);
+  // o que falta saber
+  if (!maq) confirme.unshift(`Parafusos${portas.length ? ' e dobradiças' : ''}: só dá para contar com o arquivo da máquina`);
+  if (temGuia) confirme.push('Comprimento e tipo do parafuso');
+  if (nCan) confirme.push('Modelo da dobradiça (reta ou curva)');
+  const comPux = soma(portas.concat(frentes).filter(p => !/sempuxador/.test(sem(p.peca)))), semPux = soma(portas.concat(frentes)) - comPux;
+  if (comPux) confirme.push(`Puxador de ${plural(comPux, 'porta ou frente', 'portas ou frentes')}${nPux ? `: ${plural(nPux, 'furo pequeno', 'furos pequenos')} podem ser dele` : maq ? ': não achei furo de puxador' : ''}`);
+  if (semPux) confirme.push(`${plural(semPux, 'porta ou frente marcada', 'portas ou frentes marcadas')} "sem puxador" na planilha`);
+  confirme.push('Pés ou rodapé e fixação na parede: não aparecem nos arquivos');
+  return { itens, uso, confirme };
+}
+const telaFerragens = F => `<section id="ferragens"><h3 class="eyebrow">Ferragens prováveis</h3>${F.itens.length ? `<ul class="ferr">${F.itens.map(([q, n, m]) => `<li><b>${q}</b><span>${esc(n)}<small>${esc(m)}</small></span></li>`).join('')}</ul>` : '<p>Não deu para contar nenhuma com os arquivos anexados.</p>'}
+  <h3 class="eyebrow">Ferramentas</h3><ul class="ferr">${F.uso.map(([n, m]) => `<li><span>${esc(n)}<small>${esc(m)}</small></span></li>`).join('')}</ul>
+  <h3 class="eyebrow">Confirme antes de separar</h3><ul class="prova duvida">${F.confirme.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
 function montarMontagem() {
   const area = $('montagem'), mods = planilhas.flatMap(modulosDe);
   area.innerHTML = '';
@@ -1363,11 +1423,11 @@ function montarMontagem() {
   area.appendChild(tela);
   const escolha = mods.length > 1 ? `<label class="escolha">Módulo: <select>${mods.map((m, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : ' (não montado)'}</option>`).join('')}</select></label>` : '';
   const ligaEscolha = () => { const s = tela.querySelector('.escolha select'); if (s) s.onchange = e => { cena.mod = mods[+e.target.value].chave; cena.sel = null; montarMontagem(); }; };
-  if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p></div>`; ligaEscolha(); return; }
+  if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p><div class="lado solto">${telaFerragens(ferragens(mod, M))}</div></div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
   const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9)), foraTxt = resumoFora(M.fora), semMaq = !temMaq(mod.pl);
-  const medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, mod.nome].filter(Boolean).join(' · ');
+  const ferr = ferragens(mod, M), medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, mod.nome].filter(Boolean).join(' · ');
   const semMedida = mod.pecas.filter(p => !(p.comp > 0 && p.larg > 0)).reduce((s, p) => s + p.qtdN, 0);
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
   if (cena.modo === 'gaveta' && !temGav) cena.modo = 'tudo';
@@ -1387,6 +1447,7 @@ function montarMontagem() {
       ${gavetas.map(g => `<details data-g="${g}"><summary>${esc(doGav(g)[0].rot)}</summary><ul class="pecas">${doGav(g).map(linha).join('')}</ul></details>`).join('')}
       <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
       <p style="font-size:12px;color:var(--cinza);margin-top:4px">Soma das peças, sem contar perda no corte e na colagem.${semMedida ? ` <b>${semMedida} peça(s) sem medida ficaram fora da soma.</b>` : ''}</p>
+      ${telaFerragens(ferr)}
       <p style="margin-top:14px"><button class="btn-link" id="copiarLink">Copiar link deste móvel para o montador</button> <span id="copiou" role="status"></span></p>
       <h3 class="eyebrow">Conferido</h3><ul class="prova">${li(M.ok)}</ul>
       ${M.sup.length ? `<h3 class="eyebrow">Suposição, confirme no projeto</h3><ul class="prova duvida">${li(M.sup)}</ul>` : ''}
@@ -1468,6 +1529,7 @@ function montarMontagem() {
     <div class="vistas${temGav ? ' quatro' : ''}">${temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa montada, sem as frentes', { modo: 'caixa', cotas: true }) + v([...tiposGav.values()].every(l => l.length % gavetas.length === 0) ? '3. Gaveta separada (todas têm as mesmas medidas)' : `3. ${M.caixas.find(c => c.gav === 0).rot} separada`, { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado', { cotas: true }) + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
     <div class="m-corpo"><table><thead><tr><th>${semMaq ? 'ITEM' : 'Nº'}</th><th>PEÇA</th><th>C × L (mm)</th><th>FITA</th></tr></thead><tbody>${daCaixa.map(c => `<tr><td>${esc(c.num)}</td><td>${esc(c.nome)}</td><td>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</td><td>${esc(c.p.acab)}</td></tr>`).join('')}${linhasGav}</tbody></table>
     <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}</div></div>
+    <div class="ferr-folha"><div>${bloco('FERRAGENS PROVÁVEIS', ferr.itens.map(([q, n]) => [q, n].filter(x => x !== '').join(' ')))}</div><div>${bloco('FERRAMENTAS', [ferr.uso.map(([n]) => n).join(', ') + '.'])}</div><div>${bloco('CONFIRME ANTES DE SEPARAR', [ferr.confirme.join('. ') + '.'])}</div></div>
     <div class="m-rod">Montagem deduzida das medidas${semMaq ? '' : ' e dos furos'}. Confira com o projeto antes de montar.</div>`;
   area.appendChild(d);
   qrPronto = linkMovel(mod, M).then(async link => {
