@@ -1,7 +1,10 @@
-﻿# Etiquetas do Plano de Corte
+# Etiquetas do Plano de Corte
 
-Abra a página, escolha o CSV da Lista de peças e clique em Imprimir.
-A planilha é lida só no navegador; nada é enviado para a internet.
+Abra a página, solte a planilha (CSV da Lista de peças) e, se tiver, o arquivo da máquina (.rar/.zip do plano de corte ou os .nc).
+Os arquivos são lidos só no navegador; nada é enviado para a internet.
+
+Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
+O número da máquina é o "item" da planilha mais um deslocamento fixo do projeto. A página descobre o deslocamento pelas medidas e pelo ID dos programas do verso. Se alguma medida não bater, ela avisa e não imprime o número.
 
 Folha padrão: A4, 10 adesivos de 99 x 56 mm (2 colunas x 5 linhas), margens de 6 mm nas laterais e 8 mm em cima e embaixo.
 Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e rodapés.

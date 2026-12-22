@@ -78,6 +78,21 @@ button, input, select { font-family: inherit; }
 .dica-imp { margin-top: 12px; font-size: 12px; color: var(--cinza); }
 .dica-imp b { color: var(--grafite); }
 
+/* arquivo da maquina, avisos e abas */
+.chip .maq { font-size: 12px; font-weight: 600; color: #2c7a4b; white-space: nowrap; }
+.chip .maq.falta { color: var(--cobre); background: none; width: auto; height: auto; padding: 0 4px; font-size: 12px; }
+.chip .maq.falta:hover { background: none; color: var(--cobre2); text-decoration: underline; }
+.chip.solta { border-color: #e3b0ab; background: #fffafa; }
+.chip select { font-size: 13px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--cobre); background: #fff; }
+.avisos { display: grid; gap: 8px; margin-top: 12px; }
+.avisos:empty { display: none; }
+.aviso { font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; background: #fff7e8; border: 1px solid #ecd3a4; color: #5c4210; }
+.aviso.grave { background: #fdecea; border-color: #f3c4bf; color: #8a1c12; }
+.abas { display: flex; gap: 6px; margin-top: 18px; border-bottom: 1px solid var(--linha); }
+.abas[hidden] { display: none; }
+.abas button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--cinza); cursor: pointer; }
+.abas button.ativa { color: var(--grafite); border-bottom-color: var(--cobre); }
+
 /* configuracoes */
 .fundo-modal { position: fixed; inset: 0; background: rgba(22,24,29,.55); z-index: 20; display: flex; justify-content: flex-end; }
 .fundo-modal[hidden] { display: none; }
@@ -105,7 +120,8 @@ button, input, select { font-family: inherit; }
 .check input { width: 18px; height: 18px; accent-color: var(--cobre); }
 
 .erro { max-width: 1192px; margin: 18px auto 0; background: #fdecea; color: #8a1c12; padding: 12px 16px; border-radius: 8px; border: 1px solid #f3c4bf; font-size: 14px; }
-#folhas { padding: 26px 0 60px; }
+#folhas, #mapas { padding: 26px 0 60px; }
+#folhas[hidden], #mapas[hidden] { display: none; }
 .folha { margin: 0 auto 26px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(22,24,29,.10); }
 .rodape { background: var(--grafite2); color: rgba(255,255,255,.6); font-size: 12px; }
 .rodape div { max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -116,6 +132,7 @@ button, input, select { font-family: inherit; }
   .marca span, #resumo, .longo { display: none; }
   .topo-in { padding: 0 16px; gap: 8px; }
   .btn { padding: 0 14px; }
+  .chip { flex-wrap: wrap; }
 }
 /* ---------- folha A4 ---------- */
 .folha { width: 210mm; height: 297mm; position: relative; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
@@ -152,10 +169,30 @@ button, input, select { font-family: inherit; }
 .diag { position: absolute; left: 65mm; top: 7.8mm; width: 23.5mm; height: 22.5mm; }
 .logo { position: absolute; left: 45mm; top: 31.3mm; height: 13.6mm; width: 44mm; object-fit: contain; }
 
+/* numero da maquina e furo no verso, na etiqueta */
+.c6.dupla .idm { right: 22mm; }
+.c6.dupla .rot-v.m { left: 22mm; border-right: 0.4mm solid #000; }
+.c6.dupla .idmaq { position: absolute; left: 25.6mm; right: 0; top: 0; bottom: 0; font-weight: 900; font-size: 24pt; display: flex; align-items: center; justify-content: center; }
+.info .verso { position: absolute; left: 0.6mm; right: 0.6mm; bottom: 4.3mm; border: 0.3mm solid #000; text-align: center; font-size: 5.4pt; font-weight: bold; line-height: 1.05; padding: 0.2mm 0; }
+
+/* mapa da chapa (A4) */
+.mapa { padding: 10mm; }
+.mapa .m-cab { display: flex; justify-content: space-between; align-items: center; height: 20mm; border-bottom: 0.6mm solid #000; padding-bottom: 2mm; }
+.mapa .m-cab h2 { font-size: 15pt; line-height: 1.15; }
+.mapa .m-cab p { font-size: 9pt; margin-top: 0.8mm; }
+.mapa .m-cab img { max-height: 15mm; max-width: 48mm; object-fit: contain; }
+.mapa .m-corpo { display: flex; gap: 5mm; margin-top: 4mm; align-items: flex-start; }
+.mapa svg { width: 118mm; flex: none; }
+.mapa table { flex: 1; border-collapse: collapse; font-size: 7pt; }
+.mapa th { text-align: left; font-size: 6pt; border-bottom: 0.4mm solid #000; padding: 0.6mm 0.5mm; }
+.mapa td { border-bottom: 0.15mm solid #999; padding: 0.8mm 0.5mm; vertical-align: top; line-height: 1.2; }
+.mapa td:first-child { font-weight: 900; font-size: 10pt; line-height: 1; }
+.mapa .m-rod { position: absolute; left: 10mm; right: 10mm; bottom: 8mm; font-size: 7.5pt; }
+
 @media print {
   body { background: #fff; }
   .topo, .abertura, .barra, .erro, .rodape, .fundo-modal { display: none !important; }
-  #folhas { padding: 0; }
+  #folhas, #mapas { padding: 0; }
   .folha { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
   .folha:last-child { page-break-after: auto; break-after: auto; }
   .etq.contorno { outline: none; }
@@ -170,7 +207,7 @@ button, input, select { font-family: inherit; }
     <a class="marca" href="https://mobcortes.com.br/" target="_blank" rel="noopener"><img src="logos/mobcortes_branco.svg" alt="MOB CORTES"><span>Etiquetas do plano de corte</span></a>
     <span id="resumo"></span>
     <button class="btn btn-contorno" id="btnConfig">Configurações</button>
-    <button class="btn btn-cobre" id="btnImprimir" disabled>Imprimir<span class="longo">etiquetas</span> <span class="seta">→</span></button>
+    <button class="btn btn-cobre" id="btnImprimir" disabled>Imprimir<span class="longo" id="oQueImprime">etiquetas</span> <span class="seta">→</span></button>
   </div>
 </header>
 
@@ -182,7 +219,7 @@ button, input, select { font-family: inherit; }
     <h1>Importe o plano de corte e imprima as etiquetas</h1>
     <p class="sub">Cada peça sai com cliente, módulo, medidas e o desenho da fita de borda, pronta para colar na folha A4 de 10 adesivos.</p>
     <ol class="passos">
-      <li><span class="n">01</span><div><b>Planilha</b>Envie um ou mais CSV da Lista de peças.</div></li>
+      <li><span class="n">01</span><div><b>Arquivos</b>Envie a planilha CSV e, se tiver, o arquivo da máquina.</div></li>
       <li><span class="n">02</span><div><b>Conferência</b>Ajuste o nome da cliente e escolha a logo.</div></li>
       <li><span class="n">03</span><div><b>Impressão</b>Imprima em tamanho real, 100%, sem margens.</div></li>
     </ol>
@@ -190,24 +227,26 @@ button, input, select { font-family: inherit; }
   <div>
     <div class="soltar" id="soltar">
       <div class="icone">⇪</div>
-      <h2>Arraste as planilhas aqui</h2>
-      <p>ou clique para escolher os arquivos <b>CSV</b>.<br>Pode escolher várias de uma vez.</p>
-      <span class="btn btn-cobre">Escolher planilhas <span class="seta">→</span></span>
+      <h2>Arraste os arquivos aqui</h2>
+      <p><b>Planilha</b> da Lista de peças (.csv)<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar os dois juntos, de um ou mais projetos.</p>
+      <span class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></span>
     </div>
-    <div class="privado">A planilha é lida só neste computador. Nada é enviado para a internet.</div>
+    <div class="privado">Os arquivos são lidos só neste computador. Nada é enviado para a internet.</div>
   </div>
 </section>
 
 <section class="barra" id="barra" hidden>
   <div class="barra-cab">
-    <div class="eyebrow">Planilhas importadas</div>
-    <button class="btn-link" id="btnArquivo">+ Adicionar planilhas</button>
+    <div class="eyebrow">Projetos importados</div>
+    <button class="btn-link" id="btnArquivo">+ Adicionar arquivos</button>
   </div>
   <div class="planilhas" id="planilhas"></div>
+  <div class="avisos" id="avisos"></div>
   <p class="dica-imp" id="dica">Na impressão: <b>Escala 100%</b>, <b>Margens: Nenhuma</b> e sem cabeçalhos e rodapés. Logo: <span id="logoMini"></span></p>
+  <div class="abas" id="abas" hidden><button id="abaEtiquetas">Etiquetas</button><button id="abaMapas">Mapa das chapas</button></div>
 </section>
 
-<input type="file" id="arquivo" accept=".csv,.txt,text/csv" multiple hidden>
+<input type="file" id="arquivo" accept=".csv,.txt,.rar,.zip,.nc,text/csv" multiple hidden>
 <input type="file" id="arquivoLogo" accept="image/*" hidden>
 
 <div class="fundo-modal" id="fundoConfig" hidden>
@@ -226,6 +265,7 @@ button, input, select { font-family: inherit; }
       <label class="campo">Pular adesivos já usados na 1ª folha<input type="number" id="pular" min="0" max="99" value="0"></label>
     </div>
     <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno dos adesivos (teste em papel comum)</label>
+    <label class="check"><input type="checkbox" id="ordemCorte" checked> Etiquetas na ordem do corte, quando houver arquivo da máquina</label>
 
     <h3 class="eyebrow">Folha de adesivos (mm)</h3>
     <div class="campos">
@@ -245,6 +285,7 @@ button, input, select { font-family: inherit; }
 </div>
 
 <div id="folhas"></div>
+<div id="mapas" hidden></div>
 
 <footer class="rodape"><div><span>MOB CORTES · Corte e fitagem de chapas MDF · Parauapebas-PA</span><a href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a></div></footer>
 <script>
@@ -252,7 +293,9 @@ const PADRAO = { w: 99, h: 56, cols: 2, rows: 5, mx: 6, my: 8, gx: 0, gy: 0, dx:
 const BASE_W = 99, BASE_H = 56; // medidas em que o desenho da etiqueta foi feito
 const $ = id => document.getElementById(id);
 let planilhas = [];   // [{id, nome, pecas}]
+let maquinas = [];    // [{id, nome, chapas, versos, falhas, escolha}]
 let seqPlanilha = 0;
+let vista = 'etiquetas';
 
 // ---------- configuração salva ----------
 function lerCfg() {
@@ -306,25 +349,105 @@ function renderLogos() {
   $('logoMini').textContent = (todasLogos().find(l => l.id === logoSel) || {}).nome || 'sem logo';
 }
 
-// ---------- lista de planilhas ----------
+// ---------- planilha x arquivo da maquina ----------
+// O numero na maquina nao e o "item" da planilha: e item + um deslocamento fixo do projeto.
+// O deslocamento e descoberto pelas medidas e confirmado pelo ID nos programas do verso.
+const mm = m => { const x = /(\d+(?:[.,]\d+)?)\s*mm/i.exec(m || ''); return x ? parseFloat(x[1].replace(',', '.')) : null; };
+function casar(pl, mq) {
+  const corte = new Map();
+  for (const ch of mq.chapas) for (const p of ch.pecas) if (!p.sobra && !corte.has(p.cod)) corte.set(p.cod, { p, ch });
+  const porItem = new Map(pl.pecas.map(p => [p.item, p]));
+  const perto = (a, b) => a !== null && b !== null && Math.abs(a - b) < 0.6;
+  const bate = ({ p, ch }, x) => mm(ch.material) === mm(x.material) &&
+    ((perto(p.C, x.comp) && perto(p.L, x.larg)) || (perto(p.C, x.larg) && perto(p.L, x.comp)));
+  const votos = new Map();
+  for (const [cod, c] of corte) for (const [item, x] of porItem) if (bate(c, x)) votos.set(cod - item, (votos.get(cod - item) || 0) + 1);
+  const max = Math.max(0, ...votos.values());
+  let cand = [...votos].filter(([, n]) => n === max).map(([k]) => k);
+  const fixos = mq.versos.map(v => { const x = pl.pecas.find(p => p.idPeca === v.idPeca); return x ? v.cod - x.item : null; }).filter(k => k !== null);
+  if (cand.length > 1 && fixos.length) cand = cand.filter(k => fixos.every(f => f === k));
+  const k = cand[0];
+  const idErrado = fixos.some(f => f !== k);
+  const r = { hits: max, total: corte.size, k, porCod: new Map(), codDe: new Map(), ordem: new Map(), errados: [], faltam: [], gemeas: [] };
+  r.ok = corte.size > 0 && max === corte.size && cand.length === 1 && !idErrado;
+  if (k === undefined) return r;
+  let n = 0;
+  for (const [cod, c] of corte) {
+    const x = porItem.get(cod - k);
+    if (x && bate(c, x)) { r.porCod.set(cod, x); r.codDe.set(x, cod); r.ordem.set(x, n++); } else r.errados.push(cod);
+  }
+  r.faltam = pl.pecas.filter(x => !r.codDe.has(x));
+  // mesma medida e sem ID que confirme: o numero vem so da ordem da lista
+  const grupos = new Map(), comId = new Set(mq.versos.filter(v => pl.pecas.some(p => p.idPeca === v.idPeca)).map(v => v.cod));
+  for (const [cod, x] of r.porCod) {
+    if (comId.has(cod)) continue;
+    const g = [x.comp, x.larg, mm(x.material)].join('|');
+    grupos.set(g, (grupos.get(g) || []).concat(cod));
+  }
+  r.gemeas = [...grupos.values()].filter(g => g.length > 1).map(g => g.sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
+  return r;
+}
+function vincular() {
+  for (const pl of planilhas) { pl.maq = null; pl.casou = null; }
+  for (const m of maquinas) { m.plan = null; m.candidatas = []; }
+  const liga = (m, pl, c) => { pl.maq = m; pl.casou = c; m.plan = pl; };
+  for (const m of maquinas) {
+    const pl = planilhas.find(p => p.id === m.escolha && !p.maq);
+    if (pl) { const c = casar(pl, m); if (c.ok) liga(m, pl, c); }
+  }
+  for (const m of maquinas) if (!m.plan) {
+    const ops = planilhas.filter(p => !p.maq).map(p => ({ p, c: casar(p, m) }));
+    const boas = ops.filter(o => o.c.ok);
+    if (boas.length === 1) liga(m, boas[0].p, boas[0].c);
+    else { m.candidatas = boas.map(o => o.p); m.melhor = ops.sort((a, b) => b.c.hits - a.c.hits)[0]; }
+  }
+}
+
+// ---------- lista de projetos ----------
 function renderPlanilhas() {
-  const area = $('planilhas');
-  area.innerHTML = '';
+  const area = $('planilhas'), avisos = $('avisos');
+  area.innerHTML = ''; avisos.innerHTML = '';
+  const avisar = (txt, grave) => { const d = document.createElement('div'); d.className = 'aviso' + (grave ? ' grave' : ''); d.textContent = txt; avisos.appendChild(d); };
   for (const p of planilhas) {
     const n = p.pecas.reduce((s, x) => s + x.qtdN, 0);
     const d = document.createElement('div');
     d.className = 'chip';
-    d.innerHTML = `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b><button title="Tirar esta planilha">×</button>`;
+    d.innerHTML = `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b>` +
+      (p.maq ? `<span class="maq" title="${esc(p.maq.nome)}">✓ Máquina: ${p.casou.total} peças</span>` : '<button class="maq falta">+ Arquivo da máquina</button>') +
+      '<button class="tirar" title="Tirar este projeto">×</button>';
     d.querySelector('input').oninput = e => { p.cliente = e.target.value; montar(); };
-    d.querySelector('button').onclick = () => { planilhas = planilhas.filter(x => x.id !== p.id); atualizar(); };
+    if (!p.maq) d.querySelector('.falta').onclick = () => $('arquivo').click();
+    d.querySelector('.tirar').onclick = () => { planilhas = planilhas.filter(x => x !== p); if (p.maq) maquinas = maquinas.filter(m => m !== p.maq); atualizar(); };
     area.appendChild(d);
+    if (p.maq) {
+      const c = p.casou;
+      if (c.faltam.length) avisar(`${p.nome}: ${c.faltam.length} peça(s) da planilha não estão no arquivo da máquina e saem sem número: ${c.faltam.slice(0, 6).map(x => x.desc).join(', ')}${c.faltam.length > 6 ? '…' : ''}.`, true);
+      if (c.gemeas.length) avisar(`${p.nome}: todas as medidas conferem. As peças ${c.gemeas.slice(0, 8).map(g => g.join(' e ')).join('; ')}${c.gemeas.length > 8 ? '…' : ''} têm medida igual entre si, e o número delas segue a ordem da planilha. Confira essas antes de colar.`);
+      if (p.maq.falhas.length) avisar(`${p.nome}: a pasta "fails" do arquivo da máquina tem ${p.maq.falhas.length} arquivo(s). Pode haver peça que não entrou no corte.`, true);
+    }
+  }
+  for (const m of maquinas) if (!m.plan) {
+    const d = document.createElement('div');
+    d.className = 'chip solta';
+    d.innerHTML = `<span class="arq" title="${esc(m.nome)}">${esc(m.nome)}</span><b>máquina</b>` +
+      (m.candidatas.length ? `<select><option value="">Juntar com…</option>${m.candidatas.map(p => `<option value="${p.id}">${esc(p.nome)} (${esc(p.cliente)})</option>`).join('')}</select>` : '<span>sem planilha</span>') +
+      '<button class="tirar" title="Tirar este arquivo">×</button>';
+    if (m.candidatas.length) d.querySelector('select').onchange = e => { m.escolha = +e.target.value; atualizar(); };
+    d.querySelector('.tirar').onclick = () => { maquinas = maquinas.filter(x => x !== m); atualizar(); };
+    area.appendChild(d);
+    if (m.candidatas.length) avisar(`${m.nome}: serve em mais de uma planilha. Escolha com qual juntar.`);
+    else if (!m.melhor) avisar(`${m.nome}: falta anexar a planilha (CSV) deste projeto para sair a etiqueta. O mapa da chapa já pode ser impresso.`);
+    else avisar(`${m.nome}: não confere com a planilha ${m.melhor.p.nome} (${m.melhor.c.hits} de ${m.melhor.c.total} peças com a mesma medida). As etiquetas saem sem o número da máquina. Verifique se os dois arquivos são do mesmo projeto.`, true);
   }
 }
 function atualizar() {
+  vincular();
   renderPlanilhas();
-  const tem = planilhas.length > 0;
+  const tem = planilhas.length + maquinas.length > 0;
   $('vazio').hidden = tem; $('barra').hidden = !tem;
-  document.title = tem ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte';
+  $('abas').hidden = !maquinas.length;
+  if (!maquinas.length) vista = 'etiquetas'; else if (!planilhas.length) vista = 'mapas';
+  document.title = planilhas.length ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte · MOB CORTES';
   montar();
 }
 
@@ -409,12 +532,12 @@ function miolo(p, n, total, logo) {
     ${campo('c4', 'PEÇA:', p.peca)}
     <div class="cx c5a"><div class="rot">FITA DE BORDA</div><div class="fita" style="font-size:${tam(p.acab, 19, 15)}pt">${esc(p.acab)}</div></div>
     <div class="cx c5b"><div class="rot">ID DA PEÇA</div><div class="idp" style="font-size:${tam(p.idPeca, 21, 15)}pt">${esc(p.idPeca)}</div></div>
-    <div class="cx c6"><div class="rot-v">ID MOD.</div><div class="idm">${esc(p.idMod)}</div></div>
+    <div class="cx c6${p.maq ? ' dupla' : ''}"><div class="rot-v">ID MOD.</div><div class="idm">${esc(p.idMod)}</div>${p.maq ? `<div class="rot-v m">Nº MÁQ.</div><div class="idmaq">${p.maq}</div>` : ''}</div>
     <div class="info">
       <div class="rot">MATERIAL</div><div class="iv">${esc(p.material)}</div>
       <div class="rot">ESPESSURA</div><div class="iv">${esc(espessura(p.material))}</div>
       <div class="rot">QTDE</div><div class="iv">${esc(p.qtd)}</div>
-      <div class="num">${n}/${total}</div>
+      ${p.verso ? '<div class="verso">FURAR<br>VERSO</div>' : ''}<div class="num">${n}/${total}</div>
     </div>
     <div class="comp"><span class="rot">COMPRIMENTO:</span> <b style="font-size:${tam(comp, 15.5, 13)}pt">${comp}</b></div>
     <div class="larg"><span class="rot">LARGURA:</span> <b style="font-size:${tam(larg, 13, 11)}pt">${larg}</b></div>
@@ -429,8 +552,22 @@ function montar() {
   localStorage.setItem('cfgFolha', JSON.stringify(c));
   const area = $('folhas');
   area.innerHTML = '';
-  const pecas = planilhas.flatMap(pl => pl.pecas.map(p => Object.assign({}, p, { cliente: pl.cliente })));
-  if (!pecas.length) { $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
+  montarMapas();
+  $('folhas').hidden = vista !== 'etiquetas'; $('mapas').hidden = vista !== 'mapas';
+  $('abaEtiquetas').className = vista === 'etiquetas' ? 'ativa' : ''; $('abaMapas').className = vista === 'mapas' ? 'ativa' : '';
+  $('oQueImprime').textContent = vista === 'mapas' ? 'mapa' : 'etiquetas';
+  const pecas = planilhas.flatMap(pl => {
+    const c = pl.casou;
+    let lista = pl.pecas;
+    if (c && $('ordemCorte').checked) lista = [...lista].sort((a, b) => (c.ordem.get(a) ?? 1e9) - (c.ordem.get(b) ?? 1e9));
+    return lista.map(p => {
+      const cod = c ? c.codDe.get(p) : undefined;
+      return Object.assign({}, p, { cliente: pl.cliente, maq: cod, verso: !!cod && pl.maq.versos.some(v => v.cod === cod) });
+    });
+  });
+  const nChapas = maquinas.reduce((s, m) => s + m.chapas.length, 0);
+  if (vista === 'mapas') { $('resumo').textContent = `${nChapas} chapa${nChapas > 1 ? 's' : ''}`; $('btnImprimir').disabled = !nChapas; }
+  if (!pecas.length) { if (vista !== 'mapas') { $('resumo').textContent = ''; $('btnImprimir').disabled = true; } return; }
 
   const logo = logoAtual();
   const unidades = [];
@@ -454,13 +591,108 @@ function montar() {
     if (p) d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, i - pular + 1, total, logo)}</div>`;
     folha.appendChild(d);
   });
+  if (vista === 'mapas') return;
   const np = planilhas.length;
   $('resumo').textContent = `${np} planilha${np > 1 ? 's' : ''} · ${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
   $('btnImprimir').disabled = false;
 }
 
+// ---------- mapa das chapas ----------
+function desenhoChapa(ch, m) {
+  const W = Math.max(1850, ...ch.pecas.map(p => p.x1)), H = Math.max(2750, ...ch.pecas.map(p => p.y1));
+  let s = `<rect width="${W}" height="${H}" fill="#fff" stroke="#000" stroke-width="8"/>`;
+  for (const p of ch.pecas) {
+    const w = p.x1 - p.x0, h = p.y1 - p.y0, cx = (p.x0 + p.x1) / 2, cy = H - (p.y0 + p.y1) / 2;
+    s += `<rect x="${p.x0}" y="${H - p.y1}" width="${w}" height="${h}" fill="${p.sobra ? '#fff' : '#ececec'}" stroke="#000" stroke-width="${p.sobra ? 3 : 5}"${p.sobra ? ' stroke-dasharray="18 14"' : ''}/>`;
+    const deitar = h > w * 1.4 && w < 320, a = deitar ? h : w, b = deitar ? w : h;
+    const x = m.plan && !p.sobra ? m.plan.casou.porCod.get(p.cod) : null, verso = !p.sobra && m.versos.some(v => v.cod === p.cod);
+    const med = `${fmt(p.C)} × ${fmt(p.L)}`;
+    let linhas; // [texto, tamanho maximo, peso]
+    if (p.sobra) linhas = b < 130 ? [[`sobra ${med}`, 44, 400]] : [['sobra', 52, 700], [med, 42, 400]];
+    else if (b < 150) linhas = [[`${p.cod}  ·  ${med}${verso ? '  ·  VERSO' : ''}`, 62, 800]];
+    else linhas = [[String(p.cod), 150, 900], ...(x && b > 330 ? [[x.desc, 44, 700]] : []), [med, 46, 400], ...(verso ? [['FURAR VERSO', 42, 800]] : [])];
+    linhas = linhas.map(([txt, mx, peso]) => [txt, Math.min(mx, b * 0.75 / linhas.length * (linhas.length > 1 && mx > 100 ? 1.6 : 1), a * 0.92 / (txt.length * 0.6)), peso]);
+    const alt = linhas.reduce((v, l) => v + l[1] * 1.15, 0);
+    let y = cy - alt / 2, g = '';
+    for (const [txt, fs, peso] of linhas) { g += `<text x="${cx}" y="${y + fs * 0.92}" font-size="${fs.toFixed(1)}" font-weight="${peso}" text-anchor="middle">${esc(txt)}</text>`; y += fs * 1.15; }
+    s += `<g${deitar ? ` transform="rotate(-90 ${cx} ${cy})"` : ''}>${g}</g>`;
+  }
+  for (const f of ch.furos) s += `<circle cx="${f.x}" cy="${H - f.y}" r="${Math.max(f.d / 2, 6)}" fill="${f.d > 10 ? 'none' : '#000'}" stroke="#000" stroke-width="4"/>`;
+  return `<svg viewBox="-6 -6 ${W + 12} ${H + 60}">${s}<text x="0" y="${H + 46}" font-size="38">X0 Y0 (zero da máquina)</text></svg>`;
+}
+function montarMapas() {
+  const area = $('mapas'), logo = logoAtual();
+  area.innerHTML = '';
+  for (const m of maquinas) m.chapas.forEach((ch, i) => {
+    const pl = m.plan, boas = ch.pecas.filter(p => !p.sobra), x0 = pl && pl.pecas[0];
+    const linhas = [...boas].sort((a, b) => a.cod - b.cod).map(p => {
+      const x = pl ? pl.casou.porCod.get(p.cod) : null, v = m.versos.find(v => v.cod === p.cod);
+      return `<tr><td>${esc(p.cod)}</td><td>${esc(x ? x.peca : '—')}${v ? `<br><b>Furar verso: ${esc(v.arq)}</b>` : ''}</td><td>${fmt(p.C)} × ${fmt(p.L)}</td><td>${esc(x ? x.acab : '—')}</td></tr>`;
+    }).join('');
+    const d = document.createElement('div');
+    d.className = 'folha mapa';
+    d.innerHTML = `<div class="m-cab"><div><h2>${esc(ch.material)}</h2><p>${pl ? `<b>${esc(pl.cliente)}</b> · ${esc(x0.projeto)}` : esc(m.nome)}</p><p>Chapa ${i + 1} de ${m.chapas.length} · ${esc(ch.arq)}</p></div>${logo ? `<img src="${logo}" alt="">` : ''}</div>
+      <div class="m-corpo">${desenhoChapa(ch, m)}<table><thead><tr><th>Nº</th><th>PEÇA</th><th>C × L (mm)</th><th>FITA</th></tr></thead><tbody>${linhas}</tbody></table></div>
+      <div class="m-rod">${boas.length} peça(s) e ${ch.pecas.length - boas.length} sobra(s) nesta chapa. Tracejado = sobra. Ponto = furo. Círculo = caneco de dobradiça (35 mm).</div>`;
+    area.appendChild(d);
+  });
+}
+
+// ---------- leitura do arquivo da maquina ----------
+async function abrirZip(buf) { // aceita bytes a mais no inicio (o .rar do Upmobb e um ZIP com 2 bytes na frente)
+  const v = new DataView(buf), u = new Uint8Array(buf);
+  let e = -1;
+  for (let i = u.length - 22; i >= 0 && i > u.length - 65600; i--) if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) return null;
+  const n = v.getUint16(e + 10, true), tamanho = v.getUint32(e + 12, true), ini = v.getUint32(e + 16, true), desl = e - tamanho - ini;
+  const out = [];
+  let p = ini + desl;
+  for (let k = 0; k < n && v.getUint32(p, true) === 0x02014b50; k++) {
+    const metodo = v.getUint16(p + 10, true), comp = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true);
+    const loc = v.getUint32(p + 42, true) + desl, nome = new TextDecoder().decode(u.subarray(p + 46, p + 46 + nl));
+    p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    if (nome.endsWith('/') || (metodo !== 0 && metodo !== 8)) continue;
+    const d = loc + 30 + v.getUint16(loc + 26, true) + v.getUint16(loc + 28, true);
+    let dados = u.slice(d, d + comp).buffer;
+    if (metodo === 8) dados = await new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+    out.push({ nome, dados });
+  }
+  return out;
+}
+function lerNC(nome, txt) {
+  const arq = nome.split(/[\\/]/).pop();
+  const rv = /\(lado reverso[^)]*\|\s*codigo\s+(\d+)\s*\)/i.exec(txt);
+  if (rv) return { verso: { cod: +rv[1], arq, idPeca: arq.replace(/\.nc$/i, '') } };
+  const cab = /^\s*\((?:\d+_PH-)?(.+?)\)\s*$/m.exec(txt);
+  const ch = { arq, material: cab ? cab[1].trim() : arq, pecas: [], furos: [] };
+  let cur = null, furo = null;
+  const fecha = () => {
+    if (!cur || cur.pts.length < 2) return;
+    const xs = cur.pts.map(p => p[0]), ys = cur.pts.map(p => p[1]);
+    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+    const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+    const girada = Math.abs((w - cur.L) - (h - cur.C)) > Math.abs((w - cur.C) - (h - cur.L)) + 0.5;
+    const lx = girada ? cur.C : cur.L, ly = girada ? cur.L : cur.C;
+    // pre-corte e corte final repetem a mesma peca: conta uma vez
+    if (ch.pecas.some(p => p.cod === cur.cod && Math.abs(p.cx - cx) < 5 && Math.abs(p.cy - cy) < 5)) return;
+    ch.pecas.push({ cod: cur.cod, sobra: cur.sobra, C: cur.C, L: cur.L, cx, cy, x0: cx - lx / 2, x1: cx + lx / 2, y0: cy - ly / 2, y1: cy + ly / 2 });
+  };
+  for (const ln of txt.split(/\r?\n/)) {
+    let m = /cod\.(\S+)\s+C=([\d.]+)mm\s*X\s*L=([\d.]+)mm/.exec(ln);
+    if (m) { fecha(); const sobra = !/^\d+$/.test(m[1]); cur = { cod: sobra ? m[1] : +m[1], sobra, C: +m[2], L: +m[3], pts: [] }; furo = null; continue; }
+    m = /\(Furo.*diametro da ferramenta => ([\d.]+)/.exec(ln);
+    if (m) { fecha(); cur = null; furo = +m[1]; continue; }
+    m = /^G0?([0-3])\s*X(-?[\d.]+)\s*Y(-?[\d.]+)/.exec(ln);
+    if (!m) continue;
+    if (cur) { if (m[1] !== '0') cur.pts.push([+m[2], +m[3]]); }
+    else if (furo) { ch.furos.push({ x: +m[2], y: +m[3], d: furo }); furo = null; }
+  }
+  fecha();
+  return ch.pecas.length ? { chapa: ch } : {};
+}
+
 function lerPecas(txt) {
-  return parseCSV(txt).map(r => {
+  return parseCSV(txt).map((r, i) => {
     const obs = obsLimpa(col(r, 'Observação'));
     const desc = col(r, 'Descrição peça', 'Descricao peca', 'Peça');
     return {
@@ -470,6 +702,7 @@ function lerPecas(txt) {
       peca: desc + (obs ? ' · ' + obs : ''),
       desc,
       acab: (col(r, 'Acabamento') || 'SEM FITA').toUpperCase(),
+      item: parseInt(col(r, 'item')) || i + 1,
       idPeca: col(r, 'Id Peça'),
       idMod: col(r, 'Id Master', 'Id Módulo'),
       material: col(r, 'material'),
@@ -485,16 +718,42 @@ function lerPecas(txt) {
 
 async function carregar(files) {
   $('erro').hidden = true;
-  const ruins = [];
+  const erros = [], soltos = [];
+  const addPlanilha = (nome, dados) => {
+    const pecas = lerPecas(decodificar(dados));
+    if (!pecas.length) return false;
+    planilhas.push({ id: ++seqPlanilha, nome: nome.split(/[\\/]/).pop().replace(/\.(csv|txt)$/i, ''), cliente: pecas[0].cliente, pecas });
+    return true;
+  };
+  const addMaquina = (nome, arqs) => {
+    const m = { id: ++seqPlanilha, nome, chapas: [], versos: [], falhas: [] };
+    for (const a of arqs) {
+      if (/(^|[\\/])fails[\\/]/i.test(a.nome)) { m.falhas.push(a.nome); continue; }
+      if (!/\.nc$/i.test(a.nome)) continue;
+      const r = lerNC(a.nome, decodificar(a.dados));
+      if (r.chapa) m.chapas.push(r.chapa); else if (r.verso) m.versos.push(r.verso);
+    }
+    if (!m.chapas.length) return false;
+    maquinas.push(m);
+    return true;
+  };
   for (const file of files) {
-    const pecas = lerPecas(decodificar(await file.arrayBuffer()));
-    if (!pecas.length) { ruins.push(file.name); continue; }
-    planilhas.push({ id: ++seqPlanilha, nome: file.name.replace(/\.(csv|txt)$/i, ''), cliente: pecas[0].cliente, pecas });
+    try {
+      const buf = await file.arrayBuffer();
+      if (/\.nc$/i.test(file.name)) { soltos.push({ nome: file.name, dados: buf }); continue; }
+      if (/\.(rar|zip)$/i.test(file.name)) {
+        const arqs = await abrirZip(buf);
+        if (!arqs) { erros.push(`${file.name}: não consegui abrir este formato compactado. Extraia a pasta no computador e solte aqui os arquivos .nc.`); continue; }
+        const temMaq = addMaquina(file.name, arqs);
+        const temPlan = arqs.filter(a => /\.csv$/i.test(a.nome)).map(a => addPlanilha(a.nome, a.dados)).some(Boolean);
+        if (!temMaq && !temPlan) erros.push(`${file.name}: não encontrei plano de corte (.nc) nem planilha (.csv) dentro dele.`);
+        continue;
+      }
+      if (!addPlanilha(file.name, buf)) erros.push(`${file.name}: não encontrei peças. Confira se é o CSV da Lista de peças (colunas Cliente, Descrição peça, length, width…).`);
+    } catch (e) { erros.push(`${file.name}: o arquivo parece estar incompleto ou danificado.`); }
   }
-  if (ruins.length) {
-    $('erro').textContent = 'Não encontrei peças em: ' + ruins.join(', ') + '. Confira se é o CSV da Lista de peças (colunas Cliente, Descrição peça, length, width…).';
-    $('erro').hidden = false;
-  }
+  if (soltos.length && !addMaquina(soltos.length > 1 ? `${soltos.length} arquivos .nc` : soltos[0].nome, soltos)) erros.push('Os arquivos .nc enviados não têm o corte da chapa (só furos do verso, ou outro formato).');
+  if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
 }
 
@@ -520,6 +779,10 @@ $('arquivoLogo').onchange = e => {
 };
 for (const k of [...Object.keys(PADRAO), 'pular']) $(k).addEventListener('input', montar);
 $('contorno').onchange = montar;
+$('ordemCorte').checked = localStorage.getItem('ordemCorte') !== 'nao';
+$('ordemCorte').onchange = () => { localStorage.setItem('ordemCorte', $('ordemCorte').checked ? 'sim' : 'nao'); montar(); };
+$('abaEtiquetas').onclick = () => { vista = 'etiquetas'; montar(); };
+$('abaMapas').onclick = () => { vista = 'mapas'; montar(); };
 $('padrao').onclick = () => { localStorage.removeItem('cfgFolha'); lerCfg(); montar(); };
 $('btnImprimir').onclick = () => window.print();
 $('btnConfig').onclick = () => { $('fundoConfig').hidden = false; };
