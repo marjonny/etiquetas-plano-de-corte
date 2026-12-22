@@ -957,6 +957,11 @@ const FACES = [ // eixo da normal, sinal, e os 4 cantos vistos de fora: sup. esq
   [0, 1, [1, 1, 1], [1, 1, 0], [1, 0, 0], [1, 0, 1], '#dedad1'], [0, -1, [0, 1, 0], [0, 1, 1], [0, 0, 1], [0, 0, 0], '#e6e2d9'],
   [1, 1, [0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1], '#ffffff'], [1, -1, [0, 0, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], '#d3cfc5'],
 ];
+function giraPorta(c, b, graus) { // porta gira na dobradica; as outras pecas ficam como estao
+  if (!c.porta || !graus) return q => q;
+  const a = c.porta * graus * Math.PI / 180, hx = c.porta < 0 ? b[0] : b[1], hz = b[5], co = Math.cos(a), se = Math.sin(a);
+  return ([x, y, z]) => [hx + (x - hx) * co + (z - hz) * se, y, hz - (x - hx) * se + (z - hz) * co];
+}
 function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo (tudo, caixa, gaveta), gav, sel, zoom, justo
   const rad = Math.PI / 180, ca = Math.cos(o.ry * rad), sa = Math.sin(o.ry * rad), cb = Math.cos(o.rx * rad), sb = Math.sin(o.rx * rad);
   const mostra = c => o.modo === 'caixa' ? !c.porta && c.gav === undefined : o.modo === 'gaveta' ? c.gav === (o.gav || 0) : true;
@@ -972,24 +977,40 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
     const [x, y, z] = q.map((v, i) => v - cen[i]), x1 = x * ca + z * sa, z1 = z * ca - x * sa, s = dist / (dist - (y * sb + z1 * cb));
     return [x1 * s, -(y * cb - z1 * sb) * s];
   };
-  // ordem de pintura exata: entre duas caixas sempre existe um plano que as separa
+  // ordem de pintura: um plano separa cada par de pecas, e a do lado da camera cobre a outra.
+  // Se dois planos discordam, ou se as sombras na tela nao se tocam, uma nao cobre a outra e o par nao entra na conta.
   const n = cx.length, antes = cx.map(() => new Set());
+  const sombra = cx.map(({ c, b }) => {
+    const pts = [];
+    for (let k = 0; k < 8; k++) pts.push(proj(giraPorta(c, b, o.ab)([b[k & 1], b[2 + (k >> 1 & 1)], b[4 + (k >> 2)]])));
+    pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const meia = l => { const h = []; for (const p of l) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
+    return meia(pts).concat(meia([...pts].reverse()));
+  });
+  const separa = (P, Q) => P.some((p, k) => {
+    const q = P[(k + 1) % P.length], nx = q[1] - p[1], ny = p[0] - q[0], d = Math.hypot(nx, ny) || 1;
+    return Q.every(v => ((v[0] - p[0]) * nx + (v[1] - p[1]) * ny) / d > -0.3);
+  });
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-    const pi = cx[i].c.porta, pj = cx[j].c.porta, eixos = pi && pj ? [0] : pi || pj ? [2] : [0, 1, 2];
+    const pi = cx[i].c.porta, pj = cx[j].c.porta, eixos = pi && pj ? [0] : pi || pj ? [2] : [0, 1, 2], A = cx[i].b, B = cx[j].b;
+    let frente = 0, discorda = false;
     for (const k of eixos) {
-      const A = cx[i].b, B = cx[j].b;
-      if (A[2 * k + 1] <= B[2 * k] + 0.6) { cam[k] > B[2 * k] ? antes[j].add(i) : antes[i].add(j); break; }
-      if (B[2 * k + 1] <= A[2 * k] + 0.6) { cam[k] > A[2 * k] ? antes[i].add(j) : antes[j].add(i); break; }
+      const v = A[2 * k + 1] <= B[2 * k] + 0.6 ? (cam[k] > B[2 * k] ? 1 : -1) : B[2 * k + 1] <= A[2 * k] + 0.6 ? (cam[k] > A[2 * k] ? -1 : 1) : 0;
+      if (v && frente && v !== frente) discorda = true;
+      frente = frente || v;
     }
+    if (!frente || discorda || separa(sombra[i], sombra[j]) || separa(sombra[j], sombra[i])) continue;
+    if (frente > 0) antes[j].add(i); else antes[i].add(j);
   }
   const ordem = [], falta = new Set(cx.keys());
-  while (falta.size) { const i = [...falta].find(i => ![...antes[i]].some(j => falta.has(j))) ?? [...falta][0]; ordem.push(i); falta.delete(i); }
+  while (falta.size) { let i = [...falta].find(i => ![...antes[i]].some(j => falta.has(j)));
+    if (i === undefined) { i = [...falta][0]; if (o.conta) o.conta.ciclos++; }
+    ordem.push(i); falta.delete(i); }
   let s = '';
   const lim = [1e9, -1e9, 1e9, -1e9];
   for (const i of ordem) {
     const { c, b } = cx[i], dim = [b[1] - b[0], b[3] - b[2], b[5] - b[4]], fino = dim.indexOf(Math.min(...dim));
-    const ang = -c.porta * -o.ab * rad, hx = c.porta < 0 ? b[0] : b[1], hz = b[5], co = Math.cos(ang), se = Math.sin(ang);
-    const gira = ([x, y, z]) => c.porta && o.ab ? [hx + (x - hx) * co + (z - hz) * se, y, hz - (x - hx) * se + (z - hz) * co] : [x, y, z];
+    const ang = c.porta * o.ab * rad, co = Math.cos(ang), se = Math.sin(ang), gira = giraPorta(c, b, o.ab);
     s += `<g data-i="${M.caixas.indexOf(c)}">`;
     for (const [eixo, sinal, ...resto] of FACES) {
       const pts = resto.slice(0, 4).map(k => gira([b[k[0]], b[2 + k[1]], b[4 + k[2]]])), cor = resto[4];
