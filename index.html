@@ -3,73 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Etiquetas do Plano de Corte</title>
+<title>Etiquetas do Plano de Corte · MOB CORTES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #e9eaee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-/* ---------- painel ---------- */
-.painel { position: sticky; top: 0; z-index: 5; background: #16181d; color: #f4f1ea; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
-.painel h1 { font-size: 18px; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.painel h1 small { font-size: 12px; font-weight: normal; color: #b9b3a8; }
-.btn { font-size: 15px; font-weight: bold; padding: 9px 16px; border-radius: 6px; border: 0; cursor: pointer; }
-.btn-arquivo { background: #f4f1ea; color: #16181d; }
-.btn-config { background: #22252c; color: #f4f1ea; border: 1px solid #555; }
-.btn-imprimir { background: #da7c2d; color: #fff; }
-.btn-imprimir:disabled { background: #555; color: #999; cursor: not-allowed; }
-.btn-link { background: none; border: 0; color: #da7c2d; text-decoration: underline; cursor: pointer; font-size: 13px; }
-#resumo { font-size: 14px; color: #e2cca8; font-weight: bold; margin-left: auto; align-self: center; }
-.logo-atual { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #b9b3a8; }
-.logo-atual span.mini { background: #fff; border-radius: 4px; height: 34px; width: 90px; display: flex; align-items: center; justify-content: center; padding: 3px; color: #777; font-size: 11px; }
-.logo-atual img { max-height: 28px; max-width: 84px; }
+/* ---------- identidade MobCortes (mobcortes.com.br) ---------- */
+:root {
+  --grafite: #16181d; --grafite2: #1a1c20; --grafite3: #22252c;
+  --cobre: #c87e24; --cobre2: #da7c2d; --areia: #e2cca8; --creme: #f1e4d3; --papel: #f4f1ea;
+  --cinza: #6a6f78; --linha: #e4ddd0;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+body { font-family: var(--sans); background: var(--papel); color: var(--grafite); }
+button, input, select { font-family: inherit; }
 
-/* lista de planilhas */
-.planilhas { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
-.planilhas:empty { display: none; }
-.chip { display: flex; align-items: center; gap: 8px; background: #22252c; border: 1px solid #444; border-radius: 20px; padding: 5px 6px 5px 12px; font-size: 13px; }
-.chip b { color: #e2cca8; }
-.chip .cli { display: flex; align-items: center; gap: 5px; color: #b9b3a8; font-size: 12px; }
-.chip .cli input { font-size: 13px; font-weight: bold; padding: 3px 7px; border-radius: 4px; border: 1px solid #da7c2d; background: #fff; color: #111; width: 150px; }
-.chip button { background: #444; color: #fff; border: 0; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 14px; line-height: 1; }
-.chip button:hover { background: #b33; }
+/* topo */
+.topo { position: sticky; top: 0; z-index: 10; background: var(--grafite2); border-bottom: 1px solid rgba(255,255,255,.08); }
+.topo-in { max-width: 1240px; margin: 0 auto; height: 68px; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
+.marca { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; margin-right: auto; }
+.marca img { height: 30px; }
+.marca span { border-left: 1px solid rgba(255,255,255,.25); padding-left: 14px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); }
+#resumo { font-family: var(--mono); font-size: 13px; color: var(--areia); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: 0; transition: background .15s, border-color .15s; }
+.btn-cobre { background: var(--cobre); color: var(--grafite2); }
+.btn-cobre:hover { background: var(--cobre2); }
+.btn-cobre:disabled { background: #4a4d55; color: #8a8f98; cursor: not-allowed; }
+.btn-contorno { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
+.btn-contorno:hover { border-color: #fff; }
+.btn-claro { background: #fff; color: var(--grafite); border: 1px solid var(--linha); }
+.btn-claro:hover { border-color: var(--cobre); }
+.btn-link { background: none; border: 0; color: var(--cobre); font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; }
+.btn-link:hover { text-decoration: underline; }
+.seta { font-size: 16px; line-height: 1; }
 
-/* janela de configuracoes */
-.fundo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; justify-content: flex-end; }
+/* rotulo pequeno no estilo do site: "—— TEXTO" */
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cobre); }
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+
+/* abertura (sem planilha) */
+.abertura { max-width: 1240px; margin: 0 auto; padding: 56px 24px 70px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.abertura h1 { font-size: 46px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.06; margin: 16px 0 16px; }
+.abertura p.sub { font-size: 16px; line-height: 1.6; color: #4a4e57; max-width: 500px; }
+.passos { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+.passos li { display: flex; gap: 14px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #3b3f47; }
+.passos li b { display: block; color: var(--grafite); font-size: 15px; }
+.passos .n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--cobre); color: var(--cobre); font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.soltar { background: #fff; border: 1.5px dashed #cdbfa6; border-radius: 10px; padding: 46px 30px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.soltar:hover, .soltar.arrastando { border-color: var(--cobre); background: #fffaf3; }
+.soltar .icone { width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 10px; background: var(--grafite2); display: flex; align-items: center; justify-content: center; color: var(--cobre2); font-size: 26px; }
+.soltar h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.soltar p { font-size: 14px; color: var(--cinza); line-height: 1.55; }
+.soltar .btn { margin-top: 20px; }
+.privado { margin-top: 14px; font-size: 12px; color: var(--cinza); display: flex; gap: 8px; justify-content: center; align-items: center; }
+.privado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fa66b; }
+
+/* barra das planilhas carregadas */
+.barra { max-width: 1240px; margin: 0 auto; padding: 22px 24px 0; }
+.barra[hidden], .abertura[hidden] { display: none; }
+.barra-cab { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+.planilhas { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--linha); border-radius: 8px; padding: 8px 8px 8px 14px; font-size: 13px; }
+.chip .arq { font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--cobre); white-space: nowrap; }
+.chip .cli { display: flex; align-items: center; gap: 6px; color: var(--cinza); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; font-weight: 600; }
+.chip .cli input { font-size: 14px; font-weight: 600; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--linha); background: var(--papel); color: var(--grafite); width: 170px; text-transform: none; letter-spacing: 0; }
+.chip .cli input:focus { outline: none; border-color: var(--cobre); background: #fff; }
+.chip button { background: var(--papel); color: var(--cinza); border: 0; border-radius: 6px; width: 30px; height: 30px; cursor: pointer; font-size: 16px; }
+.chip button:hover { background: #b3261e; color: #fff; }
+.dica-imp { margin-top: 12px; font-size: 12px; color: var(--cinza); }
+.dica-imp b { color: var(--grafite); }
+
+/* configuracoes */
+.fundo-modal { position: fixed; inset: 0; background: rgba(22,24,29,.55); z-index: 20; display: flex; justify-content: flex-end; }
 .fundo-modal[hidden] { display: none; }
-.modal { width: min(460px, 100%); height: 100%; overflow-y: auto; background: #fff; padding: 22px 24px 40px; box-shadow: -4px 0 20px rgba(0,0,0,.3); }
-.modal h2 { font-size: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.modal h2 button { background: none; border: 0; font-size: 26px; cursor: pointer; color: #555; }
-.modal h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: #16181d; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #da7c2d; }
-.modal p.nota { font-size: 12px; color: #666; line-height: 1.45; margin-top: 8px; }
+.modal { width: min(470px, 100%); height: 100%; overflow-y: auto; background: #fff; padding: 26px 28px 44px; box-shadow: -8px 0 30px rgba(0,0,0,.25); }
+.modal-cab { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.modal-cab h2 { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 8px; }
+.modal-cab button { background: var(--papel); border: 0; border-radius: 6px; width: 34px; height: 34px; font-size: 20px; cursor: pointer; color: var(--grafite); }
+.modal h3 { margin: 28px 0 12px; }
+.modal p.nota { font-size: 12px; color: var(--cinza); line-height: 1.5; margin-top: 10px; }
 .logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.card-logo { position: relative; border: 2px solid #ddd; border-radius: 8px; height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 6px; background: #fff; gap: 4px; }
-.card-logo:hover { border-color: #e2cca8; }
-.card-logo.ativo { border-color: #da7c2d; box-shadow: 0 0 0 2px #da7c2d33; }
+.card-logo { position: relative; border: 1px solid var(--linha); border-radius: 8px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 8px; background: #fff; gap: 5px; transition: border-color .15s; }
+.card-logo:hover { border-color: var(--areia); }
+.card-logo.ativo { border: 2px solid var(--cobre); background: #fffaf3; }
 .card-logo img { max-width: 100%; max-height: 40px; object-fit: contain; }
-.card-logo small { font-size: 11px; color: #555; }
-.card-logo .sem { font-size: 13px; color: #888; }
-.card-logo .excluir { position: absolute; top: 3px; right: 3px; border: 0; background: #eee; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; }
-.card-logo .excluir:hover { background: #b33; color: #fff; }
-.card-logo.enviar { border-style: dashed; color: #da7c2d; font-weight: bold; font-size: 13px; }
-.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
-.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #444; }
-.campo input { font-size: 15px; padding: 6px 8px; border: 1px solid #bbb; border-radius: 5px; width: 100%; }
-.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: #222; margin-top: 10px; cursor: pointer; }
-.check input { width: 18px; height: 18px; }
+.card-logo small { font-size: 11px; color: var(--cinza); font-weight: 600; }
+.card-logo .sem { font-size: 13px; color: var(--cinza); }
+.card-logo .excluir { position: absolute; top: 4px; right: 4px; border: 0; background: var(--papel); border-radius: 5px; width: 22px; height: 22px; cursor: pointer; font-size: 12px; }
+.card-logo .excluir:hover { background: #b3261e; color: #fff; }
+.card-logo.enviar { border-style: dashed; color: var(--cobre); font-weight: 600; font-size: 13px; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.campo { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #4a4e57; font-weight: 500; }
+.campo input { font-family: var(--mono); font-size: 15px; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; width: 100%; background: var(--papel); color: var(--grafite); }
+.campo input:focus { outline: none; border-color: var(--cobre); background: #fff; }
+.check { display: flex; gap: 10px; align-items: center; font-size: 14px; margin-top: 12px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--cobre); }
 
-.vazio { max-width: 640px; margin: 60px auto; background: #fff; border: 3px dashed #b9b3a8; border-radius: 12px; padding: 48px 30px; text-align: center; cursor: pointer; }
-.vazio.arrastando { border-color: #da7c2d; background: #fff7ef; }
-.vazio h2 { font-size: 22px; margin-bottom: 10px; }
-.vazio p { color: #555; line-height: 1.5; }
-.dica { max-width: 640px; margin: -40px auto 40px; font-size: 13px; color: #555; line-height: 1.5; }
-.erro { max-width: 640px; margin: 20px auto; background: #fde8e6; color: #8a1c12; padding: 12px 16px; border-radius: 8px; }
-
-#folhas { padding: 24px 0 60px; }
-.folha { margin: 0 auto 24px; background: #fff; box-shadow: 0 3px 14px rgba(0,0,0,.18); }
-
+.erro { max-width: 1192px; margin: 18px auto 0; background: #fdecea; color: #8a1c12; padding: 12px 16px; border-radius: 8px; border: 1px solid #f3c4bf; font-size: 14px; }
+#folhas { padding: 26px 0 60px; }
+.folha { margin: 0 auto 26px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(22,24,29,.10); }
+.rodape { background: var(--grafite2); color: rgba(255,255,255,.6); font-size: 12px; }
+.rodape div { max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rodape a { color: var(--areia); text-decoration: none; }
+@media (max-width: 900px) {
+  .abertura { grid-template-columns: 1fr; padding-top: 34px; }
+  .abertura h1 { font-size: 34px; }
+  .marca span, #resumo, .longo { display: none; }
+  .topo-in { padding: 0 16px; gap: 8px; }
+  .btn { padding: 0 14px; }
+}
 /* ---------- folha A4 ---------- */
-.folha { width: 210mm; height: 297mm; position: relative; overflow: hidden; }
+.folha { width: 210mm; height: 297mm; position: relative; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
 .etq { position: absolute; overflow: hidden; }
 .etq.contorno { outline: 0.2mm dashed #999; outline-offset: -0.1mm; }
 .etq .miolo { position: absolute; left: 0; top: 0; width: 99mm; height: 56mm; transform-origin: 0 0; color: #000; }
@@ -105,7 +154,7 @@ body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #e9ea
 
 @media print {
   body { background: #fff; }
-  .painel, .vazio, .dica, .erro, .so-tela { display: none !important; }
+  .topo, .abertura, .barra, .erro, .rodape, .fundo-modal { display: none !important; }
   #folhas { padding: 0; }
   .folha { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
   .folha:last-child { page-break-after: auto; break-after: auto; }
@@ -116,33 +165,69 @@ body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #e9ea
 </head>
 <body>
 
-<div class="painel">
-  <h1>Etiquetas do Plano de Corte <small>A planilha é lida só neste computador. Nada é enviado para a internet.</small></h1>
-  <button class="btn btn-arquivo" id="btnArquivo">📂 Adicionar planilhas (CSV)</button>
-  <button class="btn btn-config" id="btnConfig">⚙ Configurações</button>
-  <div class="logo-atual">Logo: <span class="mini" id="logoMini"></span></div>
-  <span id="resumo"></span>
-  <button class="btn btn-imprimir" id="btnImprimir" disabled>🖨 Imprimir</button>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="https://mobcortes.com.br/" target="_blank" rel="noopener"><img src="logos/mobcortes_branco.svg" alt="MOB CORTES"><span>Etiquetas do plano de corte</span></a>
+    <span id="resumo"></span>
+    <button class="btn btn-contorno" id="btnConfig">Configurações</button>
+    <button class="btn btn-cobre" id="btnImprimir" disabled>Imprimir<span class="longo">etiquetas</span> <span class="seta">→</span></button>
+  </div>
+</header>
+
+<div id="erro" class="erro" hidden></div>
+
+<section class="abertura" id="vazio">
+  <div>
+    <div class="eyebrow">Ferramenta gratuita · Etiquetas de peças</div>
+    <h1>Importe o plano de corte e imprima as etiquetas</h1>
+    <p class="sub">Cada peça sai com cliente, módulo, medidas e o desenho da fita de borda, pronta para colar na folha A4 de 10 adesivos.</p>
+    <ol class="passos">
+      <li><span class="n">01</span><div><b>Planilha</b>Envie um ou mais CSV da Lista de peças.</div></li>
+      <li><span class="n">02</span><div><b>Conferência</b>Ajuste o nome da cliente e escolha a logo.</div></li>
+      <li><span class="n">03</span><div><b>Impressão</b>Imprima em tamanho real, 100%, sem margens.</div></li>
+    </ol>
+  </div>
+  <div>
+    <div class="soltar" id="soltar">
+      <div class="icone">⇪</div>
+      <h2>Arraste as planilhas aqui</h2>
+      <p>ou clique para escolher os arquivos <b>CSV</b>.<br>Pode escolher várias de uma vez.</p>
+      <span class="btn btn-cobre">Escolher planilhas <span class="seta">→</span></span>
+    </div>
+    <div class="privado">A planilha é lida só neste computador. Nada é enviado para a internet.</div>
+  </div>
+</section>
+
+<section class="barra" id="barra" hidden>
+  <div class="barra-cab">
+    <div class="eyebrow">Planilhas importadas</div>
+    <button class="btn-link" id="btnArquivo">+ Adicionar planilhas</button>
+  </div>
   <div class="planilhas" id="planilhas"></div>
-  <input type="file" id="arquivo" accept=".csv,.txt,text/csv" multiple hidden>
-  <input type="file" id="arquivoLogo" accept="image/*" hidden>
-</div>
+  <p class="dica-imp" id="dica">Na impressão: <b>Escala 100%</b>, <b>Margens: Nenhuma</b> e sem cabeçalhos e rodapés. Logo: <span id="logoMini"></span></p>
+</section>
+
+<input type="file" id="arquivo" accept=".csv,.txt,text/csv" multiple hidden>
+<input type="file" id="arquivoLogo" accept="image/*" hidden>
 
 <div class="fundo-modal" id="fundoConfig" hidden>
   <div class="modal" role="dialog" aria-label="Configurações">
-    <h2>Configurações <button id="fecharConfig" title="Fechar">×</button></h2>
+    <div class="modal-cab">
+      <div><div class="eyebrow">Ajustes da etiqueta</div><h2>Configurações</h2></div>
+      <button id="fecharConfig" title="Fechar">×</button>
+    </div>
 
-    <h3>Logo da etiqueta</h3>
+    <h3 class="eyebrow">Logo da etiqueta</h3>
     <div class="logos" id="listaLogos"></div>
-    <p class="nota">Clique numa logo para usar. "Enviar logo" aceita PNG, JPG ou SVG (de preferência com fundo transparente). A logo enviada fica guardada neste navegador.</p>
+    <p class="nota">Clique numa logo para usar. "Enviar logo" aceita PNG, JPG ou SVG, de preferência com fundo transparente. A logo enviada fica guardada neste navegador.</p>
 
-    <h3>Impressão</h3>
+    <h3 class="eyebrow">Impressão</h3>
     <div class="campos">
       <label class="campo">Pular adesivos já usados na 1ª folha<input type="number" id="pular" min="0" max="99" value="0"></label>
     </div>
     <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno dos adesivos (teste em papel comum)</label>
 
-    <h3>Folha de adesivos (mm)</h3>
+    <h3 class="eyebrow">Folha de adesivos (mm)</h3>
     <div class="campos">
       <label class="campo">Largura do adesivo<input type="number" step="0.1" id="w"></label>
       <label class="campo">Altura do adesivo<input type="number" step="0.1" id="h"></label>
@@ -159,14 +244,9 @@ body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #e9ea
   </div>
 </div>
 
-<div id="erro" class="erro" hidden></div>
-<div id="vazio" class="vazio">
-  <h2>Arraste as planilhas aqui</h2>
-  <p>ou clique para escolher os arquivos <b>CSV</b> exportados (Lista de peças).<br>Pode escolher <b>várias de uma vez</b>. As etiquetas aparecem logo abaixo, prontas para imprimir.</p>
-</div>
-<p class="dica" id="dica">Na hora de imprimir: escala <b>100% / Tamanho real</b>, margens <b>Nenhuma</b> e sem cabeçalhos e rodapés.</p>
 <div id="folhas"></div>
 
+<footer class="rodape"><div><span>MOB CORTES · Corte e fitagem de chapas MDF · Parauapebas-PA</span><a href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a></div></footer>
 <script>
 const PADRAO = { w: 99, h: 56, cols: 2, rows: 5, mx: 6, my: 8, gx: 0, gy: 0, dx: 0, dy: 0 };
 const BASE_W = 99, BASE_H = 56; // medidas em que o desenho da etiqueta foi feito
@@ -223,7 +303,7 @@ function renderLogos() {
   env.onclick = () => $('arquivoLogo').click();
   lista.appendChild(env);
   const src = logoAtual();
-  $('logoMini').innerHTML = src ? `<img src="${src}" alt="">` : 'sem logo';
+  $('logoMini').textContent = (todasLogos().find(l => l.id === logoSel) || {}).nome || 'sem logo';
 }
 
 // ---------- lista de planilhas ----------
@@ -234,7 +314,7 @@ function renderPlanilhas() {
     const n = p.pecas.reduce((s, x) => s + x.qtdN, 0);
     const d = document.createElement('div');
     d.className = 'chip';
-    d.innerHTML = `<span>${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b><button title="Tirar esta planilha">×</button>`;
+    d.innerHTML = `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b><button title="Tirar esta planilha">×</button>`;
     d.querySelector('input').oninput = e => { p.cliente = e.target.value; montar(); };
     d.querySelector('button').onclick = () => { planilhas = planilhas.filter(x => x.id !== p.id); atualizar(); };
     area.appendChild(d);
@@ -243,7 +323,7 @@ function renderPlanilhas() {
 function atualizar() {
   renderPlanilhas();
   const tem = planilhas.length > 0;
-  $('vazio').hidden = tem; $('dica').hidden = tem;
+  $('vazio').hidden = tem; $('barra').hidden = !tem;
   document.title = tem ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte';
   montar();
 }
@@ -420,10 +500,10 @@ async function carregar(files) {
 
 // ---------- eventos ----------
 $('btnArquivo').onclick = () => $('arquivo').click();
-$('vazio').onclick = () => $('arquivo').click();
+$('soltar').onclick = () => $('arquivo').click();
 $('arquivo').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) carregar(f); };
-['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('vazio').classList.add('arrastando'); }));
-['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('vazio').classList.remove('arrastando'); }));
+['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('soltar').classList.add('arrastando'); }));
+['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('soltar').classList.remove('arrastando'); }));
 document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if (f.length) carregar(f); });
 $('arquivoLogo').onchange = e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
