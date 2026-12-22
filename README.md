@@ -18,6 +18,8 @@ A aba "Móvel montado" deduz a montagem de caixas simples (base, laterais, régu
 
 Quando o projeto tem dois ou mais módulos da mesma altura e profundidade, a primeira opção da lista é o "Móvel inteiro": os módulos lado a lado, com o controle "Separar os módulos" e uma folha própria. As réguas avulsas entram como moldura em volta só se todas fecharem a conta; se não, ficam de fora. O QR e a conferência continuam por módulo.
 
+O projeto do Upmobb em `.json` entra no lugar da planilha: traz as mesmas peças e também furos, rasgos, espessura real e a lista de ferragens (`lerProjeto`). Não traz o número da máquina nem o lugar da peça na chapa; para isso, anexe também o arquivo da máquina, exportado da mesma versão do projeto.
+
 Os rasgos e recortes do arquivo da máquina aparecem em azul no mapa das chapas e na ficha da peça. Quando os recortes das prateleiras e da divisória batem, o 3D mostra o encaixe; se forem mais estreitos que a chapa, a página avisa.
 
 O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só aparece quando a largura e o comprimento da gaveta batem com a ficha do fabricante. As dobradiças sugeridas são as da HD.
