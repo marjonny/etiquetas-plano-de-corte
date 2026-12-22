@@ -179,6 +179,14 @@ button, input, select { font-family: inherit; }
 .c6.dupla .idmaq, .c6.dupla .iditem { position: absolute; left: 25.6mm; right: 0; top: 0; bottom: 0; font-weight: 900; font-size: 24pt; display: flex; align-items: center; justify-content: center; }
 .info .verso { position: absolute; left: 0.6mm; right: 0.6mm; bottom: 4.3mm; border: 0.3mm solid #000; text-align: center; font-size: 5.4pt; font-weight: bold; line-height: 1.05; padding: 0.2mm 0; }
 
+.tab-col { margin: 14px 0; border-top: 1px solid var(--linha); }
+.tab-col label { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.tab-col label > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tab-col small { display: block; font-size: 12px; color: var(--cinza); }
+.tab-col select { width: 190px; flex: none; }
+.tab-col select, #unCol { font-size: 14px; min-height: 40px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; }
+.pe-col { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
 /* mapa da chapa (A4) */
 .mapa { padding: 10mm; }
 .folha.mapa { height: auto; min-height: 297mm; padding-bottom: 18mm; }
@@ -386,7 +394,7 @@ button, input, select { font-family: inherit; }
     <div class="soltar" id="soltar">
       <div class="icone">⇪</div>
       <h2>Solte ou escolha os arquivos</h2>
-      <p><b>Planilha</b> da Lista de peças (.csv)<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar os dois juntos, de um ou mais projetos.</p>
+      <p><b>Planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar os dois juntos, de um ou mais projetos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
     <div class="privado">Seus arquivos não são enviados para a internet. Eles ficam neste navegador até você clicar em Limpar tudo.</div>
@@ -446,6 +454,8 @@ button, input, select { font-family: inherit; }
     <p class="nota">Padrão: A4 com 10 adesivos de 99 × 56 mm, margens de 6 mm nas laterais e 8 mm em cima. Se a impressão sair deslocada, use o ajuste fino (em mm). <button class="btn-link" id="padrao">Voltar ao padrão</button></p>
   </div>
 </div>
+
+<div class="fundo-modal" id="fundoColunas" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="Confira as colunas"></div></div>
 
 <div id="folhas"></div>
 <div id="mapas" hidden></div>
@@ -534,7 +544,7 @@ function salvar() {
   const foi = gravar(CHAVE, JSON.stringify({
     seq: seqPlanilha, vista, pular: $('pular').value,
     cena: Object.assign({}, cena, { sel: null }),
-    planilhas: planilhas.map(({ id, nome, cliente, pecas, qr, lido }) => ({ id, nome, cliente, pecas, qr, lido })),
+    planilhas: planilhas.map(({ id, nome, cliente, pecas, qr, lido, lida }) => ({ id, nome, cliente, pecas, qr, lido, lida })),
     maquinas: maquinas.map(({ id, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, nome, chapas, versos, falhas, estranhos, escolha })),
   }));
   $('avisoSalvar').hidden = foi;
@@ -584,8 +594,8 @@ function limparTudo() {
 }
 
 // ---------- planilha x arquivo da maquina ----------
-// O numero na maquina nao e o "item" da planilha: e item + um deslocamento fixo do projeto.
-// O deslocamento e descoberto pelas medidas e confirmado pelo ID nos programas do verso.
+// O numero na maquina nao e o "item" da planilha. Ha duas regras: item + um valor fixo, ou o numero do lote colado
+// na frente da posicao (lote 1: 10, 11... 19, 110, 111...). A regra e descoberta pelas medidas e confirmada pelo ID nos programas do verso.
 const mm = m => { const x = /(\d+(?:[.,]\d+)?)\s*mm/i.exec(m || ''); return x ? parseFloat(x[1].replace(',', '.')) : null; };
 function casar(pl, mq) {
   const corte = new Map(), vezes = new Map();
@@ -594,21 +604,24 @@ function casar(pl, mq) {
   const perto = (a, b) => a !== null && b !== null && Math.abs(a - b) < 0.6;
   const bate = ({ p, ch }, x) => mm(ch.material) === mm(x.material) &&
     ((perto(p.C, x.comp) && perto(p.L, x.larg)) || (perto(p.C, x.larg) && perto(p.L, x.comp)));
-  const votos = new Map();
-  for (const [cod, c] of corte) for (const [item, x] of porItem) if (bate(c, x)) votos.set(cod - item, (votos.get(cod - item) || 0) + 1);
-  const max = Math.max(0, ...votos.values());
-  let cand = [...votos].filter(([, n]) => n === max).map(([k]) => k);
-  const fixos = mq.versos.map(v => { const x = pl.pecas.find(p => p.idPeca === v.idPeca); return x ? v.cod - x.item : null; }).filter(k => k !== null);
-  if (cand.length > 1 && fixos.length) cand = cand.filter(k => fixos.every(f => f === k));
-  const k = cand[0];
-  const idErrado = fixos.some(f => f !== k);
-  const r = { hits: max, total: corte.size, k, porCod: new Map(), codDe: new Map(), ordem: new Map(), errados: [], faltam: [], gemeas: [] };
+  const votos = new Map(), regras = new Map(), vota = (nome, f) => { votos.set(nome, (votos.get(nome) || 0) + 1); regras.set(nome, f); };
+  for (const [cod, c] of corte) for (const [item, x] of porItem) if (bate(c, x)) {
+    const k = cod - item; vota('+' + k, i => i + k);
+    for (const b of [0, 1]) { const fim = String(item - b), ini = String(cod).slice(0, -fim.length); if (item >= b && ini && String(cod) === ini + fim) vota(ini + '|' + b, i => i < b ? null : +(ini + (i - b))); }
+  }
+  const max = Math.max(0, ...votos.values()), itens = [...porItem.keys()], jaVi = new Set();
+  let cand = [...votos].filter(([nome, n]) => n === max).map(([nome]) => regras.get(nome)).filter(f => { const m = itens.map(f).join(); return !jaVi.has(m) && jaVi.add(m); }); // regras que dao os mesmos numeros contam como uma
+  const fixos = mq.versos.map(v => { const x = pl.pecas.find(p => p.idPeca === v.idPeca); return x ? [v.cod, x.item] : null; }).filter(Boolean);
+  if (cand.length > 1 && fixos.length) { const c = cand.filter(f => fixos.every(([cod, item]) => f(item) === cod)); if (c.length) cand = c; }
+  const regra = cand[0], itemDe = new Map(regra ? itens.map(i => [regra(i), i]) : []);
+  const idErrado = !!regra && fixos.some(([cod, item]) => regra(item) !== cod);
+  const r = { hits: max, total: corte.size, porCod: new Map(), codDe: new Map(), ordem: new Map(), errados: [], faltam: [], gemeas: [] };
   r.ok = corte.size > 0 && max === corte.size && cand.length === 1 && !idErrado;
   if (porItem.size !== pl.pecas.length) { r.ok = false; r.motivo = 'a coluna "item" da planilha tem números repetidos, então não dá para ligar as peças com segurança'; }
-  if (k === undefined) return r;
+  if (!regra) return r;
   let n = 0;
   for (const [cod, c] of corte) {
-    const x = porItem.get(cod - k);
+    const x = porItem.get(itemDe.get(cod));
     if (x && bate(c, x)) { r.porCod.set(cod, x); r.codDe.set(x, cod); r.ordem.set(x, n++); } else r.errados.push(cod);
   }
   // o programa do verso traz o ID da peca: se for de outra peca, os arquivos nao sao do mesmo projeto
@@ -670,6 +683,7 @@ function renderPlanilhas() {
     if (!p.maq) d.querySelector('.falta').onclick = () => $('arquivo').click();
     d.querySelector('.tirar').onclick = () => tirar(p.nome, p, p.maq);
     area.appendChild(d);
+    if (p.lida) { avisar(`${p.nome}: ${p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
     if (p.pecas.some(x => x.usiB === undefined)) avisar(`${p.nome}: foi guardado por uma versão antiga da página, que não lia o furo no verso. Anexe a planilha de novo para a etiqueta sair com FURAR VERSO onde precisa.`, true);
     const semMed = p.pecas.filter(x => x.comp === null || x.larg === null), grande = p.pecas.filter(x => Math.max(x.comp, x.larg) > 2800 || Math.min(x.comp, x.larg) > 1900);
     if (semMed.length) avisar(`${p.nome}: ${semMed.length} peça(s) sem medida na planilha: ${semMed.slice(0, 6).map(x => x.desc).join(', ')}.`, true);
@@ -718,9 +732,7 @@ function decodificar(buf) {
   catch { return new TextDecoder('windows-1252').decode(buf); }
 }
 const amigavel = txt => Object.assign(new Error(txt), { amigavel: true });
-function parseCSV(txt) {
-  const prim = txt.split(/\r?\n/)[0] || '';
-  const sep = (prim.split(';').length >= prim.split(',').length) ? ';' : ',';
+function emLinhas(txt, sep) {
   const linhas = []; let campo = '', linha = [], aspas = false;
   for (let i = 0; i < txt.length; i++) {
     const ch = txt[i];
@@ -736,6 +748,11 @@ function parseCSV(txt) {
   }
   if (campo !== '' || linha.length) { linha.push(campo); linhas.push(linha); }
   if (aspas) throw amigavel('a planilha tem aspas que não fecham, e isso mistura as peças. Tire as aspas da observação e exporte de novo.');
+  return linhas;
+}
+function parseCSV(txt) {
+  const prim = txt.split(/\r?\n/)[0] || '';
+  const sep = (prim.split(';').length >= prim.split(',').length) ? ';' : ',', linhas = emLinhas(txt, sep);
   const cab = (linhas.shift() || []).map(s => s.trim());
   const torta = linhas.findIndex(l => l.slice(cab.length).some(x => x.trim()));
   if (torta >= 0) throw amigavel(`a linha ${torta + 2} da planilha tem colunas a mais (provavelmente um "${sep}" dentro da observação), e as medidas sairiam trocadas. Corrija no Upmobb e exporte de novo.`);
@@ -1014,6 +1031,8 @@ function deduzir(mod) {
   if (pecas.some(p => p.qtdN % n)) n = 1; // modulo repetido: desenha um so
   for (const p of pecas) for (let i = 0; i < p.qtdN / n; i++) por[tipoDe(p)].push(p);
   const nao = motivo => ({ motivo, unidades: n });
+  if (pecas.length === 1 && pecas[0].qtdN === 1 && !/^Peça \d+$/.test(pecas[0].desc)) return { motivo: 'É uma peça avulsa, não tem o que montar. A etiqueta dela sai normalmente.', unidades: n, avulsa: true };
+  if (pecas.every(p => /^Peça \d+$/.test(p.desc))) return nao('A planilha não traz o nome das peças (lateral, base, porta), e só pela medida não dá para saber onde cada uma vai.');
   if (por.base.length !== 1 || por.lateral.length !== 2) return nao(`Para montar, preciso de uma base e duas laterais. Neste módulo encontrei ${por.base.length} base(s) e ${por.lateral.length} lateral(is).`);
   const base = por.base[0], [la, lb] = por.lateral;
   if ([base, la, lb].some(p => p.comp === null || p.larg === null)) return nao('Falta medida na base ou nas laterais.');
@@ -1421,9 +1440,9 @@ function montarMontagem() {
   const tela = document.createElement('div');
   tela.className = 'movel';
   area.appendChild(tela);
-  const escolha = mods.length > 1 ? `<label class="escolha">Módulo: <select>${mods.map((m, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : ' (não montado)'}</option>`).join('')}</select></label>` : '';
+  const escolha = mods.length > 1 ? `<label class="escolha">Módulo: <select>${mods.map((m, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : deds[k].avulsa ? ' (peça avulsa)' : ' (não montado)'}</option>`).join('')}</select></label>` : '';
   const ligaEscolha = () => { const s = tela.querySelector('.escolha select'); if (s) s.onchange = e => { cena.mod = mods[+e.target.value].chave; cena.sel = null; montarMontagem(); }; };
-  if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p><div class="lado solto">${telaFerragens(ferragens(mod, M))}</div></div>`; ligaEscolha(); return; }
+  if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p>${mod.pecas.every(p => /^Peça \d+$/.test(p.desc)) ? '' : `<div class="lado solto">${telaFerragens(ferragens(mod, M))}</div>`}</div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
   const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9)), foraTxt = resumoFora(M.fora), semMaq = !temMaq(mod.pl);
@@ -2046,12 +2065,132 @@ function lerPecas(txt) {
   return pecas;
 }
 
+// ---------- planilha de outros programas ----------
+// Reconhece as colunas pelo nome e, sem nome, pelo conteudo. Se restar duvida, pergunta uma vez e guarda a resposta para a proxima planilha igual.
+const PAPEIS = [ // papel, nome para o dono, nomes de coluna (sem acento, espaco nem unidade)
+  ['comp', 'Comprimento', /^(comprimento|compr?|length|len|long|cuttinglength|finishedlength)$/], ['larg', 'Largura', /^(largura|larg|width|wid|cuttingwidth|finishedwidth)$/],
+  ['qtd', 'Quantidade', /^(quantidade|qtde?|qntd?e?|quant|qty|quantity|unidades|und|copies|count|numerodepecas)$/], ['material', 'Material', /^(material|materiais|chapa|materialname|nomedomaterial|materialtype|sheetmaterial|painel)$/],
+  ['esp', 'Espessura', /^(espessura|esp|thickness|thick|cuttingthickness|finishedthickness)$/], ['nome', 'Nome da peça', /^(peca|pecas|nome|nomedapeca|nomepeca|descricao|descricaodapeca|descricaopeca|name|partname|part|label|description|designation|designacao|identificacao|etiqueta|denominacao)$/],
+  ['modulo', 'Módulo', /^(modulo|movel|conjunto|grupo|produtofinal|assembly|cabinet|ambiente)$/], ['projeto', 'Projeto', /^(projeto|descricaoprojeto|project|obra|pedido|job)$/], ['cliente', 'Cliente', /^(cliente|nomecliente|customer|client)$/],
+  ['id', 'Código da peça', /^(id|idpeca|codigo|cod|codigodapeca|codigopeca|partno|partnumber|referencia|ref|code)$/], ['fita', 'Fita (geral)', /^(fita|fitas|fitadeborda|borda|bordas|acabamento|edge|edgebanding|edging|fitagem)$/],
+  ['fC1', 'Fita no comprimento, lado 1', /^(fita|borda|edge|edging|bordo)?(comprimento1|comprimentodaborda1|comp1|c1|superior|cima|frente|length1|top|topband|front|topedge)(band|edge|banding)?$/], ['fC2', 'Fita no comprimento, lado 2', /^(fita|borda|edge|edging|bordo)?(comprimento2|comprimentodaborda2|comp2|c2|inferior|baixo|tras|traseira|length2|bottom|bottomband|back|bottomedge)(band|edge|banding)?$/],
+  ['fL1', 'Fita na largura, lado 1', /^(fita|borda|edge|edging|bordo)?(largura1|larguradaborda1|larg1|l1|esquerda|esq|width1|left|leftband|leftedge)(band|edge|banding)?$/], ['fL2', 'Fita na largura, lado 2', /^(fita|borda|edge|edging|bordo)?(largura2|larguradaborda2|larg2|l2|direita|dir|width2|right|rightband|rightedge)(band|edge|banding)?$/],
+  ['ativo', 'Usar esta linha (sim ou não)', /^(ativo|ativa|enabled|incluir|usar|active)$/], ['medida', 'Medida junta (720 x 530)', /^(medidas?|dimensao|dimensoes|tamanho|size|dimensions?|cxl|lxc|compxlarg|comprimentoxlargura)$/],
+];
+const semUn = h => sem(h.replace(/^\s*item(?=\s*[A-Z])/i, ' ').replace(/\b(mm|cm|m|in|inches)\b|[\[(].*?[\])]/gi, ' ')) || sem(h);
+const unDoNome = h => (/(?:^|[^a-z])(mm|cm|m)(?:[^a-z]|$)/i.exec(h) || [])[1];
+const JUNTA = /^\s*(\d+(?:[.,]\d+)?)\s*(?:mm|cm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)(?:\s*(?:mm|cm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?))?\s*(?:mm|cm)?\s*$/i;
+const numLivre = (v, ponto) => { // ponto = o arquivo usa ponto nos decimais
+  v = String(v || '').trim(); if (!/^[\d.,]+\s*(mm|cm|m)?$/i.test(v)) return null;
+  if (ponto) { const x = parseFloat(v.replace(/,(?=\d{3}\b)/g, '')); return isNaN(x) ? null : x; }
+  const x = num(v); return x > 10000 && !v.includes(',') ? parseFloat(v) : x;
+};
+function estudar(txt) { // acha separador, cabecalho e o papel de cada coluna; "duvida" diz o que nao deu para saber
+  const amostra = txt.split(/\r?\n/).filter(l => l.trim()).slice(0, 12);
+  let sep = ';', melhor = 0;
+  for (const c of [';', '\t', '|', ',']) { const n = amostra.map(l => l.split(c).length - 1).sort((a, b) => a - b)[amostra.length >> 1] || 0; if (n > melhor) { melhor = n; sep = c; if (c !== ',') break; } }
+  const linhas = emLinhas(txt, sep).map((l, i) => ({ n: i + 1, c: l.map(x => x.trim()) })).filter(l => l.c.some(Boolean));
+  const papelDe = (h, _, l) => { // letra solta so vale em par: C com L, ou L com W
+    const x = semUn(h), par = y => l.some(z => semUn(z) === y);
+    if (x === 'c' && par('l')) return 'comp'; if (x === 'l') return par('c') ? 'larg' : par('w') ? 'comp' : undefined; if (x === 'w' && par('l')) return 'larg';
+    return (PAPEIS.find(([, , r]) => r.test(x)) || [])[0];
+  };
+  let iCab = -1, nota = 0;
+  linhas.slice(0, 15).forEach((l, i) => { const p = new Set(l.c.map(papelDe).filter(Boolean)), v = p.size + (p.has('larg') ? 2 : 0) + (p.has('comp') || p.has('medida') ? 2 : 0); if (p.size > 1 && v > nota) { nota = v; iCab = i; } });
+  let corpo = linhas.slice(iCab + 1), cab = iCab >= 0 ? linhas[iCab].c : null;
+  const larguraTab = Math.max(cab ? cab.length : 0, ...corpo.map(l => l.c.length)), valores = i => corpo.map(l => l.c[i] || '').filter(Boolean), nums = i => valores(i).map(v => numLivre(v, sep === ',')).filter(v => v !== null);
+  const ehNum = i => valores(i).length > 0 && nums(i).length >= valores(i).length * 0.85, meio = l => [...l].sort((a, b) => a - b)[l.length >> 1];
+  if (!cab && linhas.length > 1 && linhas[0].c.filter(Boolean).length > 1 && linhas[0].c.every(x => numLivre(x) === null)) { cab = linhas[0].c; corpo = linhas.slice(1); } // cabecalho com nomes que nao conheco
+  const papeis = Array(larguraTab).fill(''), duvida = [];
+  if (cab) cab.forEach((h, i) => { const p = papelDe(h, i, cab); if (p && !papeis.includes(p) && (!['comp', 'larg'].includes(p) || nums(i).length >= valores(i).length * 0.5)) papeis[i] = p; }); // coluna de medida precisa ter numero
+  const tem = p => papeis.includes(p), alt = cab ? cab.findIndex(h => /^(altura|alt|height|h)$/.test(semUn(h))) : -1, prof = cab ? cab.findIndex(h => /^(profundidade|prof|depth)$/.test(semUn(h))) : -1;
+  if (alt >= 0 && !papeis[alt] && tem('larg') && !tem('comp')) { papeis[alt] = 'comp'; if (prof >= 0) duvida.push('a planilha tem altura, largura e profundidade'); }
+  const iJunta = papeis.indexOf('medida'), livres = () => papeis.map((p, i) => p ? -1 : i).filter(i => i >= 0);
+  if (!(tem('comp') && tem('larg')) && iJunta < 0) {
+    const j = livres().find(i => valores(i).length && valores(i).filter(v => JUNTA.test(v)).length >= valores(i).length * 0.85);
+    if (j !== undefined) papeis[j] = 'medida';
+    else { // pelo conteudo: medida de peca e numero maior que a espessura e menor que a chapa
+      const m = livres().filter(i => ehNum(i) && meio(nums(i)) > 60 && Math.max(...nums(i)) <= 3700);
+      for (const p of ['comp', 'larg']) if (!tem(p) && m.length) papeis[m.shift()] = p;
+      duvida.push('não reconheci o nome das colunas de medida');
+    }
+  }
+  if (!tem('qtd')) {
+    const q = livres().filter(i => ehNum(i) && nums(i).every(v => Number.isInteger(v) && v > 0 && v <= 200));
+    if (q.length) { const ESPS = [3, 6, 9, 12, 15, 18, 20, 25, 30], e = q.filter(i => nums(i).every(v => ESPS.includes(v))), so = q.filter(i => !e.includes(i)); if (!tem('esp') && e.length && so.length) papeis[e[0]] = 'esp'; if ((so.length ? so : e)[0] !== undefined) papeis[(so.length ? so : e)[0]] = 'qtd'; duvida.push('não reconheci a coluna de quantidade'); }
+  }
+  const iC = papeis.indexOf('comp') >= 0 ? papeis.indexOf('comp') : papeis.indexOf('medida');
+  let un = cab && iC >= 0 ? (unDoNome(cab[iC]) || '').toLowerCase() : '';
+  if (!un && iC >= 0) { const u = valores(iC).map(x => (/\d\s*(mm|cm|m)\s*$/i.exec(x) || [])[1]); if (u.length && u.every(Boolean)) un = u[0].toLowerCase(); }
+  if (!un && iC >= 0) { // sem unidade escrita: em mm, uma lista de moveis sempre tem alguma peca grande
+    const v = papeis[iC] === 'comp' ? nums(iC) : valores(iC).map(x => JUNTA.exec(x)).filter(Boolean).flatMap(m => [numLivre(m[1]), numLivre(m[2])]), mx = Math.max(0, ...v);
+    un = mx <= 4 ? 'm' : mx <= 280 && meio(v) < 100 ? 'cm' : 'mm'; if (v.length && mx <= 280) duvida.push('as medidas são pequenas e podem estar em centímetros');
+  }
+  return { sep, cab, corpo, papeis, duvida, un: un || 'mm', assina: cab ? sep + cab.map(sem).join('|') : '' };
+}
+const papeisBons = ps => new Set(ps.filter(Boolean)).size === ps.filter(Boolean).length && (ps.includes('medida') || ps.includes('comp') && ps.includes('larg'));
+function pecasDe(e) { // e = estudo com os papeis certos
+  const v = (l, p) => { const i = e.papeis.indexOf(p); return i < 0 ? '' : l.c[i] || ''; }, VEZ = { mm: 1, cm: 10, m: 1000 }, vez = VEZ[e.un], ponto = e.sep === ',', nao = x => /^(nao|n|no|false|0|x?semfita|none|-*)$/.test(sem(x)) || /^[\s-]*$/.test(x);
+  const unDe = x => VEZ[((/(mm|cm|m)\s*$/i.exec(x) || [])[1] || '').toLowerCase()], mede = (x, u = unDe(x)) => { const n = numLivre(x, ponto); return n > 0 ? Math.round(n * (u || vez) * 100) / 100 : null; }, fora = [], pecas = [];
+  let desligadas = 0; const temLados = ['fC1', 'fC2', 'fL1', 'fL2'].some(p => e.papeis.includes(p)), estranha = new Set();
+  for (const l of e.corpo) {
+    if (e.papeis.includes('ativo') && nao(v(l, 'ativo'))) { desligadas++; continue; }
+    const j = JUNTA.exec(v(l, 'medida')), uj = unDe(v(l, 'medida')), comp = j ? mede(j[1], uj) : mede(v(l, 'comp')), larg = j ? mede(j[2], uj) : mede(v(l, 'larg')), q = v(l, 'qtd') === '' ? 1 : numLivre(v(l, 'qtd'), ponto);
+    if (comp === null || larg === null || !(q >= 1)) { fora.push(l.n); continue; }
+    const lad = ['fC1', 'fC2', 'fL1', 'fL2'].map(p => !nao(v(l, p))), nC = lad[0] + lad[1], nL = lad[2] + lad[3], g = v(l, 'fita').toUpperCase();
+    let acab = temLados ? nC + nL === 4 ? '4LADOS' : [nC && nC + 'C', nL && nL + 'L'].filter(Boolean).join('+') || 'SEM FITA' : nao(g) ? 'SEM FITA' : g;
+    if (!temLados && !nao(g) && !/\d\s*[CL]\b|LADOS/.test(g)) { acab = 'FITA ' + g; estranha.add(g); }
+    const esp = j && j[3] ? mede(j[3], uj) : numLivre(v(l, 'esp'), ponto), mat = v(l, 'material'), nome = v(l, 'nome'), n = pecas.length + 1;
+    pecas.push({ cliente: v(l, 'cliente'), projeto: v(l, 'projeto'), modulo: v(l, 'modulo'), peca: nome || 'Peça ' + n, desc: nome || 'Peça ' + n, acab, item: n, idPeca: v(l, 'id'), idMod: '', material: mm(mat) === null && esp > 0 && esp < 60 ? `${mat} ${fmt(esp)} mm`.trim() : mat,
+      qtd: String(Math.round(q)), qtdN: Math.round(q), comp, larg, usiB: false, bFrente: temLados && lad[0], bTras: temLados && lad[1], bEsq: temLados && lad[2], bDir: temLados && lad[3] });
+  }
+  const total = pecas.reduce((s, p) => s + p.qtdN, 0);
+  if (total > 5000) throw amigavel(`a planilha pede ${total} etiquetas. Confira a coluna de quantidade (o limite é 5000).`);
+  const nomeDe = p => (PAPEIS.find(x => x[0] === p) || [])[1].toLowerCase(), falta = [['nome', 'o nome das peças'], ['material', 'o material'], ['qtd', 'a quantidade (usei 1)']].filter(([p]) => !e.papeis.includes(p)).map(x => x[1]);
+  const conta = `li ${pecas.length} linhas, ${total} peças. Colunas: ${e.papeis.map((p, i) => p && (e.cab ? `${e.cab[i]}${['fita', 'ativo'].includes(p) || semUn(e.cab[i]) === sem(nomeDe(p)) ? '' : ` (${nomeDe(p)})`}` : `${i + 1}ª (${nomeDe(p)})`)).filter(Boolean).join(', ')}.${e.un !== 'mm' ? ` Passei as medidas de ${e.un} para mm.` : ''}${falta.length ? ` A planilha não traz ${falta.join(' nem ')}.` : ''}${desligadas ? ` ${desligadas} linha(s) desligada(s) na planilha ficaram de fora.` : ''}`;
+  const grave = [fora.length && `${fora.length} linha(s) sem medida ou quantidade ficaram de fora: ${fora.slice(0, 8).join(', ')}${fora.length > 8 ? '…' : ''}.`, estranha.size && `Não sei o que quer dizer "${[...estranha].slice(0, 3).join('", "')}" na coluna de fita. Copiei igual na etiqueta.`].filter(Boolean).join(' ');
+  return { pecas, lida: [conta, grave] };
+}
+function perguntarColunas(nome, e) { // devolve o estudo corrigido, ou null se o dono desistir
+  return new Promise(resolve => {
+    const f = $('fundoColunas'), ops = p => `<option value="">Não usar</option>${PAPEIS.map(([k, n]) => `<option value="${k}"${k === p ? ' selected' : ''}>${n}</option>`).join('')}`;
+    f.querySelector('.modal').innerHTML = `<div class="modal-cab"><div><div class="eyebrow">Planilha nova</div><h2>Confira as colunas</h2></div></div>
+      <p class="nota"><b>${esc(nome)}</b>: ${esc(e.duvida.join('; '))}. Diga o que é cada coluna. ${e.cab ? 'Vou lembrar na próxima planilha igual a esta.' : ''}</p>
+      <div class="tab-col">${e.papeis.map((p, i) => `<label><span><b>${e.cab ? esc(e.cab[i] || `Coluna ${i + 1}`) : `Coluna ${i + 1}`}</b><small>${esc([...new Set(e.corpo.map(l => l.c[i]).filter(Boolean))].slice(0, 5).join(' · ') || 'vazia')}</small></span><select data-col="${i}">${ops(p)}</select></label>`).join('')}</div>
+      <label class="campo">As medidas estão em<select id="unCol">${[['mm', 'milímetros'], ['cm', 'centímetros'], ['m', 'metros']].map(([k, n]) => `<option value="${k}"${k === e.un ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      <p class="aviso grave" id="erroCol" role="alert" hidden></p><div class="pe-col"><button class="btn btn-claro" id="colNao">Cancelar</button><button class="btn btn-cobre" id="colSim">Usar assim</button></div>`;
+    const resto = document.querySelectorAll('body > :not(#fundoColunas):not(script)'), fecha = r => { f.hidden = true; resto.forEach(x => { x.inert = false; }); document.removeEventListener('keydown', esc_); resolve(r); }, esc_ = ev => { if (ev.key === 'Escape') fecha(null); };
+    f.hidden = false; resto.forEach(x => { x.inert = true; }); document.addEventListener('keydown', esc_);
+    const sels = [...f.querySelectorAll('[data-col]')]; sels[0].focus();
+    $('colNao').onclick = () => fecha(null);
+    $('colSim').onclick = () => {
+      const papeis = sels.map(x => x.value);
+      if (!papeisBons(papeis)) { $('erroCol').textContent = 'Escolha uma coluna para o comprimento e uma para a largura, sem repetir a mesma escolha.'; $('erroCol').hidden = false; return; }
+      const r = Object.assign({}, e, { papeis, un: $('unCol').value });
+      if (e.assina) { const l = lerJ('colunasV1', {}); l[e.assina] = { papeis, un: r.un }; gravar('colunasV1', JSON.stringify(l)); }
+      fecha(r);
+    };
+  });
+}
+async function lerPlanilha(nome, dados) {
+  const txt = decodificar(dados), prim = (txt.split(/\r?\n/)[0] || '').split(/[;,]/).map(sem);
+  if (prim.includes('descricaopeca') && prim.includes('length')) return { pecas: lerPecas(txt) }; // Upmobb
+  let e = estudar(txt); const sei = e.assina && lerJ('colunasV1', {})[e.assina];
+  if (!e.corpo.length || e.papeis.length < 2 && !e.papeis.includes('medida')) return { pecas: [] };
+  if (sei && sei.papeis.length === e.papeis.length && papeisBons(sei.papeis)) Object.assign(e, sei);
+  else if (e.duvida.length || !papeisBons(e.papeis)) {
+    if (!e.corpo.some(l => l.c.some(x => numLivre(x) !== null || JUNTA.test(x)))) return { pecas: [] }; // nem numero tem: nao e lista de pecas
+    e = await perguntarColunas(nome, e); if (!e) throw amigavel('não anexei, porque faltou dizer quais são as colunas de medida.');
+  }
+  return pecasDe(e);
+}
+
 async function carregar(files) {
   $('erro').hidden = true;
   const erros = [], soltos = [];
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
-  const addPlanilha = (nome, dados) => {
-    const pecas = lerPecas(decodificar(dados));
+  const addPlanilha = async (nome, dados) => {
+    const { pecas, lida } = await lerPlanilha(nome.split(/[\\/]/).pop(), dados);
     if (!pecas.length) return false;
     const conteudo = JSON.stringify(pecas);
     if (planilhas.some(p => JSON.stringify(p.pecas) === conteudo)) return repetido(nome);
@@ -2061,10 +2200,10 @@ async function carregar(files) {
     const velha = planilhas.find(p => { const l = p.pecas.map(x => x.idPeca).filter(Boolean); return l.length && l.filter(x => ids.has(x)).length >= Math.min(l.length, ids.size) / 2; });
     if (velha && (velha.qr || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está na página.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
       if (velha.qr || velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
-      velha.pecas = pecas; velha.nome = curto; delete velha.qr;
+      velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr;
       return true;
     }
-    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas });
+    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas, lida });
     return true;
   };
   const addMaquina = (nome, arqs) => {
@@ -2089,11 +2228,11 @@ async function carregar(files) {
         const arqs = await abrirZip(buf);
         if (!arqs) { erros.push(`${file.name}: não consegui abrir este formato compactado. Extraia a pasta no computador e solte aqui os arquivos .nc.`); continue; }
         const temMaq = addMaquina(file.name, arqs);
-        const temPlan = arqs.filter(a => /\.csv$/i.test(a.nome)).map(a => addPlanilha(a.nome, a.dados)).some(Boolean);
+        let temPlan = false; for (const a of arqs) if (/\.csv$/i.test(a.nome) && await addPlanilha(a.nome, a.dados)) temPlan = true;
         if (!temMaq && !temPlan) erros.push(`${file.name}: não encontrei plano de corte (.nc) nem planilha (.csv) dentro dele.`);
         continue;
       }
-      if (!addPlanilha(file.name, buf)) erros.push(`${file.name}: não encontrei peças. Confira se é o CSV da Lista de peças (colunas Cliente, Descrição peça, length, width…).`);
+      if (!await addPlanilha(file.name, buf)) erros.push(`${file.name}: não encontrei peças. A planilha precisa ter, em cada linha, o comprimento e a largura da peça.`);
     } catch (e) { erros.push(`${file.name}: ${e.amigavel ? e.message : 'o arquivo parece estar incompleto ou danificado.'}`); }
   }
   if (soltos.length && !addMaquina(soltos.length > 1 ? `${soltos.length} arquivos .nc` : soltos[0].nome, soltos)) erros.push('Os arquivos .nc enviados não têm o corte da chapa (só furos do verso, ou outro formato).');

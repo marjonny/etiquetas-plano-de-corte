@@ -12,9 +12,18 @@ Endereço: https://etiquetas-corte.up.railway.app/ (o antigo, no GitHub Pages, r
 - Railway: projeto `etiquetas-corte`, disco em `/dados`, variável `PASTA_DADOS=/dados`. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
 
 Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
-O número da máquina é o "item" da planilha mais um deslocamento fixo do projeto. A página descobre o deslocamento pelas medidas e pelo ID dos programas do verso. Se alguma medida não bater, ela avisa e não imprime o número.
+O número da máquina vem do "item" da planilha por uma de duas regras: item mais um valor fixo, ou o número do lote colado na frente da posição (10 a 19 e depois 110, 111…). A página descobre a regra pelas medidas e pelo ID dos programas do verso, e só aceita se todas as peças baterem. Se alguma medida não bater, ela avisa e não imprime o número.
 
 A aba "Móvel montado" deduz a montagem de caixas simples (base, laterais, réguas ou tampo, prateleiras, divisória, fundo e portas) pelas medidas e, com o arquivo da máquina, pelos furos. Ela separa o que foi conferido do que é suposição e lista as peças que ficaram de fora. Gavetas entram quando as frentes e as caixas fecham com os vãos. Dá para ver só a caixa, o móvel completo ou uma gaveta.
+
+A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
+
+## Planilhas de outros programas
+
+- Além da Lista de peças do Upmobb, aceita CSV de outros programas (CutPilot, CutList Optimizer, OpenCutList, Excel). Acha sozinha o separador, o cabeçalho, as colunas de comprimento, largura, quantidade, material, espessura, nome e fita por lado, e a unidade (mm, cm ou m).
+- Quando não tem certeza, abre "Confira as colunas" já com o palpite. A resposta fica guardada no navegador para a próxima planilha com o mesmo cabeçalho.
+- Um aviso mostra o que foi lido: linhas, peças, colunas usadas e linhas que ficaram de fora.
+- Sem o nome das peças, as etiquetas saem, mas o móvel não é montado.
 
 Folha padrão: A4, 10 adesivos de 99 x 56 mm (2 colunas x 5 linhas), margens de 6 mm nas laterais e 8 mm em cima e embaixo.
 Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e rodapés.
