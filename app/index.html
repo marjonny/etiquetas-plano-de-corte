@@ -1506,6 +1506,7 @@ function deduzir(mod) {
     }
     if (emRasgo) ok.push(`O fundo da gaveta entra ${fmt(emRasgo)} mm no rasgo de cada lateral.${canal ? ` O rasgo da máquina tem ${fmt(Math.round((canal.ate - canal.de) * 10) / 10)} mm de largura e ${fmt(canal.prof)} de fundura, para o fundo de ${fmt(canal.fundo)} mm.` : ''}`);
     if (gavs.length > 1 && !daOrdem) sup.push(`A ordem das gavetas: a 1 ${baixo1 ? 'embaixo' : 'em cima'}${nc > 1 ? ', e o primeiro grupo da lista na esquerda' : ''}.`);
+    else if (gavs.length > 1 && nc > 1) sup.push('De que lado fica cada coluna de gavetas: o primeiro grupo da lista está na esquerda.');
     for (const p of semCaixa) fora.push([p, 'a caixa da gaveta não fecha com o vão']);
     return null;
   })();
