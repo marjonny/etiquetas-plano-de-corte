@@ -64,6 +64,20 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 - O arquivo da máquina só é ligado se as medidas e os IDs dos furos do verso conferirem.
 - "FURAR VERSO" sai pela coluna UsiB da planilha ou pelo programa do verso.
 
+## Manual na tela
+
+A aba "Manual" mostra as próprias folhas de montagem da impressão (`montarManual`), uma embaixo da outra. Não existe uma segunda versão: o que muda na folha muda nos dois lugares. No projeto inteiro, a caixa junta as folhas de cada móvel ou módulo.
+
+## Projetos salvos
+
+- Todo projeto anexado fica salvo sozinho no banco do navegador (IndexedDB `mobcortesProjetos`: `lista` tem a ficha, `dados` o conteúdo). Nada disso vai para o servidor.
+- A lista de peças (ou `.json`) e o arquivo da máquina ligado a ela são um projeto só. Anexar de novo o mesmo abre o que estava salvo; se a lista mudou, a página pergunta antes de trocar.
+- "Fechar projeto" e o x tiram da tela e o projeto continua salvo. Só "Excluir" apaga, com pergunta. O x ao lado de "Máquina" tira só o arquivo da máquina.
+- Clicar em um projeto fecha os outros e abre ele; "Abrir junto" mantém os que já estão abertos.
+- `projetosV1`, no localStorage, guarda o que está aberto na tela. Quando não cabe, guarda só quais são, e o conteúdo vem da lista.
+- Sem espaço ou com o banco bloqueado, a página avisa e nunca apaga um projeto por conta própria.
+- Móvel aberto pelo QR Code não entra na lista.
+
 ## Conferência das peças
 
 - Apontar a câmera para a etiqueta abre a peça com o botão "Marcar como conferida". Com "Marcar sozinha ao apontar" ligado (vale por aparelho), não precisa do toque.

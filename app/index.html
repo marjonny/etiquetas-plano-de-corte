@@ -427,6 +427,7 @@ button, input, select { font-family: inherit; }
   [data-vista=manual] .topo-movel { position: sticky; top: var(--topo); z-index: 6; border-width: 0 0 1px; border-radius: 0; margin: 0; padding: 6px 12px; }
   [data-vista=manual] .linha-imp { display: none; }
   [data-vista=manual] #montagem:not(.medindo) > .folha { display: block; content-visibility: auto; contain-intrinsic-size: auto 210mm auto 297mm; }
+  [data-vista=manual] .mapa .m-cab { height: auto; min-height: 20mm; }
   .barra-manual { position: sticky; top: var(--topo); z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; padding: 8px 16px; margin-bottom: 22px; background: #fbf9f5; border-bottom: 1px solid var(--linha); font-size: 13px; line-height: 1.4; }
   .movel:has(.topo-movel) ~ .barra-manual { top: calc(var(--topo) + 61px); }
   .barra-manual .quantas b { font-size: 15px; } .barra-manual label { display: flex; align-items: center; gap: 9px; font-weight: 600; cursor: pointer; } .barra-manual input { width: 18px; height: 18px; flex: none; accent-color: var(--cobre); }
@@ -435,7 +436,7 @@ button, input, select { font-family: inherit; }
   [data-vista=projetos] .barra, [data-vista=projetos] #btnImprimir { display: none; }
   .guardados[hidden] { display: none; } .com-projeto .guardados { max-width: 1080px; margin: 0 auto; padding: 26px 24px 60px; }
   .g-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; } .g-cab h2 { font-size: 26px; font-weight: 800; letter-spacing: -.6px; line-height: 1.15; margin-top: 8px; } .g-cab h2:focus { outline: none !important; }
-  .salvos { list-style: none; display: grid; gap: 8px; }
+  .salvos { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .salvo { display: flex; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding-right: 10px; } .salvo:hover { border-color: var(--cobre); } .salvo.aberto { border-color: var(--grafite); box-shadow: inset 0 0 0 1px var(--grafite); }
   .salvo .abre { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 10px 14px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 10px; }
   .salvo i { flex: none; position: relative; width: 76px; height: 62px; display: grid; place-items: center; color: var(--cinza); } .salvo i img { width: 100%; height: 100%; object-fit: contain; display: block; position: absolute; inset: 0; } .salvo i .ic { width: 30px; height: 30px; }
@@ -2073,9 +2074,12 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
     ordem.push(i); falta.delete(i); }
   let s = '', porCima = '';
   const so = o.raio && cx.some(v => v.c === o.sel); // em raio-x, so o numero da peca destacada: os outros se misturam
+  let limS = null;
   if (o.volume && o.rx > 2) { // sombra no chao, com a luz vindo da esquerda e da frente
     const y0 = lim3[1][0];
-    s += `<g class="sombra" opacity=".15" pointer-events="none" style="filter:blur(${(un ? un * 2.5 : R / 90).toFixed(2)}px)">${cx.map(v => `<polygon points="${pol(casco(cantos(v).map(([x, y, z]) => proj([x + (y - y0) * 0.5, y0, z - (y - y0) * 0.3]))))}"/>`).join('')}</g>`;
+    const chao = cx.map(v => casco(cantos(v).map(([x, y, z]) => proj([x + (y - y0) * 0.5, y0, z - (y - y0) * 0.3])))), borra = un ? un * 2.5 : R / 90, xs = chao.flat().map(q => q[0]), ys = chao.flat().map(q => q[1]);
+    if (o.justo && chao.flat().length) limS = [Math.min(...xs) - 2.5 * borra, Math.max(...xs) + 2.5 * borra, Math.min(...ys) - 2.5 * borra, Math.max(...ys) + 2.5 * borra]; // a foto precisa caber a sombra
+    s += `<g class="sombra" opacity=".15" pointer-events="none" style="filter:blur(${borra.toFixed(2)}px)">${chao.map(q => `<polygon points="${pol(q)}"/>`).join('')}</g>`;
   }
   const lim = [1e9, -1e9, 1e9, -1e9], aramado = o.volume && o.raio && !so; // aramado: raio-x sem peca escolhida, so os contornos
   const fio = (o.volume ? un ? un * 0.8 : R / 260 : R / 330).toFixed(2), tinta = aramado ? '#46505f' : o.volume ? '#77726a' : '#4d4a45', fundoDe = o.volume ? cantoEscuro(M, todas, o) : null, vidro = aramado ? '.05' : '.16';
@@ -2167,6 +2171,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
     }
   }
   const r = R * (o.cotas ? 1.2 : 1.04) / (o.zoom || 1), mg = R * 0.04;
+  if (limS) [0, 1, 2, 3].forEach(k => { lim[k] = k % 2 ? Math.max(lim[k], limS[k] - mg) : Math.min(lim[k], limS[k] + mg); });
   const vb = janela || (o.justo ? [lim[0] - mg, lim[2] - mg, lim[1] - lim[0] + 2 * mg, lim[3] - lim[2] + 2 * mg] : [-r, -r, 2 * r, 2 * r]);
   return `<svg viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" font-family="Arial, Helvetica, sans-serif">${s}<g pointer-events="none">${brilho}${porCima}</g>${placas}</svg>`;
 }
@@ -3056,7 +3061,7 @@ function montarMontagem() {
     const z = cena.zoom; cena.zoom = Math.max(0.5, Math.min(6, z * f)); if (x !== undefined) { const q = 1 - z / cena.zoom; cena.mx += (x - visto.x) * visto.un * q; cena.my += (y - visto.y) * visto.un * q; } des();
   };
   tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => aproxima(+b.dataset.z); });
-  el('[data-foto]').onclick = () => fotoMovel(M, opcoes(), titulo, medida);
+  el('[data-foto]').onclick = () => fotoMovel(M, opcoes(), [...new Set(titulo.split(' · '))].join(' · '), medida);
   if (el('[data-cheia]')) el('[data-cheia]').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : area.requestFullscreen().catch(() => {}); };
   el('#imprimeMovel').onclick = imprimir;
   const palco = el('.cena');
