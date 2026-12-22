@@ -89,12 +89,7 @@ button, input, select { font-family: inherit; }
 .avisos { display: grid; gap: 8px; margin-top: 12px; }
 .avisos:empty { display: none; }
 .aviso { font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; background: #fff7e8; border: 1px solid #ecd3a4; color: #5c4210; }
-.sem-manual { margin: 0 0 12px; }
 .aviso.grave { background: #fdecea; border-color: #f3c4bf; color: #8a1c12; }
-.abas { display: flex; gap: 6px; margin-top: 18px; border-bottom: 1px solid var(--linha); }
-.abas[hidden] { display: none; }
-.abas button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--cinza); cursor: pointer; }
-.abas button.ativa { color: var(--grafite); border-bottom-color: var(--cobre); }
 
 /* configuracoes */
 .fundo-modal { position: fixed; inset: 0; background: rgba(22,24,29,.55); z-index: 20; display: flex; justify-content: flex-end; }
@@ -205,62 +200,8 @@ button, input, select { font-family: inherit; }
 .mapa .m-rod { position: absolute; left: 10mm; right: 10mm; bottom: 8mm; font-size: 7.5pt; }
 
 /* movel montado */
-.movel { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-.movel .escolha { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin-bottom: 14px; flex-wrap: wrap; }
-.movel .escolha select { font-size: 14px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; max-width: 100%; }
-.letras { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 16px; }
-.letras .fila > span { display: block; font-size: 12px; font-weight: 600; color: var(--cinza); margin-bottom: 5px; }
-.letras .fila > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.letras button { min-width: 44px; height: 44px; padding: 0 13px; border-radius: 8px; border: 1px solid var(--linha); background: #fff; font-size: 15px; font-weight: 700; color: var(--grafite); cursor: pointer; }
-.letras button:hover { border-color: var(--cobre); }
-.letras button.ativo { background: var(--grafite2); border-color: var(--grafite2); color: #fff; }
-.lado .oque { font-weight: 600; margin-top: 2px; }
-.etapas { display: grid; gap: 4px; margin: 6px 0 14px; }
-.etapas button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; text-align: left; color: var(--grafite); cursor: pointer; }
-.etapas button b { width: 24px; height: 24px; border-radius: 50%; background: var(--creme); color: var(--cobre-texto); display: grid; place-items: center; font-size: 12px; }
-.etapas button:hover { border-color: var(--cobre); }
-.etapas button.ativo { border-color: var(--cobre); background: #fff3e2; }
-.g-movel summary { display: flex; align-items: center; gap: 12px; }
-.g-movel summary i { flex: 0 0 60px; height: 54px; }
-.g-movel summary svg { width: 100%; height: 100%; display: block; }
-.g-movel summary span { font-weight: 400; font-size: 12.5px; }
-.g-movel summary b { display: block; font-size: 14px; }
-.g-movel summary small { display: block; font-size: 12px; color: var(--cinza); }
-.cena svg [data-vai] { cursor: pointer; }
-.movel-in { display: grid; grid-template-columns: 1fr 350px; background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: clip; }
-.cena { position: relative; background: linear-gradient(#fdfcfa, #efece6); min-height: 560px; cursor: grab; touch-action: pan-y; user-select: none; }
-.cena:active { cursor: grabbing; }
-.cena .palco { position: sticky; top: 76px; }
-.cena .desenho { height: 560px; }
-.cena svg { display: block; width: 100%; height: 100%; }
-.cena .ajuda { position: absolute; left: 16px; top: 16px; right: 64px; font-size: 12px; color: var(--cinza); pointer-events: none; }
-.cena .zoom { position: absolute; right: 14px; top: 14px; display: grid; gap: 6px; }
-.cena .zoom button { width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 18px; cursor: pointer; color: var(--grafite); }
-.cena .zoom button:hover { border-color: var(--cobre); }
-.cena .raio { position: absolute; right: 14px; bottom: 12px; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--grafite); }
-.cena .raio:hover { border-color: var(--cobre); }
-.cena .raio[aria-pressed=true] { background: var(--grafite2); border-color: var(--grafite2); color: #fff; }
-.cena .angulos { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 6px; }
-.cena .angulos button { height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--grafite); }
-.cena .angulos button:hover { border-color: var(--cobre); }
-.lado { border-left: 1px solid var(--linha); padding: 20px; font-size: 13px; line-height: 1.45; }
-.lado h2 { font-size: 19px; font-weight: 800; letter-spacing: -.4px; }
-.lado .medida { font-family: var(--mono); color: var(--cobre-texto); margin: 4px 0 12px; }
-.modos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 4px; margin: 12px 0 4px; }
-.modos button { border: 0; background: none; border-radius: 6px; padding: 9px 4px; font-size: 13px; font-weight: 600; color: var(--cinza); cursor: pointer; }
-.modos button:hover { color: var(--grafite); }
-.modos button.ativo { background: var(--grafite2); color: #fff; }
-.lado details { border-bottom: 1px solid #eee6d8; }
-.lado summary { cursor: pointer; padding: 8px 4px; font-weight: 600; }
-.lado details ul { padding-left: 10px; }
-.lado label.reg { display: block; font-size: 12px; font-weight: 600; margin-top: 10px; }
-.lado input[type=range] { width: 100%; accent-color: var(--cobre); display: block; margin-top: 4px; }
 .lado h3 { font-size: 12px; margin: 18px 0 6px; }
 .lado ul { list-style: none; }
-.lado .pecas li { display: flex; gap: 10px; align-items: baseline; padding: 6px 4px; border-bottom: 1px solid #eee6d8; cursor: pointer; }
-.lado .pecas li:hover, .lado .pecas li.on { background: #fff3e2; }
-.lado .pecas b { min-width: 24px; font-size: 15px; color: var(--cobre-texto); }
-.lado .pecas span { margin-left: auto; font-size: 12px; color: var(--cinza); white-space: nowrap; }
 .lado .prova li { padding: 3px 0 3px 20px; position: relative; font-size: 12.5px; }
 .lado .prova li::before { content: "✓"; position: absolute; left: 0; color: #2c7a4b; font-weight: 700; }
 .lado .prova.duvida li::before { content: "?"; left: 3px; color: var(--cobre); }
@@ -268,7 +209,6 @@ button, input, select { font-family: inherit; }
 .lado .ferr li { display: flex; gap: 10px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid #eee6d8; font-weight: 600; }
 .lado .ferr b { min-width: 24px; font-size: 15px; color: var(--cobre-texto); }
 .lado .ferr small { display: block; font-size: 12px; font-weight: 400; color: var(--cinza); }
-.lado.solto { border: 0; padding: 0; }
 .sem-montagem { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 30px; font-size: 14px; line-height: 1.6; }
 .sem-montagem h2 { font-size: 19px; margin-bottom: 8px; }
 #montagem .folha { display: none; }
@@ -331,13 +271,7 @@ button, input, select { font-family: inherit; }
 .mapa.manual table.alt { width: 100%; margin-top: 2mm; font-size: 8pt; } .mapa.manual table.compras { width: 100%; font-size: 8pt; } .mapa.manual table.compras td { vertical-align: middle; padding: 0.8mm; } .mapa.manual table.compras th { font-size: 7pt; } .compras tr.opc { color: #5f646d; } .compras i { font-size: 6.8pt; }
 .det.cantos { margin-top: 3mm; } .det.cantos .par { display: flex; gap: 3mm; justify-content: center; }
 .manual .conta { font-size: 8pt; margin-top: 3mm; }
-.cena .ajuda b { color: var(--grafite); font-size: 14px; }
-.liga { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.liga button { border: 1px solid var(--linha); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 600; color: var(--cinza); cursor: pointer; }
-.liga button:hover { border-color: var(--cobre); }
-.liga button[aria-pressed=true] { background: #fbe9d3; border-color: #ecc999; color: var(--grafite); }
 .qual-corr { border: 1px solid #ecc999; background: #fffaf2; border-radius: 8px; padding: 10px 14px 12px; margin: 18px 0; } .qual-corr legend { font-weight: 700; padding: 0 6px; } .qual-corr label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 6px 0; cursor: pointer; } .qual-corr input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--cobre); flex: none; } .qual-corr small { display: block; color: var(--cinza); }
-.ficha { border: 1px solid #ecc999; background: #fffaf2; border-radius: 8px; padding: 14px; margin-bottom: 18px; }
 .ficha[hidden] { display: none; }
 .ficha header { display: flex; gap: 10px; align-items: flex-start; }
 .ficha header b { font-size: 24px; line-height: 1; color: var(--cobre-texto); }
@@ -373,19 +307,155 @@ button, input, select { font-family: inherit; }
 #conferencia .nota { font-size: 12px; color: var(--cinza); }
 #confAviso { font-size: 13px; font-weight: 600; color: #a3261f; margin-top: 8px; }
 #confAviso:empty { display: none; }
-.lado .pecas li.conferida b::after { content: " ✓"; color: #2c7a4b; }
-.totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--linha); margin-top: 18px; padding-top: 14px; }
-.totais span { display: block; font-size: 12px; color: var(--cinza); }
-.totais b { font-family: var(--mono); font-size: 16px; }
-@media (max-width: 900px) {
-  .movel { padding: 0 16px; }
-  .movel-in { grid-template-columns: 1fr; }
-  .cena { position: sticky; top: 68px; z-index: 2; min-height: 0; border-bottom: 1px solid var(--linha); }
-  .cena .palco { position: relative; top: 0; }
-  .cena .desenho { height: 300px; padding: 26px 0 40px; }
-  .cena .angulos { bottom: 6px; left: 8px; }
-  .cena .raio { bottom: 58px; left: 8px; right: auto; }
-  .lado { border-left: 0; border-top: 1px solid var(--linha); }
+#montagem .pecas li.conferida b::after { content: " ✓"; color: #2c7a4b; }
+/* ---------- moldura: barra lateral, topo claro e a tela do movel. So na tela; a folha impressa nao passa por aqui ---------- */
+.ic { width: 20px; height: 20px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ic .cheio { fill: var(--cobre2); fill-opacity: .55; stroke: none; }
+#btnConfig .ic, #btnProjetos, #tituloVista { display: none; }
+.lateral[hidden], .abas[hidden], .abas button[hidden] { display: none !important; }
+@media screen {
+  :root { --lat: 212px; --topo: 56px; } body.lat-fina { --lat: 64px; }
+  .lateral { background: var(--grafite2); color: rgba(255,255,255,.72); z-index: 11; }
+  .lateral a { color: inherit; text-decoration: none; } .lateral button { background: none; border: 0; color: inherit; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .abas button { display: flex; align-items: center; gap: 12px; }
+  .abas button:hover { color: #fff; } .abas button.ativa { color: #fff; background: #0e0f12; }
+  .com-projeto .topo { background: #fff; border-color: var(--linha); }
+  .com-projeto .topo-in { max-width: none; height: var(--topo); padding: 0 16px; gap: 12px; }
+  .com-projeto #resumo { color: var(--cinza); overflow: hidden; text-overflow: ellipsis; }
+  .com-projeto #tituloVista { display: block; font-size: 17px; letter-spacing: -.3px; margin-right: auto; }
+  .com-projeto .topo .btn { height: 38px; } .com-projeto #btnConfig { color: var(--grafite); border-color: var(--linha); padding: 0 14px; } .com-projeto #btnConfig:hover { border-color: var(--cobre); } .com-projeto #btnConfig .ic { display: block; }
+
+  /* a aba do movel ocupa a janela: a pagina nao rola, so a lista */
+  .com-projeto[data-vista=montagem] { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  [data-vista=montagem].com-projeto > .rodape { display: none; }
+  [data-vista=montagem].com-projeto #tituloVista { visibility: hidden; }
+  [data-vista=montagem].com-projeto > .erro { margin: 8px 12px 0; max-width: none; flex: none; }
+  [data-vista=montagem] #montagem { flex: 1; min-height: 0; padding: 0; overflow: hidden; background: var(--papel); }
+  .movel { height: 100%; padding: 10px; font-size: 13px; line-height: 1.45; }
+  .movel button { font-family: inherit; color: var(--grafite); position: relative; }
+  .movel-in { height: 100%; display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 352px; column-gap: 10px; }
+
+  /* projetos e avisos: um botao na faixa de cima, que abre por cima do desenho */
+  [data-vista=montagem] .barra { position: absolute; z-index: 12; top: 0; left: var(--lat); height: var(--topo); margin: 0; padding: 0 0 0 12px; max-width: none; display: flex; align-items: center; gap: 14px; }
+  [data-vista=montagem] .barra[hidden] { display: none; }
+  [data-vista=montagem] #btnProjetos { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; white-space: nowrap; }
+  #btnProjetos:hover, [data-vista=montagem] .aberta #btnProjetos { border-color: var(--cobre); }
+  #nAvisos { word-spacing: 2px; background: #fbe9d3; color: var(--cobre-texto); border-radius: 999px; padding: 2px 9px; font-size: 12px; } #nAvisos[hidden] { display: none; } #nAvisos.grave { background: #b3261e; color: #fff; }
+  [data-vista=montagem] #projetos { display: none; }
+  [data-vista=montagem] .aberta #projetos { display: block; position: absolute; top: calc(100% + 4px); left: 12px; width: min(860px, calc(100vw - var(--lat) - 24px)); max-height: calc(100vh - 90px); overflow-y: auto; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 18px; box-shadow: 0 18px 50px rgba(22,24,29,.24); }
+  [data-vista=montagem] .linha-imp { margin: 0; flex-wrap: nowrap; white-space: nowrap; } [data-vista=montagem] .linha-imp #achar { width: 170px; }
+
+  /* cartoes dos moveis */
+  .topo-movel { grid-area: topo; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--linha); border-bottom: 0; border-radius: 10px 10px 0 0; padding: 6px; min-width: 0; }
+  .faixa { flex: 1; min-width: 0; display: flex; gap: 16px; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d8ccb6 transparent; position: relative; padding: 2px; }
+  .faixa nav { display: flex; gap: 16px; } .faixa .fila { display: flex; align-items: center; gap: 8px; } .faixa .fila > div { display: flex; gap: 6px; }
+  .faixa .fila > span { font-size: 11px; font-weight: 600; color: var(--cinza); writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; max-height: 46px; overflow: hidden; }
+  .cartao { display: flex; align-items: center; gap: 8px; min-width: 150px; max-width: 250px; height: 48px; padding: 3px 8px 3px 4px; border: 1px solid var(--linha); border-radius: 8px; background: #fff; cursor: pointer; text-align: left; flex: none; position: relative; }
+  .cartao:hover { border-color: var(--cobre); } .cartao.ativo { background: var(--creme); border-color: var(--grafite); box-shadow: inset 0 0 0 1px var(--grafite); }
+  .cartao i { width: 38px; height: 40px; flex: none; } .cartao svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .cartao .n { min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--grafite2); color: #fff; font-size: 11px; display: grid; place-items: center; flex: none; }
+  .cartao span { min-width: 0; flex: 1; } .cartao strong, .cartao small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cartao strong { font-size: 12.5px; } .cartao small { font-family: var(--mono); font-size: 11px; color: var(--cinza); }
+  .cartao .feitas { position: absolute; right: 5px; top: -3px; background: #2c7a4b; color: #fff; font-style: normal; font-size: 10px; font-weight: 700; border-radius: 6px; padding: 0 5px; } .cartao .feitas:empty { display: none; }
+  .escolha { flex: none; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--cinza); padding-right: 4px; }
+  .escolha select { width: 128px; height: 38px; font-size: 13px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; color: var(--grafite); }
+
+  /* desenho e o que flutua em cima dele */
+  .cena { grid-area: cena; position: relative; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #fff 30%, #f3f1ec 78%, #e9e5dd); border: 1px solid var(--linha); user-select: none; }
+  .movel-in > .cena:first-child { border-radius: 10px 10px 0 0; }
+  .desenho { position: absolute; inset: 0; cursor: grab; touch-action: none; } .desenho:active { cursor: grabbing; } .desenho:focus-visible { outline-offset: -4px; }
+  .desenho svg { display: block; width: 100%; height: 100%; } .desenho [data-vai], .desenho [data-i] { cursor: pointer; }
+  .desenho .aceso polygon { fill: #fbe3a6; }
+  .ferramentas, .vistas-tela, .etapas, .escondidas { background: #fff; border: 1px solid var(--linha); border-radius: 9px; box-shadow: 0 4px 16px rgba(22,24,29,.10); }
+  .ferramentas { position: absolute; left: 10px; top: 10px; width: 66px; padding: 4px; } .modos { display: grid; gap: 3px; border-bottom: 1px solid var(--linha); padding-bottom: 4px; margin-bottom: 4px; }
+  .ferramentas button { width: 100%; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 6px; background: none; font-size: 11px; font-weight: 600; line-height: 1.1; cursor: pointer; }
+  .vistas-tela { position: absolute; right: 10px; top: 10px; padding: 4px; display: flex; gap: 2px; } .angulos, .zoom { display: flex; gap: 2px; border-right: 1px solid var(--linha); padding-right: 4px; margin-right: 2px; }
+  .vistas-tela button { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+  .ferramentas button:hover, .vistas-tela button:hover, .etapas button:hover { background: var(--papel); }
+  .movel .ferramentas [aria-pressed=true], .movel .vistas-tela [aria-pressed=true], .movel .etapas .ativo { background: #fbe9d3; }
+  .ajuda { position: absolute; left: 92px; top: 18px; max-width: calc(100% - 500px); font-size: 12px; color: var(--cinza); pointer-events: none; } .ajuda b { color: var(--grafite); font-size: 14px; } .com-peca .ajuda { display: none; }
+  .pe-cena { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 8px; justify-items: start; pointer-events: none; } .pe-cena > * { pointer-events: auto; }
+  .escondidas { display: flex; align-items: center; gap: 12px; padding: 4px 6px 4px 14px; font-size: 13px; } .escondidas[hidden] { display: none; } .escondidas button { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 700; cursor: pointer; } .escondidas button:hover { background: var(--papel); } .escondidas .ic { width: 17px; height: 17px; }
+  .etapas { justify-self: center; display: flex; gap: 2px; padding: 4px; max-width: 100%; overflow-x: auto; } .etapas button { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; } .etapas b { width: 20px; height: 20px; border-radius: 50%; background: var(--creme); color: var(--cobre-texto); display: grid; place-items: center; font-size: 11px; }
+
+  /* barra de baixo */
+  .controles { grid-area: controles; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; min-height: 50px; padding: 6px 12px; background: #fff; border: 1px solid var(--linha); border-top: 0; border-radius: 0 0 10px 10px; }
+  .controles .reg { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 600; white-space: nowrap; } .controles .reg[hidden] { display: none; }
+  .controles input { -webkit-appearance: none; appearance: none; width: 96px; height: 24px; background: none; cursor: pointer; }
+  .controles input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #d8ccb6; } .controles input::-moz-range-track { height: 4px; border-radius: 2px; background: #d8ccb6; }
+  .controles input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--grafite); border: 0; } .controles input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--grafite); border: 0; }
+  .liga { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .liga button { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; border: 1px solid var(--linha); border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; } .liga button:hover { border-color: var(--cobre); } .liga .ic { width: 16px; height: 16px; }
+  .liga button[aria-pressed=true] { background: #fbe9d3; border-color: #ecc999; }
+
+  /* ficha da peca: cartao por cima do desenho, ao lado das ferramentas */
+  .painel, .rolo { display: contents; } .alca { display: none; }
+  .ficha { grid-area: cena; z-index: 3; align-self: start; margin: 11px 0 0 86px; width: 300px; max-height: calc(100% - 22px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; background: #fff; border: 1px solid var(--linha); border-radius: 9px; padding: 14px; box-shadow: 0 8px 28px rgba(22,24,29,.16); }
+  .ficha .some { display: flex; align-items: center; gap: 7px; margin-top: 10px; text-align: left; } .ficha .some .ic { width: 17px; height: 17px; }
+
+  /* painel: so o .corpo rola */
+  .lado { grid-area: painel; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+  .cab { padding: 14px 16px 6px; } .cab h2 { font-size: 16px; line-height: 1.25; letter-spacing: -.2px; } .cab .oque { font-weight: 600; margin-top: 2px; }
+  .cab .pede { display: inline-flex; align-items: center; gap: 6px; margin: 6px 6px 0 0; padding: 4px 10px 4px 7px; border: 1px solid #ecc999; border-radius: 6px; background: #fff7e8; color: var(--cobre-texto); font-size: 12px; font-weight: 600; cursor: pointer; } .cab .pede:hover { border-color: var(--cobre); } .pede .ic { width: 16px; height: 16px; }
+  .abas-lado { display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--linha); background: #fff; flex: none; } .abas-lado button { flex: 1; height: 40px; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 13px; font-weight: 600; color: var(--cinza); cursor: pointer; } .abas-lado button:hover { color: var(--grafite); } .abas-lado [aria-selected=true] { color: var(--grafite); border-color: var(--cobre); }
+  .corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 6px 16px 18px; } .corpo .nota { font-size: 12px; color: var(--cinza); margin-top: 12px; } .corpo .nota:empty { display: none; }
+  .legenda { font-size: 12px; color: var(--cinza); margin: 6px 0 2px; }
+  .lado details > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+  .grupo > summary { display: flex; align-items: center; gap: 8px; list-style: none; border-bottom: 1px solid var(--linha); min-height: 40px; } .grupo > summary::-webkit-details-marker { display: none; }
+  .grupo > summary::before { content: ""; width: 6px; height: 6px; border: solid var(--cinza); border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); margin: 0 4px 0 2px; flex: none; transition: transform .15s; } .grupo[open] > summary::before { transform: rotate(45deg); }
+  .conta-g { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--cinza); white-space: nowrap; } .grupo summary .olho { margin-left: auto; }
+  .g-movel summary > i { flex: 0 0 48px; height: 44px; } .g-movel summary > i svg { width: 100%; height: 100%; display: block; } .gm { min-width: 0; flex: 1; font-weight: 400; font-size: 12.5px; } .gm b, .gm small { display: block; } .gm b { font-size: 13.5px; } .gm small { font-family: var(--mono); color: var(--cinza); }
+  .pecas li { display: flex; align-items: center; border-bottom: 1px solid #f0e9dc; cursor: pointer; } .pecas li:hover, .pecas li.on { background: #fff3e2; }
+  .pecas .ir { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 0 6px 4px; border: 0; background: none; text-align: left; font-size: 13px; cursor: pointer; }
+  .pecas .ir > b { min-width: 26px; font-size: 14px; color: var(--cobre-texto); white-space: nowrap; } .pecas .ir > span { flex: 1; min-width: 0; } .pecas .ir strong { display: block; font-weight: 600; line-height: 1.25; } .pecas .ir small { display: block; font-size: 11.5px; color: var(--cinza); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pecas .ir i { font-family: var(--mono); font-size: 12px; font-style: normal; white-space: nowrap; }
+  .olho { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; cursor: pointer; } .movel .olho { color: var(--cinza); } .movel .olho:hover { color: var(--grafite); background: var(--creme); } .olho .ic { width: 18px; height: 18px; } .i-olhoNao { display: none; } .escondida .olho .i-olho, .toda-escondida > summary .i-olho { display: none; } .escondida .i-olhoNao, .toda-escondida > summary .i-olhoNao, .some .i-olhoNao { display: block; }
+  .escondida .ir { opacity: .45; } .movel .escondida .olho, .movel .toda-escondida > summary .olho { color: var(--grafite); }
+  .rodape-lado { flex: none; border-top: 1px solid var(--linha); background: #fbf9f5; padding: 10px 16px 12px; }
+  .totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .totais span, .por-fora span { font-size: 11.5px; color: var(--cinza); } .totais span { display: block; } .totais b { font-family: var(--mono); font-size: 15px; }
+  .por-fora { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; } .medida { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--cobre-texto); }
+  .rodape-lado .nota { font-size: 11px; line-height: 1.35; color: var(--cinza); margin-top: 2px; } .saem { font-size: 12.5px; font-weight: 600; margin-top: 8px; }
+  .rodape-lado .aviso { font-size: 12px; line-height: 1.4; padding: 7px 10px; margin-top: 8px; }
+  .acoes { display: flex; gap: 8px; margin-top: 10px; } .acoes .btn { white-space: nowrap; height: 42px; padding: 0 12px; justify-content: center; } .acoes .btn-cobre { flex: 1; } .acoes .ic { width: 17px; height: 17px; } #copiou:empty { display: none; } #copiou { font-size: 12px; color: #2c7a4b; font-weight: 600; margin-top: 6px; }
+  .nao-montou { overflow-y: auto; } .nao-montou .topo-movel { border-bottom: 1px solid var(--linha); border-radius: 10px; margin-bottom: 10px; }
+}
+@media screen and (min-width: 901px) {
+  .com-projeto { padding-left: var(--lat); }
+  .com-projeto .topo .marca, [data-vista=montagem].com-projeto #btnImprimir { display: none; }
+  .lateral { position: fixed; left: 0; top: 0; bottom: 0; width: var(--lat); display: flex; flex-direction: column; padding: 14px 10px; }
+  .lat-cab { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 6px; min-height: 36px; margin-bottom: 18px; } .lat-marca img { height: 26px; display: block; } .lat-cab button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; } .lat-cab button:hover { color: #fff; background: #0e0f12; }
+  .abas { display: grid; gap: 4px; } .abas button { width: 100%; height: 42px; padding: 0 12px; border-radius: 6px; } .abas button.ativa { box-shadow: inset 3px 0 0 var(--cobre2); }
+  .lat-site { margin-top: auto; font-size: 12px; padding: 8px; } .lat-site:hover { color: #fff; }
+  .lat-fina .lat-cab { flex-direction: column; gap: 14px; padding: 0; } .lat-fina .lat-marca { width: 25px; overflow: hidden; } .lat-fina .lat-cab button svg { transform: scaleX(-1); } .lat-fina .lat-site { display: none; } .lat-fina .abas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lat-fina .abas button { justify-content: center; padding: 0; }
+}
+@media screen and (min-width: 901px) and (max-width: 1499px) { .liga button:not([data-cheia]) .ic { display: none; } .controles { gap: 6px 14px; } .controles input { width: 70px; } }
+@media screen and (min-width: 901px) and (max-width: 1180px) { .movel-in { grid-template-columns: minmax(0, 1fr) 312px; } .com-projeto[data-vista=montagem] #resumo, .escolha span, .linha-imp > label { font-size: 0; } .ajuda { display: none; } .etapas button { padding: 0 8px; } .acoes .btn { font-size: 13px; } .acoes .seta { display: none; } }
+@media screen and (max-width: 900px) { /* celular: desenho parado em cima, a lista e uma gaveta embaixo dele */
+  .com-projeto .topo { background: var(--grafite2); } .com-projeto .topo-in { padding: 0 12px; } .com-projeto #tituloVista { display: none; } .com-projeto .topo .marca img { height: 24px; }
+  .com-projeto #btnConfig { color: #fff; border-color: rgba(255,255,255,.4); padding: 0 11px; } #btnConfig .ic { display: block; } .com-projeto #btnConfig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lat-cab, .lat-site { display: none; } .abas { display: flex; } .abas button { flex: 1; justify-content: center; gap: 7px; min-height: 42px; padding: 0 4px; font-size: 12px !important; } .abas button.ativa { box-shadow: inset 0 -3px 0 var(--cobre2); } .abas .ic { width: 17px; height: 17px; }
+  .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; }
+  [data-vista=montagem].com-projeto #btnImprimir { display: none; }
+  [data-vista=montagem] .barra { left: 108px; } [data-vista=montagem] #btnProjetos { background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; max-width: calc(100vw - 180px); } #nAvisos { overflow: hidden; text-overflow: ellipsis; }
+  [data-vista=montagem] .linha-imp { display: none; } [data-vista=montagem] .aberta .linha-imp { display: flex; position: fixed; top: calc(var(--topo) + 4px); left: 8px; right: 8px; background: #fff; border: 1px solid var(--linha); border-radius: 10px 10px 0 0; padding: 10px 14px; } [data-vista=montagem] .aberta .linha-imp #achar { width: 150px; font-size: 16px; }
+  [data-vista=montagem] .aberta #projetos { position: fixed; top: calc(var(--topo) + 66px); left: 8px; right: 8px; width: auto; max-height: calc(100dvh - 140px); border-radius: 0 0 10px 10px; }
+  .movel { padding: 0; } .movel-in { display: flex; flex-direction: column; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .topo-movel { border-width: 0 0 1px; border-radius: 0; flex: none; padding: 5px 6px; } .escolha { display: none; } .cartao { max-width: 210px; } .faixa { scrollbar-width: none; }
+  .cena { flex: 1; min-height: 120px; border-width: 0; } .movel-in > .cena:first-child { border-radius: 0; }
+  .por-cima { position: absolute; inset: 6px 6px auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .ferramentas, .vistas-tela { position: static; width: auto; flex: none; display: flex; padding: 2px; box-shadow: 0 2px 6px rgba(22,24,29,.08); } .modos { display: flex; border: 0; padding: 0; margin: 0; } .ferramentas button { width: 40px; min-height: 40px; } .ferramentas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .zoom { display: none; } .vistas-tela button { width: 40px; height: 40px; }
+  .ajuda { left: 12px; top: auto; bottom: 6px; max-width: 80%; font-size: 11px; } .movel:has(.etapas) .ajuda, .movel:has(.escondidas:not([hidden])) .ajuda { display: none; } .pe-cena { left: 6px; right: 6px; bottom: 6px; }
+  .controles { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 12px; min-height: 0; padding: 3px 10px; border-width: 1px 0 0; border-radius: 0; } .controles .reg { display: block; font-size: 11px; line-height: 1.2; } .controles input { display: block; width: 92px; height: 26px; }
+  .liga { flex-wrap: nowrap; } .liga button { width: 44px; padding: 0; justify-content: center; } .liga span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .liga .ic { width: 19px; height: 19px; }
+  .painel { display: flex; flex-direction: column; flex: none; height: 42%; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 -4px 18px rgba(22,24,29,.14); z-index: 4; overflow: hidden; } [data-gaveta="0"] .painel { height: 96px; } [data-gaveta="2"] .painel { height: 62%; } [data-gaveta="2"] .etapas { display: none; }
+  .alca { display: block; flex: none; width: 100%; height: 22px; min-height: 22px !important; border: 0; background: none; touch-action: none; cursor: grab; } .alca::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: #cfc6b5; margin: 0 auto; }
+  .rolo { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .ficha { margin: 0 10px 10px; width: auto; max-height: none; overflow: visible; box-shadow: none; border-color: #ecc999; background: #fffaf2; }
+  .lado { display: block; border: 0; border-radius: 0; overflow: visible; } .cab { padding-top: 2px; } .abas-lado { position: sticky; top: 0; z-index: 2; } .corpo { overflow: visible; }
+  .acoes { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linha); } .acoes .btn { height: 44px; }
+}
+@media screen and (max-width: 900px) and (max-height: 500px) { /* celular deitado: desenho de um lado, lista do outro */
+  :root { --topo: 46px; } .movel-in { display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 42%; column-gap: 0; padding-bottom: 0; } .painel, [data-gaveta] .painel { grid-area: painel; height: auto !important; border-radius: 0; padding-bottom: 64px; } .alca { display: none; } .acoes { left: 58%; }
 }
 
 /* barra de impressao, busca e desfazer */
@@ -404,8 +474,8 @@ button, input, select { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--cobre) !important; outline-offset: 2px; }
 @media screen { .folha { zoom: var(--z, 1); } }
 @media (pointer: coarse) {
-  .btn-link, .chip button, .zoom button, .modos button, .liga button, .cena .raio, .ficha header button, .abas button, .angulos button, .pecas li, .lado summary, .linha-imp input { min-height: 44px; }
-  .chip button, .zoom button { min-width: 44px; }
+  .btn-link, .chip button, .movel button, .lado summary, .linha-imp input { min-height: 44px; }
+  .chip button, .movel .olho, .vistas-tela button { min-width: 40px; }
   .chip .imp { min-height: 44px; }
 }
 
@@ -414,7 +484,7 @@ button, input, select { font-family: inherit; }
   body.nada #nadaImprimir { display: block; padding: 20mm; font-size: 14pt; }
   #desfazer { display: none !important; }
   .etq.marcada { outline: none !important; background: none; } .tem-marca .etq[data-k] { opacity: 1 !important; } .achada { box-shadow: none; background: none !important; }
-  .topo, .abertura, .barra, .erro, .rodape, .fundo-modal { display: none !important; }
+  .topo, .lateral, .abertura, .barra, .erro, .rodape, .fundo-modal { display: none !important; }
   #folhas, #mapas, #montagem { padding: 0; }
   .movel { display: none !important; }
   #montagem .folha { display: block; }
@@ -436,11 +506,23 @@ button, input, select { font-family: inherit; }
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="https://mobcortes.com.br/" target="_blank" rel="noopener"><img src="logos/mobcortes_branco.svg" alt="MOB CORTES"><span>Etiquetas do plano de corte</span></a>
+    <strong id="tituloVista"></strong>
     <span id="resumo"></span>
-    <button class="btn btn-contorno" id="btnConfig">Configurações</button>
+    <button class="btn btn-contorno" id="btnConfig"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Configurações</span></button>
     <button class="btn btn-cobre" id="btnImprimir" disabled>Imprimir<span class="longo" id="oQueImprime">etiquetas</span> <span class="seta">→</span></button>
   </div>
 </header>
+
+<aside class="lateral" id="lateral" aria-label="Partes da página" hidden>
+  <div class="lat-cab"><a class="lat-marca" href="https://mobcortes.com.br/" target="_blank" rel="noopener"><img src="logos/mobcortes_branco.svg" alt="MOB CORTES"></a>
+    <button id="btnLateral" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M15.5 9.5 13 12l2.5 2.5"/></svg></button></div>
+  <div class="abas" id="abas" role="tablist" hidden>
+    <button id="abaEtiquetas" role="tab" title="Etiquetas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h9l8 6.5-8 6.5h-9z"/><circle cx="13" cy="12" r="1.4"/></svg><span>Etiquetas</span></button>
+    <button id="abaMapas" role="tab" title="Mapa das chapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7"/></svg><span>Mapa das chapas</span></button>
+    <button id="abaMontagem" role="tab" title="Móvel montado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v15H5zM12 3.5v15M7 18.5v2M17 18.5v2M10 10v2.5M14 10v2.5"/></svg><span>Móvel montado</span></button>
+  </div>
+  <a class="lat-site" href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a>
+</aside>
 
 <div id="erro" class="erro" role="alert" hidden></div>
 <div id="avisoSalvar" class="erro" role="alert" hidden></div>
@@ -468,6 +550,8 @@ button, input, select { font-family: inherit; }
 </section>
 
 <section class="barra" id="barra" hidden>
+  <button id="btnProjetos" aria-expanded="false" aria-controls="projetos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span id="nProjetos">Projeto</span><b id="nAvisos" hidden></b></button>
+  <div id="projetos">
   <div class="barra-cab">
     <div class="eyebrow">Projetos importados</div>
     <button class="btn-link" id="btnArquivo">+ Adicionar arquivos</button>
@@ -477,11 +561,11 @@ button, input, select { font-family: inherit; }
   <div class="avisos" id="avisos"></div>
   <p class="dica-imp" id="nuvem" role="status" hidden></p>
   <p class="dica-imp" id="dica">Na impressão: <b>Escala 100%</b>, <b>Margens: Nenhuma</b> e sem cabeçalhos e rodapés. Logo: <span id="logoMini"></span></p>
+  </div>
   <div class="linha-imp">
     <label>Achar peça <input type="search" id="achar" placeholder="nº, ID ou nome"></label><span id="achou" role="status"></span>
     <span id="usados"><label>Adesivos já usados na 1ª folha <input type="number" id="pular" min="0" max="99" value="0"></label><span class="forte" id="ondeComeca"></span><button class="btn-link" id="folhaNova">Folha nova</button><span id="marcas">Para imprimir só algumas, clique nas etiquetas.</span><button class="btn-link" id="todas">Voltar a todas</button></span>
   </div>
-  <div class="abas" id="abas" role="tablist" hidden><button id="abaEtiquetas" role="tab">Etiquetas</button><button id="abaMapas" role="tab">Mapa das chapas</button><button id="abaMontagem" role="tab">Móvel montado</button></div>
 </section>
 
 <input type="file" id="arquivo" accept=".csv,.txt,.json,.rar,.zip,.nc,.dat,.promob,text/csv" multiple hidden>
@@ -655,7 +739,7 @@ function limparTudo() {
   if (!confirm('Tirar todos os projetos da página? As logos e as configurações continuam.')) return;
   clearTimeout(esperaSalvar); podeApagar = true; marcadas.clear(); $('desfazer').hidden = true;
   planilhas = []; maquinas = []; $('pular').value = 0; $('erro').hidden = $('avisoSalvar').hidden = true;
-  Object.assign(cena, { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null });
+  Object.assign(cena, { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null }); ocultas.clear(); rolagens.clear();
   atualizar();
 }
 
@@ -792,7 +876,7 @@ function atualizar() {
   renderPlanilhas();
   const tem = planilhas.length + maquinas.length > 0;
   $('vazio').hidden = tem; $('barra').hidden = !tem;
-  $('abas').hidden = !tem;
+  $('abas').hidden = $('lateral').hidden = !tem; document.body.classList.toggle('com-projeto', tem); if (!tem) abreProjetos(false); ajustaZoom();
   const comLista = planilhas.some(p => !p.qr);
   $('abaMontagem').hidden = !planilhas.length; $('abaEtiquetas').hidden = !comLista; $('dica').hidden = !comLista && !maquinas.length;
   if (planilhas.length && !comLista && vista === 'etiquetas') vista = 'montagem'; $('abaMapas').hidden = !maquinas.length;
@@ -926,6 +1010,7 @@ function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
   l.forEach(e => e.classList.add('achada'));
   $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : 'Não achei nesta aba.';
   if (!rolar || !l.length) return;
+  if (vista === 'montagem') document.querySelector('#aba-pecas').click();
   const d = l[0].closest('details'); if (d) d.open = true;
   if (vista === 'montagem' && !l[0].classList.contains('on')) l[0].click();
   l[0].scrollIntoView({ block: 'center' });
@@ -950,6 +1035,7 @@ function desenharTela() {
   $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem' }[vista];
   $('usados').hidden = vista !== 'etiquetas';
   nomeArquivo();
+  document.body.dataset.vista = vista; $('tituloVista').textContent = { etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Móvel montado' }[vista]; if (vista !== 'montagem') abreProjetos(false);
   if (vista === 'montagem') { montarMontagem(); return; }
   const pecas = planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(pl => {
     const c = pl.casou;
@@ -1667,23 +1753,52 @@ function giraPorta(c, b, graus) { // porta gira na dobradica; as outras pecas fi
   const a = c.porta * graus * Math.PI / 180, hx = c.pino ? b[c.pino[0]] : c.porta < 0 ? b[0] : b[1], hz = c.pino ? b[c.pino[1]] : b[5], co = Math.cos(a), se = Math.sin(a);
   return ([x, y, z]) => [hx + (x - hx) * co + (z - hz) * se, y, hz - (x - hx) * se + (z - hz) * co];
 }
+// O canto fica mais escuro que a peca solta: de cada face saem 5 riscos, e conta quantos batem logo em outra peca. So na tela; girar nao refaz a conta.
+const cantos3d = new WeakMap();
+function cantoEscuro(M, cx, o) {
+  const k = [o.ab > 0, o.ex, o.sep, o.modo, o.etapa, o.gav, o.frentes].join(); let g = cantos3d.get(M); if (!g || g.k !== k) cantos3d.set(M, g = { k, v: new Map() });
+  const tapa = cx.filter(v => !(o.ab && v.c.porta));
+  return (v, eixo, sinal) => {
+    if (o.ab && v.c.porta) return 0;
+    const id = [M.caixas.indexOf(v.c), v.b.join(), eixo, sinal].join('|'); if (g.v.has(id)) return g.v.get(id);
+    const { b } = v, p = [0, 1, 2].map(q => q === eixo ? b[2 * q + (sinal > 0 ? 1 : 0)] + sinal : (b[2 * q] + b[2 * q + 1]) / 2), [u, w] = [0, 1, 2].filter(q => q !== eixo); let soma = 0;
+    for (const [du, dw] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const d = [0, 0, 0]; d[eixo] = sinal; d[u] = du; d[w] = dw; let perto = 900;
+      for (const x of tapa) {
+        if (x.c === v.c) continue; let a = 0, z = perto;
+        for (let q = 0; q < 3 && a < z; q++) { const lo = x.b[2 * q], hi = x.b[2 * q + 1]; if (!d[q]) { if (p[q] <= lo || p[q] >= hi) z = -1; } else { const m = (lo - p[q]) / d[q], n = (hi - p[q]) / d[q]; a = Math.max(a, Math.min(m, n)); z = Math.min(z, Math.max(m, n)); } }
+        if (a < z) perto = a;
+      }
+      soma += 1 - perto / 900;
+    }
+    g.v.set(id, soma / 5); return soma / 5;
+  };
+}
 function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo (tudo, caixa, gaveta), gav, sel, zoom, justo
   const rad = Math.PI / 180, ca = Math.cos(o.ry * rad), sa = Math.sin(o.ry * rad), cb = Math.cos(o.rx * rad), sb = Math.sin(o.rx * rad);
   const mostra = c => o.etapa !== undefined && o.etapa >= 0 && c.etapa > o.etapa ? false : o.frentes === false && (c.porta || c.frente) && o.modo !== 'gaveta' ? false : o.modo === 'caixa' ? !c.porta && c.gav === undefined : o.modo === 'gaveta' ? c.gav === (o.gav || 0) : true;
-  const cx = M.caixas.filter(mostra).flatMap(c => {
+  const todas = M.caixas.filter(mostra).flatMap(c => {
     // gaveta atras da porta so sai depois que a porta passou dela
     const e = o.modo === 'gaveta' ? c.e2 : c.e, puxa = o.modo !== 'gaveta' && c.gav !== undefined ? c.abre * (c.prof || M.D) * 0.75 * (c.dentro ? Math.max(0, (o.ab - 88) / 17) : o.ab / 105) : 0;
     const l = c.partes || [c.b], area = b => (b[3] - b[2]) * (b[5] - b[4]), maior = l.reduce((x, y) => area(y) > area(x) + 1 ? y : x);
     return l.map(q => ({ c, num: q === maior, b: q.map((v, i) => v + e[i >> 1] * o.ex + (c.s ? c.s[i >> 1] * Math.max(o.sep || 0, o.ex) : 0) + (c.sai ? c.sai[i >> 1] * puxa : i > 3 ? puxa : 0)) }));
-  });
+  }), cx = o.ocultas && o.ocultas.size ? todas.filter(v => !o.ocultas.has(v.c)) : todas; // peca escondida sai do desenho, mas a medida geral e a do movel
   // centro e tamanho pela caixa que envolve tudo: girar nao faz o desenho pular
-  const lim3 = [0, 1, 2].map(k => [Math.min(...cx.map(v => v.b[2 * k])), Math.max(...cx.map(v => v.b[2 * k + 1] + (k === 2 && v.c.porta ? (v.b[1] - v.b[0]) * Math.sin(Math.min(o.ab, 90) * rad) : 0)))]);
+  const lim3 = [0, 1, 2].map(k => [Math.min(...todas.map(v => v.b[2 * k])), Math.max(...todas.map(v => v.b[2 * k + 1] + (k === 2 && v.c.porta ? (v.b[1] - v.b[0]) * Math.sin(Math.min(o.ab, 90) * rad) : 0)))]);
   const R = Math.hypot(...lim3.map(([a, b]) => b - a)) / 2, dist = R * 6, cen = lim3.map(([a, b]) => (a + b) / 2);
   const cam = [-cb * sa * dist, sb * dist, cb * ca * dist].map((v, i) => v + cen[i]);
   const proj = q => {
     const [x, y, z] = q.map((v, i) => v - cen[i]), x1 = x * ca + z * sa, z1 = z * ca - x * sa, s = dist / (dist - (y * sb + z1 * cb));
     return [x1 * s, -(y * cb - z1 * sb) * s];
   };
+  let un = 0, janela; // na tela: quantos mm vale um pixel. O movel cabe na janela em qualquer giro, sem pular
+  if (o.tela) {
+    const { w, h, esq = 0, dir = 0, cima = 0, baixo = 0 } = o.tela, roda = Math.hypot(lim3[0][1] - lim3[0][0], lim3[2][1] - lim3[2][0]) / 2, alto = (lim3[1][1] - lim3[1][0]) / 2;
+    const meiaL = roda * 1.06 + R * 0.16, meiaA = (alto * cb + roda * Math.abs(sb)) * 1.08 + R * 0.12;
+    const cabe = e => Math.max(2 * meiaL / Math.max(80, w - e - dir), 2 * meiaA / Math.max(80, h - cima - baixo)), solto = (w + esq - dir) / 2 - meiaL / cabe(esq) >= (o.tela.ficha || 0), x0 = solto ? esq : o.tela.ficha; // a ficha nao fica em cima do movel
+    un = cabe(x0) / (o.zoom || 1); if (o.visto) Object.assign(o.visto, { un, x: (w + x0 - dir) / 2, y: (h + cima - baixo) / 2 });
+    janela = [-(x0 + (w - x0 - dir) / 2) * un + (o.mx || 0), -(cima + (h - cima - baixo) / 2) * un + (o.my || 0), w * un, h * un];
+  }
   // ordem de pintura: um plano separa cada par de pecas, e a do lado da camera cobre a outra.
   // Se dois planos discordam, ou se as sombras na tela nao se tocam, uma nao cobre a outra e o par nao entra na conta.
   const n = cx.length, antes = cx.map(() => new Set());
@@ -1739,9 +1854,11 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   const so = o.raio && cx.some(v => v.c === o.sel); // em raio-x, so o numero da peca destacada: os outros se misturam
   if (o.volume && o.rx > 2) { // sombra no chao, com a luz vindo da esquerda e da frente
     const y0 = lim3[1][0];
-    s += `<g opacity=".13" pointer-events="none">${cx.map(v => `<polygon points="${pol(casco(cantos(v).map(([x, y, z]) => proj([x + (y - y0) * 0.5, y0, z - (y - y0) * 0.3]))))}"/>`).join('')}</g>`;
+    s += `<g class="sombra" opacity=".15" pointer-events="none" style="filter:blur(${(un ? un * 2.5 : R / 90).toFixed(2)}px)">${cx.map(v => `<polygon points="${pol(casco(cantos(v).map(([x, y, z]) => proj([x + (y - y0) * 0.5, y0, z - (y - y0) * 0.3]))))}"/>`).join('')}</g>`;
   }
-  const lim = [1e9, -1e9, 1e9, -1e9];
+  const lim = [1e9, -1e9, 1e9, -1e9], aramado = o.volume && o.raio && !so; // aramado: raio-x sem peca escolhida, so os contornos
+  const fio = (o.volume ? un ? un * 0.8 : R / 260 : R / 330).toFixed(2), tinta = aramado ? '#46505f' : o.volume ? '#77726a' : '#4d4a45', fundoDe = o.volume ? cantoEscuro(M, todas, o) : null, vidro = aramado ? '.05' : '.16';
+  const escolha = o.volume ? ['#f2b01e', '.42', '#b96f12', un ? un * 2 : R / 150, '#f8e2ac'] : ['#e08a1e', '.45', '#8f5510', R / 150, '#efc48e']; let brilho = '';
   const pontos = (t, b, sinal, cheio) => t.alt.flatMap(a => t.dist.map(d => { const [x, y] = proj([sinal > 0 ? b[1] : b[0], b[2] + a, b[5] - d]); return `<circle class="furo-mao" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R * 0.011).toFixed(1)}" ${cheio ? 'fill="#1a46d8" stroke="#fff"' : 'fill="#fff" fill-opacity=".7" stroke="#1a46d8"'} stroke-width="${(R * (cheio ? 0.004 : 0.006)).toFixed(2)}"/>`; })).join('');
   for (const i of ordem) {
     const { c, b } = cx[i], tri = o.furos && (!so || o.sel === c) ? trilhoNa(M, c) : null, vistos = new Set(), dim = [b[1] - b[0], b[3] - b[2], b[5] - b[4]], fino = dim.indexOf(Math.min(...dim));
@@ -1751,8 +1868,8 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
       const pts = resto.slice(0, 4).map(k => gira([b[k[0]], b[2 + k[1]], b[4 + k[2]]]));
       const nr = [0, 0, 0]; nr[eixo] = sinal;
       const nv = c.porta && o.ab ? [nr[0] * co + nr[2] * se, nr[1], nr[2] * co - nr[0] * se] : nr;
-      if (nv.reduce((v, x, k) => v + x * (cam[k] - pts[0][k]), 0) <= 0) continue;
-      const q = pts.map(proj), luz = Math.round(196 + 46 * (nv[1] * 0.95 + nv[2] * 0.35 - nv[0] * 0.45)), cor = o.etapa >= 0 && c.etapa === o.etapa ? `rgb(${Math.min(255, luz + 14)},${luz - 22},${luz - 62})` : o.novas && o.novas.has(c) ? NOVA[eixo] : o.volume ? `rgb(${luz},${luz - 2},${luz - 8})` : resto[4];
+      if (nv.reduce((v, x, k) => v + x * (cam[k] - pts[0][k]), 0) <= 0) { if (aramado) s += `<polygon points="${pol(pts.map(proj))}" fill="none" stroke="${tinta}" stroke-opacity=".5" stroke-width="${fio}"/>`; continue; }
+      const q = pts.map(proj), luz = Math.round(196 + 46 * (nv[1] * 0.95 + nv[2] * 0.35 - nv[0] * 0.45) + (fundoDe ? 6 - 62 * fundoDe(cx[i], eixo, sinal) : 0)), cor = o.etapa >= 0 && c.etapa === o.etapa ? `rgb(${Math.min(255, luz + 14)},${luz - 22},${luz - 62})` : o.novas && o.novas.has(c) ? NOVA[eixo] : o.volume ? `rgb(${luz},${luz - 2},${luz - 8})` : resto[4];
       for (const [x, y] of q) { lim[0] = Math.min(lim[0], x); lim[1] = Math.max(lim[1], x); lim[2] = Math.min(lim[2], y); lim[3] = Math.max(lim[3], y); }
       if (c.partes && c.partes.length > 1) { // peca com recorte: pinta sem contorno e risca so as beiradas de verdade
         const irmas = cx.filter(v => v.c === c && v !== cx[i]).map(v => v.b), dentro = p => irmas.some(d => [0, 1, 2].every(k => p[k] > d[2 * k] && p[k] < d[2 * k + 1])), meioF = [0, 1, 2].map(k => pts.reduce((v, p) => v + p[k], 0) / 4);
@@ -1767,12 +1884,13 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
             const u = [...a], w = [...a]; u[e] = cortes[q - 1]; w[e] = cortes[q]; riscos += `M${pol([proj(u)])}L${pol([proj(w)])}`;
           }
         });
-        if (o.sel === c) porCima += `<polygon points="${pol(q)}" fill="#e08a1e" fill-opacity=".45"/><path d="${riscos}" stroke="#8f5510" stroke-width="${(R / 150).toFixed(2)}" stroke-linecap="round" fill="none"/>`;
-        const f = o.sel === c ? '#efc48e' : cor, raio = o.raio && o.sel !== c;
-        s += `<polygon points="${pol(q)}" fill="${f}" ${raio ? 'fill-opacity=".16"' : `stroke="${f}" stroke-width="${(R / 900).toFixed(2)}"`}/><path d="${riscos}" stroke="#4d4a45" stroke-width="${(R / 330).toFixed(2)}" stroke-linecap="round" fill="none"/>`;
+        if (o.sel === c) porCima += `<polygon points="${pol(q)}" fill="${escolha[0]}" fill-opacity="${escolha[1]}"/><path d="${riscos}" stroke="${escolha[2]}" stroke-width="${escolha[3].toFixed(2)}" stroke-linecap="round" fill="none"/>`;
+        const f = o.sel === c ? escolha[4] : cor, raio = o.raio && o.sel !== c;
+        s += `<polygon points="${pol(q)}" fill="${f}" ${raio ? `fill-opacity="${vidro}"` : `stroke="${f}" stroke-width="${(R / 900).toFixed(2)}"`}/><path d="${riscos}" stroke="${tinta}" stroke-width="${fio}" stroke-linecap="round" fill="none"/>`;
       } else {
-      if (o.sel === c) porCima += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="#e08a1e" fill-opacity=".45" stroke="#8f5510" stroke-width="${(R / 150).toFixed(2)}" stroke-linejoin="round"/>`;
-      s += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="${o.sel === c ? '#efc48e' : cor}" ${o.raio && o.sel !== c ? 'fill-opacity=".16" ' : ''}stroke="#4d4a45" stroke-width="${(R / 330).toFixed(2)}" stroke-linejoin="round"/>`;
+      if (o.sel === c) porCima += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="${escolha[0]}" fill-opacity="${escolha[1]}" stroke="${escolha[2]}" stroke-width="${escolha[3].toFixed(2)}" stroke-linejoin="round"/>`;
+      if (o.sel === c && o.volume) brilho += `<polygon points="${pol(q)}" fill="none" stroke="#fff" stroke-width="${(escolha[3] * 2.6).toFixed(2)}" stroke-linejoin="round"/>`;
+      s += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="${o.sel === c ? escolha[4] : cor}" ${o.raio && o.sel !== c ? `fill-opacity="${vidro}" ` : ''}stroke="${tinta}" stroke-width="${fio}" stroke-linejoin="round"/>`;
       }
       if (tri && eixo === 0 && tri.lados.includes(sinal)) { vistos.add(sinal); const pt = pontos(tri, b, sinal, true); if (o.sel === c) porCima += pt; else s += pt; }
       if (eixo === fino && cx[i].num && o.numeros !== false && !o.soNovas && (!so || o.sel === c)) { // numero deitado na face grande
@@ -1789,7 +1907,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   }
   let placas = '';
   if (o.letras) { // uma placa com a letra na frente de cada movel; as que se cobrem se afastam, com um risco ate o movel
-    const fs = Math.min(R * 0.085, o.px ? 15 * 2 * R * 1.2 / (o.zoom || 1) / o.px : R * 0.075), pl = [];
+    const fs = Math.min(R * 0.085, un ? 15 * un : R * 0.075), pl = [];
     for (const g of M.grupos || []) {
       const l = cx.filter(v => g.letra && v.c.letra === g.letra && (v.c.etapa === 1 || v.c.etapa === 2)); if (!l.length) continue;
       const m = [0, 1, 2].map(k => (Math.min(...l.map(v => v.b[2 * k])) + Math.max(...l.map(v => v.b[2 * k + 1]))) / 2), sai = l[0].c.sai, [x, y] = proj(m.map((v, k) => v + sai[k] * (l[0].c.prof || 0) / 2));
@@ -1804,7 +1922,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   }
   if (o.cotas && !o.ex && !o.ab && !o.sep) { // largura, altura e profundidade por fora, no lado que a camera ve
     const [X, Y, Z] = lim3, dir = cam[0] > cen[0] ? 1 : 0, fr = cam[2] > cen[2] ? 1 : 0, af = R * 0.13, sx = dir ? 1 : -1, sz = fr ? 1 : -1;
-    const fs = o.px ? 12 * 2 * R * 1.2 / (o.zoom || 1) / o.px : R * 0.075;
+    const fs = un ? 12 * un : R * 0.075;
     for (const [p, q, d, v] of [
       [[X[0], Y[0], Z[fr] + sz * af], [X[1], Y[0], Z[fr] + sz * af], [0, 0, sz], X],
       [[X[dir] + sx * af, Y[0], Z[0]], [X[dir] + sx * af, Y[0], Z[1]], [sx, 0, 0], Z],
@@ -1828,11 +1946,12 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
     }
   }
   const r = R * (o.cotas ? 1.2 : 1.04) / (o.zoom || 1), mg = R * 0.04;
-  const vb = o.justo ? [lim[0] - mg, lim[2] - mg, lim[1] - lim[0] + 2 * mg, lim[3] - lim[2] + 2 * mg] : [-r, -r, 2 * r, 2 * r];
-  return `<svg viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" font-family="Arial, Helvetica, sans-serif">${s}<g pointer-events="none">${porCima}</g>${placas}</svg>`;
+  const vb = janela || (o.justo ? [lim[0] - mg, lim[2] - mg, lim[1] - lim[0] + 2 * mg, lim[3] - lim[2] + 2 * mg] : [-r, -r, 2 * r, 2 * r]);
+  return `<svg viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" font-family="Arial, Helvetica, sans-serif">${s}<g pointer-events="none">${brilho}${porCima}</g>${placas}</svg>`;
 }
 const nomeCurto = m => m.nome.replace(/\s*\([\d.,x]+\)\s*$/, ''), nPecas = m => { const n = m.pecas.reduce((s, p) => s + p.qtdN, 0); return n + (n === 1 ? ' peça' : ' peças'); };
-const cena = { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null, volume: true, cotas: true, numeros: true, raio: false, frentes: true, letras: true, etapa: -1 };
+const cena = { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null, volume: true, cotas: true, numeros: true, raio: false, frentes: true, letras: true, etapa: -1, furos: true, limpo: false, mx: 0, my: 0, aba: 'pecas', gaveta: 1 };
+const ocultas = new Map(), rolagens = new Map(); // por movel: pecas escondidas na tela e onde a lista parou. Vale enquanto a pagina esta aberta; nao vai para a folha, o QR nem a conferencia
 // ---------- ficha da peca ----------
 const lados = p => BORDAS.some(k => p[k]) ? BORDAS.map(k => p[k] ? 1 : 0) : null;
 function fitaDe(p) { // metros de fita, pelos lados marcados na planilha
@@ -2457,6 +2576,25 @@ function paginasManual(mod, M, F, titulo) { // devolve o miolo de cada folha que
   const nome = `${esc(titulo)}${!inteiro && mod.pecas[0].idMod ? ` · ID módulo ${esc(mod.pecas[0].idMod)}${temDentro(M)}` : ''}`;
   return folhas.map((x, i) => `<div class="cab-p"><b>${nome}</b><span>${esc(pl.cliente)} · folha ${i + 2} de ${folhas.length + 1}</span></div>${x}`);
 }
+const ICONES = { olho: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z', olhoNao: 'M4 4l16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 7.6A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.2',
+  'm-tudo': 'M5 3.5h14v17H5zM12 3.5v17M10 11v2.5M14 11v2.5', 'm-caixa': 'M5 3.5h14v17H5zM5 9.5h14M5 15h14', 'm-gaveta': 'M3.5 9.5 7 5.5h10l3.5 4M3.5 9.5h17v9h-17zM10 14h4', raio: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12s2-3.2 5-3.2 5 3.2 5 3.2-2 3.2-5 3.2S7 12 7 12zM12 11.4v1.2',
+  menos: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.4 15.4 20 20M8 10.5h5', mais: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.4 15.4 20 20M8 10.5h5M10.5 8v5', enquadra: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8.5 8.5h7v7h-7z', foto: 'M3.5 7.5H8l1.5-2.5h5L16 7.5h4.5v11h-17zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', cheia: 'M9 4H4v5M4 4l6 6M15 20h5v-5M20 20l-6-6',
+  cotas: 'M3.5 12h17M3.5 8v8M20.5 8v8M7 9.5 4.5 12 7 14.5M17 9.5l2.5 2.5-2.5 2.5', numeros: 'M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16', letras: 'M5 19.5 12 4.5l7 15M7.8 13.5h8.4', furos: 'M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM16 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', frentes: 'M6 3.5h12v17H6zM15 11v2.5M3.5 20.5h17', limpo: 'M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8zM18.5 16v4M16.5 18h4', link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1', alerta: 'M12 4 2.8 19.500h18.400zM12 10v4.500M12 16.800v.2' };
+const ic = k => `<svg class="ic i-${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[k]}"/></svg>`;
+const VISTAS = [['18,-32', 'De canto'], ['0,0', 'Frente'], ['0,180', 'Trás'], ['0,90', 'Lado esquerdo'], ['0,-90', 'Lado direito'], ['80,0', 'De cima']];
+const cubo = k => { // um cubo com o lado da vista pintado; trás e esquerdo aparecem pelo avesso
+  const face = ['', '4,7.5 12,12 12,21 4,16.5', '12,3 20,7.5 20,16.5 12,12', '12,3 4,7.5 4,16.5 12,12', '20,7.5 12,12 12,21 20,16.5', '12,3 20,7.5 12,12 4,7.5'][k], avesso = k === 2 || k === 3;
+  return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${face ? `<polygon class="cheio" points="${face}"/>` : ''}<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z${avesso ? 'M12 3v9l8 4.500M12 12l-8 4.5' : 'M4 7.500l8 4.5 8-4.500M12 12v9'}"/></svg>`;
+};
+let refaz = () => {}, quadro = 0; const vigia = new ResizeObserver(() => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(() => refaz()); }); // a area mudou de tamanho: desenha de novo
+async function fotoMovel(M, o, titulo, medida) { // o desenho como esta na tela, recortado, com o nome embaixo
+  const svg = desenhoMovel(M, { ...o, justo: true }), [, , w, h] = /viewBox="([^"]+)"/.exec(svg)[1].split(' ').map(Number), k = 2000 / Math.max(w, h), im = new Image(), cv = document.createElement('canvas');
+  if (!(w > 0 && w < 1e8)) return; // tudo escondido: nao ha o que salvar
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(w * k)}" height="${Math.round(h * k)}" `));
+  await im.decode(); cv.width = Math.max(1200, Math.round(w * k) + 160); cv.height = Math.round(h * k) + 300;
+  const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, (cv.width - w * k) / 2, 80); x.textAlign = 'center'; x.fillStyle = '#16181d'; x.font = '700 44px Inter, Arial, sans-serif'; x.fillText(titulo, cv.width / 2, cv.height - 110, cv.width - 80); x.fillStyle = '#5f646d'; x.font = '34px Arial, sans-serif'; x.fillText(medida, cv.width / 2, cv.height - 56);
+  const b = await new Promise(r => cv.toBlob(r, 'image/png')), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `Foto - ${titulo.replace(/[\\/:*?"<>|]+/g, ' ')}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
 function montarMontagem() {
   const area = $('montagem'), mods = planilhas.flatMap(modulosDe);
   area.innerHTML = '';
@@ -2473,11 +2611,11 @@ function montarMontagem() {
   tela.className = 'movel';
   area.appendChild(tela);
   const grupos = M.grupos, soltos = mods.map((m, k) => k).filter(k => !mods.some((x, q) => deds[q].grupos && x.pl === mods[k].pl)); // quem nao tem letra continua na lista
-  if (cena.etapaDe !== mod.chave) { cena.etapa = -1; cena.etapaDe = mod.chave; }
-  const escolha = faixaLetras(mods, deds, mod) + (soltos.length > 1 || soltos.length && mods.length > soltos.length ? `<label class="escolha">Módulo: <select>${soltos.includes(i) ? '' : '<option value="" selected>Escolha</option>'}${soltos.map(k => [mods[k], k]).map(([m, k]) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.conjunto ? `${m.conjunto.length} módulos` : m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : deds[k].avulsa ? ' (peça avulsa)' : ' (não montado)'}</option>`).join('')}</select></label>` : '');
-  const ligaEscolha = () => { const s = tela.querySelector('.escolha select'); if (s) s.onchange = e => { if (e.target.value === '') return; cena.mod = mods[+e.target.value].chave; cena.sel = null; montarMontagem(); }; tela.querySelectorAll('.letras [data-vai]').forEach(b => { b.onclick = () => vaiPara(b.dataset.vai); }); };
-  const vaiPara = chave => { Object.assign(cena, { mod: chave, sel: null, ex: 0, sep: 0, zoom: 1 }); montarMontagem(); };
-  if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p>${mod.pecas.every(p => /^Peça \d+$/.test(p.desc)) ? '' : `<div class="lado solto">${telaFerragens(ferragens(mod, M))}</div>`}</div>`; ligaEscolha(); return; }
+  if (cena.etapaDe !== mod.chave) { cena.mx = cena.my = 0; cena.etapa = -1; cena.etapaDe = mod.chave; }
+  const cartoes = faixaLetras(mods, deds, mod) + faixaModulos(mods, deds, mod, soltos), lista0 = (soltos.length > 1 || soltos.length && mods.length > soltos.length ? `<label class="escolha"><span>Ir para</span><select aria-label="Escolher o módulo">${soltos.includes(i) ? '' : '<option value="" selected>Escolha</option>'}${soltos.map(k => [mods[k], k]).map(([m, k]) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.conjunto ? `${m.conjunto.length} módulos` : m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : deds[k].avulsa ? ' (peça avulsa)' : ' (não montado)'}</option>`).join('')}</select></label>` : ''), escolha = cartoes || lista0 ? `<div class="topo-movel"><div class="faixa">${cartoes}</div>${lista0}</div>` : '';
+  const ligaEscolha = () => { const f = tela.querySelector('.faixa'), a = f && f.querySelector('.ativo'); if (a) f.scrollLeft = a.offsetLeft - (f.clientWidth - a.offsetWidth) / 2; const s = tela.querySelector('.escolha select'); if (s) s.onchange = e => { if (e.target.value === '') return; cena.mod = mods[+e.target.value].chave; cena.sel = null; montarMontagem(); }; tela.querySelectorAll('.faixa [data-vai]').forEach(b => { b.onclick = () => vaiPara(b.dataset.vai); }); };
+  const vaiPara = chave => { Object.assign(cena, { mod: chave, sel: null, ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); montarMontagem(); };
+  if (!M.caixas) { tela.classList.add('nao-montou'); tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p>${mod.pecas.every(p => /^Peça \d+$/.test(p.desc)) ? '' : `<div class="lado solto">${telaFerragens(ferragens(mod, M))}</div>`}</div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
   const etapas = mod.conjunto && M.caixas.some(c => c.etapa !== undefined) ? [...new Set(M.caixas.map(c => c.etapa))].sort() : [], gDe = c => grupos ? 'g' + grupos.findIndex(g => g.l.some(x => x.i === c.mod)) : 'm' + c.mod;
@@ -2489,83 +2627,162 @@ function montarMontagem() {
   const inteiro = mod.conjunto;
   if (cena.modo === 'gaveta' && (!temGav || inteiro)) cena.modo = 'tudo';
   if (!M.caixas.some(c => c.gav === cena.gav)) cena.gav = 0;
-  const linha = c => `<li tabindex="0" role="button" data-c="${M.caixas.indexOf(c)}" data-ids="${esc(c.num)}|${esc(c.p.idPeca)}" data-t="${esc(c.nome)} ${esc(c.rot || '')}"><b>${esc(c.num)}</b>${esc(c.nome)}<span>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</span></li>`;
+  const linha = c => `<li data-c="${M.caixas.indexOf(c)}" data-ids="${esc(c.num)}|${esc(c.p.idPeca)}" data-t="${esc(c.nome)} ${esc(c.rot || '')}"><button class="ir"><b>${esc(c.num)}</b><span><strong>${esc(c.nome)}</strong><small>${esc(c.p.material || '')}</small></span><i>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</i></button><button class="olho" data-nome="${esc([c.num, c.nome].filter(Boolean).join(' '))}">${ic('olho')}${ic('olhoNao')}</button></li>`;
+  const grupo = (nome, l, g, o = {}) => l.length ? `<details class="grupo${o.cls || ''}" ${g}${o.aberto ? ' open' : ''}><summary>${o.topo || `<strong>${esc(nome)}</strong>`}<span class="conta-g"></span><button class="olho" data-nome="${esc(o.dica || nome)}">${ic('olho')}${ic('olhoNao')}</button></summary>${o.antes || ''}<ul class="pecas">${l.map(linha).join('')}</ul>${o.depois || ''}</details>` : '';
+  const tipoG = c => c.capa ? 'Tamponamento' : c.fundo || tipoDe(c.p) === 'fundo' ? 'Fundo' : tipoDe(c.p) === 'prateleira' ? 'Prateleiras' : c.porta || c.frente ? 'Portas' : 'Estrutura';
   const daCaixa = lista.filter(c => c.gav === undefined), gavetas = [...new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav))];
+  const temFuro = M.caixas.some(c => trilhoNa(M, c)), confirmar = M.sup.length + foraTxt.length;
   const doGav = g => lista.filter(c => c.gav === g);
-  tela.innerHTML = `${escolha}${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : ''}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><button class="raio" data-l="raio" aria-pressed="${!!cena.raio}" title="Ver através das outras peças">Raio-x</button><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
-    <div class="angulos"><button data-a="18,-32">Canto</button><button data-a="0,0">Frente</button><button data-a="0,-90">Lado</button><button data-a="80,0">Cima</button><button data-a="18,148">Trás</button></div></div></div>
-    <div class="lado"><div class="ficha" hidden></div><h2>${esc(titulo)}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}<div class="medida">${medida}</div><p>Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}.${M.unidades > 1 ? ` São ${M.unidades} iguais.` : ''}${M.fora.length ? ` <b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.` : ''}</p>${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
-      ${etapas.length > 1 ? `<div class="etapas"><h3 class="eyebrow">Ordem de montagem</h3><button data-e="-1">Tudo montado</button>${etapas.map((e, n) => `<button data-e="${e}"><b>${n + 1}</b>${M.grupo && (e === 1 || e === 2) ? esc(M.grupo.nome) : ETAPAS[e]}</button>`).join('')}</div>` : ''}
-      ${abre ? `<div class="modos"><button data-m="caixa">Só a caixa</button><button data-m="tudo">Completo</button>${temGav && !inteiro ? '<button data-m="gaveta">Uma gaveta</button>' : ''}</div>` : ''}
-      ${inteiro ? `<label class="reg">${M.grupo && !M.grupo.base ? 'Separar os acabamentos' : 'Separar os módulos'}<input type="range" data-k="sep" min="0" max="1" step="0.01" value="${cena.sep || 0}"></label>` : ''}
-      ${abre ? `<label class="reg" data-so="tudo">Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}"></label>` : ''}
-      <label class="reg">Separar as peças<input type="range" data-k="ex" min="0" max="1" step="0.01" value="${cena.ex}"></label>
-      <div class="liga">${[['cotas', 'Medidas'], ...(grupos ? [['letras', 'Letras']] : [['numeros', 'Números']]), ...(abre ? [['frentes', temPorta ? 'Portas' : 'Frentes']] : [])].map(([k, n]) => `<button data-l="${k}" aria-pressed="${!!cena[k]}">${n}</button>`).join('')}</div>
-      <h3 class="eyebrow">${grupos ? 'Móveis do projeto' : M.exato ? 'Peças (nº do romaneio)' : semMaq ? 'Peças (item da planilha)' : 'Peças (nº da máquina)'}</h3>
-      ${grupos ? grupos.map((g, k) => `<details data-g="g${k}" class="g-movel"><summary><i>${miniatura(mod.pl, g)}</i><span><b>${esc(g.nome)}</b>${esc(g.oque)}<small>${[g.medida, nPecas({ pecas: g.l.flatMap(x => x.m.pecas) })].filter(Boolean).join(' · ')}</small></span></summary><p><button class="btn-link" data-so-modulo="${esc(g.chave)}">Abrir ${g.base ? 'os rodapés' : g.solto ? 'os avulsos' : `o móvel ${esc(g.letra)}`}</button></p><ul class="pecas">${lista.filter(c => gDe(c) === 'g' + k).map(linha).join('')}</ul></details>`).join('') : inteiro ? inteiro.map((m, k) => `<details data-g="m${k}"${M.grupo && k === 0 && !M.grupo.base ? ' open' : ''}><summary>${esc(M.grupo ? nomeParte(M.grupo.l[k]) : M.exato ? nomeCurto(m) : `Módulo ${m.pecas[0].idMod || k + 1}`)} · ${nPecas(m)}</summary><ul class="pecas">${lista.filter(c => c.mod === k).map(linha).join('')}</ul><p><button class="btn-link" data-so-modulo="${esc(m.chave)}">${M.grupo && NUVEM ? 'Ver só esta parte, com a conferência' : M.grupo ? 'Ver só esta parte' : 'Ver só este módulo'}</button></p></details>`).join('') + (lista.some(c => c.mold) ? `<details data-g="mold"><summary>Moldura · ${lista.filter(c => c.mold).length} peças</summary><ul class="pecas">${lista.filter(c => c.mold).map(linha).join('')}</ul></details>` : '') : ''}
-      <ul class="pecas" data-parte="caixa">${inteiro ? '' : daCaixa.filter(c => !c.porta).map(linha).join('')}</ul><ul class="pecas" data-parte="porta">${inteiro ? '' : daCaixa.filter(c => c.porta).map(linha).join('')}</ul>
-      ${(inteiro ? [] : gavetas).map(g => `<details data-g="${g}"><summary>${esc(doGav(g)[0].rot)}</summary><ul class="pecas">${doGav(g).map(linha).join('')}</ul></details>`).join('')}
-      <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
-      <p style="font-size:12px;color:var(--cinza);margin-top:4px">Soma das peças, sem contar perda no corte e na colagem.${semMedida ? ` <b>${semMedida} peça(s) sem medida ficaram fora da soma.</b>` : ''}</p>
-      ${M.corr && M.corr.opcoes ? `<fieldset class="qual-corr"><legend>Qual corrediça vai usar?</legend>${M.corr.opcoes.map((n, k) => `<label><input type="radio" name="qualCorr" value="${k ? '' : 1}"${!k === M.corr.trocada ? ' checked' : ''}><span>${esc(n)}<small>${k ? 'É a que o projeto pede, mas a medida das gavetas não bate com ela.' : 'Bate com a medida das gavetas.'}</small></span></label>`).join('')}</fieldset>` : ''}
-      ${telaFerragens(ferr)}
-      <p style="margin-top:14px"><button class="btn-link" id="copiarLink">Copiar link deste móvel para o montador</button> <span id="copiou" role="status"></span>${M.grupo && !M.grupo.base ? 'O link abre o móvel sem os acabamentos.' : inteiro ? 'O link para o celular e a conferência das peças ficam em cada módulo.' : ''}</p>
-      <h3 class="eyebrow">Conferido</h3><ul class="prova">${li(M.ok)}</ul>
-      ${M.sup.length ? `<h3 class="eyebrow">Suposição, confirme no projeto</h3><ul class="prova duvida">${li(M.sup)}</ul>` : ''}
-      ${foraTxt.length ? `<h3 class="eyebrow">Fora do desenho</h3><ul class="prova fora">${li(foraTxt)}</ul>` : ''}
-      ${!temFuros(mod.pl) ? '<p style="margin-top:14px">Sem o arquivo da máquina, a montagem usa só as medidas. Com ele, os furos também entram na conferência.</p>' : ''}
-    </div></div>`;
+  const botao = (k, n, dica = n) => `<button data-l="${k}" title="${dica}">${ic(k)}<span>${n}</span></button>`, modoB = (m, n) => `<button data-m="${m}" title="${n}">${ic('m-' + m)}<span>${n}</span></button>`;
+  tela.innerHTML = `<div class="movel-in">${escolha}
+    <div class="cena"><div class="desenho" tabindex="0" role="group" aria-label="Desenho do móvel. As setas giram."></div>
+      <div class="por-cima"><div class="ferramentas" role="group" aria-label="O que mostrar">${abre ? `<div class="modos">${modoB('tudo', 'Completo')}${modoB('caixa', 'Só a caixa')}${temGav && !inteiro ? modoB('gaveta', 'Uma gaveta') : ''}</div>` : ''}<button class="raio" data-l="raio" title="Ver através das peças">${ic('raio')}<span>Raio-x</span></button></div>
+      <div class="vistas-tela"><div class="angulos" role="group" aria-label="Vistas">${VISTAS.map(([a, n], k) => `<button data-a="${a}" title="${n}" aria-label="${n}">${cubo(k)}</button>`).join('')}</div><div class="zoom"><button data-z="0.8333" title="Afastar" aria-label="Afastar">${ic('menos')}</button><button data-z="1.2" title="Aproximar" aria-label="Aproximar">${ic('mais')}</button></div><button data-enquadra title="Enquadrar o móvel" aria-label="Enquadrar o móvel">${ic('enquadra')}</button><button data-foto title="Salvar o desenho como foto" aria-label="Salvar o desenho como foto">${ic('foto')}</button></div></div>
+      <div class="ajuda"></div>
+      <div class="pe-cena"><div class="escondidas" role="status" hidden><span></span><button>${ic('olho')}Mostrar todas</button></div>${etapas.length > 1 ? `<div class="etapas" role="group" aria-label="Ordem de montagem"><button data-e="-1">Tudo montado</button>${etapas.map((e, n) => `<button data-e="${e}"><b>${n + 1}</b>${M.grupo && (e === 1 || e === 2) ? esc(M.grupo.nome) : ETAPAS[e]}</button>`).join('')}</div>` : ''}</div>
+    </div>
+    <div class="controles">
+      ${abre ? `<label class="reg" data-so="tudo" title="Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}">Abrir<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}" aria-label="Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}"></label>` : ''}
+      ${inteiro ? `<label class="reg">${M.grupo && !M.grupo.base ? 'Separar acabamentos' : 'Separar módulos'}<input type="range" data-k="sep" min="0" max="1" step="0.01" value="${cena.sep || 0}"></label>` : ''}
+      <label class="reg" title="Separar as peças">${inteiro ? 'Peças' : 'Separar peças'}<input type="range" data-k="ex" aria-label="Separar as peças" min="0" max="1" step="0.01" value="${cena.ex}"></label>
+      <div class="liga">${botao('cotas', 'Medidas')}${grupos ? botao('letras', 'Letras') : botao('numeros', 'Números')}${temFuro ? botao('furos', 'Furos', 'Furos da corrediça, para fazer à mão') : ''}${abre ? botao('frentes', temPorta ? 'Portas' : 'Frentes', temPorta ? 'Mostrar as portas' : 'Mostrar as frentes') : ''}${botao('limpo', 'Apresentação', 'Só o móvel, sem números nem medidas')}${document.fullscreenEnabled ? `<button data-cheia title="Tela cheia" aria-label="Tela cheia">${ic('cheia')}</button>` : ''}</div>
+    </div>
+    <div class="painel"><button class="alca" aria-label="Subir ou descer a lista"></button><div class="rolo"><div class="ficha" hidden></div>
+    <div class="lado">
+      <div class="cab"><h2>${esc(titulo)}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}${M.unidades > 1 ? `<p>São ${M.unidades} iguais.</p>` : ''}${M.fora.length ? `<p><b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.</p>` : ''}${confirmar ? `<button class="pede" data-abre="conferencia">${ic('alerta')}${confirmar} ${confirmar > 1 ? 'pontos para confirmar' : 'ponto para confirmar'} no projeto</button>` : ''}${M.corr && M.corr.opcoes ? `<button class="pede" data-abre="ferragens">${ic('alerta')}Escolha a corrediça</button>` : ''}</div>
+      <div class="abas-lado" role="tablist">${[['pecas', 'Peças'], ['ferragens', 'Ferragens'], ['conferencia', 'Conferência']].map(([k, n]) => `<button id="aba-${k}" role="tab" data-aba="${k}" aria-controls="painel-${k}">${n}</button>`).join('')}</div>
+      <div class="corpo">
+      <div id="painel-pecas" role="tabpanel" aria-labelledby="aba-pecas">
+        <p class="legenda">${grupos ? 'Móveis do projeto' : M.exato ? 'Nº do romaneio' : semMaq ? 'Nº do item na planilha' : 'Nº da máquina'}</p>
+        ${grupos ? grupos.map((g, k) => grupo('', lista.filter(c => gDe(c) === 'g' + k), `data-g="g${k}"`, { cls: ' g-movel', dica: g.nome, topo: `<i>${miniatura(mod.pl, g)}</i><span class="gm"><b>${esc(g.nome)}</b>${esc(g.oque)}<small>${esc(g.medida || '')}</small></span>`, antes: `<p><button class="btn-link" data-so-modulo="${esc(g.chave)}">Abrir ${g.base ? 'os rodapés' : g.solto ? 'os avulsos' : `o móvel ${esc(g.letra)}`}</button></p>` })).join('')
+          : inteiro ? inteiro.map((m, k) => grupo(M.grupo ? nomeParte(M.grupo.l[k]) : M.exato ? nomeCurto(m) : `Módulo ${m.pecas[0].idMod || k + 1} · ${nomeCurto(m)}`, lista.filter(c => c.mod === k), `data-g="m${k}"`, { aberto: M.grupo && k === 0 && !M.grupo.base, depois: `<p><button class="btn-link" data-so-modulo="${esc(m.chave)}">${M.grupo && NUVEM ? 'Ver só esta parte, com a conferência' : M.grupo ? 'Ver só esta parte' : 'Ver só este módulo'}</button></p>` })).join('') + grupo('Moldura', lista.filter(c => c.mold), 'data-g="mold"')
+          : `<div data-parte="caixa">${['Estrutura', 'Fundo', 'Prateleiras', 'Tamponamento'].map(n => grupo(n, daCaixa.filter(c => !c.porta && tipoG(c) === n), `data-tipo="${n}"`, { aberto: true })).join('')}</div><div data-parte="porta">${grupo(temPorta ? 'Portas' : 'Frentes', daCaixa.filter(c => tipoG(c) === 'Portas' || c.porta), 'data-tipo="Portas"', { aberto: true })}</div>${gavetas.map(g => grupo(doGav(g)[0].rot, doGav(g), `data-g="${g}"`)).join('')}`}
+      </div>
+      <div id="painel-ferragens" role="tabpanel" aria-labelledby="aba-ferragens">
+        ${M.corr && M.corr.opcoes ? `<fieldset class="qual-corr"><legend>Qual corrediça vai usar?</legend>${M.corr.opcoes.map((n, k) => `<label><input type="radio" name="qualCorr" value="${k ? '' : 1}"${!k === M.corr.trocada ? ' checked' : ''}><span>${esc(n)}<small>${k ? 'É a que o projeto pede, mas a medida das gavetas não bate com ela.' : 'Bate com a medida das gavetas.'}</small></span></label>`).join('')}</fieldset>` : ''}
+        ${telaFerragens(ferr)}
+      </div>
+      <div id="painel-conferencia" role="tabpanel" aria-labelledby="aba-conferencia">
+        ${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
+        ${M.sup.length ? `<h3 class="eyebrow">Suposição, confirme no projeto</h3><ul class="prova duvida">${li(M.sup)}</ul>` : ''}
+        ${foraTxt.length ? `<h3 class="eyebrow">Fora do desenho</h3><ul class="prova fora">${li(foraTxt)}</ul>` : ''}
+        <h3 class="eyebrow">Conferido pela página</h3><ul class="prova">${li(M.ok)}</ul>
+        ${!temFuros(mod.pl) ? '<p class="nota">Sem o arquivo da máquina, a montagem usa só as medidas. Com ele, os furos também entram na conferência.</p>' : ''}
+        <p class="nota" id="notaLink">${M.grupo && !M.grupo.base ? 'O link para o montador abre o móvel sem os acabamentos.' : inteiro ? 'O link para o celular e a conferência das peças ficam em cada módulo.' : ''}</p>
+      </div></div>
+      <div class="rodape-lado">
+        <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
+        <div class="por-fora"><span>Por fora</span><div class="medida">${medida}</div></div>
+        <p class="nota">Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}. Chapa e fita sem contar perda no corte e na colagem.${semMedida ? ` <b>${semMedida} peça(s) sem medida ficaram fora da soma.</b>` : ''}</p>
+        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : '<p class="saem"></p>'}
+        <div class="acoes"><button class="btn btn-cobre" id="imprimeMovel">Imprimir montagem <span class="seta">→</span></button><button class="btn btn-claro" id="copiarLink" title="Copiar link deste móvel para o montador" aria-label="Copiar link deste móvel para o montador">${ic('link')}<span>Copiar link</span></button></div>
+        <p id="copiou" role="status"></p>
+      </div>
+    </div></div></div></div>`;
   ligaEscolha();
-  tela.querySelectorAll('[data-so-modulo]').forEach(b => { b.onclick = () => { vaiPara(b.dataset.soModulo); scrollTo(0, 0); }; });
+  tela.querySelectorAll('[data-so-modulo]').forEach(b => { b.onclick = () => vaiPara(b.dataset.soModulo); });
   tela.querySelectorAll('.etapas button').forEach(b => { b.onclick = () => { cena.etapa = +b.dataset.e; if (cena.sel && cena.etapa >= 0 && cena.sel.etapa > cena.etapa) cena.sel = null; if (cena.modo !== 'tudo') modo('tudo'); else des(); }; });
-  tela.querySelectorAll('[name=qualCorr]').forEach(r => { r.onchange = () => { const g = lerJ('corredicaV1', {}), k = mod.pecas[0].idPeca; if (r.value) g[k] = 1; else delete g[k]; gravar('corredicaV1', JSON.stringify(g)); const y = scrollY; montarMontagem(); scrollTo(0, y); }; });
+  tela.querySelectorAll('[name=qualCorr]').forEach(r => { r.onchange = () => { const g = lerJ('corredicaV1', {}), k = mod.pecas[0].idPeca; if (r.value) g[k] = 1; else delete g[k]; gravar('corredicaV1', JSON.stringify(g)); montarMontagem(); }; });
   let naFicha = null;
-  const lis = [...tela.querySelectorAll('.pecas li')], dets = [...tela.querySelectorAll('details')], des = () => {
-    const area3d = tela.querySelector('.desenho'), est = getComputedStyle(area3d), c = cena.sel;
-    area3d.innerHTML = desenhoMovel(M, Object.assign({ px: Math.max(200, Math.min(area3d.clientWidth, area3d.clientHeight - parseFloat(est.paddingTop) - parseFloat(est.paddingBottom))) }, cena, grupos ? { numeros: !cena.letras } : { letras: false }, etapas.length ? {} : { etapa: -1 }, { furos: true }));
-    tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
-    if (!c && cena.raioQR) { cena.raio = cena.raioQR = false; tela.querySelector('[data-l=raio]').setAttribute('aria-pressed', false); des(); return; } // fechou a peca do QR: o movel volta ao normal
-    if (naFicha !== c) {
-      naFicha = c; const fi = tela.querySelector('.ficha'); fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; if (c) fichaConf(fi, mod, c.p);
-      if (c) fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
-    }
-    tela.querySelector('.ajuda').innerHTML = c ? `<b>${esc(c.num)} · ${esc(c.nome)}</b><br>${c.rot ? esc(c.rot) + ' · ' : ''}${fmt(c.p.comp)} × ${fmt(c.p.larg)} mm` : grupos && cena.letras ? 'Arraste para girar. Toque numa letra para abrir o móvel.' : 'Arraste para girar. Toque numa peça para destacar.';
-    salvarLogo();
-    lis.forEach(el => el.classList.toggle('on', M.caixas[+el.dataset.c] === cena.sel));
+  const el = q => tela.querySelector(q), estreita = () => innerWidth <= 900, area3d = el('.desenho'), fi = el('.ficha'), corpo = el('.corpo'), rolo = el('.rolo'), visto = {};
+  const lis = [...tela.querySelectorAll('.pecas li')], dets = [...tela.querySelectorAll('details[data-g]')], liDe = new Map(lis.map(x => [M.caixas[+x.dataset.c], x]));
+  // pecas escondidas: so na tela
+  const nomeC = c => [M.caixas.indexOf(c), c.p.idPeca, c.nome].join('|'), some = ocultas.get(mod.chave) || new Set(); ocultas.set(mod.chave, some);
+  const escondida = c => some.has(nomeC(c)), esconde = (l, sim) => { for (const c of l) { if (sim) some.add(nomeC(c)); else some.delete(nomeC(c)); } if (cena.sel && escondida(cena.sel)) cena.sel = null; olhos(); des(); };
+  const daqui = x => [...x.closest('details').querySelectorAll('.pecas li')].map(y => M.caixas[+y.dataset.c]);
+  const olhos = () => {
+    const bt = (b, sim) => { const t = `${sim ? 'Mostrar' : 'Esconder'} ${b.dataset.nome}`; b.title = t; b.setAttribute('aria-label', t); };
+    for (const [c, x] of liDe) { const sim = escondida(c); x.classList.toggle('escondida', sim); bt(x.querySelector('.olho'), sim); }
+    tela.querySelectorAll('details.grupo').forEach(d => { const l = daqui(d.firstElementChild), n = l.filter(escondida).length; d.classList.toggle('toda-escondida', n === l.length); d.querySelector('.conta-g').textContent = l.length + (n ? ` · ${n} escondida${n > 1 ? 's' : ''}` : ''); bt(d.querySelector('summary .olho'), n === l.length); });
+    const n = M.caixas.filter(escondida).length, p = el('.escondidas'); p.hidden = !n; p.querySelector('span').textContent = `${n} peça${n > 1 ? 's escondidas' : ' escondida'}`;
   };
+  if (cena.sel) some.delete(nomeC(cena.sel)); // peca que veio do QR aparece sempre
+  const ligado = k => k === 'limpo' ? cena.limpo : cena.limpo ? k === 'frentes' && cena.frentes : !!cena[k], pintaBotoes = () => {
+    tela.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', ligado(b.dataset.l)));
+    const volta = v => ((v % 360) + 540) % 360 - 180; tela.querySelectorAll('[data-a]').forEach(b => { const [x, y] = b.dataset.a.split(',').map(Number); b.setAttribute('aria-pressed', Math.abs(cena.rx - x) < 0.5 && Math.abs(volta(cena.ry - y)) < 0.5); });
+  };
+  const opcoes = () => Object.assign({}, cena, { ocultas: new Set(M.caixas.filter(escondida)), letras: !!grupos && cena.letras && !cena.limpo, numeros: !cena.limpo && (grupos ? !cena.letras : cena.numeros), cotas: cena.cotas && !cena.limpo, furos: cena.furos && !cena.limpo, raio: cena.raio && !cena.limpo }, etapas.length ? {} : { etapa: -1 });
+  const des = () => {
+    const c = cena.sel, w = area3d.clientWidth, h = area3d.clientHeight; if (!w || !h) return; // escondido: desenha quando aparecer
+    if (!c && cena.raioQR) cena.raio = cena.raioQR = false; // fechou a peca do QR: o movel volta ao normal
+    const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 ? 58 : 8 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: etapas.length > 1 ? 62 : 14, ficha: c ? 396 : 0 };
+    area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto }));
+    tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
+    if (naFicha !== c) {
+      naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, mod, c.p);
+      if (c) {
+        fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
+        const b = document.createElement('button'); b.className = 'btn-link some'; b.innerHTML = ic('olhoNao') + 'Esconder esta peça e ver o que está atrás'; b.onclick = () => esconde([c], true); fi.querySelector('dl').after(b);
+      }
+    }
+    el('.ajuda').innerHTML = c ? `<b>${esc(c.num)} · ${esc(c.nome)}</b><br>${c.rot ? esc(c.rot) + ' · ' : ''}${fmt(c.p.comp)} × ${fmt(c.p.larg)} mm` : cena.limpo ? '' : `Arraste para girar. ${grupos && cena.letras ? 'Toque numa letra para abrir o móvel.' : 'Toque numa peça para ver a ficha.'}`;
+    tela.classList.toggle('com-peca', !!c);
+    pintaBotoes(); salvarLogo();
+    lis.forEach(x => x.classList.toggle('on', M.caixas[+x.dataset.c] === cena.sel));
+  };
+  const aba = k => { // cada aba lembra onde a lista parou
+    cena.aba = k; tela.querySelectorAll('[data-aba]').forEach(b => { const on = b.dataset.aba === k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; el('#painel-' + b.dataset.aba).hidden = !on; });
+    const y = rolagens.get(mod.chave + k) || 0; corpo.scrollTop = y; if (estreita() && !cena.sel) rolo.scrollTop = y;
+  };
+  for (const x of [corpo, rolo]) x.onscroll = () => { if (x.isConnected && (x === rolo) === estreita()) rolagens.set(mod.chave + cena.aba, x.scrollTop); };
+  tela.querySelectorAll('[data-aba]').forEach((b, k, l) => { b.onclick = () => aba(b.dataset.aba); b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = l[(k + d + l.length) % l.length]; n.click(); n.focus(); } }; });
+  tela.querySelectorAll('[data-abre]').forEach(b => { b.onclick = () => { aba(b.dataset.abre); if (estreita()) el('.abas-lado').scrollIntoView({ block: 'start' }); }; });
   const modo = m => {
     cena.modo = m;
     if (cena.sel && (m === 'caixa' ? cena.sel.porta || cena.sel.gav !== undefined : m === 'gaveta' && cena.sel.gav !== cena.gav)) cena.sel = null;
     tela.querySelectorAll('.modos button').forEach(b => { b.classList.toggle('ativo', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); });
-    tela.querySelectorAll('[data-so]').forEach(e => { e.hidden = m !== 'tudo'; e.style.display = m !== 'tudo' ? 'none' : ''; });
-    tela.querySelector('[data-parte=caixa]').hidden = m === 'gaveta';
-    tela.querySelector('[data-parte=porta]').hidden = m !== 'tudo';
+    tela.querySelectorAll('[data-so]').forEach(e => { e.hidden = m !== 'tudo'; });
+    if (!inteiro) { el('[data-parte=caixa]').hidden = m === 'gaveta'; el('[data-parte=porta]').hidden = m !== 'tudo'; }
     dets.forEach(d => { d.hidden = m === 'caixa' && !inteiro; if (m === 'gaveta') d.open = +d.dataset.g === cena.gav; });
     des();
   };
   const marca = c => {
     cena.sel = cena.sel === c ? null : c;
-    if (cena.sel && (c.porta || c.frente) && !cena.frentes) { cena.frentes = true; const b = tela.querySelector('[data-l=frentes]'); if (b) b.setAttribute('aria-pressed', true); }
-    if (cena.sel && inteiro) dets.forEach(d => { if (d.dataset.g === (c.mold ? 'mold' : gDe(c))) d.open = true; });
-    else if (cena.sel && c.gav !== undefined) { cena.gav = c.gav; dets.forEach(d => { if (+d.dataset.g === c.gav) d.open = true; }); }
+    if (cena.sel) {
+      cena.limpo = false; if (escondida(c)) { some.delete(nomeC(c)); olhos(); }
+      if (c.porta || c.frente) cena.frentes = true;
+      if (!inteiro && c.gav !== undefined) cena.gav = c.gav;
+      const x = liDe.get(c), d = x && x.closest('details'); if (d) d.open = true;
+      if (x && !estreita() && cena.aba === 'pecas') { const a = x.getBoundingClientRect(), b = corpo.getBoundingClientRect(); if (a.top < b.top + 40 || a.bottom > b.bottom) corpo.scrollTop += a.top - b.top - b.height / 2; } // a lista acompanha a peca tocada no desenho
+    }
     des();
   };
-  const rolaFicha = () => { const fi = tela.querySelector('.ficha'), alto = innerWidth <= 900 ? tela.querySelector('.cena').offsetHeight + 80 : 84; if (cena.sel && fi.getBoundingClientRect().top < alto) scrollTo(0, fi.getBoundingClientRect().top + scrollY - alto); };
-  lis.forEach(el => { el.onclick = () => { marca(M.caixas[+el.dataset.c]); rolaFicha(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }; });
-  if (!inteiro) dets.forEach(d => { d.querySelector('summary').onclick = () => { if (cena.modo === 'gaveta' && !d.open) { cena.gav = +d.dataset.g; cena.sel = null; dets.forEach(o => { if (o !== d) o.open = false; }); des(); } }; });
-  tela.querySelectorAll('.modos button').forEach(b => { b.onclick = () => { cena.zoom = 1; modo(b.dataset.m); }; });
-  tela.querySelectorAll('.angulos button').forEach(b => { b.onclick = () => { [cena.rx, cena.ry] = b.dataset.a.split(',').map(Number); cena.zoom = 1; des(); }; });
+  const rolaFicha = () => { if (cena.sel && estreita()) rolo.scrollTop = 0; };
+  for (const [c, x] of liDe) {
+    x.onclick = () => { marca(c); rolaFicha(); };
+    const acende = sim => { const g = area3d.querySelector(`[data-i="${x.dataset.c}"]`); if (g) g.classList.toggle('aceso', sim); }; x.onmouseenter = () => acende(true); x.onmouseleave = () => acende(false);
+    x.querySelector('.olho').onclick = e => { e.stopPropagation(); esconde([c], !escondida(c)); };
+  }
+  tela.querySelectorAll('summary .olho').forEach(b => { b.onclick = e => { e.preventDefault(); e.stopPropagation(); const l = daqui(b); esconde(l, !l.every(escondida)); }; });
+  el('.escondidas button').onclick = () => { esconde(M.caixas, false); area3d.focus(); };
+  if (!inteiro) dets.forEach(d => { d.querySelector('summary').addEventListener('click', () => { if (cena.modo === 'gaveta' && !d.open) { cena.gav = +d.dataset.g; cena.sel = null; dets.forEach(o => { if (o !== d) o.open = false; }); des(); } }); });
+  const enquadra = () => { cena.zoom = 1; cena.mx = cena.my = 0; };
+  tela.querySelectorAll('.modos button').forEach(b => { b.onclick = () => { enquadra(); modo(b.dataset.m); }; });
+  tela.querySelectorAll('.angulos button').forEach(b => { b.onclick = () => { [cena.rx, cena.ry] = b.dataset.a.split(',').map(Number); enquadra(); des(); }; });
+  el('[data-enquadra]').onclick = () => { enquadra(); des(); };
   tela.querySelectorAll('input[type=range]').forEach(r => { r.oninput = () => { cena[r.dataset.k] = +r.value; des(); }; });
-  tela.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { cena[b.dataset.l] = !cena[b.dataset.l]; if (b.dataset.l === 'raio') cena.raioQR = false; b.setAttribute('aria-pressed', cena[b.dataset.l]); des(); }; });
-  tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => { cena.zoom = Math.max(0.5, Math.min(4, cena.zoom * b.dataset.z)); des(); }; });
-  const palco = tela.querySelector('.cena');
+  tela.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => {
+    const k = b.dataset.l, on = !ligado(k); if (k !== 'limpo' && k !== 'frentes') cena.limpo = false; // ligar um deles sai da apresentacao
+    cena[k] = on; if (k === 'limpo' && on) cena.sel = null; if (k === 'raio') { cena.raioQR = false; if (on) { cena.numAntes = cena.numeros; if (!cena.sel) cena.numeros = false; } else if (cena.numAntes) cena.numeros = true; } des(); // no raio-x os numeros se misturam: ficam desligados, e voltam depois
+  }; });
+  const aproxima = (f, x, y) => { // com o mouse, o ponto debaixo dele fica parado
+    const z = cena.zoom; cena.zoom = Math.max(0.5, Math.min(6, z * f)); if (x !== undefined) { const q = 1 - z / cena.zoom; cena.mx += (x - visto.x) * visto.un * q; cena.my += (y - visto.y) * visto.un * q; } des();
+  };
+  tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => aproxima(+b.dataset.z); });
+  el('[data-foto]').onclick = () => fotoMovel(M, opcoes(), titulo, medida);
+  if (el('[data-cheia]')) el('[data-cheia]').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : area.requestFullscreen().catch(() => {}); };
+  el('#imprimeMovel').onclick = imprimir;
+  const palco = el('.cena');
   let g = null;
   const dedos = new Map(), abertura = () => { const [p, q] = [...dedos.values()]; return Math.hypot(p.x - q.x, p.y - q.y); };
+  area3d.addEventListener('wheel', e => { e.preventDefault(); const r = area3d.getBoundingClientRect(); aproxima(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.003), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  area3d.oncontextmenu = e => e.preventDefault();
+  area3d.onkeydown = e => { const d = { ArrowLeft: [0, -10], ArrowRight: [0, 10], ArrowUp: [10, 0], ArrowDown: [-10, 0] }[e.key]; if (!d) return; e.preventDefault(); cena.rx = Math.max(-89, Math.min(89, cena.rx + d[0])); cena.ry += d[1]; des(); };
   palco.onpointerdown = e => {
-    if (e.target.closest('button')) return;
+    if (!e.target.closest('.desenho')) return;
     const placa = e.target.closest('[data-vai]');
     dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    g = { andou: dedos.size > 1 ? 99 : 0, alvo: e.target.closest('[data-i]'), placa: placa && placa.dataset.vai, abre: dedos.size === 2 ? abertura() : 0, zoom: cena.zoom };
+    g = { andou: dedos.size > 1 ? 99 : 0, alvo: e.target.closest('[data-i]'), placa: placa && placa.dataset.vai, abre: dedos.size === 2 ? abertura() : 0, zoom: cena.zoom, anda: e.button > 0 || e.shiftKey };
     palco.setPointerCapture(e.pointerId);
   };
   palco.onpointermove = e => {
@@ -2573,16 +2790,29 @@ function montarMontagem() {
     if (!g || !d) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     d.x = e.clientX; d.y = e.clientY; g.andou += Math.abs(dx) + Math.abs(dy);
-    if (dedos.size === 2) { if (g.abre) { cena.zoom = Math.max(0.5, Math.min(4, g.zoom * abertura() / g.abre)); des(); } return; } // pinca: aproxima
+    if (dedos.size === 2) { if (g.abre) { cena.zoom = Math.max(0.5, Math.min(6, g.zoom * abertura() / g.abre)); cena.mx -= dx / 2 * visto.un; cena.my -= dy / 2 * visto.un; des(); } return; } // dois dedos: aproxima e anda
     if (g.andou < 4 || dedos.size > 1) return;
-    cena.ry += dx * 0.4;
-    if (e.pointerType !== 'touch') cena.rx = Math.max(-89, Math.min(89, cena.rx + dy * 0.4)); // no toque, o dedo na vertical rola a pagina
+    if (g.anda) { cena.mx -= dx * visto.un; cena.my -= dy * visto.un; } // botao direito ou Shift: anda com o movel
+    else { cena.ry += dx * 0.4; cena.rx = Math.max(-89, Math.min(89, cena.rx + dy * 0.4)); }
     des();
   };
-  palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && g.placa) { vaiPara(g.placa); return; } if (g && g.andou < 4 && g.alvo) marca(M.caixas[+g.alvo.dataset.i]); if (!dedos.size) g = null; };
+  palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && !g.anda && g.placa) { vaiPara(g.placa); return; } if (g && g.andou < 4 && !g.anda && g.alvo) { marca(M.caixas[+g.alvo.dataset.i]); rolaFicha(); } if (!dedos.size) g = null; };
   palco.onpointercancel = e => { dedos.delete(e.pointerId); if (!dedos.size) g = null; };
+  // celular: a lista e uma gaveta que sobe com o dedo; o toque na alca tambem troca a altura
+  const alca = el('.alca'), painel = el('.painel'), alturas = () => { const h = el('.movel-in').clientHeight; return [96, h * 0.42, h * 0.62]; }; let puxa = null;
+  const poe = k => { cena.gaveta = k; el('.movel-in').dataset.gaveta = k; painel.style.height = ''; };
+  alca.onpointerdown = e => { puxa = { y: e.clientY, h: painel.offsetHeight, andou: 0 }; alca.setPointerCapture(e.pointerId); };
+  alca.onpointermove = e => { if (!puxa) return; puxa.andou = Math.max(puxa.andou, Math.abs(e.clientY - puxa.y)); const [a, , b] = alturas(); if (puxa.andou > 4) painel.style.height = Math.max(a, Math.min(b, puxa.h + puxa.y - e.clientY)) + 'px'; };
+  alca.onpointerup = () => { if (puxa && puxa.andou > 4) { const h = painel.offsetHeight, l = alturas(); poe(l.reduce((m, v, k) => Math.abs(v - h) < Math.abs(l[m] - h) ? k : m, 0)); puxa.foi = true; setTimeout(() => { puxa = null; }); } else puxa = null; };
+  alca.onpointercancel = () => { puxa = null; poe(cena.gaveta); };
+  alca.onclick = () => { if (!(puxa && puxa.foi)) poe((cena.gaveta + 1) % 3); };
+  poe(cena.gaveta ?? 1);
+  olhos(); aba(['pecas', 'ferragens', 'conferencia'].includes(cena.aba) ? cena.aba : 'pecas');
   modo(cena.modo);
+  vigia.disconnect(); refaz = des; vigia.observe(area3d);
+  queueMicrotask(() => { const n = area.querySelectorAll('.folha').length, e = el('.saem'); if (e) e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}, com o passo a passo.`; });
   ligaConf(tela, mods, mod, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
+  corpo.scrollTop = rolagens.get(mod.chave + cena.aba) || 0; if (estreita() && !cena.sel) rolo.scrollTop = corpo.scrollTop || rolagens.get(mod.chave + cena.aba) || 0;
 
   // folha A4 para imprimir
   const logo = logoAtual(), v = (nome, o) => `<figure><figcaption>${nome}</figcaption>${desenhoMovel(M, Object.assign({ rx: 18, ry: -32, ab: 0, ex: 0, justo: true }, o))}</figure>`;
@@ -2813,7 +3043,7 @@ async function abrirLink() { // chegou pela camera do celular
     if (cena.sel && c.gav !== undefined) cena.gav = c.gav;
     if (cena.sel && !cena.raio) cena.raio = cena.raioQR = true; // a peca da etiqueta aparece inteira, e as outras em raio-x
     atualizar();
-    const alvo = document.querySelector('.movel-in, .sem-montagem'); if (alvo) scrollTo(0, alvo.getBoundingClientRect().top + scrollY - 76);
+    scrollTo(0, 0); // a tela do movel ocupa a janela inteira
     if (h[1] !== 'm' && M.caixas && !c) aviso('Esta peça ficou fora do desenho deste móvel.');
   };
   const apontou = id => { const mod = planilhas.flatMap(modulosDe).find(m => m.chave === cena.mod); if (mod && ler('confAuto') === '1') apontouPeca(mod, id); };
@@ -2976,7 +3206,8 @@ function ligaConf(tela, mods, mod, abre) {
     const s = situacao(mod), n = pendentes(cod).size;
     q('#confAviso').textContent = c.estado === 'nao' ? 'A conferência não está disponível para este móvel. Confira se a etiqueta é a mais nova.' : c.estado === 'erro' ? 'O servidor não aceitou agora. Vou tentar de novo sozinha.' : c.estado !== 'falhou' ? '' : n ? `Sem conexão. ${n === 1 ? 'Uma marcação ficou guardada neste aparelho e será enviada' : n + ' marcações ficaram guardadas neste aparelho e serão enviadas'} quando a internet voltar, com esta página aberta.` : 'Sem conexão. A lista pode estar desatualizada.';
     if (cena.sel) fichaConf(tela.querySelector('.ficha'), mod, cena.sel.p);
-    tela.querySelectorAll('.escolha option').forEach((o, i) => { const t = situacao(mods[i]); if (!o.dataset.t) o.dataset.t = o.textContent; o.textContent = o.dataset.t + (t ? ` · ${t.feitas} de ${t.total} conferidas` : ''); });
+    tela.querySelectorAll('.cartao[data-n]').forEach(b => { const t = situacao(mods[+b.dataset.n]); b.querySelector('.feitas').textContent = t ? `✓ ${t.feitas}/${t.total}` : ''; });
+    tela.querySelectorAll('.escolha option').forEach(o => { const t = o.value !== '' && situacao(mods[+o.value]); if (!o.dataset.t) o.dataset.t = o.textContent; o.textContent = o.dataset.t + (t ? ` · ${t.feitas} de ${t.total} conferidas` : ''); });
     const retrato = s ? JSON.stringify(s.pecas.map(x => x.on)) : 'nada ' + c.estado;
     if (retrato === antes) return;
     if (antes && !antes.startsWith('nada')) redesenhou = performance.now();
@@ -3540,11 +3771,16 @@ function ambiente(mods, deds) { // o projeto inteiro do Promob, cada modulo no s
 }
 const miniaturas = new WeakMap(); // desenho pequeno de cada movel: feito uma vez por arquivo
 const miniatura = (pl, g) => { let k = miniaturas.get(pl.pecas); if (!k) miniaturas.set(pl.pecas, k = new Map()); if (!k.has(g.chave)) k.set(g.chave, desenhoMovel(g.M, { rx: 18, ry: -32, ab: 0, ex: 0, justo: true, numeros: false, volume: true })); return k.get(g.chave); };
+const cartao = ({ chave, sinal, nome, medida, dica, foto, dentro, n }) => `<button class="cartao${dentro ? ' ativo' : ''}" data-vai="${esc(chave)}"${n === undefined ? '' : ` data-n="${n}"`} title="${esc(dica)}" aria-label="${esc(dica)}"${dentro ? ' aria-current="true"' : ''}><i>${foto || ''}</i>${sinal ? `<b class="n">${esc(sinal)}</b>` : ''}<span><strong>${esc(nome)}</strong><small>${esc(medida)}</small></span><em class="feitas"></em></button>`;
+function faixaModulos(mods, deds, mod, soltos) { // Upmobb: um cartao por modulo, na ordem do projeto
+  if (soltos.length < 2) return ''; let q = 0;
+  return `<nav class="modulos" aria-label="Módulos do projeto"><div class="fila"><div>${soltos.map(k => { const m = mods[k], M = deds[k], n = m.conjunto ? '' : String(++q), medida = M.caixas ? [M.W, M.H, M.P].map(fmt).join(' × ') : M.avulsa ? 'peça avulsa' : 'não montado'; return cartao({ chave: m.chave, sinal: n, nome: nomeCurto(m), medida, dica: [n && `Módulo ${n}`, m.nome, medida, m.pl.cliente].filter(Boolean).join(', '), foto: M.caixas ? miniatura(m.pl, { chave: `${m.chave}|${M.caixas.length}`, M }) : '', dentro: m === mod, n: k }); }).join('')}</div></div></nav>`;
+}
 function faixaLetras(mods, deds, mod) { // no lugar da lista comprida: uma letra por movel
   return mods.flatMap((m, k) => deds[k].grupos ? [[m, deds[k].grupos]] : []).map(([m, gs]) => {
-    const bt = (chave, txt, dica, dentro) => `<button data-vai="${esc(chave)}" title="${esc(dica)}" aria-label="${esc(dica)}"${dentro ? ' class="ativo" aria-current="true"' : ''}>${esc(txt)}</button>`, aqui = g => mod.chave === g.chave || g.l.some(x => x.m === mod);
-    const fila = (nome, l) => l.length ? `<div class="fila"><span>${nome}</span><div>${l.map(g => bt(g.chave, g.letra || g.nome, [g.nome, g.oque].join(', '), aqui(g))).join('')}</div></div>` : '';
-    return `<nav class="letras" aria-label="Móveis do projeto"><div class="fila tudo"><span>${esc(m.pl.cliente || 'Projeto')}</span><div>${bt(m.chave, 'Projeto inteiro', 'Projeto inteiro', m === mod)}</div></div>${fila('Chão', gs.filter(g => g.base))}${fila('Balcões', gs.filter(g => g.letra && !g.alto))}${fila('Aéreos', gs.filter(g => g.alto))}${fila('Soltos', gs.filter(g => g.solto))}</nav>`;
+    const aqui = g => mod.chave === g.chave || g.l.some(x => x.m === mod), bt = g => cartao({ chave: g.chave, sinal: g.letra || '', nome: g.letra ? g.oque : g.nome, medida: g.medida || g.oque, dica: [g.nome, g.oque].join(', '), foto: miniatura(m.pl, g), dentro: aqui(g) });
+    const fila = (nome, l) => l.length ? `<div class="fila"><span>${nome}</span><div>${l.map(bt).join('')}</div></div>` : '', foto = miniatura(m.pl, { chave: m.chave, M: deds[mods.indexOf(m)] });
+    return `<nav class="letras" aria-label="Móveis do projeto"><div class="fila tudo"><span>${esc(m.pl.cliente || 'Projeto')}</span><div>${cartao({ chave: m.chave, nome: 'Projeto inteiro', medida: `${gs.filter(g => g.letra).length} móveis · ${nPecas(m)}`, dica: 'Projeto inteiro', foto, dentro: m === mod })}</div></div>${fila('Chão', gs.filter(g => g.base))}${fila('Balcões', gs.filter(g => g.letra && !g.alto))}${fila('Aéreos', gs.filter(g => g.alto))}${fila('Soltos', gs.filter(g => g.solto))}</nav>`;
   }).join('');
 }
 function ferragensPromob(mod, itens, uso, confirme) {
@@ -3687,7 +3923,7 @@ async function carregar(files) {
 // ---------- eventos ----------
 $('btnLimpar').onclick = limparTudo;
 window.addEventListener('pagehide', () => { if (esperaSalvar) { clearTimeout(esperaSalvar); esperaSalvar = 0; salvar(); } });
-const ajustaZoom = () => document.documentElement.style.setProperty('--z', Math.min(1, (document.documentElement.clientWidth - 16) / 794).toFixed(4));
+function ajustaZoom() { document.documentElement.style.setProperty('--z', Math.min(1, (document.documentElement.clientWidth - parseFloat(getComputedStyle(document.body).paddingLeft) - 16) / 794).toFixed(4)); }
 window.addEventListener('resize', ajustaZoom); ajustaZoom();
 $('folhaNova').onclick = () => { $('pular').value = 0; montar(); };
 $('todas').onclick = () => { marcadas.clear(); montar(); };
@@ -3724,6 +3960,20 @@ $('comQR').checked = ler('comQR') !== 'nao';
 $('comQR').onchange = () => { gravar('comQR', $('comQR').checked ? 'sim' : 'nao'); montar(); };
 $('ordemCorte').checked = ler('ordemCorte') !== 'nao';
 $('ordemCorte').onchange = () => { gravar('ordemCorte', $('ordemCorte').checked ? 'sim' : 'nao'); montar(); };
+// barra lateral: recolhida fica so com os icones; em tela estreita comeca recolhida
+const recolhe = sim => { document.body.classList.toggle('lat-fina', sim); const b = $('btnLateral'), t = sim ? 'Abrir a barra' : 'Recolher a barra'; b.setAttribute('aria-expanded', !sim); b.title = t; b.setAttribute('aria-label', t); ajustaZoom(); };
+recolhe((ler('lateralV1') || (innerWidth < 1500 ? 'fina' : 'larga')) === 'fina');
+$('btnLateral').onclick = () => { const sim = !document.body.classList.contains('lat-fina'); gravar('lateralV1', sim ? 'fina' : 'larga'); recolhe(sim); };
+// na aba do movel, os projetos e os avisos ficam num botao que abre por cima, para nao empurrar o desenho
+function abreProjetos(sim) { $('barra').classList.toggle('aberta', sim); $('btnProjetos').setAttribute('aria-expanded', sim); }
+$('btnProjetos').onclick = () => abreProjetos(!$('barra').classList.contains('aberta'));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#barra, #desfazer')) abreProjetos(false); });
+const contaAvisos = () => {
+  const graves = $('avisos').querySelectorAll('.grave').length + ($('nuvem').querySelector('button, b') ? 1 : 0), n = graves || $('avisos').children.length, b = $('nAvisos');
+  b.hidden = !n; b.className = graves ? 'grave' : ''; b.textContent = graves ? `${n} ${n > 1 ? 'avisos importantes' : 'aviso importante'}` : `${n} aviso${n > 1 ? 's' : ''}`;
+  const q = planilhas.length + maquinas.filter(m => !m.plan).length; $('nProjetos').textContent = q > 1 ? `${q} projetos` : 'Projeto';
+};
+for (const id of ['avisos', 'nuvem']) new MutationObserver(contaAvisos).observe($(id), { childList: true, subtree: true });
 $('abaEtiquetas').onclick = () => { vista = 'etiquetas'; montar(); };
 $('abaMapas').onclick = () => { vista = 'mapas'; montar(); };
 $('abaMontagem').onclick = () => { vista = 'montagem'; montar(); };
@@ -3737,7 +3987,7 @@ const abreConfig = sim => {
 $('btnConfig').onclick = () => abreConfig(true);
 $('fecharConfig').onclick = () => abreConfig(false);
 $('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) abreConfig(false); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fundoConfig').hidden) abreConfig(false); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('fundoConfig').hidden) abreConfig(false); else if ($('barra').classList.contains('aberta')) { abreProjetos(false); $('btnProjetos').focus(); } });
 (async () => {
   const g = /^#g=([\w-]+)(?:&([mp]=\d+))?$/.exec(location.hash); // veio do endereco antigo com o que estava guardado la
   if (g) {
