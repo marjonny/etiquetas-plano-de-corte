@@ -20,11 +20,13 @@ Tamponamento: peças com "engrosso", "duplagem" ou "tamponamento" no nome ou na 
 
 Quando o projeto tem dois ou mais módulos da mesma altura e profundidade, a primeira opção da lista é o "Móvel inteiro": os módulos lado a lado, com o controle "Separar os módulos" e uma folha própria. As réguas avulsas entram como moldura em volta só se todas fecharem a conta; se não, ficam de fora. O QR e a conferência continuam por módulo.
 
-O projeto do Upmobb em `.json` entra no lugar da planilha: traz as mesmas peças e também furos, rasgos, espessura real e a lista de ferragens (`lerProjeto`). Não traz o número da máquina nem o lugar da peça na chapa; para isso, anexe também o arquivo da máquina, exportado da mesma versão do projeto.
+O projeto do Upmobb em `.json` entra no lugar da planilha: traz as mesmas peças e também furos, rasgos, espessura real e a lista de ferragens (`lerProjeto`). Não traz o número da máquina nem o lugar da peça na chapa; para isso, anexe também o arquivo da máquina, exportado da mesma versão do projeto. Peças já coladas (31 mm, `upmpiececomposed`) aparecem no projeto junto com as chapas delas: não viram etiqueta.
 
 Os rasgos e recortes do arquivo da máquina aparecem em azul no mapa das chapas e na ficha da peça. Quando os recortes das prateleiras e da divisória batem, o 3D mostra o encaixe; se forem mais estreitos que a chapa, a página avisa.
 
-O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só aparece quando a largura e o comprimento da gaveta batem com a ficha do fabricante. As dobradiças sugeridas são as da HD.
+O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só aparece quando a largura e o comprimento da gaveta batem com a ficha do fabricante. As dobradiças sugeridas são as da HD. A altura dos trilhos só sai na folha quando o projeto `.json` traz as marcas; sem ele, a folha diz o que falta, porque os furos da contra frente servem para dois passos diferentes.
+
+Fita de LED: rasgo de 14 × 7 mm de ponta a ponta (`ledsDe`). Com a usinagem de rebaixo no `.json` é certo; só pela medida, sai como provável. Os metros são a soma dos rasgos.
 
 A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
 
