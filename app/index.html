@@ -270,6 +270,27 @@ button, input, select { font-family: inherit; }
 .ficha th { text-align: left; font-weight: 600; color: var(--cinza); }
 .ficha th, .ficha td { padding: 3px 6px 3px 0; border-bottom: 1px solid #f0e2cb; }
 .ficha .nota { font-size: 12px; color: var(--cinza); margin-top: 6px; }
+.confere { margin: 12px 0 4px; }
+.confere .btn { width: 100%; justify-content: center; height: 50px; font-size: 16px; }
+.confere .feita { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 6px 0 14px; border-radius: 6px; background: #e6f4ea; color: #1f5c38; font-size: 16px; font-weight: 700; }
+.confere .feita .btn-link { margin-left: auto; padding: 0 8px; }
+.confere p { font-size: 13px; color: var(--cinza); margin-top: 6px; }
+#conferencia { border: 1px solid var(--linha); border-radius: 8px; padding: 14px; margin: 16px 0 18px; }
+#conferencia h3 { margin: 0 0 8px; }
+#conferencia .conta { font-size: 17px; font-weight: 700; }
+#conferencia .trilho { height: 8px; border-radius: 4px; background: #eee6d8; overflow: hidden; margin: 8px 0 6px; }
+#conferencia .trilho i { display: block; height: 100%; background: #2c7a4b; transition: width .2s; }
+#conferencia li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #eee6d8; }
+#conferencia li .qual { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: baseline; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 8px 4px; min-height: 44px; cursor: pointer; }
+#conferencia li .qual[disabled] { cursor: default; }
+#conferencia li .qual b { min-width: 24px; font-size: 15px; color: var(--cobre-texto); }
+#conferencia li .qual small { display: block; font-size: 12px; color: var(--cinza); }
+#conferencia li .marcar { flex: none; min-height: 44px; }
+#conferencia label.check { margin-top: 12px; font-size: 13px; }
+#conferencia .nota { font-size: 12px; color: var(--cinza); }
+#confAviso { font-size: 13px; font-weight: 600; color: #a3261f; margin-top: 8px; }
+#confAviso:empty { display: none; }
+.lado .pecas li.conferida b::after { content: " ✓"; color: #2c7a4b; }
 .totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px solid var(--linha); margin-top: 18px; padding-top: 14px; }
 .totais span { display: block; font-size: 12px; color: var(--cinza); }
 .totais b { font-family: var(--mono); font-size: 16px; }
@@ -503,7 +524,7 @@ function salvar() {
   const foi = gravar(CHAVE, JSON.stringify({
     seq: seqPlanilha, vista, pular: $('pular').value,
     cena: Object.assign({}, cena, { sel: null }),
-    planilhas: planilhas.map(({ id, nome, cliente, pecas, qr }) => ({ id, nome, cliente, pecas, qr })),
+    planilhas: planilhas.map(({ id, nome, cliente, pecas, qr, lido }) => ({ id, nome, cliente, pecas, qr, lido })),
     maquinas: maquinas.map(({ id, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, nome, chapas, versos, falhas, estranhos, escolha })),
   }));
   $('avisoSalvar').hidden = foi;
@@ -535,7 +556,7 @@ function restaurar() {
 window.addEventListener('storage', e => { // outra aba mudou os projetos: acompanha em vez de sobrescrever
   if (e.key !== CHAVE && e.key !== null) return;
   clearTimeout(esperaSalvar); esperaSalvar = 0;
-  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.nome, x.cliente, x.pecas]), m.map(x => [x.id, x.escolha, x.chapas])]);
+  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.nome, x.cliente, x.pecas, (x.qr || {}).cod, x.lido]), m.map(x => [x.id, x.escolha, x.chapas])]);
   try {
     const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], seq: seqPlanilha };
     if (retrato(planilhas, maquinas) === retrato(s.planilhas, s.maquinas)) return;
@@ -902,6 +923,7 @@ window.addEventListener('afterprint', () => { if (mexeu) { mexeu = false; montar
 async function imprimir() {
   if (esperaMontar) montarJa();
   await Promise.all([...document.querySelectorAll('.folha img')].map(i => i.complete ? 0 : i.decode().catch(() => 0)));
+  if (vista === 'montagem') { await subir(); if (esperaMontar) montarJa(); } // a folha nova leva o codigo da conferencia
   await qrPronto;
   if (vista === 'etiquetas' && await subir() === false && !confirm('Não consegui salvar o móvel online. O QR destas etiquetas só vai abrir no celular que já leu a folha de montagem. Imprimir assim mesmo?')) return;
   if (esperaMontar) montarJa();
@@ -1349,7 +1371,7 @@ function montarMontagem() {
   const doGav = g => lista.filter(c => c.gav === g);
   tela.innerHTML = `${escolha}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
     <div class="angulos"><button data-a="18,-32">Canto</button><button data-a="0,0">Frente</button><button data-a="0,-90">Lado</button><button data-a="80,0">Cima</button><button data-a="18,148">Trás</button></div></div></div>
-    <div class="lado"><div class="ficha" hidden></div><h2>${esc(titulo)}</h2><div class="medida">${medida}</div><p>Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}.${M.unidades > 1 ? ` São ${M.unidades} iguais.` : ''}${M.fora.length ? ` <b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.` : ''}</p>
+    <div class="lado"><div class="ficha" hidden></div><h2>${esc(titulo)}</h2><div class="medida">${medida}</div><p>Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}.${M.unidades > 1 ? ` São ${M.unidades} iguais.` : ''}${M.fora.length ? ` <b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.` : ''}</p>${NUVEM ? '<div id="conferencia"></div>' : ''}
       ${abre ? `<div class="modos"><button data-m="caixa">Só a caixa</button><button data-m="tudo">Completo</button>${temGav ? '<button data-m="gaveta">Uma gaveta</button>' : ''}</div>` : ''}
       ${abre ? `<label class="reg" data-so="tudo">Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}"></label>` : ''}
       <label class="reg">Separar as peças<input type="range" data-k="ex" min="0" max="1" step="0.01" value="${cena.ex}"></label>
@@ -1371,8 +1393,8 @@ function montarMontagem() {
     const area3d = tela.querySelector('.desenho'), est = getComputedStyle(area3d), c = cena.sel;
     area3d.innerHTML = desenhoMovel(M, Object.assign({ px: Math.max(200, Math.min(area3d.clientWidth, area3d.clientHeight - parseFloat(est.paddingTop) - parseFloat(est.paddingBottom))) }, cena));
     if (naFicha !== c) {
-      naFicha = c; const fi = tela.querySelector('.ficha'); fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c) : '';
-      if (c) fi.querySelector('button').onclick = () => { cena.sel = null; des(); };
+      naFicha = c; const fi = tela.querySelector('.ficha'); fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c) : ''; if (c) fichaConf(fi, mod, c.p);
+      if (c) fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
     }
     tela.querySelector('.ajuda').innerHTML = c ? `<b>${esc(c.num)} · ${esc(c.nome)}</b><br>${c.rot ? esc(c.rot) + ' · ' : ''}${fmt(c.p.comp)} × ${fmt(c.p.larg)} mm` : 'Arraste para girar. Toque numa peça para destacar.';
     salvarLogo();
@@ -1394,7 +1416,8 @@ function montarMontagem() {
     if (cena.sel && c.gav !== undefined) { cena.gav = c.gav; dets.forEach(d => { if (+d.dataset.g === c.gav) d.open = true; }); }
     des();
   };
-  lis.forEach(el => { el.onclick = () => { marca(M.caixas[+el.dataset.c]); const fi = tela.querySelector('.ficha'), alto = innerWidth <= 900 ? tela.querySelector('.cena').offsetHeight + 80 : 84; if (cena.sel && fi.getBoundingClientRect().top < alto) scrollTo(0, fi.getBoundingClientRect().top + scrollY - alto); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }; });
+  const rolaFicha = () => { const fi = tela.querySelector('.ficha'), alto = innerWidth <= 900 ? tela.querySelector('.cena').offsetHeight + 80 : 84; if (cena.sel && fi.getBoundingClientRect().top < alto) scrollTo(0, fi.getBoundingClientRect().top + scrollY - alto); };
+  lis.forEach(el => { el.onclick = () => { marca(M.caixas[+el.dataset.c]); rolaFicha(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }; });
   dets.forEach(d => { d.querySelector('summary').onclick = () => { if (cena.modo === 'gaveta' && !d.open) { cena.gav = +d.dataset.g; cena.sel = null; dets.forEach(o => { if (o !== d) o.open = false; }); des(); } }; });
   tela.querySelectorAll('.modos button').forEach(b => { b.onclick = () => { cena.zoom = 1; modo(b.dataset.m); }; });
   tela.querySelectorAll('.angulos button').forEach(b => { b.onclick = () => { [cena.rx, cena.ry] = b.dataset.a.split(',').map(Number); cena.zoom = 1; des(); }; });
@@ -1424,6 +1447,7 @@ function montarMontagem() {
   palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && g.alvo) marca(M.caixas[+g.alvo.dataset.i]); if (!dedos.size) g = null; };
   palco.onpointercancel = e => { dedos.delete(e.pointerId); if (!dedos.size) g = null; };
   modo(cena.modo);
+  ligaConf(tela, mods, mod, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
 
   // folha A4 para imprimir
   const logo = logoAtual(), v = (nome, o) => `<figure><figcaption>${nome}</figcaption>${desenhoMovel(M, Object.assign({ rx: 18, ry: -32, ab: 0, ex: 0, justo: true }, o))}</figure>`;
@@ -1439,8 +1463,8 @@ function montarMontagem() {
     <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}</div></div>
     <div class="m-rod">Montagem deduzida das medidas${semMaq ? '' : ' e dos furos'}. Confira com o projeto antes de montar.</div>`;
   area.appendChild(d);
-  qrPronto = linkMovel(mod, M).then(link => {
-    const qr = desenhoQR(link), b = tela.querySelector('#copiarLink');
+  qrPronto = linkMovel(mod, M).then(async link => {
+    const qr = desenhoQR(link) || desenhoQR(await linkMovel(mod, M, '')), b = tela.querySelector('#copiarLink');
     d.querySelector('.qr-movel').innerHTML = qr ? `${qr}<div><b>VEJA NO CELULAR</b>Aponte a câmera: o móvel abre em 3D. Depois, o QR de cada etiqueta mostra onde a peça vai.</div>` : 'Móvel grande demais para um QR Code. Use o botão "Copiar link" da página.';
     b.onclick = async () => {
       try { await navigator.clipboard.writeText(link); tela.querySelector('#copiou').textContent = 'Copiado. Cole no WhatsApp.'; }
@@ -1554,7 +1578,7 @@ function dadosMovel(mod, M) { // sem o nome da cliente
   return [1, x0.projeto, x0.modulo, x0.idMod, temMaq(pl) ? 1 : 0, M.espV || 0, CAMPOS_QR.map(k => pecas.map(p => p[k])), temMaq(pl) ? cod : 0, furos.some(l => l.length) ? furos : 0, pecas.map(p => BORDAS.reduce((s, k, i) => s + (p[k] ? 1 << i : 0), p.usiB ? 16 : 0))];
 }
 const aperta = async txt => new Uint8Array(await new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
-const linkMovel = async (mod, M) => `${SITE}#m=${paraNumeros(await aperta(JSON.stringify(dadosMovel(mod, M))))}`;
+const linkMovel = async (mod, M, cod = codConf(mod)) => `${SITE}#m=${paraNumeros(await aperta(JSON.stringify(dadosMovel(mod, M).concat(cod || []))))}`; // com o codigo, quem abre pela folha tambem ve a conferencia
 
 // ---------- movel salvo online ----------
 // Vai criptografado (AES-GCM). O servidor recebe o codigo e a senha de gravacao, nunca a chave de leitura, que so sai no QR.
@@ -1578,6 +1602,7 @@ async function subirMovel(mod, M) {
   return !antes;
 }
 let esperaSubir = 0, subindo = null;
+const mudaram = new Set(); // moveis em que entrou ou saiu peca: o codigo e outro, e a etiqueta ja impressa fica no antigo
 function pedeSubir() { clearTimeout(esperaSubir); if (NUVEM) esperaSubir = setTimeout(subir, 500); }
 const subir = () => subindo = (subindo || Promise.resolve()).then(subirTudo); // um de cada vez
 async function subirTudo() { // false = nao salvou
@@ -1587,9 +1612,12 @@ async function subirTudo() { // false = nao salvou
   const mods = planilhas.filter(p => !p.qr).flatMap(modulosDe).map(m => [m, deduzir(m)]).filter(([m, M]) => M.caixas && m.pecas.some(p => /^\d+$/.test(p.idPeca)));
   if (!mods.length) { diz(''); return true; }
   try {
-    let novos = 0;
-    for (const [m, M] of mods) { if (!salvos.has(idsDe(m))) diz('Salvando online...'); if (await subirMovel(m, M)) novos++; }
-    diz('✓ Salvo online: o QR da etiqueta abre a peça em qualquer celular.');
+    let novos = 0; const vistos = lerJ('moveisV1', []);
+    for (const [m, M] of mods) { if (!salvos.has(idsDe(m))) diz('Salvando online...'); if (await subirMovel(m, M)) novos++;
+      const ids = idsDe(m); if (vistos.includes(ids)) continue;
+      const jaTinha = new Set(vistos.join().split(',')); if (m.pecas.some(p => /^\d+$/.test(p.idPeca) && jaTinha.has(p.idPeca))) mudaram.add(ids);
+      vistos.unshift(ids); gravar('moveisV1', JSON.stringify(vistos.slice(0, 100))); }
+    diz('✓ Salvo online: o QR da etiqueta abre a peça em qualquer celular.' + (mods.some(([m]) => mudaram.has(idsDe(m))) ? ' <b>A lista de um móvel ganhou ou perdeu peças: imprima todas as etiquetas dele de novo. A conferência dele começa do zero.</b>' : ''));
     if (novos) montarJa(); // as etiquetas trocam para o QR que abre em qualquer celular
     return true;
   } catch {
@@ -1613,7 +1641,7 @@ async function baixarMovel(cod) { // null = nao existe
 }
 const lerMovel = numeros => movelDe(deNumeros(numeros));
 async function movelDe(bytes) {
-  const [versao, projeto, modulo, idMod, maq, esp, cols, cod, furos, bordas] = JSON.parse(new TextDecoder().decode(await descompactar(bytes, 2e6)));
+  const [versao, projeto, modulo, idMod, maq, esp, cols, cod, furos, bordas, conf] = JSON.parse(new TextDecoder().decode(await descompactar(bytes, 2e6)));
   if (versao !== 1 || !Array.isArray(cols) || cols.length !== CAMPOS_QR.length || !cols[0].length || cols[0].length > 2000) throw new Error('formato');
   const n = v => typeof v === 'number' && isFinite(v) ? v : null;
   const pecas = cols[0].map((_, i) => {
@@ -1621,7 +1649,7 @@ async function movelDe(bytes) {
     p.item = p.item || i + 1; p.qtdN = Math.min(500, Math.max(1, Math.round(p.qtdN || 1)));
     return Object.assign(p, { projeto: String(projeto), modulo: String(modulo), idMod: String(idMod), usiB: !!(bordas && bordas[i] & 16), cod: cod ? n(cod[i]) : 0, furos: furos ? furos[i].map(f => ({ c: +f[0] / 100, l: +f[1] / 100, d: +f[2] / 100, verso: !!(f[3] & 1), sobe: !!(f[3] & 2), semFace: f.length < 4 })) : [] }, Object.fromEntries(BORDAS.map((k, j) => [k, !!(bordas && bordas[i] >> j & 1)])));
   });
-  return { nome: String(modulo || projeto || 'Móvel'), cliente: '', pecas, qr: { maq: !!maq, esp: n(esp) || 0 } };
+  return { nome: String(modulo || projeto || 'Móvel'), cliente: '', pecas, qr: { maq: !!maq, esp: n(esp) || 0, cod: /^\d{63}$/.test(conf) ? conf : undefined } };
 }
 let leitura = 0;
 async function abrirLink() { // chegou pela camera do celular
@@ -1638,29 +1666,41 @@ async function abrirLink() { // chegou pela camera do celular
     const alvo = document.querySelector('.movel-in, .sem-montagem'); if (alvo) scrollTo(0, alvo.getBoundingClientRect().top + scrollY - 76);
     if (h[1] !== 'm' && M.caixas && !c) aviso('Esta peça ficou fora do desenho deste móvel.');
   };
+  const apontou = id => { const mod = planilhas.flatMap(modulosDe).find(m => m.chave === cena.mod); if (mod && ler('confAuto') === '1') apontouPeca(mod, id); };
   const troca = (novo, id) => { // guarda o movel no celular, no lugar do anterior
     const ja = planilhas.find(p => p.qr && p.pecas.some(x => x.idPeca === novo.pecas[0].idPeca));
+    if (ja && !novo.qr.cod) novo.qr.cod = ja.qr.cod;
     if (ja) Object.assign(ja, novo); else planilhas.push(Object.assign({ id: ++seqPlanilha }, novo));
     mostra(ja || planilhas[planilhas.length - 1], id);
   };
   if (h[1] === 'e') {
     const cod = h[2].slice(0, 63), id = h[2].slice(63), aqui = planilhas.find(p => p.pecas.some(x => x.idPeca === id));
-    if (aqui && !aqui.qr) { mostra(aqui, id); return; }
+    if (aqui && !aqui.qr) { // aqui tem a lista completa; a conferencia e a da etiqueta, mesmo impressa em outro computador
+      const m = modulosDe(aqui).find(m => m.pecas.some(p => p.idPeca === id)); aqui.lido = Object.assign({}, aqui.lido, { [idsDe(m)]: cod });
+      mostra(aqui, id); apontou(id); return;
+    }
+    const outro = aqui && aqui.qr.cod;
+    if (aqui) aqui.qr.cod = cod; // vale a conferencia da etiqueta que foi lida agora
     const vez = ++leitura, diz = txt => { $('nuvem').textContent = txt; $('nuvem').hidden = !txt; };
-    if (aqui) mostra(aqui, id); // ja mostra o que tem e confere se mudou
+    if (aqui) { mostra(aqui, id); apontou(id); } // ja mostra o que tem e confere se mudou
     else diz('Abrindo a peça...');
     try {
       const novo = await baixarMovel(cod);
       if (vez !== leitura) return;
       diz('');
-      if (novo && novo.pecas.some(p => p.idPeca === id)) { if (!aqui || JSON.stringify(aqui.pecas) !== JSON.stringify(novo.pecas)) troca(novo, id); }
-      else if (!aqui) aviso('Não achei esta peça online. Peça para imprimir a etiqueta de novo.');
+      if (novo && novo.pecas.some(p => p.idPeca === id)) {
+        novo.qr.cod = cod;
+        if (!aqui || JSON.stringify(aqui.pecas) !== JSON.stringify(novo.pecas)) troca(novo, id);
+        if (!aqui) apontou(id);
+      }
+      else if (aqui) { if (outro && outro !== cod) { aqui.qr.cod = outro; mostra(aqui, id); } }
+      else aviso('Não achei esta peça online. Peça para imprimir a etiqueta de novo.');
     } catch { if (vez === leitura) { diz(''); if (!aqui) aviso('Não consegui abrir a peça. Confira a internet do celular e aponte de novo.'); } }
     return;
   }
   if (h[1] === 'p') {
     const pl = planilhas.find(p => p.pecas.some(x => x.idPeca === h[2]));
-    if (pl) mostra(pl, h[2]); else aviso('Esta etiqueta é antiga e não abre sozinha. Aponte a câmera primeiro para o QR Code grande da folha de montagem, uma vez só, ou imprima a etiqueta de novo.');
+    if (pl) { mostra(pl, h[2]); apontou(h[2]); } else aviso('Esta etiqueta é antiga e não abre sozinha. Aponte a câmera primeiro para o QR Code grande da folha de montagem, uma vez só, ou imprima a etiqueta de novo.');
     return;
   }
   try {
@@ -1670,6 +1710,163 @@ async function abrirLink() { // chegou pela camera do celular
   } catch { aviso('Não consegui abrir este QR Code. Tente apontar de novo ou atualize o navegador do celular.'); }
 }
 window.addEventListener('hashchange', abrirLink);
+
+// ---------- conferencia das pecas ----------
+// Quem tem a etiqueta marca; o servidor junta as marcas de todos. Ele so ve codigos embaralhados com a chave do QR.
+// Peca unica tem uma marca fixa. Peca repetida ganha uma marca nova por toque: dois montadores ao mesmo tempo contam 2, e reenviar a mesma marca nao conta de novo.
+const confs = new Map(); // codigo do movel -> { feitas, estado, indo, denovo, senha, chave }
+const semDisco = new Map(); // marcas a enviar quando o navegador nao guarda
+let telaConf = null;
+const codConf = mod => mod.pl.qr ? mod.pl.qr.cod : (mod.pl.lido || {})[idsDe(mod)] || (salvos.get(idsDe(mod)) || {}).cod;
+function confDe(cod) {
+  if (!confs.has(cod)) {
+    const u = deNumeros(cod), chave = hexa(u.slice(10));
+    confs.set(cod, { cod, url: 'm/' + hexa(u.slice(0, 10)) + '/c', chave, feitas: null, estado: '', marcas: new Map() });
+  }
+  return confs.get(cod);
+}
+const pendentes = cod => { // o que este aparelho marcou e ainda nao chegou ao servidor
+  const ini = `conf|${cod}|`, r = new Map([...semDisco].filter(([k]) => k.startsWith(ini)));
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(ini)) r.set(k, localStorage.getItem(k)); } } catch {}
+  return new Map([...r].map(([k, v]) => [k.slice(ini.length), v === '1' ? 1 : 0]));
+};
+const guardaPend = (cod, m, v) => { const k = `conf|${cod}|${m}`; if (gravar(k, String(v))) semDisco.delete(k); else semDisco.set(k, String(v)); };
+const tiraPend = (cod, m, v) => { const k = `conf|${cod}|${m}`; if (semDisco.get(k) === String(v)) semDisco.delete(k); if (ler(k) === String(v)) try { localStorage.removeItem(k); } catch {} };
+const idConf = p => p.idPeca || 'item ' + p.item;
+const numDe = (pl, p) => { const cod = pl.qr ? p.cod : pl.casou && pl.casou.codDe.get(p); return cod ? String(cod) : temMaq(pl) ? '—' : String(p.item); };
+function pecasConf(mod) { // uma linha por ID, com a quantidade
+  const g = new Map();
+  for (const p of mod.pecas) { const id = idConf(p), q = Math.min(500, p.qtdN); if (g.has(id)) g.get(id).q += q; else g.set(id, { id, p, q, num: numDe(mod.pl, p) }); }
+  return [...g.values()].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9));
+}
+async function preparaConf(c, pecas) { // a marca de cada peca, embaralhada com a chave
+  if (!c.senha) c.senha = hexa(await resumo('confere|' + c.chave));
+  for (const { id } of pecas) if (!c.marcas.has(id)) c.marcas.set(id, hexa(await resumo(`peca|${c.chave}|${id}`)).slice(0, 10));
+}
+const marcaNova = (c, x) => c.marcas.get(x.id) + (x.q === 1 ? '00000000' : hexa(crypto.getRandomValues(new Uint8Array(4))));
+function situacao(mod) { // null = ainda nao sei
+  const cod = codConf(mod), c = cod && confDe(cod), pecas = pecasConf(mod);
+  if (!c || !c.feitas || pecas.some(x => !c.marcas.has(x.id))) return null;
+  const pend = pendentes(cod), valem = new Set(c.feitas), por = new Map();
+  for (const [m, v] of pend) if (v) valem.add(m); else valem.delete(m);
+  for (const m of valem) { const k = m.slice(0, 10); if (!por.has(k)) por.set(k, []); por.get(k).push(m); }
+  for (const x of pecas) { const k = c.marcas.get(x.id); x.marcas = (por.get(k) || []).sort(); x.on = Math.min(x.q, x.marcas.length); x.off = x.q - x.on; x.espera = [...pend.keys()].some(m => m.startsWith(k)); }
+  return { pecas, feitas: pecas.reduce((s, x) => s + x.on, 0), total: pecas.reduce((s, x) => s + x.q, 0) };
+}
+function sincroniza(cod) { // um pedido por vez em cada movel; com marca a enviar manda, sem marca pergunta
+  const c = confDe(cod);
+  if (c.indo) { c.denovo = true; return c.indo; }
+  return c.indo = (async () => {
+    do {
+      c.denovo = false;
+      try {
+        await preparaConf(c, []);
+        const pend = [...pendentes(cod)].slice(0, 2000), sinal = AbortSignal.timeout(12000);
+        const r = await fetch(c.url, pend.length ? { method: 'POST', headers: { 'X-Senha': c.senha }, body: JSON.stringify(Object.fromEntries(pend)), keepalive: true, signal: sinal } : { cache: 'no-store', signal: sinal });
+        if (r.ok) { c.feitas = new Set(await r.json()); c.estado = 'ok'; for (const [m, v] of pend) tiraPend(cod, m, v); if (pend.length === 2000) c.denovo = true; }
+        else c.estado = r.status === 404 || r.status === 403 ? 'nao' : 'erro';
+      } catch { c.estado = 'falhou'; }
+      if (telaConf) telaConf();
+    } while (c.denovo && c.estado === 'ok');
+  })().finally(() => { c.indo = null; });
+}
+const marcaUma = (mod, x) => { if (x && x.off) muda(mod, [marcaNova(confDe(codConf(mod)), x)], 1); };
+const desmarcaUma = (mod, x) => { if (x && x.on) muda(mod, x.marcas.slice(x.on - 1), 0); }; // tira tambem o que passou da quantidade
+let redesenhou = -1e9; // o botao mudou de lugar agora: um toque duplo cairia em outra peca
+const cedo = () => performance.now() - redesenhou < 500;
+function muda(mod, marcas, v) {
+  const cod = codConf(mod); if (!cod || !marcas.length) return;
+  for (const m of marcas) guardaPend(cod, m, v);
+  if (telaConf) telaConf();
+  sincroniza(cod);
+}
+async function apontouPeca(mod, id) { // marca sozinha; peca com mais de uma unidade pede o toque, porque as etiquetas dela sao iguais
+  const cod = codConf(mod), x = pecasConf(mod).find(x => x.id === id);
+  if (!cod || !x || x.q > 1) return;
+  const c = confDe(cod); await preparaConf(c, [x]); muda(mod, [marcaNova(c, x)], 1);
+}
+function fichaConf(fi, mod, p) { // o botao grande, logo abaixo do nome da peca
+  if (!codConf(mod)) return;
+  let e = fi.querySelector('.confere');
+  if (!e) { e = document.createElement('div'); e.className = 'confere'; fi.querySelector('header').after(e); }
+  const s = situacao(mod), c = confDe(codConf(mod)), x = s && s.pecas.find(x => x.id === idConf(p));
+  const html = !x ? `<p>${{ '': 'Vendo o que já foi conferido...', falhou: 'Sem conexão para ver a conferência. Vou tentar de novo sozinha.', erro: 'O servidor não respondeu agora. Vou tentar de novo sozinha.', nao: 'A conferência não está disponível para este móvel.' }[c.estado] || 'Vendo o que já foi conferido...'}</p>`
+    : (x.off ? `<button class="btn btn-cobre" data-conf="mais">${x.on ? 'Marcar mais uma' : 'Marcar como conferida'}</button>` : '') +
+      (x.on ? `<div class="feita"${x.off ? ' style="margin-top:8px"' : ''}><span>✓ ${x.q > 1 ? `${x.on} de ${x.q} conferidas` : 'Conferida'}</span><button class="btn-link" data-conf="menos">Desmarcar${x.q > 1 ? ' uma' : ''}</button></div>` : x.q > 1 ? `<p>São ${x.q} iguais. Conferidas: 0 de ${x.q}.</p>` : '') + (x.espera && c.estado !== 'ok' && c.estado !== '' ? '<p style="color:#a3261f;font-weight:600">Guardada só neste aparelho. Falta enviar: deixe a página aberta até a internet voltar.</p>' : '') + `<p>${s.feitas === s.total ? '✓ Todas as peças do móvel conferidas.' : `No móvel: ${s.feitas} de ${s.total} conferidas.`}</p>`;
+  if (e.dataset.html === html) return;
+  const focado = e.contains(document.activeElement);
+  if (e.querySelector('button')) redesenhou = performance.now();
+  e.dataset.html = html; e.innerHTML = html;
+  const b = k => e.querySelector(`[data-conf=${k}]`), agora = () => situacao(mod).pecas.find(y => y.id === x.id);
+  if (b('mais')) b('mais').onclick = () => { if (!cedo()) marcaUma(mod, agora()); };
+  if (b('menos')) b('menos').onclick = () => { if (!cedo()) desmarcaUma(mod, agora()); };
+  if (focado && e.querySelector('button')) e.querySelector('button').focus();
+}
+function ligaConf(tela, mods, mod, abre) {
+  const area = tela.querySelector('#conferencia');
+  telaConf = null;
+  if (!area) return;
+  const cod = codConf(mod), titulo = '<h3 class="eyebrow">Conferência das peças</h3>';
+  if (!cod) {
+    area.innerHTML = `${titulo}<p>${mod.pl.qr ? 'Para conferir, aponte a câmera do celular para o QR Code de uma etiqueta deste móvel.' : $('comQR').checked ? 'Aparece aqui assim que o móvel for salvo online.' : 'Para usar, ligue o QR Code na etiqueta em Configurações.'}</p>`;
+    return;
+  }
+  area.innerHTML = `${titulo}<div class="conta" role="status"></div><div class="trilho"><i style="width:0"></i></div><div id="confAviso" role="status"></div>
+    <details data-det="faltam"><summary></summary><ul data-lista="faltam"></ul></details><details data-det="feitas"><summary></summary><ul data-lista="feitas"></ul></details>
+    <label class="check"><input type="checkbox" id="confAuto"${ler('confAuto') === '1' ? ' checked' : ''}> Marcar sozinha ao apontar a câmera para a etiqueta</label>
+    <p class="nota">Vale para este aparelho. Peça com mais de uma unidade sempre pede o toque.</p>
+    <button class="btn-link" id="confZerar" hidden>Recomeçar a conferência</button>`;
+  const q = s => area.querySelector(s), c = confDe(cod);
+  q('#confAuto').onchange = e => gravar('confAuto', e.target.checked ? '1' : '0');
+  q('#confZerar').onclick = () => { if (confirm('Desmarcar todas as peças deste móvel? Vale para todos os aparelhos.')) { const s = situacao(mod); if (s) muda(mod, s.pecas.flatMap(x => x.marcas), 0); } };
+  let antes = '';
+  const linha = (x, feita) => `<li data-id="${esc(x.id)}"><button class="qual" title="Ver a peça"><b>${esc(x.num)}</b><span>${esc(x.p.peca || x.p.desc)}<small>${fmt(x.p.comp)} × ${fmt(x.p.larg)}${x.q > 1 ? ` · ${feita ? x.on : x.off} de ${x.q}` : ''}</small></span></button><button class="btn-link marcar" aria-label="${feita ? 'Desmarcar' : 'Marcar'} ${esc(x.p.peca || x.p.desc)}">${feita ? 'Desmarcar' : 'Marcar'}</button></li>`;
+  const pinta = () => {
+    if (!area.isConnected) return;
+    const s = situacao(mod), n = pendentes(cod).size;
+    q('#confAviso').textContent = c.estado === 'nao' ? 'A conferência não está disponível para este móvel. Confira se a etiqueta é a mais nova.' : c.estado === 'erro' ? 'O servidor não aceitou agora. Vou tentar de novo sozinha.' : c.estado !== 'falhou' ? '' : n ? `Sem conexão. ${n === 1 ? 'Uma marcação ficou guardada neste aparelho e será enviada' : n + ' marcações ficaram guardadas neste aparelho e serão enviadas'} quando a internet voltar, com esta página aberta.` : 'Sem conexão. A lista pode estar desatualizada.';
+    if (cena.sel) fichaConf(tela.querySelector('.ficha'), mod, cena.sel.p);
+    tela.querySelectorAll('.escolha option').forEach((o, i) => { const t = situacao(mods[i]); if (!o.dataset.t) o.dataset.t = o.textContent; o.textContent = o.dataset.t + (t ? ` · ${t.feitas} de ${t.total} conferidas` : ''); });
+    const retrato = s ? JSON.stringify(s.pecas.map(x => x.on)) : 'nada ' + c.estado;
+    if (retrato === antes) return;
+    if (antes && !antes.startsWith('nada')) redesenhou = performance.now();
+    antes = retrato;
+    q('.conta').textContent = !s ? c.estado === '' ? 'Carregando...' : '' : s.feitas === s.total ? `✓ Todas as ${s.total} peças conferidas` : `${s.feitas} de ${s.total} conferidas`;
+    q('.trilho i').style.width = s ? 100 * s.feitas / s.total + '%' : 0;
+    q('#confZerar').hidden = !s || !s.feitas;
+    const foco = document.activeElement, li0 = area.contains(foco) && foco.closest('li'), pos = li0 ? [li0.parentNode.dataset.lista, [...li0.parentNode.children].indexOf(li0), foco.className] : null;
+    for (const [k, nome, l] of [['faltam', 'Faltam', s ? s.pecas.filter(x => x.off) : []], ['feitas', 'Conferidas', s ? s.pecas.filter(x => x.on) : []]]) {
+      const feita = k === 'feitas'; q(`[data-det=${k}]`).hidden = !l.length;
+      q(`[data-det=${k}] summary`).textContent = `${nome} (${l.reduce((t, x) => t + (feita ? x.on : x.off), 0)})`;
+      q(`[data-lista=${k}]`).innerHTML = l.map(x => linha(x, feita)).join('');
+      [...q(`[data-lista=${k}]`).children].forEach((li, i) => {
+        const x = l[i], [ver, bt] = li.children, noDesenho = mod.pecas.some(p => idConf(p) === x.id && tela.querySelector(`.pecas li[data-ids$="|${CSS.escape(p.idPeca)}"]`));
+        if (noDesenho) ver.onclick = () => abre(x.p); else { ver.disabled = true; ver.title = 'Fora do desenho'; }
+        bt.onclick = () => { if (!cedo()) (feita ? desmarcaUma : marcaUma)(mod, x); };
+      });
+    }
+    if (pos) { const l = q(`[data-lista=${pos[0]}]`), li = l.children[Math.min(pos[1], l.children.length - 1)]; if (li) li.querySelector(pos[2].includes('marcar') ? '.marcar' : '.qual').focus(); }
+    const prontas = new Set(s ? s.pecas.filter(x => !x.off).map(x => x.id) : []);
+    tela.querySelectorAll('.pecas li').forEach(li => { li.classList.toggle('conferida', prontas.has(li.dataset.ids.split('|')[1])); });
+  };
+  telaConf = pinta;
+  telaConf.cods = [...new Set(mods.map(codConf).filter(Boolean))]; telaConf.atual = cod;
+  pinta();
+  Promise.all(mods.filter(codConf).map(m => preparaConf(confDe(codConf(m)), pecasConf(m)))).then(() => { if (telaConf === pinta) { pinta(); confereAgora(true); } }).catch(() => {});
+}
+let voltas = 0;
+function confereAgora(todos) { // de 5 em 5 segundos olha o movel aberto; os outros da lista, de minuto em minuto
+  if (document.hidden) return;
+  const cods = new Set();
+  try { for (let i = 0; i < localStorage.length; i++) { const k = /^conf\|(\d{63})\|/.exec(localStorage.key(i)); if (k) cods.add(k[1]); } } catch {}
+  if (vista === 'montagem' && telaConf) { cods.add(telaConf.atual); if (todos) telaConf.cods.forEach(k => cods.add(k)); }
+  cods.forEach(k => { if (!(confs.get(k) || {}).indo && !((confs.get(k) || {}).estado === 'nao' && !todos)) sincroniza(k); });
+}
+if (NUVEM) {
+  setInterval(() => confereAgora(++voltas % 12 === 0), 5000);
+  window.addEventListener('online', () => confereAgora(true));
+  document.addEventListener('visibilitychange', () => confereAgora(true));
+}
 
 // ---------- leitura do arquivo da maquina ----------
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });

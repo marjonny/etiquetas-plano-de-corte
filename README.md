@@ -27,6 +27,17 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 - O arquivo da máquina só é ligado se as medidas e os IDs dos furos do verso conferirem.
 - "FURAR VERSO" sai pela coluna UsiB da planilha ou pelo programa do verso.
 
+## Conferência das peças
+
+- Apontar a câmera para a etiqueta abre a peça com o botão "Marcar como conferida". Com "Marcar sozinha ao apontar" ligado (vale por aparelho), não precisa do toque.
+- Na aba "Móvel montado" ficam a contagem e as listas "Faltam" e "Conferidas". Todos os aparelhos se atualizam em poucos segundos.
+- Peça com mais de uma unidade: as etiquetas dela são iguais, então cada unidade é marcada com um toque (1 de 2, 2 de 2), nunca sozinha.
+- Sem internet, a marca fica guardada no aparelho e é enviada quando a conexão volta, com a página aberta.
+- Quem tem a etiqueta pode marcar, desmarcar e recomeçar. O servidor guarda só códigos embaralhados (`/dados/<código>.c`), sem nome, medida ou ID de peça.
+- A conferência é do código que está na etiqueta. A mesma lista aberta em outro navegador nasce com outro código e outra conferência.
+- Se entrar ou sair peça da lista, o móvel ganha outro código: a página avisa, a conferência começa do zero e é preciso imprimir todas as etiquetas dele de novo. Corrigir medida não muda nada disso.
+- Vale para módulos que a página consegue montar, porque só eles têm QR na etiqueta. Folha de montagem impressa antes da conferência abre o móvel, mas só mostra a conferência depois de apontar para uma etiqueta.
+
 ## QR Code
 
 - Folha de montagem: o QR grande leva o móvel inteiro (medidas, furos, nome do projeto e do módulo; sem o campo Cliente) dentro do próprio link, depois do `#`. Essa parte não é enviada ao servidor. O celular guarda o móvel.
