@@ -39,7 +39,7 @@ button, input, select { font-family: inherit; }
 .btn-claro { background: #fff; color: var(--grafite); border: 1px solid var(--linha); }
 .btn-claro:hover { border-color: var(--cobre); }
 .btn-link { background: none; border: 0; color: var(--cobre-texto); font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; }
-.limpar { color: #b3261e; margin-left: auto; }
+.limpar { color: #b3261e; } .fecha { margin-left: auto; }
 .btn-link:hover { text-decoration: underline; }
 .seta { font-size: 16px; line-height: 1; }
 
@@ -431,6 +431,20 @@ button, input, select { font-family: inherit; }
   .movel:has(.topo-movel) ~ .barra-manual { top: calc(var(--topo) + 61px); }
   .barra-manual .quantas b { font-size: 15px; } .barra-manual label { display: flex; align-items: center; gap: 9px; font-weight: 600; cursor: pointer; } .barra-manual input { width: 18px; height: 18px; flex: none; accent-color: var(--cobre); }
   .barra-manual .aviso { padding: 6px 12px; flex: 1 1 320px; } .barra-manual .btn { margin-left: auto; height: 38px; white-space: nowrap; } .barra-manual .dedos { display: none; }
+  /* projetos salvos neste navegador */
+  [data-vista=projetos] .barra, [data-vista=projetos] #btnImprimir { display: none; }
+  .guardados[hidden] { display: none; } .com-projeto .guardados { max-width: 1080px; margin: 0 auto; padding: 26px 24px 60px; }
+  .g-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; } .g-cab h2 { font-size: 26px; font-weight: 800; letter-spacing: -.6px; line-height: 1.15; margin-top: 8px; } .g-cab h2:focus { outline: none !important; }
+  .salvos { list-style: none; display: grid; gap: 8px; }
+  .salvo { display: flex; align-items: center; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding-right: 10px; } .salvo:hover { border-color: var(--cobre); } .salvo.aberto { border-color: var(--grafite); box-shadow: inset 0 0 0 1px var(--grafite); }
+  .salvo .abre { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 10px 14px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: 10px; }
+  .salvo i { flex: none; position: relative; width: 76px; height: 62px; display: grid; place-items: center; color: var(--cinza); } .salvo i img { width: 100%; height: 100%; object-fit: contain; display: block; position: absolute; inset: 0; } .salvo i .ic { width: 30px; height: 30px; }
+  .salvo .q { min-width: 0; flex: 1; } .salvo .q > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .salvo strong { font-size: 16px; line-height: 1.3; } .salvo .arq { font-size: 13px; color: var(--cinza); line-height: 1.45; } .salvo small { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--cinza); }
+  .salvo time { flex: none; font-size: 13px; color: var(--cinza); } .salvo .selo { flex: none; font-size: 12px; font-weight: 700; color: #1f5c38; background: #e6f4ea; border-radius: 999px; padding: 3px 10px; }
+  .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
+  .guardados .nota { font-size: 13px; line-height: 1.55; color: var(--cinza); margin-top: 16px; }
+  .abertura.com-salvos { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; padding-top: 40px; } .com-salvos > .conversa, .abertura #btnNovo { display: none; }
+  .salvo .dia { display: none; }
   .nao-montou { overflow-y: auto; } .nao-montou .topo-movel { border-bottom: 1px solid var(--linha); border-radius: 10px; margin-bottom: 10px; }
 }
 @media screen and (min-width: 901px) {
@@ -440,6 +454,7 @@ button, input, select { font-family: inherit; }
   .lat-cab { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 6px; min-height: 36px; margin-bottom: 18px; } .lat-marca img { height: 26px; display: block; } .lat-cab button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; } .lat-cab button:hover { color: #fff; background: #0e0f12; }
   .abas { display: grid; gap: 4px; } .abas button { width: 100%; height: 42px; padding: 0 12px; border-radius: 6px; } .abas button.ativa { box-shadow: inset 3px 0 0 var(--cobre2); }
   .lat-site { margin-top: auto; font-size: 12px; padding: 8px; } .lat-site:hover { color: #fff; }
+  #abaProjetos { margin-top: 8px; position: relative; } #abaProjetos::before { content: ""; position: absolute; left: 6px; right: 6px; top: -7px; height: 1px; background: rgba(255,255,255,.14); }
   .lat-fina .lat-cab { flex-direction: column; gap: 14px; padding: 0; } .lat-fina .lat-marca { width: 25px; overflow: hidden; } .lat-fina .lat-cab button svg { transform: scaleX(-1); } .lat-fina .lat-site { display: none; } .lat-fina .abas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lat-fina .abas button { justify-content: center; padding: 0; }
 }
 @media screen and (min-width: 901px) and (max-width: 1499px) { .liga button:not([data-cheia]) .ic { display: none; } .controles { gap: 6px 14px; } .controles input { width: 70px; } }
@@ -447,7 +462,7 @@ button, input, select { font-family: inherit; }
 @media screen and (max-width: 900px) { /* celular: desenho parado em cima, a lista e uma gaveta embaixo dele */
   .com-projeto .topo { background: var(--grafite2); } .com-projeto .topo-in { padding: 0 12px; } .com-projeto #tituloVista { display: none; } .com-projeto .topo .marca img { height: 24px; }
   .com-projeto #btnConfig { color: #fff; border-color: rgba(255,255,255,.4); padding: 0 11px; } #btnConfig .ic { display: block; } .com-projeto #btnConfig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .lat-cab, .lat-site { display: none; } .abas { display: flex; } .abas button { flex: 1; justify-content: center; gap: 7px; min-height: 42px; padding: 0 4px; font-size: 12px !important; } .abas button.ativa { box-shadow: inset 0 -3px 0 var(--cobre2); } .abas .ic { width: 17px; height: 17px; }
+  .lat-cab, .lat-site { display: none; } .abas { display: flex; } .abas button { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0 3px; font-size: 11px !important; white-space: nowrap; } .abas button.ativa { box-shadow: inset 0 -3px 0 var(--cobre2); } .abas .ic { width: 17px; height: 17px; }
   .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; }
   :is([data-vista=montagem], [data-vista=manual]).com-projeto #btnImprimir { display: none; }
   :is([data-vista=montagem], [data-vista=manual]) .barra { left: 108px; } :is([data-vista=montagem], [data-vista=manual]) #btnProjetos { background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; max-width: calc(100vw - 180px); } #nAvisos { overflow: hidden; text-overflow: ellipsis; }
@@ -456,6 +471,8 @@ button, input, select { font-family: inherit; }
   .movel { padding: 0; } .movel-in { display: flex; flex-direction: column; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .topo-movel { border-width: 0 0 1px; border-radius: 0; flex: none; padding: 5px 6px; } .escolha { display: none; } .cartao { max-width: 210px; } .faixa { scrollbar-width: none; }
   .cena { flex: 1; min-height: 120px; border-width: 0; } .movel-in > .cena:first-child { border-radius: 0; }
+  .com-projeto .guardados { padding: 20px 12px 50px; } .abertura.com-salvos { grid-template-columns: minmax(0, 1fr); padding: 24px 12px 50px; gap: 28px; } .g-cab h2 { font-size: 22px; } .g-cab .btn { white-space: nowrap; }
+  .salvo { flex-wrap: wrap; padding-right: 0; position: relative; } .salvo .abre { flex: 1 1 100%; padding: 10px 12px; gap: 12px; } .salvo i { width: 58px; height: 52px; } .salvo time { display: none; } .salvo .dia { display: inline; } .com-salvos .salvo { flex-wrap: nowrap; } .com-salvos .salvo .abre { flex: 1 1 0; } .salvo .selo { position: absolute; right: 10px; top: 10px; } .salvo.aberto strong { padding-right: 70px; } .salvo small { white-space: normal !important; } .salvo .faz { width: 100%; border-top: 1px solid #f0e9dc; justify-content: flex-end; padding: 2px 6px; } .com-salvos .salvo .faz { width: auto; border: 0; } .salvo .faz button { height: 44px; }
   .barra-manual, .movel:has(.topo-movel) ~ .barra-manual { position: static; padding: 10px 12px; margin-bottom: 12px; } .barra-manual .btn { height: 44px; width: 100%; justify-content: center; order: 1; } .barra-manual .dedos { display: inline; } [data-vista=manual] .folha { margin-bottom: 12px; } .barra-manual .aviso { flex-basis: 100%; }
   .por-cima { position: absolute; inset: 6px 6px auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .ferramentas, .vistas-tela { position: static; width: auto; flex: none; display: flex; padding: 2px; box-shadow: 0 2px 6px rgba(22,24,29,.08); } .modos { display: flex; border: 0; padding: 0; margin: 0; } .ferramentas button { width: 40px; min-height: 40px; } .ferramentas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -483,6 +500,7 @@ button, input, select { font-family: inherit; }
 #usados { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #usados[hidden] { display: none; }
 .chip .imp { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; } .chip .imp input { width: 18px; height: 18px; accent-color: var(--cobre); }
 .chip.fora-imp { opacity: .6; }
+.chip .tirar-maq { margin-left: -8px; background: none; }
 .achada { box-shadow: 0 0 0 1mm #2c7a4b; background: #eaf7ee !important; }
 #desfazer { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; background: var(--grafite2); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: 94vw; }
 #desfazer[hidden] { display: none; } #desfazer button { background: none; border: 0; color: var(--areia); font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px; }
@@ -500,7 +518,7 @@ button, input, select { font-family: inherit; }
   body.nada #nadaImprimir { display: block; padding: 20mm; font-size: 14pt; }
   #desfazer { display: none !important; }
   .etq.marcada { outline: none !important; background: none; } .tem-marca .etq[data-k] { opacity: 1 !important; } .achada { box-shadow: none; background: none !important; }
-  .topo, .lateral, .abertura, .barra, .barra-manual, .erro, .rodape, .fundo-modal { display: none !important; }
+  .topo, .lateral, .abertura, .guardados, .barra, .barra-manual, .erro, .rodape, .fundo-modal { display: none !important; }
   #folhas, #mapas, #montagem { padding: 0; }
   .movel { display: none !important; }
   #montagem .folha { display: block; }
@@ -537,6 +555,7 @@ button, input, select { font-family: inherit; }
     <button id="abaMapas" role="tab" title="Mapa das chapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7"/></svg><span>Mapa das chapas</span></button>
     <button id="abaMontagem" role="tab" title="Móvel montado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v15H5zM12 3.5v15M7 18.5v2M17 18.5v2M10 10v2.5M14 10v2.5"/></svg><span>Móvel montado</span></button>
     <button id="abaManual" role="tab" title="Manual"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.3c-2-1.4-4.9-1.8-8.5-1.8v13c3.6 0 6.5.4 8.5 1.8 2-1.4 4.9-1.8 8.5-1.8v-13c-3.6 0-6.5.4-8.5 1.8zM12 6.3v13M6.5 8.5c1.2.1 2.2.3 3 .6M6.5 12c1.2.1 2.2.3 3 .6M17.5 8.5c-1.2.1-2.2.3-3 .6M17.5 12c-1.2.1-2.2.3-3 .6"/></svg><span>Manual</span></button>
+    <button id="abaProjetos" role="tab" title="Projetos salvos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span>Projetos</span></button>
   </div>
   <a class="lat-site" href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a>
 </aside>
@@ -545,7 +564,7 @@ button, input, select { font-family: inherit; }
 <div id="avisoSalvar" class="erro" role="alert" hidden></div>
 
 <section class="abertura" id="vazio">
-  <div>
+  <div class="conversa">
     <div class="eyebrow">Ferramenta gratuita · Etiquetas de peças</div>
     <h1>Importe o plano de corte e imprima as etiquetas</h1>
     <p class="sub">Cada peça sai com cliente, módulo, medidas e o desenho da fita de borda, pronta para colar na folha A4 de 10 adesivos.</p>
@@ -562,17 +581,24 @@ button, input, select { font-family: inherit; }
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar os dois juntos, de um ou mais projetos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <div class="privado">Seus arquivos não são enviados para a internet. Eles ficam neste navegador até você clicar em Limpar tudo.</div>
+    <div class="privado">Seus arquivos não são enviados para a internet. Os projetos ficam salvos só neste navegador, até você excluir.</div>
   </div>
+</section>
+
+<section class="guardados" id="guardados" aria-label="Projetos salvos" hidden>
+  <div class="g-cab"><div><div class="eyebrow">Salvos neste navegador</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
+  <ul class="salvos" id="listaSalvos"></ul>
+  <p class="nota">Cada projeto anexado fica salvo sozinho, só neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
 </section>
 
 <section class="barra" id="barra" hidden>
   <button id="btnProjetos" aria-expanded="false" aria-controls="projetos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span id="nProjetos">Projeto</span><b id="nAvisos" hidden></b></button>
   <div id="projetos">
   <div class="barra-cab">
-    <div class="eyebrow">Projetos importados</div>
+    <div class="eyebrow">Aberto agora</div>
     <button class="btn-link" id="btnArquivo">+ Adicionar arquivos</button>
-    <button class="btn-link limpar" id="btnLimpar">Limpar tudo</button>
+    <button class="btn-link fecha" id="btnFechar">Fechar projeto</button>
+    <button class="btn-link limpar" id="btnExcluir">Excluir</button>
   </div>
   <div class="planilhas" id="planilhas"></div>
   <div class="avisos" id="avisos"></div>
@@ -702,35 +728,48 @@ function renderLogos() {
   $('logoMini').textContent = (todasLogos().find(l => l.id === logoSel) || {}).nome || 'sem logo';
 }
 
-// ---------- projetos guardados neste navegador ----------
-// Atualizar ou fechar a pagina nao perde nada; so o botao "Limpar tudo" (ou o x do projeto) apaga.
+// ---------- o que esta aberto na tela ----------
+// Atualizar ou fechar a pagina nao perde nada: o que esta aberto fica em CHAVE, e cada projeto fica tambem na lista de salvos.
 const CHAVE = 'projetosV1';
-let podeApagar = false, recebendo = false; // so "Limpar tudo" e o x apagam; recebendo = veio de outra aba
+let podeApagar = false, recebendo = false; // so fechar, excluir e o x esvaziam a tela; recebendo = veio de outra aba
+let vezSalvar = 0, telaOk = true;
 function salvar() {
+  const vez = ++vezSalvar;
   if (!planilhas.length && !maquinas.length) { if (podeApagar) try { localStorage.removeItem(CHAVE); } catch {} podeApagar = false; return; }
-  const foi = gravar(CHAVE, JSON.stringify({
-    seq: seqPlanilha, vista, pular: $('pular').value,
-    cena: Object.assign({}, cena, { sel: null }),
-    planilhas: planilhas.map(({ id, nome, cliente, pecas, qr, lido, lida }) => ({ id, nome, cliente, pecas, qr, lido, lida })),
-    maquinas: maquinas.map(({ id, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, nome, chapas, versos, falhas, estranhos, escolha })),
-  }));
-  $('avisoSalvar').hidden = foi;
-  if (!foi) $('avisoSalvar').textContent = 'Não consegui guardar as últimas mudanças neste navegador (sem espaço ou navegação anônima). Se atualizar a página, elas se perdem.';
+  const abertos = projetosAbertos(), pronto = guardaProjetos(abertos), base = { seq: seqPlanilha, vista, pular: $('pular').value, cena: Object.assign({}, cena, { sel: null }) };
+  const tudo = l => l.map(({ id, pid, nome, cliente, pecas, qr, lido, lida }) => ({ id, pid, nome, cliente, pecas, qr, lido, lida }));
+  telaOk = gravar(CHAVE, JSON.stringify({ ...base, planilhas: tudo(planilhas),
+    maquinas: maquinas.map(({ id, pid, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, pid, nome, chapas, versos, falhas, estranhos, escolha })) }));
+  pronto.then(ok => {
+    if (vez !== vezSalvar) return;
+    // nao coube aqui, mas ja esta na lista: guarda so quais estao abertos
+    if (!telaOk && ok) telaOk = gravar(CHAVE, JSON.stringify({ ...base, vez: Date.now(), daLista: abertos.map(g => [g.pid, g.p ? g.p.id : 0, g.m ? g.m.id : 0]), planilhas: tudo(planilhas.filter(p => p.qr)), maquinas: [] }));
+    const e = $('avisoSalvar'); e.hidden = ok && telaOk;
+    if (!e.hidden) e.textContent = ok ? 'Este navegador não guarda o que está aberto (sem espaço ou janela anônima). Se atualizar a página, abra o projeto de novo em Projetos.'
+      : faltaEspaco ? 'Faltou espaço neste navegador, e o projeto aberto ainda não ficou salvo em Projetos. Nada foi apagado. Para abrir espaço, exclua em Projetos um que você não usa mais.'
+      : telaOk ? 'Este navegador não deixou salvar na lista de Projetos (janela anônima ou bloqueio nas configurações). O que está aberto volta se você atualizar a página, mas se perde se fechar o projeto.'
+      : 'Não consegui guardar as últimas mudanças neste navegador (sem espaço ou navegação anônima). Se atualizar a página, elas se perdem.';
+  });
 }
 let esperaSalvar = 0;
 const salvarLogo = () => { if (recebendo) return; clearTimeout(esperaSalvar); esperaSalvar = setTimeout(() => { esperaSalvar = 0; salvar(); }, 300); };
-function abrirGuardado(bruto) { // confere o formato antes de usar
-  const s = JSON.parse(bruto);
+function confereGuardado(s) { // confere o formato antes de usar
   const bom = s && Array.isArray(s.planilhas) && s.planilhas.every(p => p && Array.isArray(p.pecas) && p.pecas.length && p.pecas.every(x => x && typeof x.desc === 'string' && x.qtdN > 0)) &&
     Array.isArray(s.maquinas || []) && (s.maquinas || []).every(m => m && Array.isArray(m.chapas) && Array.isArray(m.versos) && Array.isArray(m.falhas));
   if (!bom) throw new Error('formato');
   return Object.assign(s, { maquinas: s.maquinas || [] });
 }
-function restaurar() {
+const abrirGuardado = bruto => confereGuardado(JSON.parse(bruto));
+async function completa(s) { // os que nao couberam vem da lista de salvos
+  for (const [pid, ip, im] of s.daLista) { const d = await leSalvo(pid).catch(() => null); if (!d) continue; if (d.p) s.planilhas.push(Object.assign(d.p, { id: ip })); if (d.m) s.maquinas.push(Object.assign(d.m, { id: im, escolha: ip })); }
+}
+async function restaurar() {
   const bruto = ler(CHAVE);
   if (!bruto) return;
   try {
-    const s = abrirGuardado(bruto);
+    const s = abrirGuardado(bruto); if (s.daLista) await completa(s);
+    // guardado antes de existir a lista: ganha um codigo tirado do conteudo, para duas abas nao criarem dois
+    for (const x of [...s.planilhas, ...s.maquinas]) if (!x.pid && !x.qr) x.pid = 'a' + marcaDe(JSON.stringify(x.pecas || x.chapas));
     planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = s.seq || 0;
     vista = s.vista || 'etiquetas'; Object.assign(cena, s.cena); $('pular').value = s.pular || 0;
     atualizar();
@@ -740,24 +779,175 @@ function restaurar() {
     $('avisoSalvar').textContent = 'Não consegui abrir os projetos guardados. Anexe os arquivos de novo.'; $('avisoSalvar').hidden = false;
   }
 }
-window.addEventListener('storage', e => { // outra aba mudou os projetos: acompanha em vez de sobrescrever
+window.addEventListener('storage', async e => { // outra aba mudou os projetos: acompanha em vez de sobrescrever
+  if (e.key === AVISO_LISTA) { carregaLista(); return; }
   if (e.key !== CHAVE && e.key !== null) return;
   clearTimeout(esperaSalvar); esperaSalvar = 0;
-  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.nome, x.cliente, x.pecas, (x.qr || {}).cod, x.lido]), m.map(x => [x.id, x.escolha, x.chapas])]);
+  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.pid, x.nome, x.cliente, x.pecas, (x.qr || {}).cod, x.lido]), m.map(x => [x.id, x.escolha, x.chapas])]);
   try {
     const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], seq: seqPlanilha };
+    if (s.daLista) { await completa(s); if (ler(CHAVE) !== bruto) return; }
     if (retrato(planilhas, maquinas) === retrato(s.planilhas, s.maquinas)) return;
     recebendo = true;
     planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = Math.max(seqPlanilha, s.seq || 0);
     atualizar();
   } catch {} finally { recebendo = false; }
 });
-function limparTudo() {
-  if (!confirm('Tirar todos os projetos da página? As logos e as configurações continuam.')) return;
-  clearTimeout(esperaSalvar); podeApagar = true; marcadas.clear(); $('desfazer').hidden = true;
-  planilhas = []; maquinas = []; $('pular').value = 0; $('erro').hidden = $('avisoSalvar').hidden = true;
+
+// ---------- projetos salvos ----------
+// Cada projeto (a lista de pecas com o arquivo da maquina dela) e um registro no banco do proprio navegador (IndexedDB). Nada disto vai para o servidor.
+// So o botao Excluir apaga. "lista" tem a ficha de cada um; "dados", o conteudo.
+const AVISO_LISTA = 'salvosV1'; // so avisa as outras abas que a lista mudou
+let salvosLista = [], listaPronta = Promise.resolve(), faltaEspaco = false, fila = Promise.resolve(), banco = null;
+const naLista = new Map(); // projeto aberto -> { cara, salvo }: o que ja foi gravado por esta aba
+function abreBanco() {
+  return banco = banco || new Promise((ok, nao) => {
+    const r = indexedDB.open('mobcortesProjetos', 1), t = setTimeout(() => nao(new Error('demorou')), 4000);
+    r.onupgradeneeded = () => { r.result.createObjectStore('lista', { keyPath: 'pid' }); r.result.createObjectStore('dados'); };
+    r.onsuccess = () => { clearTimeout(t); const b = r.result; b.onversionchange = () => { b.close(); banco = null; }; b.onclose = () => { banco = null; }; ok(b); };
+    r.onerror = () => { clearTimeout(t); nao(r.error); };
+  }).catch(e => { banco = null; throw e; });
+}
+async function noBanco(modo, f) { // so responde depois que o navegador gravou de verdade
+  const b = await abreBanco();
+  return new Promise((ok, nao) => { const t = b.transaction(['lista', 'dados'], modo), r = f(t.objectStore('lista'), t.objectStore('dados')); t.oncomplete = () => ok(r instanceof IDBRequest ? r.result : r); t.onabort = () => nao(t.error || new Error('parou')); });
+}
+const marcaDe = t => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+const novoPid = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint8Array(5))].map(b => b.toString(36)).join('');
+const naTela = pid => planilhas.some(p => p.pid === pid) || maquinas.some(m => m.pid === pid);
+function projetosAbertos() { // a lista de pecas e a maquina ligada a ela sao um projeto so; pelo QR Code nao entra
+  const l = [], vistos = new Set(), listas = new Set(planilhas.map(p => p.pid));
+  for (const p of planilhas) if (!p.qr) {
+    if (!p.pid || vistos.has(p.pid)) p.pid = novoPid();
+    vistos.add(p.pid);
+    const m = p.maq || null;
+    if (m && m.pid !== p.pid) { if (m.pid && !listas.has(m.pid)) p.juntou = (p.juntou || []).concat(m.pid); m.pid = p.pid; } // a maquina estava salva sozinha: agora faz parte deste
+    l.push({ pid: p.pid, p, m });
+  }
+  for (const m of maquinas) if (!m.plan) { if (!m.pid || vistos.has(m.pid)) m.pid = novoPid(); vistos.add(m.pid); l.push({ pid: m.pid, p: null, m }); }
+  return l;
+}
+async function fotinho(svg) { // o desenho pequeno vira imagem, para a lista abrir rapido com muitos projetos
+  try {
+    const [, , w, h] = /viewBox="([^"]+)"/.exec(svg)[1].split(' ').map(Number), k = Math.min(228 / w, 186 / h), im = new Image(), cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${cv.width}" height="${cv.height}" `));
+    await im.decode(); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL('image/png');
+  } catch { return ''; }
+}
+const caraDe = ({ p, m }) => [p && p.pecas, p && p.nome, p && p.cliente, p && JSON.stringify(p.lido || 0), m && m.chapas];
+async function fichaSalva({ pid, p, m }) { // o que aparece na lista
+  const mods = p ? modulosDe(p) : [], deds = mods.map(deduzir), cj = p ? conjuntosDe(mods, deds) : [], letras = cj.length && cj[0][1].grupos ? cj[0][1].grupos.filter(g => g.letra).length : 0;
+  const k = deds.findIndex(d => d.caixas && !d.dupla), d = cj.length ? cj[0] : k < 0 ? null : [mods[k], deds[k]];
+  return { pid, nome: p ? p.nome : m.nome, cliente: p ? p.cliente : '', moveis: letras || deds.filter(d => !d.avulsa).length || mods.length, modulos: !letras, pecas: p ? p.pecas.reduce((s, x) => s + x.qtdN, 0) : 0,
+    maq: m ? m.nome : '', chapas: m ? m.chapas.length : 0, ids: p ? [...new Set(p.pecas.map(x => x.idPeca).filter(Boolean))] : [], mexido: Date.now(), foto: d ? await fotinho(miniatura(p, { chave: `${d[0].chave}|${d[1].caixas.length}`, M: d[1] })) : '' };
+}
+const dadosSalvos = ({ p, m }) => JSON.stringify({ planilhas: p ? [{ nome: p.nome, cliente: p.cliente, pecas: p.pecas, lido: p.lido, lida: p.lida }] : [], maquinas: m ? [{ nome: m.nome, chapas: m.chapas, versos: m.versos, falhas: m.falhas, estranhos: m.estranhos }] : [] });
+function guardaProjetos(abertos = projetosAbertos()) { // grava so o que mudou; responde se tudo que esta aberto esta salvo
+  for (const g of abertos) {
+    const cara = caraDe(g), ja = naLista.get(g.pid), junto = g.p && g.p.juntou || [];
+    if (ja && ja.cara && !junto.length && ja.cara.every((v, i) => v === cara[i])) continue;
+    const novo = { cara, salvo: false, existia: !!(ja && (ja.salvo || ja.existia)) }; naLista.set(g.pid, novo);
+    if (g.p) delete g.p.juntou;
+    fila = fila.then(async () => {
+      try {
+        const ficha = await fichaSalva(g), dados = dadosSalvos(g);
+        const r = await noBanco('readwrite', (lista, conteudo) => {
+          const r = {};
+          lista.get(g.pid).onsuccess = e => {
+            const velha = e.target.result; if (!velha && novo.existia) { r.sumiu = true; return; } // excluido em outra aba: nao volta
+            conteudo.get(g.pid).onsuccess = e => { if (!velha || e.target.result !== dados) { lista.put(ficha); conteudo.put(dados, g.pid); r.mudou = true; } for (const k of junto) { lista.delete(k); conteudo.delete(k); r.mudou = true; } };
+          };
+          return r;
+        });
+        novo.salvo = !r.sumiu; if (r.sumiu) { novo.cara = null; novo.existia = false; }
+        if (r.mudou) { gravar(AVISO_LISTA, String(Date.now())); await carregaLista(); }
+      } catch (e) { novo.cara = null; if (g.p && junto.length) g.p.juntou = junto; faltaEspaco = !!e && e.name === 'QuotaExceededError'; }
+    });
+  }
+  return fila.then(() => abertos.every(g => (naLista.get(g.pid) || {}).salvo));
+}
+async function leSalvo(pid) { // { p, m } pronto para a tela, ou null
+  const txt = await noBanco('readonly', (l, d) => d.get(pid)); if (!txt) return null;
+  const s = abrirGuardado(txt), p = s.planilhas[0], m = s.maquinas[0];
+  if (p) Object.assign(p, { id: ++seqPlanilha, pid });
+  if (m) Object.assign(m, { id: ++seqPlanilha, pid, escolha: p && p.id });
+  return { p, m };
+}
+function poeNaTela(d) { if (d.p) planilhas.push(d.p); if (d.m) maquinas.push(d.m); const g = { p: d.p || null, m: d.m || null }; naLista.set((d.p || d.m).pid, { cara: caraDe(g), salvo: true }); }
+const carregaLista = () => listaPronta = noBanco('readonly', l => l.getAll()).then(l => { salvosLista = l.sort((a, b) => b.mexido - a.mexido); }, () => {}).then(pintaSalvos);
+const podeTirar = async () => await guardaProjetos() || confirm('Não consegui salvar este projeto neste navegador. Se ele sair da tela agora, só volta anexando os arquivos de novo.\n\nTirar da tela mesmo assim?');
+function zeraTela() {
+  clearTimeout(esperaSalvar); marcadas.clear(); $('desfazer').hidden = true; $('pular').value = 0; $('erro').hidden = $('avisoSalvar').hidden = true;
   Object.assign(cena, { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null }); ocultas.clear(); rolagens.clear();
-  atualizar();
+}
+async function fecharTudo() { // sai da tela e continua salvo
+  if (planilhas.some(p => p.qr) && !confirm('O móvel aberto pelo QR Code também sai da tela. Para ver de novo, aponte a câmera para a etiqueta.\n\nFechar?')) return;
+  if (!await podeTirar()) return;
+  const n = planilhas.filter(p => !p.qr).length + maquinas.filter(m => !m.plan).length;
+  zeraTela(); podeApagar = true; planilhas = []; maquinas = []; atualizar(); scrollTo(0, 0);
+  if (n && salvosLista.length) recado(n > 1 ? 'Projetos fechados. Eles continuam salvos na lista.' : 'Projeto fechado. Ele continua salvo na lista.');
+}
+let vistaAntes = 'etiquetas';
+async function abrirSalvo(pid, junto) {
+  if (naTela(pid)) { vista = vistaAntes; atualizar(); return; }
+  if (!junto && !await podeTirar()) return;
+  const d = await leSalvo(pid).catch(() => null);
+  if (naTela(pid)) return; // dois cliques seguidos
+  if (!d || !d.p && !d.m) { $('erro').textContent = 'Não consegui abrir este projeto salvo. Anexe os arquivos dele de novo.'; $('erro').hidden = false; carregaLista(); return; }
+  if (!junto) { zeraTela(); planilhas = planilhas.filter(p => p.qr); maquinas = []; }
+  if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
+  poeNaTela(d); vista = vistaAntes; cena.sel = null; if (d.p) cena.mod = ''; atualizar(); scrollTo(0, 0);
+}
+const nomeSalvo = x => [x.cliente, x.nome].filter(Boolean).join(' · ');
+async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
+  const x = salvosLista.find(x => x.pid === pid) || projetosAbertos().map(g => ({ pid: g.pid, nome: (g.p || g.m).nome, cliente: g.p ? g.p.cliente : '' })).find(x => x.pid === pid);
+  if (!x || !confirm(`Excluir o projeto "${nomeSalvo(x)}" deste navegador?\n\nNão dá para desfazer. O que já está salvo online para o QR Code das etiquetas não muda.`)) return;
+  clearTimeout(esperaSalvar); esperaSalvar = 0; $('desfazer').hidden = true; $('erro').hidden = true;
+  if (naTela(pid)) {
+    planilhas = planilhas.filter(p => p.pid !== pid); maquinas = maquinas.filter(m => m.pid !== pid); podeApagar = true;
+    if (!planilhas.length && !maquinas.length) zeraTela();
+    vincular(); salvar(); // primeiro sai da tela, aqui e nas outras abas; depois apaga
+  }
+  fila = fila.then(() => noBanco('readwrite', (l, d) => { l.delete(pid); d.delete(pid); })).then(() => { naLista.delete(pid); gravar(AVISO_LISTA, String(Date.now())); return carregaLista(); }).catch(() => { $('erro').textContent = `Não consegui excluir "${nomeSalvo(x)}". Atualize a página e tente de novo.`; $('erro').hidden = false; });
+  await fila; atualizar(); $('tituloSalvos').focus();
+}
+function recado(txt) { const b = $('desfazer'); b.innerHTML = `<span>${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 9000); }
+function pintaSalvos() { // com um projeto aberto e uma aba; sem nada aberto, a lista fica na abertura
+  const tem = planilhas.length + maquinas.length > 0, area = $('guardados'), casa = $('vazio'), ha = salvosLista.length > 0;
+  $('abaProjetos').hidden = !ha && !planilhas.some(p => !p.qr) && !maquinas.length;
+  if (tem && area.parentNode === casa) casa.after(area); else if (!tem && area.parentNode !== casa) casa.prepend(area);
+  area.hidden = tem ? vista !== 'projetos' : !ha; casa.classList.toggle('com-salvos', !tem && ha);
+  if (area.hidden) return;
+  const plural = (n, um, varios) => `${n} ${n > 1 ? varios : um}`, foco = area.contains(document.activeElement) && document.activeElement.dataset.faz && [document.activeElement.closest('li').dataset.pid, document.activeElement.dataset.faz];
+  $('listaSalvos').innerHTML = salvosLista.map(x => {
+    const on = naTela(x.pid), nome = esc(nomeSalvo(x)), d = new Date(x.mexido);
+    const conta = x.pecas ? [x.modulos ? plural(x.moveis, 'módulo', 'módulos') : plural(x.moveis, 'móvel', 'móveis'), plural(x.pecas, 'peça', 'peças'), x.maq && 'com o arquivo da máquina'] : ['só o arquivo da máquina', plural(x.chapas, 'chapa', 'chapas')];
+    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}<div class="faz">${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : tem ? `<button data-faz="junto" title="Abrir sem fechar o que já está aberto" aria-label="Abrir junto ${nome}">Abrir junto</button>` : ''}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
+  }).join('') || '<li class="nota">Nenhum projeto salvo ainda.</li>';
+  if (foco) { const b = area.querySelector(`[data-pid="${foco[0]}"] [data-faz=${foco[1]}]`); if (b) b.focus(); }
+}
+$('listaSalvos').onclick = e => {
+  const b = e.target.closest('[data-faz]'), pid = b && b.closest('li').dataset.pid; if (!b) return;
+  if (b.dataset.faz === 'exclui') excluirSalvo(pid);
+  else if (b.dataset.faz === 'fecha') { const p = planilhas.find(p => p.pid === pid), m = maquinas.find(m => m.pid === pid); tirarDaTela(p ? p.nome : m.nome, p, m); }
+  else abrirSalvo(pid, b.dataset.faz === 'junto');
+};
+async function achaSalvo(pecas) { // projeto salvo e fechado com as mesmas pecas da lista que chegou
+  const ids = new Set(pecas.map(p => p.idPeca).filter(Boolean)), n = pecas.reduce((s, x) => s + x.qtdN, 0), conteudo = JSON.stringify(pecas); let quase = null;
+  for (const x of salvosLista) {
+    if (!x.pecas || naTela(x.pid)) continue;
+    const mesma = ids.size && x.ids.length && x.ids.filter(i => ids.has(i)).length >= Math.min(x.ids.length, ids.size) / 2;
+    if (!mesma && x.pecas !== n) continue;
+    const d = await leSalvo(x.pid).catch(() => null); if (!d || !d.p) continue;
+    if (JSON.stringify(d.p.pecas) === conteudo) return { d, igual: true };
+    if (mesma && !quase) quase = { d };
+  }
+  return quase;
+}
+async function achaMaquina(m) { // o mesmo arquivo da maquina, num projeto salvo e fechado
+  const conteudo = JSON.stringify([m.chapas, m.versos]);
+  for (const x of salvosLista) if (x.chapas === m.chapas.length && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.m && JSON.stringify([d.m.chapas, d.m.versos]) === conteudo) return d; }
+  return null;
 }
 
 // ---------- planilha x arquivo da maquina ----------
@@ -826,16 +1016,18 @@ function vincular() {
 }
 
 // ---------- lista de projetos ----------
+async function tirarDaTela(nome, p, m, soMaquina) { // o projeto continua salvo; so a maquina tirada de um projeto sai dele
+  if (!(p && p.qr) && !soMaquina && !await podeTirar()) return;
+  planilhas = planilhas.filter(x => x !== p); maquinas = maquinas.filter(x => x !== m); podeApagar = true; atualizar();
+  const b = $('desfazer'); b.innerHTML = `<span>${esc(nome)} ${soMaquina ? 'saiu deste projeto.' : p && p.qr ? 'saiu da página.' : 'saiu da tela e continua salvo em Projetos.'}</span><button>Desfazer</button>`; b.hidden = false;
+  b.querySelector('button').onclick = () => { if (p && !planilhas.includes(p) && !(p.pid && naTela(p.pid))) planilhas.push(p); if (m && !maquinas.includes(m) && (soMaquina || !planilhas.some(x => x !== p && x.pid === m.pid))) maquinas.push(m); b.hidden = true; atualizar(); };
+  clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 15000);
+}
 function renderPlanilhas() {
   const area = $('planilhas'), avisos = $('avisos');
   area.innerHTML = ''; avisos.innerHTML = '';
   const avisar = (txt, grave) => { const d = document.createElement('div'); d.className = 'aviso' + (grave ? ' grave' : ''); d.textContent = txt; avisos.appendChild(d); };
-  const tirar = (nome, p, m) => {
-    planilhas = planilhas.filter(x => x !== p); maquinas = maquinas.filter(x => x !== m); podeApagar = true; atualizar();
-    const b = $('desfazer'); b.innerHTML = `<span>${esc(nome)} saiu da página.</span><button>Desfazer</button>`; b.hidden = false;
-    b.querySelector('button').onclick = () => { if (p && !planilhas.includes(p)) planilhas.push(p); if (m && !maquinas.includes(m)) maquinas.push(m); b.hidden = true; atualizar(); };
-    clearTimeout(tirar.t); tirar.t = setTimeout(() => { b.hidden = true; }, 15000);
-  };
+  const tirar = tirarDaTela;
   for (const p of planilhas) if (p.qr) {
     const d = document.createElement('div'); d.className = 'chip';
     d.innerHTML = `<span class="arq">${esc(p.nome)}</span><b>${p.pecas.length} peças, pelo QR Code</b><button class="tirar" title="Tirar este móvel" aria-label="Tirar este móvel">×</button>`;
@@ -846,12 +1038,13 @@ function renderPlanilhas() {
     const d = document.createElement('div');
     d.className = 'chip' + (p.naoImprime ? ' fora-imp' : '');
     d.innerHTML = (planilhas.length > 1 ? `<label class="imp"><input type="checkbox" class="vai"${p.naoImprime ? '' : ' checked'}>Imprimir</label>` : '') + `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" class="nome-cli" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b>` +
-      (p.maq ? `<span class="maq" title="${esc(p.maq.nome)}">✓ Máquina: ${p.casou.total} peças</span>` : '<button class="maq falta">+ Arquivo da máquina</button>') +
-      '<button class="tirar" title="Tirar este projeto" aria-label="Tirar este projeto">×</button>';
+      (p.maq ? `<span class="maq" title="${esc(p.maq.nome)}">✓ Máquina: ${p.casou.total} peças</span><button class="tirar-maq" title="Tirar o arquivo da máquina deste projeto" aria-label="Tirar o arquivo da máquina deste projeto">×</button>` : '<button class="maq falta">+ Arquivo da máquina</button>') +
+      '<button class="tirar" title="Fechar este projeto (continua salvo)" aria-label="Fechar este projeto">×</button>';
     d.querySelector('.nome-cli').oninput = e => { p.cliente = e.target.value; salvarLogo(); clearTimeout(esperaMontar); esperaMontar = setTimeout(montarJa, 250); };
     if (planilhas.length > 1) d.querySelector('.vai').onchange = e => { p.naoImprime = !e.target.checked; atualizar(); };
     if (!p.maq) d.querySelector('.falta').onclick = () => $('arquivo').click();
     d.querySelector('.tirar').onclick = () => tirar(p.nome, p, p.maq);
+    if (p.maq) d.querySelector('.tirar-maq').onclick = () => tirar(p.maq.nome, null, p.maq, true);
     area.appendChild(d);
     if (p.lida) { avisar(`${p.nome}: ${p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
     if (p.pecas.some(x => x.usiB === undefined)) avisar(`${p.nome}: foi guardado por uma versão antiga da página, que não lia o furo no verso. Anexe a planilha de novo para a etiqueta sair com FURAR VERSO onde precisa.`, true);
@@ -898,7 +1091,8 @@ function atualizar() {
   $('abaMontagem').hidden = !planilhas.length; $('abaEtiquetas').hidden = !comLista; $('dica').hidden = !comLista && !maquinas.length;
   if (planilhas.length && !comLista && vista === 'etiquetas') vista = 'montagem'; $('abaMapas').hidden = !maquinas.length;
   $('abaManual').hidden = !(comLista && planilhas.some(p => modulosDe(p).some(m => deduzir(m).caixas))); if (vista === 'manual' && $('abaManual').hidden) vista = 'montagem';
-  if (!planilhas.length) vista = maquinas.length ? 'mapas' : 'etiquetas'; else if (!maquinas.length && vista === 'mapas') vista = 'etiquetas';
+  const q = planilhas.filter(p => !p.qr).length + maquinas.filter(m => !m.plan).length; $('btnFechar').textContent = q > 1 ? 'Fechar todos' : comLista || !planilhas.length ? 'Fechar projeto' : 'Fechar'; $('btnExcluir').hidden = q !== 1;
+  if (vista === 'projetos' && tem) { /* continua na lista */ } else if (!planilhas.length) vista = maquinas.length ? 'mapas' : 'etiquetas'; else if (!maquinas.length && vista === 'mapas') vista = 'etiquetas';
   nomeArquivo();
   montarJa();
 }
@@ -1047,14 +1241,17 @@ function desenharTela() {
   const area = $('folhas');
   area.innerHTML = '';
   montarMapas();
-  for (const [v, area, aba] of [['etiquetas', 'folhas', 'abaEtiquetas'], ['mapas', 'mapas', 'abaMapas'], ['montagem', 'montagem', 'abaMontagem'], ['manual', 'montagem', 'abaManual']]) {
-    if (v !== 'manual') $(area).hidden = vista !== v && !(v === 'montagem' && vista === 'manual'); $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v);
+  for (const [v, area, aba] of [['etiquetas', 'folhas', 'abaEtiquetas'], ['mapas', 'mapas', 'abaMapas'], ['montagem', 'montagem', 'abaMontagem'], ['manual', 'montagem', 'abaManual'], ['projetos', 'guardados', 'abaProjetos']]) {
+    if (v !== 'manual' && v !== 'projetos') $(area).hidden = vista !== v && !(v === 'montagem' && vista === 'manual'); $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v);
   }
-  $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem', manual: 'manual' }[vista];
+  $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem', manual: 'manual', projetos: '' }[vista];
   $('usados').hidden = vista !== 'etiquetas';
   nomeArquivo();
-  const chegou = document.body.dataset.vista !== vista; document.body.dataset.vista = vista; $('tituloVista').textContent = { etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Móvel montado', manual: 'Manual' }[vista]; if (chegou || vista !== 'montagem' && vista !== 'manual') abreProjetos(false);
+  const chegou = document.body.dataset.vista !== vista; document.body.dataset.vista = vista; $('tituloVista').textContent = { etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Móvel montado', manual: 'Manual', projetos: 'Projetos' }[vista]; if (chegou || vista !== 'montagem' && vista !== 'manual') abreProjetos(false);
   faltaJuntar = null; $('montagem').style.minHeight = '';
+  pintaSalvos();
+  if (vista === 'projetos') { $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
+  vistaAntes = vista;
   if (vista === 'montagem') { montarMontagem(); return; }
   if (vista === 'manual') { montarManual(chegou); return; }
   const pecas = planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(pl => {
@@ -2607,7 +2804,7 @@ function paginasManual(mod, M, F, titulo) { // devolve o miolo de cada folha que
   const nome = `${esc(alvo ? titulo.replace(/m[óo]vel (\w+) - .*/i, 'Móvel $1') : titulo)}${!inteiro && mod.pecas[0].idMod ? ` · ID módulo ${esc(mod.pecas[0].idMod)}${temDentro(M)}` : ''}`;
   return folhas.map((x, i) => `<div class="cab-p"><b>${nome}</b><span>${esc(pl.cliente)} · folha ${i + 2} de ${folhas.length + 1}</span></div>${x}`);
 }
-const ICONES = { olho: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z', olhoNao: 'M4 4l16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 7.6A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.2',
+const ICONES = { chapa: 'M4.5 3.5h15v17h-15zM12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7', olho: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z', olhoNao: 'M4 4l16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 7.6A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.2',
   'm-tudo': 'M5 3.5h14v17H5zM12 3.5v17M10 11v2.5M14 11v2.5', 'm-caixa': 'M5 3.5h14v17H5zM5 9.5h14M5 15h14', 'm-gaveta': 'M3.5 9.5 7 5.5h10l3.5 4M3.5 9.5h17v9h-17zM10 14h4', raio: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12s2-3.2 5-3.2 5 3.2 5 3.2-2 3.2-5 3.2S7 12 7 12zM12 11.4v1.2',
   menos: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.4 15.4 20 20M8 10.5h5', mais: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.4 15.4 20 20M8 10.5h5M10.5 8v5', enquadra: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8.5 8.5h7v7h-7z', foto: 'M3.5 7.5H8l1.5-2.5h5L16 7.5h4.5v11h-17zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', cheia: 'M9 4H4v5M4 4l6 6M15 20h5v-5M20 20l-6-6',
   cotas: 'M3.5 12h17M3.5 8v8M20.5 8v8M7 9.5 4.5 12 7 14.5M17 9.5l2.5 2.5-2.5 2.5', numeros: 'M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16', letras: 'M5 19.5 12 4.5l7 15M7.8 13.5h8.4', furos: 'M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM16 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', frentes: 'M6 3.5h12v17H6zM15 11v2.5M3.5 20.5h17', limpo: 'M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8zM18.5 16v4M16.5 18h4', link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1', alerta: 'M12 4 2.8 19.500h18.400zM12 10v4.500M12 16.800v.2' };
@@ -3128,6 +3325,8 @@ async function abrirLink() { // chegou pela camera do celular
   const h = /^#([mpe])=(\d+)$/.exec(location.hash);
   if (!h) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  const pede = h[1] === 'e' ? h[2].slice(63) : h[1] === 'p' ? h[2] : ''; // a peca pode ser de um projeto salvo e fechado aqui: abre ele, que tem a lista completa
+  if (pede && !planilhas.some(p => p.pecas.some(x => x.idPeca === pede))) { await listaPronta; const x = salvosLista.find(x => x.ids.includes(pede)), d = x && await leSalvo(x.pid).catch(() => null); if (d && d.p && !naTela(x.pid)) { poeNaTela(d); vincular(); } }
   const aviso = txt => { $('erro').textContent = txt; $('erro').hidden = false; scrollTo(0, 0); };
   $('erro').hidden = true;
   const mostra = (pl, id) => {
@@ -4131,19 +4330,24 @@ async function lerPlanilha(nome, dados) {
 }
 
 async function carregar(files) {
-  $('erro').hidden = true;
-  const erros = [], soltos = [];
+  $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
+  await listaPronta;
+  const erros = [], soltos = [], reabertos = new Set(), novasMaq = []; let reabriu = 0;
+  const reabre = d => { poeNaTela(d); reabriu++; reabertos.add((d.p || d.m).pid); return true; };
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
   const addPlanilha = async (nome, dados, pronta) => {
     const { pecas, lida } = pronta || await lerPlanilha(nome.split(/[\\/]/).pop(), dados);
     if (!pecas.length) return false;
     const conteudo = JSON.stringify(pecas);
-    if (planilhas.some(p => JSON.stringify(p.pecas) === conteudo)) return repetido(nome);
+    const igual = planilhas.find(p => JSON.stringify(p.pecas) === conteudo); if (igual) return reabertos.has(igual.pid) || repetido(nome);
     const curto = nome.split(/[\\/]/).pop().replace(/\.(csv|txt|json|rar|zip|dat)$/i, '');
     // mesma lista exportada de novo: troca no lugar, sem perder o nome digitado nem a maquina ja ligada
     const ids = new Set(pecas.map(p => p.idPeca).filter(Boolean));
-    const velha = planilhas.find(p => { const l = p.pecas.map(x => x.idPeca).filter(Boolean); return l.length && l.filter(x => ids.has(x)).length >= Math.min(l.length, ids.size) / 2; });
-    if (velha && (velha.qr || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está na página.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
+    let velha = planilhas.find(p => { const l = p.pecas.map(x => x.idPeca).filter(Boolean); return l.length && ids.size && l.filter(x => ids.has(x)).length >= Math.min(l.length, ids.size) / 2; });
+    const salvo = !velha && await achaSalvo(pecas); if (salvo && salvo.igual) return reabre(salvo.d);
+    if (salvo) velha = salvo.d.p;
+    if (velha && (velha.qr || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está ${salvo ? 'salvo em Projetos' : 'na página'}.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
+      if (salvo) { poeNaTela(salvo.d); reabertos.add(velha.pid); }
       if (velha.qr || velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
       velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr;
       return true;
@@ -4151,7 +4355,7 @@ async function carregar(files) {
     planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas, lida });
     return true;
   };
-  const addMaquina = (nome, arqs) => {
+  const addMaquina = async (nome, arqs) => {
     const m = { id: ++seqPlanilha, nome, chapas: [], versos: [], falhas: [], estranhos: [] };
     for (const a of arqs) {
       if (/(^|[\\/])fails[\\/]/i.test(a.nome)) { m.falhas.push(a.nome); continue; }
@@ -4161,8 +4365,9 @@ async function carregar(files) {
     }
     if (!m.chapas.length) return false;
     const conteudo = JSON.stringify([m.chapas, m.versos]);
-    if (maquinas.some(o => JSON.stringify([o.chapas, o.versos]) === conteudo)) return repetido(nome);
-    maquinas.push(m);
+    const igual = maquinas.find(o => JSON.stringify([o.chapas, o.versos]) === conteudo); if (igual) return reabertos.has(igual.pid) || repetido(nome);
+    const salvo = await achaMaquina(m); if (salvo) return reabre(salvo);
+    maquinas.push(m); novasMaq.push(m);
     return true;
   };
   files = [...files]; const datSolto = files.find(f => /\.dat$/i.test(f.name)), promobSolto = files.find(f => /\.promob$/i.test(f.name));
@@ -4175,7 +4380,7 @@ async function carregar(files) {
         const arqs = abrirRar(buf) || await abrirZip(buf), dat = arqs && arqs.find(a => /\.dat$/i.test(a.nome));
         if (dat) { await addPlanilha(file.name, null, await lerPromob(dat.dados, (arqs.find(a => /\.promob$/i.test(a.nome)) || {}).dados)); continue; }
         if (!arqs) { erros.push(`${file.name}: não consegui abrir este formato compactado. Extraia a pasta no computador e solte aqui os arquivos .nc.`); continue; }
-        const temMaq = addMaquina(file.name, arqs);
+        const temMaq = await addMaquina(file.name, arqs);
         let temPlan = false; for (const a of arqs) if (/\.(csv|json)$/i.test(a.nome) && await addPlanilha(a.nome, a.dados)) temPlan = true;
         if (!temMaq && !temPlan) erros.push(`${file.name}: não encontrei plano de corte (.nc) nem planilha (.csv ou .json) dentro dele.`);
         continue;
@@ -4185,13 +4390,27 @@ async function carregar(files) {
       if (!await addPlanilha(file.name, buf)) erros.push(`${file.name}: não encontrei peças. A planilha precisa ter, em cada linha, o comprimento e a largura da peça.`);
     } catch (e) { erros.push(`${file.name}: ${e.amigavel ? e.message : 'o arquivo parece estar incompleto ou danificado.'}`); }
   }
-  if (soltos.length && !addMaquina(soltos.length > 1 ? `${soltos.length} arquivos .nc` : soltos[0].nome, soltos)) erros.push('Os arquivos .nc enviados não têm o corte da chapa (só furos do verso, ou outro formato).');
+  if (soltos.length && !await addMaquina(soltos.length > 1 ? `${soltos.length} arquivos .nc` : soltos[0].nome, soltos)) erros.push('Os arquivos .nc enviados não têm o corte da chapa (só furos do verso, ou outro formato).');
+  if (novasMaq.length) {
+    vincular();
+    for (const m of novasMaq) if (!m.plan && !m.candidatas.length) {
+      const troca = planilhas.find(p => p.maq && !p.qr && casar(p, m).ok); // o corte foi exportado de novo
+      if (troca) { if (confirm(`${m.nome} também confere com ${troca.nome}, que já tem o arquivo da máquina ${troca.maq.nome}.\n\nOK: trocar pelo arquivo novo.\nCancelar: ficar com os dois.`)) { maquinas = maquinas.filter(x => x !== troca.maq); m.escolha = troca.id; vincular(); } continue; }
+      const boas = []; for (const x of salvosLista) if (x.pecas && !x.maq && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.p && casar(d.p, m).ok) boas.push(d); }
+      if (boas.length === 1) { reabre(boas[0]); m.escolha = boas[0].p.id; vincular(); } // a lista deste corte estava salva e fechada
+    }
+  }
+  if (reabriu) recado(reabriu > 1 ? 'Estes projetos já estavam salvos: abri os que você tinha.' : 'Este projeto já estava salvo: abri o que você tinha.');
+  if (vista === 'projetos') vista = vistaAntes;
+  if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); // pede ao navegador para nao apagar sozinho quando faltar espaco
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
 }
 
 // ---------- eventos ----------
-$('btnLimpar').onclick = limparTudo;
+$('btnFechar').onclick = fecharTudo;
+$('btnExcluir').onclick = () => { const g = projetosAbertos(); if (g.length === 1) excluirSalvo(g[0].pid); };
+$('btnNovo').onclick = () => $('arquivo').click();
 window.addEventListener('pagehide', () => { if (esperaSalvar) { clearTimeout(esperaSalvar); esperaSalvar = 0; salvar(); } });
 function ajustaZoom() { document.documentElement.style.setProperty('--z', Math.min(1, (document.documentElement.clientWidth - parseFloat(getComputedStyle(document.body).paddingLeft) - 16) / 794).toFixed(4)); }
 window.addEventListener('resize', ajustaZoom); ajustaZoom();
@@ -4248,6 +4467,7 @@ $('abaEtiquetas').onclick = () => { vista = 'etiquetas'; montar(); };
 $('abaMapas').onclick = () => { vista = 'mapas'; montar(); };
 $('abaMontagem').onclick = () => { vista = 'montagem'; montar(); };
 $('abaManual').onclick = () => { vista = 'manual'; montar(); };
+$('abaProjetos').onclick = () => { vista = 'projetos'; montar(); scrollTo(0, 0); };
 $('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
 $('btnImprimir').onclick = imprimir;
 const abreConfig = sim => {
@@ -4274,7 +4494,8 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
     } catch {}
   }
   renderLogos();
-  restaurar();
+  carregaLista();
+  await restaurar();
   abrirLink();
 })();</script>
 </body>
