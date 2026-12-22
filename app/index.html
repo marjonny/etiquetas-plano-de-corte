@@ -89,6 +89,7 @@ button, input, select { font-family: inherit; }
 .avisos { display: grid; gap: 8px; margin-top: 12px; }
 .avisos:empty { display: none; }
 .aviso { font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; background: #fff7e8; border: 1px solid #ecd3a4; color: #5c4210; }
+.sem-manual { margin: 0 0 12px; }
 .aviso.grave { background: #fdecea; border-color: #f3c4bf; color: #8a1c12; }
 .abas { display: flex; gap: 6px; margin-top: 18px; border-bottom: 1px solid var(--linha); }
 .abas[hidden] { display: none; }
@@ -777,9 +778,14 @@ function renderPlanilhas() {
     d.querySelector('.tirar').onclick = () => tirar(m.nome, null, m);
     area.appendChild(d);
     if (m.candidatas.length) avisar(`${m.nome}: serve em mais de uma planilha. Escolha com qual juntar. Até lá, as etiquetas saem sem o número da máquina.`, true);
-    else if (!m.melhor) avisar(`${m.nome}: falta anexar a planilha (CSV) deste projeto para sair a etiqueta. O mapa da chapa já pode ser impresso.`);
+    else if (!m.melhor) avisar(`${m.nome}: este é só o arquivo da máquina, e sozinho ele só dá o mapa das chapas. Para sair a etiqueta e a montagem, adicione também o .json do projeto (o melhor, porque traz a altura das corrediças) ou a planilha (CSV).`, true);
     else avisar(`${m.nome}: não confere com a planilha ${m.melhor.p.nome} (${m.melhor.c.hits} de ${m.melhor.c.total} peças com a mesma medida)${m.melhor.c.motivo ? ': ' + m.melhor.c.motivo : ''}. As etiquetas saem sem o número da máquina. Verifique se os dois arquivos são do mesmo projeto.`, true);
   }
+}
+// O titulo da pagina vira o nome do PDF salvo: diz o que esta sendo impresso
+function nomeArquivo(movel) {
+  const semExt = m => m.nome.replace(/\.[^.]+$/, ''), de = planilhas.length ? [...new Set(planilhas.map(p => p.cliente || p.nome))] : maquinas.map(semExt);
+  document.title = !de.length ? 'Etiquetas do Plano de Corte · MOB CORTES' : [{ etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Montagem' }[vista], movel ? movel.pl.cliente || movel.pl.nome : de.join(', '), movel && movel.nome.replace(/^m[óo]vel (\w+) - .*/i, 'Móvel $1')].filter(Boolean).join(' - ');
 }
 function atualizar() {
   vincular();
@@ -791,7 +797,7 @@ function atualizar() {
   $('abaMontagem').hidden = !planilhas.length; $('abaEtiquetas').hidden = !comLista; $('dica').hidden = !comLista && !maquinas.length;
   if (planilhas.length && !comLista && vista === 'etiquetas') vista = 'montagem'; $('abaMapas').hidden = !maquinas.length;
   if (!planilhas.length) vista = maquinas.length ? 'mapas' : 'etiquetas'; else if (!maquinas.length && vista === 'mapas') vista = 'etiquetas';
-  document.title = planilhas.length ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte · MOB CORTES';
+  nomeArquivo();
   montarJa();
 }
 
@@ -943,6 +949,7 @@ function desenharTela() {
   }
   $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem' }[vista];
   $('usados').hidden = vista !== 'etiquetas';
+  nomeArquivo();
   if (vista === 'montagem') { montarMontagem(); return; }
   const pecas = planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(pl => {
     const c = pl.casou;
@@ -2459,6 +2466,7 @@ function montarMontagem() {
   let i = mods.findIndex(m => m.chave === cena.mod);
   if (i < 0) { i = Math.max(0, deds.findIndex(d => d.caixas && !d.dupla), deds.some(d => d.caixas && !d.dupla) ? 0 : deds.findIndex(d => d.caixas)); cena.mod = mods[i].chave; cena.sel = null; }
   const mod = mods[i], M = deds[i], x0 = mod.pecas[0];
+  nomeArquivo(mod);
   $('resumo').textContent = `${feitos} de ${total} módulo${total > 1 ? 's' : ''} montado${feitos === 1 ? '' : 's'}${M.caixas && M.fora.length ? ' (parcial)' : ''}`;
   $('btnImprimir').disabled = !M.caixas;
   const tela = document.createElement('div');
@@ -2477,13 +2485,14 @@ function montarMontagem() {
   const ferr = ferragens(mod, M), medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, mod.nome].filter(Boolean).join(' · ');
   const semMedida = mod.pecas.filter(p => !(p.comp > 0 && p.larg > 0)).reduce((s, p) => s + p.qtdN, 0);
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
+  const paginas = paginasManual(mod, M, ferr, titulo), semManual = paginas.length ? '' : M.dupla ? 'São duas chapas coladas: uma folha só mostra tudo, sem passo a passo.' : M.exato ? (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo: a página ainda não faz isso para projeto do Promob. A folha traz o desenho, as peças e as ferragens.' : (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo. A folha traz o desenho, as peças e as ferragens.';
   const inteiro = mod.conjunto;
   if (cena.modo === 'gaveta' && (!temGav || inteiro)) cena.modo = 'tudo';
   if (!M.caixas.some(c => c.gav === cena.gav)) cena.gav = 0;
   const linha = c => `<li tabindex="0" role="button" data-c="${M.caixas.indexOf(c)}" data-ids="${esc(c.num)}|${esc(c.p.idPeca)}" data-t="${esc(c.nome)} ${esc(c.rot || '')}"><b>${esc(c.num)}</b>${esc(c.nome)}<span>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</span></li>`;
   const daCaixa = lista.filter(c => c.gav === undefined), gavetas = [...new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav))];
   const doGav = g => lista.filter(c => c.gav === g);
-  tela.innerHTML = `${escolha}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><button class="raio" data-l="raio" aria-pressed="${!!cena.raio}" title="Ver através das outras peças">Raio-x</button><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
+  tela.innerHTML = `${escolha}${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : ''}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><button class="raio" data-l="raio" aria-pressed="${!!cena.raio}" title="Ver através das outras peças">Raio-x</button><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
     <div class="angulos"><button data-a="18,-32">Canto</button><button data-a="0,0">Frente</button><button data-a="0,-90">Lado</button><button data-a="80,0">Cima</button><button data-a="18,148">Trás</button></div></div></div>
     <div class="lado"><div class="ficha" hidden></div><h2>${esc(titulo)}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}<div class="medida">${medida}</div><p>Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}.${M.unidades > 1 ? ` São ${M.unidades} iguais.` : ''}${M.fora.length ? ` <b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.` : ''}</p>${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
       ${etapas.length > 1 ? `<div class="etapas"><h3 class="eyebrow">Ordem de montagem</h3><button data-e="-1">Tudo montado</button>${etapas.map((e, n) => `<button data-e="${e}"><b>${n + 1}</b>${M.grupo && (e === 1 || e === 2) ? esc(M.grupo.nome) : ETAPAS[e]}</button>`).join('')}</div>` : ''}
@@ -2594,11 +2603,11 @@ function montarMontagem() {
   d.innerHTML = `<div class="m-cab"><div><h2>${esc(titulo)}</h2><p><b>${esc(mod.pl.cliente)}</b>${grupos ? ` · ${grupos.filter(g => g.letra).length} móveis, em ${inteiro.length} módulos` : M.grupo ? ` · ${esc(M.grupo.oque)}` : inteiro ? ` · ${inteiro.length} módulos, cada um com a sua folha` : x0.idMod ? ` · ID módulo ${esc(x0.idMod)}${temDentro(M)}` : ''}</p><p>${medida} (largura × altura × profundidade)${M.unidades > 1 ? ` · ${M.unidades} iguais` : ''}</p>${cores ? `<p>${cores}</p>` : ''}</div>${logo ? `<img src="${esc(logo)}" alt="">` : ''}</div>
     <div class="vistas${temGav || inteiro ? ' quatro' : ''}${M.H > M.W * 1.6 ? ' alto' : ''}">${etapas.length > 2 ? v('Onde fica cada móvel', { cotas: true, letras: true, numeros: false }) + etapas.slice(0, 3).map((e, n) => v(`${n + 1}. ${ETAPAS[e]}`, { etapa: e, letras: true, numeros: false })).join('') : inteiro ? v('1. Montado', { cotas: true }) + (abre ? v(temPorta ? '2. Portas abertas' : '2. Gavetas abertas', { ab: 105 }) : v('2. Vista de trás', { ry: 148 })) + v(M.grupo && !M.grupo.base ? '3. Acabamentos separados' : '3. Módulos separados', { sep: 1 }) + v('4. Caixas por dentro, sem as frentes', { modo: 'caixa', sep: 0.35, ry: -12 }) : temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa, sem as frentes', { modo: 'caixa', cotas: true }) + v([...tiposGav.values()].every(l => l.length % gavetas.length === 0) ? `3. Gaveta separada (medidas iguais nas ${gavetas.length})` : `3. ${M.caixas.find(c => c.gav === 0).rot} separada`, { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado', { cotas: true }) + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
     <div class="m-corpo"><table><thead><tr><th>${grupos ? 'MÓVEL' : semMaq ? 'ITEM' : 'Nº'}</th><th>PEÇA${grupos ? 'S' : ''}</th><th>${grupos ? 'L × A × P (mm)' : 'C × L (mm)'}</th><th>${grupos ? '' : 'FITA'}</th></tr></thead><tbody>${grupos ? linhasLetra : M.grupo ? linhasGrupo : inteiro ? linhasInteiro : daCaixa.filter(c => !calcos.includes(c)).map(c => `<tr><td>${esc(c.num)}</td><td>${esc(c.nome)}</td><td>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</td><td>${esc(c.p.acab)}</td></tr>`).join('')}${calcos.length && !inteiro ? `<tr><td>${calcos.length}×</td><td>${esc(calcos[0].p.desc)} (das gavetas)<br>${semMaq ? 'itens' : 'nº'} ${calcos.map(c => esc(c.num)).join(', ')}</td><td>${fmt(calcos[0].p.comp)} × ${fmt(calcos[0].p.larg)}</td><td>${esc(calcos[0].p.acab)}</td></tr>` : ''}${inteiro ? '' : linhasGav}</tbody></table>
-    <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}</div></div>
+    <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}${bloco('SEM PASSO A PASSO', semManual && !M.dupla ? [semManual] : [])}</div></div>
     <div class="ferr-folha"><div>${bloco(ferr.projeto ? 'FERRAGENS DO PROJETO' : 'FERRAGENS PROVÁVEIS', ferr.itens.map(([q, n]) => [q, n].filter(x => x !== '').join(' ')))}</div><div>${bloco('FERRAMENTAS', [ferr.uso.map(([n]) => n).join(', ') + '.'])}</div><div>${bloco('CONFIRME ANTES DE SEPARAR', [ferr.confirme.join('. ') + '.'])}</div></div>
     <div class="m-rod">${M.exato ? 'Peças no lugar gravado no projeto do Promob' : `Montagem deduzida das medidas${!temFuros(mod.pl) ? '' : ' e dos furos'}`}. Confira com o projeto antes de montar.</div>`;
   area.appendChild(d);
-  for (const x of paginasManual(mod, M, ferr, titulo)) { const f = document.createElement('div'); f.className = 'folha mapa manual'; f.innerHTML = x; area.appendChild(f); }
+  for (const x of paginas) { const f = document.createElement('div'); f.className = 'folha mapa manual'; f.innerHTML = x; area.appendChild(f); }
   const [modQR, MQR] = M.grupo && !M.grupo.base && !M.grupo.solto ? [M.grupo.l[0].m, M.grupo.l[0].M] : [mod, M];
   if (inteiro && modQR === mod) { d.querySelector('.qr-movel').remove(); tela.querySelector('#copiarLink').hidden = true; qrPronto = Promise.resolve(); return; } // o QR leva um modulo por vez
   qrPronto = linkMovel(modQR, MQR).then(async link => {

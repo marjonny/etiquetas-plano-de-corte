@@ -1,6 +1,8 @@
 # Etiquetas do Plano de Corte
 
 Abra a página, solte o projeto do Promob (.rar inteiro) ou, do Upmobb, a planilha (CSV da Lista de peças) e, se tiver, o arquivo da máquina (.rar/.zip do plano de corte ou os .nc).
+
+O arquivo da máquina sozinho só dá o mapa das chapas: a página avisa o que falta. Móvel que sai sem o passo a passo tem o aviso na tela e na folha. O PDF salvo leva no nome o que foi impresso (`Etiquetas`, `Mapa das chapas` ou `Montagem`), o cliente e o móvel.
 Os arquivos são lidos no navegador. Com o QR Code ligado, as medidas, os furos e os nomes do projeto e do módulo são salvos online, criptografados e sem o campo Cliente.
 
 Endereço: https://etiquetas-corte.up.railway.app/ (o antigo, no GitHub Pages, redireciona para lá e leva os projetos guardados no navegador).
