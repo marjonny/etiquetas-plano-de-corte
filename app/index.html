@@ -455,11 +455,11 @@ button, input, select { font-family: inherit; }
   .alca { display: block; flex: none; width: 100%; height: 22px; min-height: 22px !important; border: 0; background: none; touch-action: none; cursor: grab; } .alca::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: #cfc6b5; margin: 0 auto; }
   .rolo { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .ficha { margin: 0 10px 10px; width: auto; max-height: none; overflow: visible; box-shadow: none; border-color: #ecc999; background: #fffaf2; }
-  .lado { display: block; border: 0; border-radius: 0; overflow: visible; } .cab { padding-top: 2px; } .abas-lado { position: sticky; top: 0; z-index: 2; } .corpo { overflow: visible; }
+  .lado { display: flex; border: 0; border-radius: 0; overflow: visible; } .rodape-lado { display: contents; } .rodape-lado > * { margin-left: 16px; margin-right: 16px; } .cab { order: -2; } .rodape-lado .aviso { order: -1; margin: 6px 16px 4px; } #copiou { padding-bottom: 12px; } .saem { padding-bottom: 14px; } .cab { padding-top: 2px; } .abas-lado { position: sticky; top: 0; z-index: 2; } .corpo { overflow: visible; }
   .acoes { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linha); } .acoes .btn { height: 44px; }
 }
 @media screen and (max-width: 900px) and (max-height: 500px) { /* celular deitado: desenho de um lado, lista do outro */
-  :root { --topo: 46px; } .movel-in { display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 42%; column-gap: 0; padding-bottom: 0; } .painel, [data-gaveta] .painel { grid-area: painel; height: auto !important; border-radius: 0; padding-bottom: 64px; } .alca { display: none; } .acoes { left: 58%; }
+  :root { --topo: 46px; } [data-vista=montagem].com-projeto > .lateral { position: absolute; top: 0; left: 296px; right: 70px; } .lateral .abas button { height: 45px; } .ajuda { display: none; } .rodape-lado > .acoes { margin: 0; } .movel-in { display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 42%; column-gap: 0; padding-bottom: 0; } .painel, [data-gaveta] .painel { grid-area: painel; height: auto !important; border-radius: 0; padding-bottom: 64px; } .alca { display: none; } .acoes { left: 58%; }
 }
 
 /* barra de impressao, busca e desfazer */
@@ -1014,7 +1014,7 @@ function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
   l.forEach(e => e.classList.add('achada'));
   $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : 'Não achei nesta aba.';
   if (!rolar || !l.length) return;
-  if (vista === 'montagem') document.querySelector('#aba-pecas').click();
+  if (vista === 'montagem') document.querySelector('#aba-pecas')?.click();
   const d = l[0].closest('details'); if (d) d.open = true;
   if (vista === 'montagem' && !l[0].classList.contains('on')) l[0].click();
   l[0].scrollIntoView({ block: 'center' });
@@ -2742,7 +2742,7 @@ function montarMontagem() {
   const des = () => {
     const c = cena.sel, w = area3d.clientWidth, h = area3d.clientHeight; if (!w || !h) return; // escondido: desenha quando aparecer
     if (!c && cena.raioQR) cena.raio = cena.raioQR = false; // fechou a peca do QR: o movel volta ao normal
-    const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 ? 58 : jaMexeu ? 8 : 24 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: etapas.length > 1 ? 62 : 14, ficha: c ? 396 : 0 };
+    const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 && cena.gaveta !== 2 ? 58 : jaMexeu ? 8 : 24 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: etapas.length > 1 ? 62 : 14, ficha: c ? 396 : 0 };
     area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto }));
     tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
     if (naFicha !== c) {
