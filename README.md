@@ -41,6 +41,6 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 ## QR Code
 
 - Folha de montagem: o QR grande leva o móvel inteiro (medidas, furos, nome do projeto e do módulo; sem o campo Cliente) dentro do próprio link, depois do `#`. Essa parte não é enviada ao servidor. O celular guarda o móvel.
-- Etiqueta: o QR pequeno leva o código e a chave do móvel salvo online, mais o ID da peça. Abre em qualquer celular, com a peça destacada e a ficha. A chave não vai para o servidor. Sai só nas peças que entram no desenho e pode ser desligado em Configurações.
+- Etiqueta: o QR pequeno leva o código e a chave do móvel salvo online, mais o ID da peça. Abre em qualquer celular, com a peça destacada, as outras em raio-x (o botão "Raio-x" desliga e liga) e a ficha. A chave não vai para o servidor. Sai só nas peças que entram no desenho e pode ser desligado em Configurações.
 - Corrigir ou anexar de novo a mesma lista, no mesmo navegador, atualiza o móvel: a etiqueta já impressa mostra a versão nova. Em outro navegador, nasce outro código.
 - Não mudar o endereço do Railway: ele está impresso nas etiquetas.

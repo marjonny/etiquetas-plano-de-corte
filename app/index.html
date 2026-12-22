@@ -208,6 +208,9 @@ button, input, select { font-family: inherit; }
 .cena .zoom { position: absolute; right: 14px; top: 14px; display: grid; gap: 6px; }
 .cena .zoom button { width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 18px; cursor: pointer; color: var(--grafite); }
 .cena .zoom button:hover { border-color: var(--cobre); }
+.cena .raio { position: absolute; right: 14px; bottom: 12px; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--grafite); }
+.cena .raio:hover { border-color: var(--cobre); }
+.cena .raio[aria-pressed=true] { background: var(--grafite2); border-color: var(--grafite2); color: #fff; }
 .cena .angulos { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 6px; }
 .cena .angulos button { height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--grafite); }
 .cena .angulos button:hover { border-color: var(--cobre); }
@@ -301,6 +304,7 @@ button, input, select { font-family: inherit; }
   .cena .palco { position: relative; top: 0; }
   .cena .desenho { height: 300px; padding: 26px 0 40px; }
   .cena .angulos { bottom: 6px; left: 8px; }
+  .cena .raio { bottom: 58px; left: 8px; right: auto; }
   .lado { border-left: 0; border-top: 1px solid var(--linha); }
 }
 
@@ -320,7 +324,7 @@ button, input, select { font-family: inherit; }
 :focus-visible { outline: 3px solid var(--cobre) !important; outline-offset: 2px; }
 @media screen { .folha { zoom: var(--z, 1); } }
 @media (pointer: coarse) {
-  .btn-link, .chip button, .zoom button, .modos button, .liga button, .ficha header button, .abas button, .angulos button, .pecas li, .lado summary, .linha-imp input { min-height: 44px; }
+  .btn-link, .chip button, .zoom button, .modos button, .liga button, .cena .raio, .ficha header button, .abas button, .angulos button, .pecas li, .lado summary, .linha-imp input { min-height: 44px; }
   .chip button, .zoom button { min-width: 44px; }
   .chip .imp { min-height: 44px; }
 }
@@ -1262,6 +1266,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
     if (i === undefined) { i = [...falta][0]; if (o.conta) o.conta.ciclos++; }
     ordem.push(i); falta.delete(i); }
   let s = '', porCima = '';
+  const so = o.raio && cx.some(v => v.c === o.sel); // em raio-x, so o numero da peca destacada: os outros se misturam
   if (o.volume && o.rx > 2) { // sombra no chao, com a luz vindo da esquerda e da frente
     const y0 = lim3[1][0];
     s += `<g opacity=".13" pointer-events="none">${cx.map(v => `<polygon points="${pol(casco(cantos(v).map(([x, y, z]) => proj([x + (y - y0) * 0.5, y0, z - (y - y0) * 0.3]))))}"/>`).join('')}</g>`;
@@ -1280,12 +1285,13 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
       for (const [x, y] of q) { lim[0] = Math.min(lim[0], x); lim[1] = Math.max(lim[1], x); lim[2] = Math.min(lim[2], y); lim[3] = Math.max(lim[3], y); }
       if (o.sel === c) porCima += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="#e08a1e" fill-opacity=".45" stroke="#8f5510" stroke-width="${(R / 150).toFixed(2)}" stroke-linejoin="round"/>`;
       s += `<polygon points="${q.map(v => v.map(x => x.toFixed(1)).join()).join(' ')}" fill="${o.sel === c ? '#efc48e' : cor}" ${o.raio && o.sel !== c ? 'fill-opacity=".16" ' : ''}stroke="#4d4a45" stroke-width="${(R / 330).toFixed(2)}" stroke-linejoin="round"/>`;
-      if (eixo === fino && o.numeros !== false) { // numero deitado na face grande
+      if (eixo === fino && o.numeros !== false && (!so || o.sel === c)) { // numero deitado na face grande
         const outros = [0, 1, 2].filter(k => k !== eixo), larg3 = Math.hypot(...pts[1].map((v, k) => v - pts[0][k])), alt3 = Math.hypot(...pts[3].map((v, k) => v - pts[0][k]));
         const m = pts[0].map((v, k) => (v + pts[2][k]) / 2), u = pts[1].map((v, k) => (v - pts[0][k]) / larg3), w = pts[3].map((v, k) => (v - pts[0][k]) / alt3);
         const O = proj(m), U = proj(m.map((v, k) => v + u[k])), V = proj(m.map((v, k) => v + w[k]));
         const fs = Math.min(R * 0.17, Math.min(larg3, alt3) * 0.62, larg3 * 0.8 / (c.num.length * 0.62));
-        s += `<text transform="matrix(${[U[0] - O[0], U[1] - O[1], V[0] - O[0], V[1] - O[1], O[0], O[1]].map(v => v.toFixed(4)).join(' ')})" font-size="${fs.toFixed(1)}" y="${(fs * 0.35).toFixed(1)}" text-anchor="middle" font-weight="800" fill="#16181d">${esc(c.num)}</text>`;
+        const num = `<text transform="matrix(${[U[0] - O[0], U[1] - O[1], V[0] - O[0], V[1] - O[1], O[0], O[1]].map(v => v.toFixed(4)).join(' ')})" font-size="${fs.toFixed(1)}" y="${(fs * 0.35).toFixed(1)}" text-anchor="middle" font-weight="800" fill="#16181d">${esc(c.num)}</text>`;
+        if (so) porCima += num; else s += num;
       }
     }
     s += '</g>';
@@ -1369,13 +1375,13 @@ function montarMontagem() {
   const linha = c => `<li tabindex="0" role="button" data-c="${M.caixas.indexOf(c)}" data-ids="${esc(c.num)}|${esc(c.p.idPeca)}" data-t="${esc(c.nome)} ${esc(c.rot || '')}"><b>${esc(c.num)}</b>${esc(c.nome)}<span>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</span></li>`;
   const daCaixa = lista.filter(c => c.gav === undefined), gavetas = [...new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav))];
   const doGav = g => lista.filter(c => c.gav === g);
-  tela.innerHTML = `${escolha}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
+  tela.innerHTML = `${escolha}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><button class="raio" data-l="raio" aria-pressed="${!!cena.raio}" title="Ver através das outras peças">Raio-x</button><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
     <div class="angulos"><button data-a="18,-32">Canto</button><button data-a="0,0">Frente</button><button data-a="0,-90">Lado</button><button data-a="80,0">Cima</button><button data-a="18,148">Trás</button></div></div></div>
     <div class="lado"><div class="ficha" hidden></div><h2>${esc(titulo)}</h2><div class="medida">${medida}</div><p>Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}.${M.unidades > 1 ? ` São ${M.unidades} iguais.` : ''}${M.fora.length ? ` <b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.` : ''}</p>${NUVEM ? '<div id="conferencia"></div>' : ''}
       ${abre ? `<div class="modos"><button data-m="caixa">Só a caixa</button><button data-m="tudo">Completo</button>${temGav ? '<button data-m="gaveta">Uma gaveta</button>' : ''}</div>` : ''}
       ${abre ? `<label class="reg" data-so="tudo">Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}"></label>` : ''}
       <label class="reg">Separar as peças<input type="range" data-k="ex" min="0" max="1" step="0.01" value="${cena.ex}"></label>
-      <div class="liga">${[['cotas', 'Medidas'], ['numeros', 'Números'], ['raio', 'Raio-x'], ...(abre ? [['frentes', temPorta ? 'Portas' : 'Frentes']] : [])].map(([k, n]) => `<button data-l="${k}" aria-pressed="${!!cena[k]}">${n}</button>`).join('')}</div>
+      <div class="liga">${[['cotas', 'Medidas'], ['numeros', 'Números'], ...(abre ? [['frentes', temPorta ? 'Portas' : 'Frentes']] : [])].map(([k, n]) => `<button data-l="${k}" aria-pressed="${!!cena[k]}">${n}</button>`).join('')}</div>
       <h3 class="eyebrow">${semMaq ? 'Peças (item da planilha)' : 'Peças (nº da máquina)'}</h3>
       <ul class="pecas" data-parte="caixa">${daCaixa.filter(c => !c.porta).map(linha).join('')}</ul><ul class="pecas" data-parte="porta">${daCaixa.filter(c => c.porta).map(linha).join('')}</ul>
       ${gavetas.map(g => `<details data-g="${g}"><summary>${esc(doGav(g)[0].rot)}</summary><ul class="pecas">${doGav(g).map(linha).join('')}</ul></details>`).join('')}
@@ -1392,6 +1398,7 @@ function montarMontagem() {
   const lis = [...tela.querySelectorAll('.pecas li')], dets = [...tela.querySelectorAll('details')], des = () => {
     const area3d = tela.querySelector('.desenho'), est = getComputedStyle(area3d), c = cena.sel;
     area3d.innerHTML = desenhoMovel(M, Object.assign({ px: Math.max(200, Math.min(area3d.clientWidth, area3d.clientHeight - parseFloat(est.paddingTop) - parseFloat(est.paddingBottom))) }, cena));
+    if (!c && cena.raioQR) { cena.raio = cena.raioQR = false; tela.querySelector('[data-l=raio]').setAttribute('aria-pressed', false); des(); return; } // fechou a peca do QR: o movel volta ao normal
     if (naFicha !== c) {
       naFicha = c; const fi = tela.querySelector('.ficha'); fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c) : ''; if (c) fichaConf(fi, mod, c.p);
       if (c) fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
@@ -1422,7 +1429,7 @@ function montarMontagem() {
   tela.querySelectorAll('.modos button').forEach(b => { b.onclick = () => { cena.zoom = 1; modo(b.dataset.m); }; });
   tela.querySelectorAll('.angulos button').forEach(b => { b.onclick = () => { [cena.rx, cena.ry] = b.dataset.a.split(',').map(Number); cena.zoom = 1; des(); }; });
   tela.querySelectorAll('input[type=range]').forEach(r => { r.oninput = () => { cena[r.dataset.k] = +r.value; des(); }; });
-  tela.querySelectorAll('.liga button').forEach(b => { b.onclick = () => { cena[b.dataset.l] = !cena[b.dataset.l]; b.setAttribute('aria-pressed', cena[b.dataset.l]); des(); }; });
+  tela.querySelectorAll('[data-l]').forEach(b => { b.onclick = () => { cena[b.dataset.l] = !cena[b.dataset.l]; if (b.dataset.l === 'raio') cena.raioQR = false; b.setAttribute('aria-pressed', cena[b.dataset.l]); des(); }; });
   tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => { cena.zoom = Math.max(0.5, Math.min(4, cena.zoom * b.dataset.z)); des(); }; });
   const palco = tela.querySelector('.cena');
   let g = null;
@@ -1662,6 +1669,7 @@ async function abrirLink() { // chegou pela camera do celular
     const mod = modulosDe(pl).find(m => m.pecas.some(p => p.idPeca === id)), M = deduzir(mod), c = M.caixas && M.caixas.find(c => c.p.idPeca === id);
     vista = 'montagem'; Object.assign(cena, { mod: mod.chave, modo: 'tudo', zoom: 1, ex: 0, ab: 0, frentes: true, sel: h[1] !== 'm' && c || null });
     if (cena.sel && c.gav !== undefined) cena.gav = c.gav;
+    if (cena.sel && !cena.raio) cena.raio = cena.raioQR = true; // a peca da etiqueta aparece inteira, e as outras em raio-x
     atualizar();
     const alvo = document.querySelector('.movel-in, .sem-montagem'); if (alvo) scrollTo(0, alvo.getBoundingClientRect().top + scrollY - 76);
     if (h[1] !== 'm' && M.caixas && !c) aviso('Esta peça ficou fora do desenho deste móvel.');
