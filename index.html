@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetas do Plano de Corte</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #e9eaee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- painel ---------- */
+.painel { position: sticky; top: 0; z-index: 5; background: #16181d; color: #f4f1ea; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.painel h1 { font-size: 18px; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.painel h1 small { font-size: 12px; font-weight: normal; color: #b9b3a8; }
+.grupo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cfc9bf; }
+.grupo input[type=number] { width: 64px; }
+.grupo input, .grupo select { font-size: 14px; padding: 5px 6px; border-radius: 5px; border: 1px solid #555; background: #22252c; color: #fff; }
+.linha { display: flex; gap: 6px; }
+.btn { font-size: 15px; font-weight: bold; padding: 9px 16px; border-radius: 6px; border: 0; cursor: pointer; }
+.btn-arquivo { background: #f4f1ea; color: #16181d; }
+.btn-imprimir { background: #da7c2d; color: #fff; }
+.btn-imprimir:disabled { background: #555; color: #999; cursor: not-allowed; }
+.btn-link { background: none; border: 0; color: #e2cca8; text-decoration: underline; cursor: pointer; font-size: 12px; }
+.check { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #f4f1ea; }
+#resumo { font-size: 14px; color: #e2cca8; font-weight: bold; }
+details.avancado summary { cursor: pointer; font-size: 13px; color: #e2cca8; }
+details.avancado[open] { width: 100%; }
+details.avancado .linha { flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+.vazio { max-width: 640px; margin: 60px auto; background: #fff; border: 3px dashed #b9b3a8; border-radius: 12px; padding: 48px 30px; text-align: center; cursor: pointer; }
+.vazio.arrastando { border-color: #da7c2d; background: #fff7ef; }
+.vazio h2 { font-size: 22px; margin-bottom: 10px; }
+.vazio p { color: #555; line-height: 1.5; }
+.dica { max-width: 640px; margin: -40px auto 40px; font-size: 13px; color: #555; line-height: 1.5; }
+.erro { max-width: 640px; margin: 20px auto; background: #fde8e6; color: #8a1c12; padding: 12px 16px; border-radius: 8px; }
+
+#folhas { padding: 24px 0 60px; }
+.folha { margin: 0 auto 24px; background: #fff; box-shadow: 0 3px 14px rgba(0,0,0,.18); }
+
+/* ---------- folha A4 ---------- */
+.folha { width: 210mm; height: 297mm; position: relative; overflow: hidden; }
+.etq { position: absolute; overflow: hidden; }
+.etq.contorno { outline: 0.2mm dashed #999; outline-offset: -0.1mm; }
+.etq .miolo { position: absolute; left: 0; top: 0; width: 99mm; height: 56mm; transform-origin: 0 0; color: #000; }
+
+.bt { position: absolute; font-size: 7pt; font-weight: bold; text-align: center; line-height: 1; }
+.bt-top { left: 0; right: 0; top: 1.1mm; }
+.bt-bot { left: 0; right: 0; bottom: 1.1mm; }
+.bt-esq, .bt-dir { top: 0; bottom: 0; width: 4mm; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
+.bt-esq { left: 0.6mm; }
+.bt-dir { right: 0.6mm; }
+
+.moldura { position: absolute; left: 4.5mm; top: 4.6mm; width: 90mm; height: 46.6mm; border: 0.6mm solid #000; }
+.cx { position: absolute; left: 0; width: 44mm; border-bottom: 0.4mm solid #000; border-right: 0.5mm solid #000; padding: 0.5mm 0.8mm 0; overflow: hidden; }
+.c1 { top: 0; height: 7mm; } .c2 { top: 7mm; height: 7mm; } .c3 { top: 14mm; height: 7mm; } .c4 { top: 21mm; height: 7mm; }
+.c5a { top: 28mm; height: 8.5mm; width: 21mm; text-align: center; }
+.c5b { top: 28mm; left: 21mm; height: 8.5mm; width: 23mm; text-align: center; border-left: 0.4mm solid #000; }
+.c6 { top: 36.5mm; height: 8.9mm; border-bottom: 0; padding: 0; }
+.rot { font-size: 5pt; font-weight: bold; line-height: 1.15; letter-spacing: .1pt; }
+.val { font-weight: bold; line-height: 1.15; white-space: nowrap; }
+.val.quebra { font-size: 6pt; white-space: normal; line-height: 1.05; }
+.fita { color: #1747d6; font-weight: bold; line-height: 1.1; white-space: nowrap; }
+.idp { font-weight: bold; line-height: 1.1; white-space: nowrap; }
+.rot-v { position: absolute; left: 0; top: 0; bottom: 0; width: 3.6mm; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 5pt; font-weight: bold; display: flex; align-items: center; justify-content: center; border-left: 0.4mm solid #000; }
+.idm { position: absolute; left: 3.6mm; right: 0; top: 0; bottom: 0; color: #d42a1e; font-weight: 900; font-size: 24pt; display: flex; align-items: center; justify-content: center; letter-spacing: 1pt; }
+.info { position: absolute; left: 45.2mm; top: 1.2mm; width: 13.6mm; height: 29mm; border: 0.4mm solid #000; padding: 0.6mm; }
+.info .rot { font-size: 4.3pt; margin-top: 0.5mm; }
+.info .iv { font-size: 5.6pt; font-weight: bold; line-height: 1.1; word-wrap: break-word; }
+.info .num { position: absolute; bottom: 0.6mm; left: 0.6mm; right: 0.6mm; text-align: center; font-size: 7pt; font-weight: bold; border-top: 0.3mm solid #000; padding-top: 0.4mm; }
+.comp { position: absolute; left: 60mm; right: 0.8mm; top: 1.2mm; white-space: nowrap; }
+.larg { position: absolute; left: 59.6mm; top: 7.5mm; height: 23mm; width: 4.8mm; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.diag { position: absolute; left: 65mm; top: 7.8mm; width: 23.5mm; height: 22.5mm; }
+.logo { position: absolute; left: 45mm; top: 31.3mm; height: 13.6mm; width: 44mm; object-fit: contain; }
+
+@media print {
+  body { background: #fff; }
+  .painel, .vazio, .dica, .erro, .so-tela { display: none !important; }
+  #folhas { padding: 0; }
+  .folha { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .folha:last-child { page-break-after: auto; break-after: auto; }
+  .etq.contorno { outline: none; }
+  .etq.contorno.imprimir-contorno { outline: 0.2mm dashed #999; }
+}
+</style>
+</head>
+<body>
+
+<div class="painel">
+  <h1>Etiquetas do Plano de Corte <small>A planilha é lida só neste computador. Nada é enviado para a internet.</small></h1>
+  <div class="grupo">
+    <button class="btn btn-arquivo" id="btnArquivo">📂 Escolher planilha (CSV)</button>
+  </div>
+  <div class="grupo">Logo
+    <select id="logo">
+      <option value="logos/prime.png">Prime</option>
+      <option value="logos/mobcortes.svg">MobCortes</option>
+      <option value="propria">Minha logo (enviar imagem)</option>
+      <option value="">Sem logo</option>
+    </select>
+  </div>
+  <div class="grupo">Pular etiquetas já usadas
+    <input type="number" id="pular" min="0" max="99" value="0" title="Quantos adesivos da 1ª folha já foram usados">
+  </div>
+  <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno (teste em papel comum)</label>
+  <div class="grupo">
+    <span id="resumo"></span>
+    <button class="btn btn-imprimir" id="btnImprimir" disabled>🖨 Imprimir</button>
+  </div>
+  <details class="avancado">
+    <summary>Medidas da folha de adesivos (mm)</summary>
+    <div class="linha">
+      <div class="grupo">Largura etiqueta<input type="number" step="0.1" id="w"></div>
+      <div class="grupo">Altura etiqueta<input type="number" step="0.1" id="h"></div>
+      <div class="grupo">Colunas<input type="number" id="cols" min="1" max="6"></div>
+      <div class="grupo">Linhas<input type="number" id="rows" min="1" max="20"></div>
+      <div class="grupo">Margem lateral<input type="number" step="0.1" id="mx"></div>
+      <div class="grupo">Margem em cima<input type="number" step="0.1" id="my"></div>
+      <div class="grupo">Espaço entre colunas<input type="number" step="0.1" id="gx"></div>
+      <div class="grupo">Espaço entre linhas<input type="number" step="0.1" id="gy"></div>
+      <div class="grupo">Ajuste → (dx)<input type="number" step="0.5" id="dx"></div>
+      <div class="grupo">Ajuste ↓ (dy)<input type="number" step="0.5" id="dy"></div>
+      <div class="grupo">&nbsp;<button class="btn-link" id="padrao">voltar ao padrão</button></div>
+    </div>
+  </details>
+  <input type="file" id="arquivo" accept=".csv,.txt,text/csv" hidden>
+  <input type="file" id="arquivoLogo" accept="image/*" hidden>
+</div>
+
+<div id="erro" class="erro" hidden></div>
+<div id="vazio" class="vazio">
+  <h2>Arraste a planilha aqui</h2>
+  <p>ou clique para escolher o arquivo <b>CSV</b> exportado (Lista de peças).<br>As etiquetas aparecem logo abaixo, prontas para imprimir.</p>
+</div>
+<p class="dica" id="dica">Na hora de imprimir: escala <b>100% / Tamanho real</b>, margens <b>Nenhuma</b> e sem cabeçalhos e rodapés.</p>
+<div id="folhas"></div>
+
+<script>
+const PADRAO = { w: 99, h: 56, cols: 2, rows: 5, mx: 6, my: 8, gx: 0, gy: 0, dx: 0, dy: 0 };
+const BASE_W = 99, BASE_H = 56; // medidas em que o desenho da etiqueta foi feito
+const $ = id => document.getElementById(id);
+let pecas = [];
+let logoPropria = localStorage.getItem('logoPropria') || '';
+
+// ---------- configuração salva ----------
+function lerCfg() {
+  const c = Object.assign({}, PADRAO, JSON.parse(localStorage.getItem('cfgFolha') || '{}'));
+  for (const k in PADRAO) $(k).value = c[k];
+  $('logo').value = localStorage.getItem('logo') ?? 'logos/prime.png';
+}
+function cfg() {
+  const c = {};
+  for (const k in PADRAO) { const v = parseFloat($(k).value); c[k] = isNaN(v) ? PADRAO[k] : v; }
+  return c;
+}
+lerCfg();
+
+// ---------- leitura do CSV ----------
+function decodificar(buf) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^\uFEFF/, ''); }
+  catch { return new TextDecoder('windows-1252').decode(buf); }
+}
+function parseCSV(txt) {
+  const prim = txt.split(/\r?\n/)[0] || '';
+  const sep = (prim.split(';').length >= prim.split(',').length) ? ';' : ',';
+  const linhas = []; let campo = '', linha = [], aspas = false;
+  for (let i = 0; i < txt.length; i++) {
+    const ch = txt[i];
+    if (aspas) {
+      if (ch === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else aspas = false; }
+      else campo += ch;
+    } else if (ch === '"') aspas = true;
+    else if (ch === sep) { linha.push(campo); campo = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && txt[i + 1] === '\n') i++;
+      linha.push(campo); linhas.push(linha); linha = []; campo = '';
+    } else campo += ch;
+  }
+  if (campo !== '' || linha.length) { linha.push(campo); linhas.push(linha); }
+  const cab = (linhas.shift() || []).map(s => s.trim());
+  return linhas.filter(l => l.some(x => x.trim())).map(l => Object.fromEntries(cab.map((h, i) => [h, (l[i] || '').trim()])));
+}
+const sem = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function col(r, ...nomes) {
+  const chaves = Object.keys(r);
+  for (const n of nomes) { const k = chaves.find(c => sem(c) === sem(n)); if (k !== undefined && r[k] !== '') return r[k]; }
+  return '';
+}
+
+// ---------- formatação ----------
+const num = s => { const v = parseFloat(String(s || '').trim().replace(/\./g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+const fmt = v => v === null ? '?' : (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2).replace(/0+$/, '').replace('.', ','));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function obsLimpa(s) {
+  return (s || '').replace(/\(idp:\d+\)/g, '').split('|').map(p => p.trim()).filter(Boolean)
+    .map(p => /^\d+$/.test(p) ? 'Gaveta ' + p : p).join(' · ');
+}
+const espessura = m => { const x = /(\d+)\s*mm/i.exec(m || ''); return x ? x[1] + ' mm' : ''; };
+function tam(texto, larguraMm, maximo, minimo = 5.5) {
+  const n = Math.max(texto.length, 1);
+  const caps = [...texto].filter(c => /[A-Z0-9]/.test(c)).length / n > 0.6;
+  const pt = larguraMm / (n * (caps ? 0.74 : 0.6) * 0.3528);
+  return Math.round(Math.max(minimo, Math.min(maximo, pt)) * 10) / 10;
+}
+
+function diagrama(p) {
+  const x0 = 12, y0 = 10, x1 = 88, y1 = 70;
+  const lados = [
+    [p.bFrente, [x0, y0, x1, y0], [x0, y0 - 6, x1, y0 - 6]],
+    [p.bTras, [x0, y1, x1, y1], [x0, y1 + 6, x1, y1 + 6]],
+    [p.bEsq, [x0, y0, x0, y1], [x0 - 6, y0, x0 - 6, y1]],
+    [p.bDir, [x1, y0, x1, y1], [x1 + 6, y0, x1 + 6, y1]],
+  ];
+  let s = '';
+  for (const [f, a, b] of lados) {
+    if (f) s += `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#000" stroke-width="3.5" stroke-linecap="square"/><line x1="${b[0]}" y1="${b[1]}" x2="${b[2]}" y2="${b[3]}" stroke="#000" stroke-width="3.5"/>`;
+    else s += `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#000" stroke-width="1.2" stroke-linecap="square"/>`;
+  }
+  return `<svg viewBox="0 0 100 80" class="diag">${s}</svg>`;
+}
+
+function campo(cls, rot, val) {
+  const quebra = val.length * 0.6 * 5.5 * 0.3528 > 42.5;
+  return `<div class="cx ${cls}"><div class="rot">${rot}</div><div class="val${quebra ? ' quebra' : ''}"${quebra ? '' : ` style="font-size:${tam(val, 42.5, 10)}pt"`}>${esc(val)}</div></div>`;
+}
+
+function miolo(p, n, total, logo) {
+  const comp = fmt(p.comp), larg = fmt(p.larg);
+  return `
+  <div class="bt bt-top">borda frontal</div><div class="bt bt-bot">borda traseira</div>
+  <div class="bt bt-esq">borda esquerda</div><div class="bt bt-dir">borda direita</div>
+  <div class="moldura">
+    ${campo('c1', 'CLIENTE:', p.cliente)}
+    ${campo('c2', 'DESCRIÇÃO PROJETO:', p.projeto)}
+    ${campo('c3', 'MÓDULO:', p.modulo)}
+    ${campo('c4', 'PEÇA:', p.peca)}
+    <div class="cx c5a"><div class="rot">FITA DE BORDA</div><div class="fita" style="font-size:${tam(p.acab, 19, 15)}pt">${esc(p.acab)}</div></div>
+    <div class="cx c5b"><div class="rot">ID DA PEÇA</div><div class="idp" style="font-size:${tam(p.idPeca, 21, 15)}pt">${esc(p.idPeca)}</div></div>
+    <div class="cx c6"><div class="rot-v">ID MOD.</div><div class="idm">${esc(p.idMod)}</div></div>
+    <div class="info">
+      <div class="rot">MATERIAL</div><div class="iv">${esc(p.material)}</div>
+      <div class="rot">ESPESSURA</div><div class="iv">${esc(espessura(p.material))}</div>
+      <div class="rot">QTDE</div><div class="iv">${esc(p.qtd)}</div>
+      <div class="num">${n}/${total}</div>
+    </div>
+    <div class="comp"><span class="rot">COMPRIMENTO:</span> <b style="font-size:${tam(comp, 15.5, 13)}pt">${comp}</b></div>
+    <div class="larg"><span class="rot">LARGURA:</span> <b style="font-size:${tam(larg, 13, 11)}pt">${larg}</b></div>
+    ${diagrama(p)}
+    ${logo ? `<img class="logo" src="${logo}" alt="">` : ''}
+  </div>`;
+}
+
+// ---------- montagem das folhas ----------
+function montar() {
+  const c = cfg();
+  localStorage.setItem('cfgFolha', JSON.stringify(c));
+  localStorage.setItem('logo', $('logo').value);
+  const area = $('folhas');
+  area.innerHTML = '';
+  if (!pecas.length) { $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
+
+  const sel = $('logo').value;
+  const logo = sel === 'propria' ? logoPropria : sel;
+  const unidades = [];
+  for (const p of pecas) for (let i = 0; i < p.qtdN; i++) unidades.push(p);
+  const total = unidades.length;
+  const porFolha = c.cols * c.rows;
+  const pular = Math.min(Math.max(0, parseInt($('pular').value) || 0), porFolha - 1);
+  const escala = Math.min(c.w / BASE_W, c.h / BASE_H);
+  const offX = (c.w - BASE_W * escala) / 2, offY = (c.h - BASE_H * escala) / 2;
+  const contorno = $('contorno').checked;
+
+  const posicoes = Array(pular).fill(null).concat(unidades);
+  let folha = null, nFolhas = 0;
+  posicoes.forEach((p, i) => {
+    const pos = i % porFolha;
+    if (pos === 0) { folha = document.createElement('div'); folha.className = 'folha'; area.appendChild(folha); nFolhas++; }
+    const ci = pos % c.cols, li = Math.floor(pos / c.cols);
+    const d = document.createElement('div');
+    d.className = 'etq contorno' + (contorno ? ' imprimir-contorno' : '');
+    d.style.cssText = `left:${c.mx + c.dx + ci * (c.w + c.gx)}mm;top:${c.my + c.dy + li * (c.h + c.gy)}mm;width:${c.w}mm;height:${c.h}mm`;
+    if (p) {
+      const n = i - pular + 1;
+      d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, n, total, logo)}</div>`;
+    } else d.classList.add('so-tela-vazia');
+    folha.appendChild(d);
+  });
+  $('resumo').textContent = `${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
+  $('btnImprimir').disabled = false;
+}
+
+function carregar(file) {
+  $('erro').hidden = true;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const linhas = parseCSV(decodificar(fr.result));
+    pecas = linhas.map(r => {
+      const obs = obsLimpa(col(r, 'Observação'));
+      const desc = col(r, 'Descrição peça', 'Descricao peca', 'Peça');
+      return {
+        cliente: col(r, 'Cliente'),
+        projeto: [col(r, 'Descrição projeto'), col(r, 'Meu codigo')].filter(Boolean).join(' · '),
+        modulo: col(r, 'Produto final', 'Módulo'),
+        peca: desc + (obs ? ' · ' + obs : ''),
+        desc,
+        acab: (col(r, 'Acabamento') || 'SEM FITA').toUpperCase(),
+        idPeca: col(r, 'Id Peça'),
+        idMod: col(r, 'Id Master', 'Id Módulo'),
+        material: col(r, 'material'),
+        qtd: col(r, 'quantity', 'Quantidade') || '1',
+        qtdN: Math.max(1, Math.round(num(col(r, 'quantity', 'Quantidade')) || 1)),
+        comp: num(col(r, 'length', 'Comprimento')),
+        larg: num(col(r, 'width', 'Largura')),
+        bFrente: !!col(r, 'border_front'), bTras: !!col(r, 'border_rear'),
+        bEsq: !!col(r, 'border_left'), bDir: !!col(r, 'border_right'),
+      };
+    }).filter(p => p.desc);
+    if (!pecas.length) {
+      $('erro').textContent = 'Não encontrei peças nesse arquivo. Confira se é o CSV da Lista de peças (com as colunas Cliente, Descrição peça, length, width…).';
+      $('erro').hidden = false;
+      return;
+    }
+    $('vazio').hidden = true; $('dica').hidden = true;
+    document.title = 'Etiquetas - ' + (pecas[0].cliente || file.name);
+    montar();
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+// ---------- eventos ----------
+$('btnArquivo').onclick = () => $('arquivo').click();
+$('vazio').onclick = () => $('arquivo').click();
+$('arquivo').onchange = e => { if (e.target.files[0]) carregar(e.target.files[0]); e.target.value = ''; };
+['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('vazio').classList.add('arrastando'); }));
+['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('vazio').classList.remove('arrastando'); }));
+document.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) carregar(f); });
+$('logo').onchange = () => {
+  if ($('logo').value === 'propria' && !logoPropria) $('arquivoLogo').click();
+  montar();
+};
+$('arquivoLogo').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => { logoPropria = fr.result; try { localStorage.setItem('logoPropria', logoPropria); } catch {} montar(); };
+  fr.readAsDataURL(f);
+};
+for (const k of [...Object.keys(PADRAO), 'pular']) $(k).addEventListener('input', montar);
+$('contorno').onchange = montar;
+$('padrao').onclick = () => { localStorage.removeItem('cfgFolha'); lerCfg(); montar(); };
+$('btnImprimir').onclick = () => window.print();
+</script>
+</body>
+</html>
