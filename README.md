@@ -10,3 +10,11 @@ A aba "Móvel montado" deduz a montagem de caixas simples (base, laterais, régu
 
 Folha padrão: A4, 10 adesivos de 99 x 56 mm (2 colunas x 5 linhas), margens de 6 mm nas laterais e 8 mm em cima e embaixo.
 Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e rodapés.
+
+## Uso do dia a dia
+
+- Clicar em etiquetas imprime só as marcadas; a caixa "Imprimir" escolhe quais projetos saem.
+- "Adesivos já usados na 1ª folha" aproveita folha começada.
+- Anexar a mesma lista exportada de novo troca a anterior e mantém o arquivo da máquina ligado.
+- O arquivo da máquina só é ligado se as medidas e os IDs dos furos do verso conferirem.
+- "FURAR VERSO" sai pela coluna UsiB da planilha ou pelo programa do verso.

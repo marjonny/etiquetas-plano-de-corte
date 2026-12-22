@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Etiquetas do Plano de Corte · MOB CORTES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,7 +16,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 :root {
   --grafite: #16181d; --grafite2: #1a1c20; --grafite3: #22252c;
   --cobre: #c87e24; --cobre2: #da7c2d; --areia: #e2cca8; --creme: #f1e4d3; --papel: #f4f1ea;
-  --cinza: #6a6f78; --linha: #e4ddd0;
+  --cinza: #5f646d; --cobre-texto: #8f5510; --linha: #e4ddd0;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
@@ -37,13 +38,13 @@ button, input, select { font-family: inherit; }
 .btn-contorno:hover { border-color: #fff; }
 .btn-claro { background: #fff; color: var(--grafite); border: 1px solid var(--linha); }
 .btn-claro:hover { border-color: var(--cobre); }
-.btn-link { background: none; border: 0; color: var(--cobre); font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; }
+.btn-link { background: none; border: 0; color: var(--cobre-texto); font-weight: 600; cursor: pointer; font-size: 13px; text-decoration: none; }
 .limpar { color: #b3261e; margin-left: auto; }
 .btn-link:hover { text-decoration: underline; }
 .seta { font-size: 16px; line-height: 1; }
 
 /* rotulo pequeno no estilo do site: "—— TEXTO" */
-.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cobre); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--cobre-texto); }
 .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
 
 /* abertura (sem planilha) */
@@ -70,7 +71,7 @@ button, input, select { font-family: inherit; }
 .planilhas { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--linha); border-radius: 8px; padding: 8px 8px 8px 14px; font-size: 13px; }
 .chip .arq { font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chip b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--cobre); white-space: nowrap; }
+.chip b { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--cobre-texto); white-space: nowrap; }
 .chip .cli { display: flex; align-items: center; gap: 6px; color: var(--cinza); font-size: 11px; text-transform: uppercase; letter-spacing: .8px; font-weight: 600; }
 .chip .cli input { font-size: 14px; font-weight: 600; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--linha); background: var(--papel); color: var(--grafite); width: 170px; text-transform: none; letter-spacing: 0; }
 .chip .cli input:focus { outline: none; border-color: var(--cobre); background: #fff; }
@@ -81,7 +82,7 @@ button, input, select { font-family: inherit; }
 
 /* arquivo da maquina, avisos e abas */
 .chip .maq { font-size: 12px; font-weight: 600; color: #2c7a4b; white-space: nowrap; }
-.chip .maq.falta { color: var(--cobre); background: none; width: auto; height: auto; padding: 0 4px; font-size: 12px; }
+.chip .maq.falta { color: var(--cobre-texto); background: none; width: auto; height: auto; padding: 0 4px; font-size: 12px; }
 .chip .maq.falta:hover { background: none; color: var(--cobre2); text-decoration: underline; }
 .chip.solta { border-color: #e3b0ab; background: #fffafa; }
 .chip select { font-size: 13px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--cobre); background: #fff; }
@@ -112,7 +113,7 @@ button, input, select { font-family: inherit; }
 .card-logo .sem { font-size: 13px; color: var(--cinza); }
 .card-logo .excluir { position: absolute; top: 4px; right: 4px; border: 0; background: var(--papel); border-radius: 5px; width: 22px; height: 22px; cursor: pointer; font-size: 12px; }
 .card-logo .excluir:hover { background: #b3261e; color: #fff; }
-.card-logo.enviar { border-style: dashed; color: var(--cobre); font-weight: 600; font-size: 13px; }
+.card-logo.enviar { border-style: dashed; color: var(--cobre-texto); font-weight: 600; font-size: 13px; }
 .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
 .campo { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #4a4e57; font-weight: 500; }
 .campo input { font-family: var(--mono); font-size: 15px; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 6px; width: 100%; background: var(--papel); color: var(--grafite); }
@@ -139,6 +140,9 @@ button, input, select { font-family: inherit; }
 .folha { width: 210mm; height: 297mm; position: relative; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
 .etq { position: absolute; overflow: hidden; }
 .etq.contorno { outline: 0.2mm dashed #999; outline-offset: -0.1mm; }
+.etq[data-k] { cursor: pointer; }
+.etq.marcada { outline: 1mm solid var(--cobre) !important; outline-offset: -1mm; background: #fff6e9; }
+.tem-marca .etq[data-k]:not(.marcada) { opacity: .35; }
 .etq .miolo { position: absolute; left: 0; top: 0; width: 99mm; height: 56mm; transform-origin: 0 0; color: #000; }
 
 
@@ -150,7 +154,7 @@ button, input, select { font-family: inherit; }
 .c6 { top: 36.5mm; height: 8.9mm; border-bottom: 0; padding: 0; }
 .rot { font-size: 5pt; font-weight: bold; line-height: 1.15; letter-spacing: .1pt; }
 .val { font-weight: bold; line-height: 1.15; white-space: nowrap; }
-.val.quebra { font-size: 6pt; white-space: normal; line-height: 1.05; }
+.val.quebra { font-size: 6pt; white-space: normal; line-height: 1.05; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .fita { color: #1747d6; font-weight: bold; line-height: 1.1; white-space: nowrap; }
 .idp { font-weight: bold; line-height: 1.1; white-space: nowrap; }
 .rot-v { position: absolute; left: 0; top: 0; bottom: 0; width: 3.6mm; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 5pt; font-weight: bold; display: flex; align-items: center; justify-content: center; border-left: 0.4mm solid #000; }
@@ -158,20 +162,23 @@ button, input, select { font-family: inherit; }
 .info { position: absolute; left: 45.2mm; top: 1.2mm; width: 13.6mm; height: 29mm; border: 0.4mm solid #000; padding: 0.6mm; }
 .info .rot { font-size: 4.3pt; margin-top: 0.5mm; }
 .info .iv { font-size: 5.6pt; font-weight: bold; line-height: 1.1; word-wrap: break-word; }
+.info .iv.mat { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .info .num { position: absolute; bottom: 0.6mm; left: 0.6mm; right: 0.6mm; text-align: center; font-size: 7pt; font-weight: bold; border-top: 0.3mm solid #000; padding-top: 0.4mm; }
 .comp { position: absolute; left: 60mm; right: 0.8mm; top: 1.2mm; white-space: nowrap; }
 .larg { position: absolute; left: 59.6mm; top: 7.5mm; height: 23mm; width: 4.8mm; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.larg b { margin-top: 1mm; }
 .diag { position: absolute; left: 65mm; top: 7.8mm; width: 23.5mm; height: 22.5mm; }
 .logo { position: absolute; left: 45mm; top: 31.3mm; height: 13.6mm; width: 44mm; object-fit: contain; }
 
 /* numero da maquina e furo no verso, na etiqueta */
 .c6.dupla .idm { right: 22mm; }
 .c6.dupla .rot-v.m { left: 22mm; border-right: 0.4mm solid #000; }
-.c6.dupla .idmaq { position: absolute; left: 25.6mm; right: 0; top: 0; bottom: 0; font-weight: 900; font-size: 24pt; display: flex; align-items: center; justify-content: center; }
+.c6.dupla .idmaq, .c6.dupla .iditem { position: absolute; left: 25.6mm; right: 0; top: 0; bottom: 0; font-weight: 900; font-size: 24pt; display: flex; align-items: center; justify-content: center; }
 .info .verso { position: absolute; left: 0.6mm; right: 0.6mm; bottom: 4.3mm; border: 0.3mm solid #000; text-align: center; font-size: 5.4pt; font-weight: bold; line-height: 1.05; padding: 0.2mm 0; }
 
 /* mapa da chapa (A4) */
 .mapa { padding: 10mm; }
+.folha.mapa { height: auto; min-height: 297mm; padding-bottom: 18mm; }
 .mapa .m-cab { display: flex; justify-content: space-between; align-items: center; height: 20mm; border-bottom: 0.6mm solid #000; padding-bottom: 2mm; }
 .mapa .m-cab h2 { font-size: 15pt; line-height: 1.15; }
 .mapa .m-cab p { font-size: 9pt; margin-top: 0.8mm; }
@@ -191,15 +198,19 @@ button, input, select { font-family: inherit; }
 .movel-in { display: grid; grid-template-columns: 1fr 350px; background: #fff; border: 1px solid var(--linha); border-radius: 10px; overflow: clip; }
 .cena { position: relative; background: #faf8f3; min-height: 560px; cursor: grab; touch-action: pan-y; user-select: none; }
 .cena:active { cursor: grabbing; }
-.cena .desenho { position: sticky; top: 76px; height: 560px; }
+.cena .palco { position: sticky; top: 76px; }
+.cena .desenho { height: 560px; }
 .cena svg { display: block; width: 100%; height: 100%; }
 .cena .ajuda { position: absolute; left: 16px; top: 16px; right: 64px; font-size: 12px; color: var(--cinza); pointer-events: none; }
 .cena .zoom { position: absolute; right: 14px; top: 14px; display: grid; gap: 6px; }
 .cena .zoom button { width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 18px; cursor: pointer; color: var(--grafite); }
 .cena .zoom button:hover { border-color: var(--cobre); }
+.cena .angulos { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 6px; }
+.cena .angulos button { height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--grafite); }
+.cena .angulos button:hover { border-color: var(--cobre); }
 .lado { border-left: 1px solid var(--linha); padding: 20px; font-size: 13px; line-height: 1.45; }
 .lado h2 { font-size: 19px; font-weight: 800; letter-spacing: -.4px; }
-.lado .medida { font-family: var(--mono); color: var(--cobre); margin: 4px 0 12px; }
+.lado .medida { font-family: var(--mono); color: var(--cobre-texto); margin: 4px 0 12px; }
 .modos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 4px; margin: 12px 0 4px; }
 .modos button { border: 0; background: none; border-radius: 6px; padding: 9px 4px; font-size: 13px; font-weight: 600; color: var(--cinza); cursor: pointer; }
 .modos button:hover { color: var(--grafite); }
@@ -213,7 +224,7 @@ button, input, select { font-family: inherit; }
 .lado ul { list-style: none; }
 .lado .pecas li { display: flex; gap: 10px; align-items: baseline; padding: 6px 4px; border-bottom: 1px solid #eee6d8; cursor: pointer; }
 .lado .pecas li:hover, .lado .pecas li.on { background: #fff3e2; }
-.lado .pecas b { min-width: 24px; font-size: 15px; color: var(--cobre); }
+.lado .pecas b { min-width: 24px; font-size: 15px; color: var(--cobre-texto); }
 .lado .pecas span { margin-left: auto; font-size: 12px; color: var(--cinza); white-space: nowrap; }
 .lado .prova li { padding: 3px 0 3px 20px; position: relative; font-size: 12.5px; }
 .lado .prova li::before { content: "✓"; position: absolute; left: 0; color: #2c7a4b; font-weight: 700; }
@@ -236,13 +247,39 @@ button, input, select { font-family: inherit; }
 @media (max-width: 900px) {
   .movel { padding: 0 16px; }
   .movel-in { grid-template-columns: 1fr; }
-  .cena { min-height: 340px; }
-  .cena .desenho { position: static; height: 360px; padding-top: 30px; }
+  .cena { position: sticky; top: 68px; z-index: 2; min-height: 0; border-bottom: 1px solid var(--linha); }
+  .cena .palco { position: relative; top: 0; }
+  .cena .desenho { height: 300px; padding: 26px 0 40px; }
+  .cena .angulos { bottom: 6px; left: 8px; }
   .lado { border-left: 0; border-top: 1px solid var(--linha); }
+}
+
+/* barra de impressao, busca e desfazer */
+.linha-imp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 13px; }
+.linha-imp input { font-family: inherit; font-size: 14px; padding: 7px 10px; border-radius: 6px; border: 1px solid var(--linha); background: #fff; color: var(--grafite); }
+.linha-imp #pular { width: 64px; } .linha-imp #achar { width: 210px; }
+.linha-imp label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.linha-imp .forte { font-weight: 600; color: var(--cobre-texto); }
+#usados { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #usados[hidden] { display: none; }
+.chip .imp { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; } .chip .imp input { width: 18px; height: 18px; accent-color: var(--cobre); }
+.chip.fora-imp { opacity: .6; }
+.achada { box-shadow: 0 0 0 1mm #2c7a4b; background: #eaf7ee !important; }
+#desfazer { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; background: var(--grafite2); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: 94vw; }
+#desfazer[hidden] { display: none; } #desfazer button { background: none; border: 0; color: var(--areia); font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px; }
+#nadaImprimir { display: none; }
+:focus-visible { outline: 3px solid var(--cobre) !important; outline-offset: 2px; }
+@media screen { .folha { zoom: var(--z, 1); } }
+@media (pointer: coarse) {
+  .btn-link, .chip button, .zoom button, .modos button, .abas button, .angulos button, .pecas li, .lado summary, .linha-imp input { min-height: 44px; }
+  .chip button, .zoom button { min-width: 44px; }
+  .chip .imp { min-height: 44px; }
 }
 
 @media print {
   body { background: #fff; }
+  body.nada #nadaImprimir { display: block; padding: 20mm; font-size: 14pt; }
+  #desfazer { display: none !important; }
+  .etq.marcada { outline: none !important; background: none; } .tem-marca .etq[data-k] { opacity: 1 !important; } .achada { box-shadow: none; background: none !important; }
   .topo, .abertura, .barra, .erro, .rodape, .fundo-modal { display: none !important; }
   #folhas, #mapas, #montagem { padding: 0; }
   .movel { display: none !important; }
@@ -250,7 +287,13 @@ button, input, select { font-family: inherit; }
   .folha { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
   .folha:last-child { page-break-after: auto; break-after: auto; }
   .etq.contorno { outline: none; }
-  .etq.contorno.imprimir-contorno { outline: 0.2mm dashed #999; }
+  .etq.contorno.imprimir-contorno { outline: 0.2mm dashed #999 !important; }
+  /* mapa e montagem: lista comprida continua na folha seguinte em vez de ser cortada */
+  @page a4livre { size: A4; margin: 10mm; }
+  .folha.mapa { page: a4livre; width: 190mm; height: auto; min-height: 0; overflow: visible; padding: 0; }
+  .mapa .m-cab { height: auto; min-height: 20mm; }
+  .mapa .m-rod { position: static; margin-top: 4mm; }
+  .mapa tr { break-inside: avoid; }
 }
 </style>
 </head>
@@ -265,7 +308,8 @@ button, input, select { font-family: inherit; }
   </div>
 </header>
 
-<div id="erro" class="erro" hidden></div>
+<div id="erro" class="erro" role="alert" hidden></div>
+<div id="avisoSalvar" class="erro" role="alert" hidden></div>
 
 <section class="abertura" id="vazio">
   <div>
@@ -281,11 +325,11 @@ button, input, select { font-family: inherit; }
   <div>
     <div class="soltar" id="soltar">
       <div class="icone">⇪</div>
-      <h2>Arraste os arquivos aqui</h2>
+      <h2>Solte ou escolha os arquivos</h2>
       <p><b>Planilha</b> da Lista de peças (.csv)<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar os dois juntos, de um ou mais projetos.</p>
-      <span class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></span>
+      <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <div class="privado">Tudo fica só neste navegador, até você clicar em Limpar tudo. Nada é enviado para a internet.</div>
+    <div class="privado">Seus arquivos não são enviados para a internet. Eles ficam neste navegador até você clicar em Limpar tudo.</div>
   </div>
 </section>
 
@@ -298,17 +342,21 @@ button, input, select { font-family: inherit; }
   <div class="planilhas" id="planilhas"></div>
   <div class="avisos" id="avisos"></div>
   <p class="dica-imp" id="dica">Na impressão: <b>Escala 100%</b>, <b>Margens: Nenhuma</b> e sem cabeçalhos e rodapés. Logo: <span id="logoMini"></span></p>
-  <div class="abas" id="abas" hidden><button id="abaEtiquetas">Etiquetas</button><button id="abaMapas">Mapa das chapas</button><button id="abaMontagem">Móvel montado</button></div>
+  <div class="linha-imp">
+    <label>Achar peça <input type="search" id="achar" placeholder="nº, ID ou nome"></label><span id="achou" role="status"></span>
+    <span id="usados"><label>Adesivos já usados na 1ª folha <input type="number" id="pular" min="0" max="99" value="0"></label><span class="forte" id="ondeComeca"></span><button class="btn-link" id="folhaNova">Folha nova</button><span id="marcas">Para imprimir só algumas, clique nas etiquetas.</span><button class="btn-link" id="todas">Voltar a todas</button></span>
+  </div>
+  <div class="abas" id="abas" role="tablist" hidden><button id="abaEtiquetas" role="tab">Etiquetas</button><button id="abaMapas" role="tab">Mapa das chapas</button><button id="abaMontagem" role="tab">Móvel montado</button></div>
 </section>
 
 <input type="file" id="arquivo" accept=".csv,.txt,.rar,.zip,.nc,text/csv" multiple hidden>
 <input type="file" id="arquivoLogo" accept="image/*" hidden>
 
 <div class="fundo-modal" id="fundoConfig" hidden>
-  <div class="modal" role="dialog" aria-label="Configurações">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Configurações">
     <div class="modal-cab">
       <div><div class="eyebrow">Ajustes da etiqueta</div><h2>Configurações</h2></div>
-      <button id="fecharConfig" title="Fechar">×</button>
+      <button id="fecharConfig" title="Fechar" aria-label="Fechar">×</button>
     </div>
 
     <h3 class="eyebrow">Logo da etiqueta</h3>
@@ -316,9 +364,6 @@ button, input, select { font-family: inherit; }
     <p class="nota">Clique numa logo para usar. "Enviar logo" aceita PNG, JPG ou SVG, de preferência com fundo transparente. A logo enviada fica guardada neste navegador.</p>
 
     <h3 class="eyebrow">Impressão</h3>
-    <div class="campos">
-      <label class="campo">Pular adesivos já usados na 1ª folha<input type="number" id="pular" min="0" max="99" value="0"></label>
-    </div>
     <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno dos adesivos (teste em papel comum)</label>
     <label class="check"><input type="checkbox" id="ordemCorte" checked> Etiquetas na ordem do corte, quando houver arquivo da máquina</label>
 
@@ -335,6 +380,7 @@ button, input, select { font-family: inherit; }
       <label class="campo">Ajuste fino → (direita +)<input type="number" step="0.5" id="dx"></label>
       <label class="campo">Ajuste fino ↓ (para baixo +)<input type="number" step="0.5" id="dy"></label>
     </div>
+    <div class="aviso grave" id="avisoFolha" hidden></div>
     <p class="nota">Padrão: A4 com 10 adesivos de 99 × 56 mm, margens de 6 mm nas laterais e 8 mm em cima. Se a impressão sair deslocada, use o ajuste fino (em mm). <button class="btn-link" id="padrao">Voltar ao padrão</button></p>
   </div>
 </div>
@@ -343,6 +389,8 @@ button, input, select { font-family: inherit; }
 <div id="mapas" hidden></div>
 <div id="montagem" hidden></div>
 
+<div id="desfazer" role="status" hidden></div>
+<div id="nadaImprimir">Não há nada para imprimir nesta tela.</div>
 <footer class="rodape"><div><span>MOB CORTES · Corte e fitagem de chapas MDF · Parauapebas-PA</span><a href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a></div></footer>
 <script>
 const PADRAO = { w: 99, h: 56, cols: 2, rows: 5, mx: 6, my: 8, gx: 0, gy: 0, dx: 0, dy: 0 };
@@ -353,14 +401,22 @@ let maquinas = [];    // [{id, nome, chapas, versos, falhas, escolha}]
 let seqPlanilha = 0;
 let vista = 'etiquetas';
 
+// ---------- armazenamento: nunca derruba a pagina ----------
+const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lerJ = (k, d) => { try { return JSON.parse(ler(k)) ?? d; } catch { return d; } };
+const gravar = (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } };
+
 // ---------- configuração salva ----------
 function lerCfg() {
-  const c = Object.assign({}, PADRAO, JSON.parse(localStorage.getItem('cfgFolha') || '{}'));
+  const c = Object.assign({}, PADRAO, lerJ('cfgFolha', {}));
   for (const k in PADRAO) $(k).value = c[k];
 }
 function cfg() {
   const c = {};
   for (const k in PADRAO) { const v = parseFloat($(k).value); c[k] = isNaN(v) ? PADRAO[k] : v; }
+  const lim = (k, a, b) => { c[k] = Math.min(b, Math.max(a, c[k])); };
+  lim('cols', 1, 6); lim('rows', 1, 20); lim('w', 10, 210); lim('h', 10, 297);
+  c.cols = Math.round(c.cols); c.rows = Math.round(c.rows);
   return c;
 }
 lerCfg();
@@ -370,75 +426,97 @@ const LOGOS_FIXAS = [
   { id: 'prime', nome: 'Prime', src: 'logos/prime.png' },
   { id: 'mobcortes', nome: 'MobCortes', src: 'logos/mobcortes.svg' },
 ];
-let logosProprias = JSON.parse(localStorage.getItem('logosProprias') || '[]');
-let logoSel = localStorage.getItem('logoSel') ?? 'prime';
+let logosProprias = lerJ('logosProprias', []);
+logosProprias = (Array.isArray(logosProprias) ? logosProprias : []).filter(l => l && typeof l.id === 'string' && typeof l.nome === 'string' && /^data:image\//.test(l.src));
+let logoSel = ler('logoSel') ?? 'prime';
 const todasLogos = () => LOGOS_FIXAS.concat(logosProprias);
 const logoAtual = () => (todasLogos().find(l => l.id === logoSel) || {}).src || '';
 
+const tecla = el => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.onkeydown = e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); } }; };
 function renderLogos() {
   const lista = $('listaLogos');
   lista.innerHTML = '';
   const card = (id, conteudo, excluivel) => {
     const d = document.createElement('div');
+    tecla(d); d.setAttribute('aria-pressed', logoSel === id);
     d.className = 'card-logo' + (logoSel === id ? ' ativo' : '');
-    d.innerHTML = conteudo + (excluivel ? '<button class="excluir" title="Apagar esta logo">×</button>' : '');
+    d.innerHTML = conteudo + (excluivel ? '<button class="excluir" title="Apagar esta logo" aria-label="Apagar esta logo">×</button>' : '');
     d.onclick = e => {
       if (e.target.classList.contains('excluir')) {
         if (!confirm('Apagar esta logo deste navegador?')) return;
         logosProprias = logosProprias.filter(l => l.id !== id);
-        localStorage.setItem('logosProprias', JSON.stringify(logosProprias));
+        gravar('logosProprias', JSON.stringify(logosProprias));
         if (logoSel === id) logoSel = 'prime';
       } else logoSel = id;
-      localStorage.setItem('logoSel', logoSel);
+      gravar('logoSel', logoSel);
       renderLogos(); montar();
     };
     lista.appendChild(d);
   };
-  for (const l of todasLogos()) card(l.id, `<img src="${l.src}" alt=""><small>${esc(l.nome)}</small>`, !LOGOS_FIXAS.includes(l));
+  for (const l of todasLogos()) card(l.id, `<img src="${esc(l.src)}" alt=""><small>${esc(l.nome)}</small>`, !LOGOS_FIXAS.includes(l));
   card('', '<span class="sem">Sem logo</span>', false);
   const env = document.createElement('div');
-  env.className = 'card-logo enviar';
+  env.className = 'card-logo enviar'; tecla(env);
   env.textContent = '+ Enviar logo';
   env.onclick = () => $('arquivoLogo').click();
   lista.appendChild(env);
-  const src = logoAtual();
   $('logoMini').textContent = (todasLogos().find(l => l.id === logoSel) || {}).nome || 'sem logo';
 }
 
 // ---------- projetos guardados neste navegador ----------
 // Atualizar ou fechar a pagina nao perde nada; so o botao "Limpar tudo" (ou o x do projeto) apaga.
 const CHAVE = 'projetosV1';
+let podeApagar = false, recebendo = false; // so "Limpar tudo" e o x apagam; recebendo = veio de outra aba
 function salvar() {
-  try {
-    if (!planilhas.length && !maquinas.length) { localStorage.removeItem(CHAVE); return; }
-    localStorage.setItem(CHAVE, JSON.stringify({
-      seq: seqPlanilha, vista, pular: $('pular').value,
-      cena: Object.assign({}, cena, { sel: null }),
-      planilhas: planilhas.map(({ id, nome, cliente, pecas }) => ({ id, nome, cliente, pecas })),
-      maquinas: maquinas.map(({ id, nome, chapas, versos, falhas, escolha }) => ({ id, nome, chapas, versos, falhas, escolha })),
-    }));
-  } catch (e) {
-    $('erro').textContent = 'Não consegui guardar os projetos neste navegador (sem espaço ou navegação anônima). Se atualizar a página, será preciso anexar de novo.';
-    $('erro').hidden = false;
-  }
+  if (!planilhas.length && !maquinas.length) { if (podeApagar) try { localStorage.removeItem(CHAVE); } catch {} podeApagar = false; return; }
+  const foi = gravar(CHAVE, JSON.stringify({
+    seq: seqPlanilha, vista, pular: $('pular').value,
+    cena: Object.assign({}, cena, { sel: null }),
+    planilhas: planilhas.map(({ id, nome, cliente, pecas }) => ({ id, nome, cliente, pecas })),
+    maquinas: maquinas.map(({ id, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, nome, chapas, versos, falhas, estranhos, escolha })),
+  }));
+  $('avisoSalvar').hidden = foi;
+  if (!foi) $('avisoSalvar').textContent = 'Não consegui guardar as últimas mudanças neste navegador (sem espaço ou navegação anônima). Se atualizar a página, elas se perdem.';
 }
 let esperaSalvar = 0;
-const salvarLogo = () => { clearTimeout(esperaSalvar); esperaSalvar = setTimeout(() => { esperaSalvar = 0; salvar(); }, 300); };
+const salvarLogo = () => { if (recebendo) return; clearTimeout(esperaSalvar); esperaSalvar = setTimeout(() => { esperaSalvar = 0; salvar(); }, 300); };
+function abrirGuardado(bruto) { // confere o formato antes de usar
+  const s = JSON.parse(bruto);
+  const bom = s && Array.isArray(s.planilhas) && s.planilhas.every(p => p && Array.isArray(p.pecas) && p.pecas.length && p.pecas.every(x => x && typeof x.desc === 'string' && x.qtdN > 0)) &&
+    Array.isArray(s.maquinas || []) && (s.maquinas || []).every(m => m && Array.isArray(m.chapas) && Array.isArray(m.versos) && Array.isArray(m.falhas));
+  if (!bom) throw new Error('formato');
+  return Object.assign(s, { maquinas: s.maquinas || [] });
+}
 function restaurar() {
+  const bruto = ler(CHAVE);
+  if (!bruto) return;
   try {
-    const s = JSON.parse(localStorage.getItem(CHAVE) || 'null');
-    if (!s) return;
-    planilhas = s.planilhas || []; maquinas = s.maquinas || []; seqPlanilha = s.seq || 0;
+    const s = abrirGuardado(bruto);
+    planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = s.seq || 0;
     vista = s.vista || 'etiquetas'; Object.assign(cena, s.cena); $('pular').value = s.pular || 0;
     atualizar();
-  } catch (e) { // dados guardados ilegiveis: comeca vazio em vez de travar a pagina
-    planilhas = []; maquinas = []; vista = 'etiquetas'; localStorage.removeItem(CHAVE); atualizar();
+  } catch (e) { // ilegivel: guarda uma copia e comeca vazio, sem apagar nada
+    gravar(CHAVE + '_copia', bruto);
+    planilhas = []; maquinas = []; vista = 'etiquetas'; atualizar();
+    $('avisoSalvar').textContent = 'Não consegui abrir os projetos guardados. Anexe os arquivos de novo.'; $('avisoSalvar').hidden = false;
   }
 }
+window.addEventListener('storage', e => { // outra aba mudou os projetos: acompanha em vez de sobrescrever
+  if (e.key !== CHAVE && e.key !== null) return;
+  clearTimeout(esperaSalvar); esperaSalvar = 0;
+  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.nome, x.cliente, x.pecas]), m.map(x => [x.id, x.escolha, x.chapas])]);
+  try {
+    const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], seq: seqPlanilha };
+    if (retrato(planilhas, maquinas) === retrato(s.planilhas, s.maquinas)) return;
+    recebendo = true;
+    planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = Math.max(seqPlanilha, s.seq || 0);
+    atualizar();
+  } catch {} finally { recebendo = false; }
+});
 function limparTudo() {
   if (!confirm('Tirar todos os projetos da página? As logos e as configurações continuam.')) return;
-  clearTimeout(esperaSalvar);
-  planilhas = []; maquinas = []; $('pular').value = 0; $('erro').hidden = true;
+  clearTimeout(esperaSalvar); podeApagar = true; marcadas.clear(); $('desfazer').hidden = true;
+  planilhas = []; maquinas = []; $('pular').value = 0; $('erro').hidden = $('avisoSalvar').hidden = true;
   Object.assign(cena, { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null });
   atualizar();
 }
@@ -448,8 +526,8 @@ function limparTudo() {
 // O deslocamento e descoberto pelas medidas e confirmado pelo ID nos programas do verso.
 const mm = m => { const x = /(\d+(?:[.,]\d+)?)\s*mm/i.exec(m || ''); return x ? parseFloat(x[1].replace(',', '.')) : null; };
 function casar(pl, mq) {
-  const corte = new Map();
-  for (const ch of mq.chapas) for (const p of ch.pecas) if (!p.sobra && !corte.has(p.cod)) corte.set(p.cod, { p, ch });
+  const corte = new Map(), vezes = new Map();
+  for (const ch of mq.chapas) for (const p of ch.pecas) if (!p.sobra) { vezes.set(p.cod, (vezes.get(p.cod) || 0) + 1); if (!corte.has(p.cod)) corte.set(p.cod, { p, ch }); }
   const porItem = new Map(pl.pecas.map(p => [p.item, p]));
   const perto = (a, b) => a !== null && b !== null && Math.abs(a - b) < 0.6;
   const bate = ({ p, ch }, x) => mm(ch.material) === mm(x.material) &&
@@ -464,12 +542,17 @@ function casar(pl, mq) {
   const idErrado = fixos.some(f => f !== k);
   const r = { hits: max, total: corte.size, k, porCod: new Map(), codDe: new Map(), ordem: new Map(), errados: [], faltam: [], gemeas: [] };
   r.ok = corte.size > 0 && max === corte.size && cand.length === 1 && !idErrado;
+  if (porItem.size !== pl.pecas.length) { r.ok = false; r.motivo = 'a coluna "item" da planilha tem números repetidos, então não dá para ligar as peças com segurança'; }
   if (k === undefined) return r;
   let n = 0;
   for (const [cod, c] of corte) {
     const x = porItem.get(cod - k);
     if (x && bate(c, x)) { r.porCod.set(cod, x); r.codDe.set(x, cod); r.ordem.set(x, n++); } else r.errados.push(cod);
   }
+  // o programa do verso traz o ID da peca: se for de outra peca, os arquivos nao sao do mesmo projeto
+  if (mq.versos.some(v => { const x = r.porCod.get(v.cod); return x && x.idPeca && /^\d+$/.test(v.idPeca) && x.idPeca !== v.idPeca; })) { r.ok = false; r.motivo = r.motivo || 'os IDs dos furos do verso não são das peças desta planilha'; }
+  r.qtd = [...r.porCod].filter(([cod, x]) => vezes.get(cod) !== x.qtdN).map(([cod, x]) => `${cod} (${x.qtdN} na planilha, ${vezes.get(cod)} no corte)`);
+  r.semVerso = [...r.porCod].filter(([cod, x]) => x.usiB && !mq.versos.some(v => v.cod === cod)).map(([cod]) => cod);
   r.faltam = pl.pecas.filter(x => !r.codDe.has(x));
   // mesma medida e sem ID que confirme: o numero vem so da ordem da lista
   const grupos = new Map(), comId = new Set(mq.versos.filter(v => pl.pecas.some(p => p.idPeca === v.idPeca)).map(v => v.cod));
@@ -484,7 +567,7 @@ function casar(pl, mq) {
 function vincular() {
   for (const pl of planilhas) { pl.maq = null; pl.casou = null; }
   for (const m of maquinas) { m.plan = null; m.candidatas = []; }
-  const liga = (m, pl, c) => { pl.maq = m; pl.casou = c; m.plan = pl; };
+  const liga = (m, pl, c) => { pl.maq = m; pl.casou = c; m.plan = pl; m.escolha = pl.id; }; // a ligacao feita fica valendo
   for (const m of maquinas) {
     const pl = planilhas.find(p => p.id === m.escolha && !p.maq);
     if (pl) { const c = casar(pl, m); if (c.ok) liga(m, pl, c); }
@@ -502,21 +585,35 @@ function renderPlanilhas() {
   const area = $('planilhas'), avisos = $('avisos');
   area.innerHTML = ''; avisos.innerHTML = '';
   const avisar = (txt, grave) => { const d = document.createElement('div'); d.className = 'aviso' + (grave ? ' grave' : ''); d.textContent = txt; avisos.appendChild(d); };
+  const tirar = (nome, p, m) => {
+    planilhas = planilhas.filter(x => x !== p); maquinas = maquinas.filter(x => x !== m); podeApagar = true; atualizar();
+    const b = $('desfazer'); b.innerHTML = `<span>${esc(nome)} saiu da página.</span><button>Desfazer</button>`; b.hidden = false;
+    b.querySelector('button').onclick = () => { if (p && !planilhas.includes(p)) planilhas.push(p); if (m && !maquinas.includes(m)) maquinas.push(m); b.hidden = true; atualizar(); };
+    clearTimeout(tirar.t); tirar.t = setTimeout(() => { b.hidden = true; }, 15000);
+  };
   for (const p of planilhas) {
     const n = p.pecas.reduce((s, x) => s + x.qtdN, 0);
     const d = document.createElement('div');
-    d.className = 'chip';
-    d.innerHTML = `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b>` +
+    d.className = 'chip' + (p.naoImprime ? ' fora-imp' : '');
+    d.innerHTML = (planilhas.length > 1 ? `<label class="imp"><input type="checkbox" class="vai"${p.naoImprime ? '' : ' checked'}>Imprimir</label>` : '') + `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" class="nome-cli" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b>` +
       (p.maq ? `<span class="maq" title="${esc(p.maq.nome)}">✓ Máquina: ${p.casou.total} peças</span>` : '<button class="maq falta">+ Arquivo da máquina</button>') +
-      '<button class="tirar" title="Tirar este projeto">×</button>';
-    d.querySelector('input').oninput = e => { p.cliente = e.target.value; montar(); };
+      '<button class="tirar" title="Tirar este projeto" aria-label="Tirar este projeto">×</button>';
+    d.querySelector('.nome-cli').oninput = e => { p.cliente = e.target.value; salvarLogo(); clearTimeout(esperaMontar); esperaMontar = setTimeout(montarJa, 250); };
+    if (planilhas.length > 1) d.querySelector('.vai').onchange = e => { p.naoImprime = !e.target.checked; atualizar(); };
     if (!p.maq) d.querySelector('.falta').onclick = () => $('arquivo').click();
-    d.querySelector('.tirar').onclick = () => { planilhas = planilhas.filter(x => x !== p); if (p.maq) maquinas = maquinas.filter(m => m !== p.maq); atualizar(); };
+    d.querySelector('.tirar').onclick = () => tirar(p.nome, p, p.maq);
     area.appendChild(d);
+    if (p.pecas.some(x => x.usiB === undefined)) avisar(`${p.nome}: foi guardado por uma versão antiga da página, que não lia o furo no verso. Anexe a planilha de novo para a etiqueta sair com FURAR VERSO onde precisa.`, true);
+    const semMed = p.pecas.filter(x => x.comp === null || x.larg === null), grande = p.pecas.filter(x => Math.max(x.comp, x.larg) > 2800 || Math.min(x.comp, x.larg) > 1900);
+    if (semMed.length) avisar(`${p.nome}: ${semMed.length} peça(s) sem medida na planilha: ${semMed.slice(0, 6).map(x => x.desc).join(', ')}.`, true);
+    if (grande.length) avisar(`${p.nome}: ${grande.length} peça(s) com medida maior que a chapa: ${grande.slice(0, 4).map(x => `${x.desc} ${fmt(x.comp)} × ${fmt(x.larg)}`).join(', ')}. Confira a planilha antes de imprimir.`, true);
     if (p.maq) {
       const c = p.casou;
       if (c.faltam.length) avisar(`${p.nome}: ${c.faltam.length} peça(s) da planilha não estão no arquivo da máquina e saem sem número: ${c.faltam.slice(0, 6).map(x => x.desc).join(', ')}${c.faltam.length > 6 ? '…' : ''}.`, true);
       if (c.gemeas.length) avisar(`${p.nome}: todas as medidas conferem. As peças ${c.gemeas.slice(0, 8).map(g => g.join(' e ')).join('; ')}${c.gemeas.length > 8 ? '…' : ''} têm medida igual entre si, e o número delas segue a ordem da planilha. Confira essas antes de colar.`);
+      if (c.qtd.length) avisar(`${p.nome}: a quantidade não bate com o corte nas peças ${c.qtd.slice(0, 6).join('; ')}.`, true);
+      if (c.semVerso.length) avisar(`${p.nome}: a planilha indica furo no verso nas peças ${c.semVerso.join(', ')}, mas não achei o programa delas no arquivo da máquina.`, true);
+      if ((p.maq.estranhos || []).length) avisar(`${p.nome}: não reconheci ${p.maq.estranhos.length} arquivo(s) .nc: ${p.maq.estranhos.slice(0, 4).join(', ')}.`, true);
       if (p.maq.falhas.length) avisar(`${p.nome}: a pasta "fails" do arquivo da máquina tem ${p.maq.falhas.length} arquivo(s). Pode haver peça que não entrou no corte.`, true);
     }
   }
@@ -525,13 +622,13 @@ function renderPlanilhas() {
     d.className = 'chip solta';
     d.innerHTML = `<span class="arq" title="${esc(m.nome)}">${esc(m.nome)}</span><b>máquina</b>` +
       (m.candidatas.length ? `<select><option value="">Juntar com…</option>${m.candidatas.map(p => `<option value="${p.id}">${esc(p.nome)} (${esc(p.cliente)})</option>`).join('')}</select>` : '<span>sem planilha</span>') +
-      '<button class="tirar" title="Tirar este arquivo">×</button>';
+      '<button class="tirar" title="Tirar este arquivo" aria-label="Tirar este arquivo">×</button>';
     if (m.candidatas.length) d.querySelector('select').onchange = e => { m.escolha = +e.target.value; atualizar(); };
-    d.querySelector('.tirar').onclick = () => { maquinas = maquinas.filter(x => x !== m); atualizar(); };
+    d.querySelector('.tirar').onclick = () => tirar(m.nome, null, m);
     area.appendChild(d);
-    if (m.candidatas.length) avisar(`${m.nome}: serve em mais de uma planilha. Escolha com qual juntar.`);
+    if (m.candidatas.length) avisar(`${m.nome}: serve em mais de uma planilha. Escolha com qual juntar. Até lá, as etiquetas saem sem o número da máquina.`, true);
     else if (!m.melhor) avisar(`${m.nome}: falta anexar a planilha (CSV) deste projeto para sair a etiqueta. O mapa da chapa já pode ser impresso.`);
-    else avisar(`${m.nome}: não confere com a planilha ${m.melhor.p.nome} (${m.melhor.c.hits} de ${m.melhor.c.total} peças com a mesma medida). As etiquetas saem sem o número da máquina. Verifique se os dois arquivos são do mesmo projeto.`, true);
+    else avisar(`${m.nome}: não confere com a planilha ${m.melhor.p.nome} (${m.melhor.c.hits} de ${m.melhor.c.total} peças com a mesma medida)${m.melhor.c.motivo ? ': ' + m.melhor.c.motivo : ''}. As etiquetas saem sem o número da máquina. Verifique se os dois arquivos são do mesmo projeto.`, true);
   }
 }
 function atualizar() {
@@ -543,7 +640,7 @@ function atualizar() {
   $('abaEtiquetas').hidden = $('abaMontagem').hidden = !planilhas.length; $('abaMapas').hidden = !maquinas.length;
   if (!planilhas.length) vista = maquinas.length ? 'mapas' : 'etiquetas'; else if (!maquinas.length && vista === 'mapas') vista = 'etiquetas';
   document.title = planilhas.length ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte · MOB CORTES';
-  montar();
+  montarJa();
 }
 
 // ---------- leitura do CSV ----------
@@ -551,6 +648,7 @@ function decodificar(buf) {
   try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^\uFEFF/, ''); }
   catch { return new TextDecoder('windows-1252').decode(buf); }
 }
+const amigavel = txt => Object.assign(new Error(txt), { amigavel: true });
 function parseCSV(txt) {
   const prim = txt.split(/\r?\n/)[0] || '';
   const sep = (prim.split(';').length >= prim.split(',').length) ? ';' : ',';
@@ -560,7 +658,7 @@ function parseCSV(txt) {
     if (aspas) {
       if (ch === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else aspas = false; }
       else campo += ch;
-    } else if (ch === '"') aspas = true;
+    } else if (ch === '"' && campo === '') aspas = true; // aspas no meio do texto (1/2") sao so texto
     else if (ch === sep) { linha.push(campo); campo = ''; }
     else if (ch === '\n' || ch === '\r') {
       if (ch === '\r' && txt[i + 1] === '\n') i++;
@@ -568,7 +666,10 @@ function parseCSV(txt) {
     } else campo += ch;
   }
   if (campo !== '' || linha.length) { linha.push(campo); linhas.push(linha); }
+  if (aspas) throw amigavel('a planilha tem aspas que não fecham, e isso mistura as peças. Tire as aspas da observação e exporte de novo.');
   const cab = (linhas.shift() || []).map(s => s.trim());
+  const torta = linhas.findIndex(l => l.slice(cab.length).some(x => x.trim()));
+  if (torta >= 0) throw amigavel(`a linha ${torta + 2} da planilha tem colunas a mais (provavelmente um "${sep}" dentro da observação), e as medidas sairiam trocadas. Corrija no Upmobb e exporte de novo.`);
   return linhas.filter(l => l.some(x => x.trim())).map(l => Object.fromEntries(cab.map((h, i) => [h, (l[i] || '').trim()])));
 }
 const sem = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -579,14 +680,18 @@ function col(r, ...nomes) {
 }
 
 // ---------- formatação ----------
-const num = s => { const v = parseFloat(String(s || '').trim().replace(/\./g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+const num = s => { // 1.829,50 | 1829,5 | 769.00 | 1.829
+  s = String(s || '').trim();
+  const v = parseFloat(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '') : s);
+  return isNaN(v) ? null : v;
+};
 const fmt = v => v === null ? '?' : (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2).replace(/0+$/, '').replace('.', ','));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function obsLimpa(s) {
   return (s || '').replace(/\(idp:\d+\)/g, '').split('|').map(p => p.trim()).filter(Boolean)
     .map(p => /^\d+$/.test(p) ? 'Gaveta ' + p : p).join(' · ');
 }
-const espessura = m => { const x = /(\d+)\s*mm/i.exec(m || ''); return x ? x[1] + ' mm' : ''; };
+const espessura = m => { const v = mm(m); return v === null ? '' : fmt(v) + ' mm'; };
 function tam(texto, larguraMm, maximo, minimo = 5.5) {
   const n = Math.max(texto.length, 1);
   const caps = [...texto].filter(c => /[A-Z0-9]/.test(c)).length / n > 0.6;
@@ -625,9 +730,9 @@ function miolo(p, n, total, logo) {
     ${campo('c4', 'PEÇA:', p.peca)}
     <div class="cx c5a"><div class="rot">FITA DE BORDA</div><div class="fita" style="font-size:${tam(p.acab, 19, 15)}pt">${esc(p.acab)}</div></div>
     <div class="cx c5b"><div class="rot">ID DA PEÇA</div><div class="idp" style="font-size:${tam(p.idPeca, 21, 15)}pt">${esc(p.idPeca)}</div></div>
-    <div class="cx c6${p.maq ? ' dupla' : ''}"><div class="rot-v">ID MOD.</div><div class="idm">${esc(p.idMod)}</div>${p.maq ? `<div class="rot-v m">Nº MÁQ.</div><div class="idmaq">${p.maq}</div>` : ''}</div>
+    <div class="cx c6${p.maq || p.semMaq ? ' dupla' : ''}"><div class="rot-v">ID MOD.</div><div class="idm" style="font-size:${Math.min(24, 72 / Math.max(1, p.idMod.length))}pt">${esc(p.idMod)}</div>${p.maq ? `<div class="rot-v m">Nº MÁQ.</div><div class="idmaq" style="font-size:${Math.min(24, 72 / String(p.maq).length)}pt">${p.maq}</div>` : p.semMaq ? `<div class="rot-v m">ITEM</div><div class="iditem" style="font-size:${Math.min(24, 72 / String(p.item).length)}pt">${p.item}</div>` : ''}</div>
     <div class="info">
-      <div class="rot">MATERIAL</div><div class="iv">${esc(p.material)}</div>
+      <div class="rot">MATERIAL</div><div class="iv mat">${esc(p.material)}</div>
       <div class="rot">ESPESSURA</div><div class="iv">${esc(espessura(p.material))}</div>
       <div class="rot">QTDE</div><div class="iv">${esc(p.qtd)}</div>
       ${p.verso ? '<div class="verso">FURAR<br>VERSO</div>' : ''}<div class="num">${n}/${total}</div>
@@ -635,62 +740,128 @@ function miolo(p, n, total, logo) {
     <div class="comp"><span class="rot">COMPRIMENTO:</span> <b style="font-size:${tam(comp, 15.5, 13)}pt">${comp}</b></div>
     <div class="larg"><span class="rot">LARGURA:</span> <b style="font-size:${tam(larg, 13, 11)}pt">${larg}</b></div>
     ${diagrama(p)}
-    ${logo ? `<img class="logo" src="${logo}" alt="">` : ''}
+    ${logo ? `<img class="logo" src="${esc(logo)}" alt="">` : ''}
   </div>`;
 }
 
 // ---------- montagem das folhas ----------
+let esperaMontar = 0;
+const marcadas = new Set(); // etiquetas escolhidas para imprimir sozinhas
+const montarJa = () => { clearTimeout(esperaMontar); esperaMontar = 0; montar(); };
+const lugar = (c, pos) => `left:${c.mx + c.dx + pos % c.cols * (c.w + c.gx)}mm;top:${c.my + c.dy + Math.floor(pos / c.cols) * (c.h + c.gy)}mm;width:${c.w}mm;height:${c.h}mm`;
+const usadosNaFolha = c => Math.min(Math.max(0, parseInt($('pular').value) || 0), c.cols * c.rows - 1);
+function mostrarMarcas() {
+  const n = marcadas.size;
+  $('folhas').classList.toggle('tem-marca', n > 0);
+  $('marcas').textContent = n ? `${n} etiqueta${n > 1 ? 's marcadas' : ' marcada'}: só ${n > 1 ? 'elas saem' : 'ela sai'} na impressão.` : 'Para imprimir só algumas, clique nas etiquetas.';
+  $('marcas').className = n ? 'forte' : ''; $('todas').hidden = !n;
+  if (vista === 'etiquetas') $('oQueImprime').textContent = n ? `${n} marcada${n > 1 ? 's' : ''}` : 'etiquetas';
+}
+function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
+  document.querySelectorAll('.achada').forEach(e => e.classList.remove('achada'));
+  const q = sem($('achar').value), area = $({ etiquetas: 'folhas', mapas: 'mapas', montagem: 'montagem' }[vista]);
+  if (!q) { $('achou').textContent = ''; return; }
+  const l = [...area.querySelectorAll('[data-ids]')].filter(e => /^\d+$/.test(q) ? e.dataset.ids.split('|').includes(q) : sem(e.dataset.t).includes(q));
+  l.forEach(e => e.classList.add('achada'));
+  $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : 'Não achei nesta aba.';
+  if (!rolar || !l.length) return;
+  const d = l[0].closest('details'); if (d) d.open = true;
+  if (vista === 'montagem' && !l[0].classList.contains('on')) l[0].click();
+  l[0].scrollIntoView({ block: 'center' });
+}
 function montar() {
   salvarLogo();
+  try { desenharTela(); } finally { if ($('achar').value) achar(false); }
+}
+function desenharTela() {
   const c = cfg();
-  localStorage.setItem('cfgFolha', JSON.stringify(c));
+  gravar('cfgFolha', JSON.stringify(c));
+  const larguraT = c.mx + c.dx + c.cols * c.w + (c.cols - 1) * c.gx, alturaT = c.my + c.dy + c.rows * c.h + (c.rows - 1) * c.gy, pequena = Math.min(c.w / BASE_W, c.h / BASE_H) < 0.8;
+  const foraA4 = [larguraT > 210.5 && `na largura (${fmt(larguraT)} mm, a folha tem 210)`, alturaT > 297.5 && `na altura (${fmt(alturaT)} mm, a folha tem 297)`].filter(Boolean);
+  $('avisoFolha').hidden = !foraA4.length && !pequena;
+  $('avisoFolha').textContent = (foraA4.length ? `Com estas medidas os adesivos passam da folha A4 ${foraA4.join(' e ')}. ` : '') + (pequena ? 'O adesivo é pequeno para este modelo de etiqueta, e as letras vão sair miúdas.' : '');
   const area = $('folhas');
   area.innerHTML = '';
   montarMapas();
   for (const [v, area, aba] of [['etiquetas', 'folhas', 'abaEtiquetas'], ['mapas', 'mapas', 'abaMapas'], ['montagem', 'montagem', 'abaMontagem']]) {
-    $(area).hidden = vista !== v; $(aba).className = vista === v ? 'ativa' : '';
+    $(area).hidden = vista !== v; $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v);
   }
   $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem' }[vista];
+  $('usados').hidden = vista !== 'etiquetas';
   if (vista === 'montagem') { montarMontagem(); return; }
-  const pecas = planilhas.flatMap(pl => {
+  const pecas = planilhas.filter(pl => !pl.naoImprime).flatMap(pl => {
     const c = pl.casou;
     let lista = pl.pecas;
     if (c && $('ordemCorte').checked) lista = [...lista].sort((a, b) => (c.ordem.get(a) ?? 1e9) - (c.ordem.get(b) ?? 1e9));
     return lista.map(p => {
       const cod = c ? c.codDe.get(p) : undefined;
-      return Object.assign({}, p, { cliente: pl.cliente, maq: cod, verso: !!cod && pl.maq.versos.some(v => v.cod === cod) });
+      return Object.assign({}, p, { pl, chave: pl.id + '|' + pl.pecas.indexOf(p), cliente: pl.cliente, maq: cod, semMaq: !c, verso: p.usiB || (!!cod && pl.maq.versos.some(v => v.cod === cod)) });
     });
   });
-  const nChapas = maquinas.reduce((s, m) => s + m.chapas.length, 0);
+  const nChapas = maquinas.filter(m => !m.plan || !m.plan.naoImprime).reduce((s, m) => s + m.chapas.length, 0);
   if (vista === 'mapas') { $('resumo').textContent = `${nChapas} chapa${nChapas > 1 ? 's' : ''}`; $('btnImprimir').disabled = !nChapas; }
   if (!pecas.length) { if (vista !== 'mapas') { $('resumo').textContent = ''; $('btnImprimir').disabled = true; } return; }
 
   const logo = logoAtual();
-  const unidades = [];
-  for (const p of pecas) for (let i = 0; i < p.qtdN; i++) unidades.push(p);
+  const unidades = [], conta = new Map(); // a contagem n/total e de cada projeto
+  for (const p of pecas) for (let i = 0; i < p.qtdN; i++) { const n = (conta.get(p.pl) || 0) + 1; conta.set(p.pl, n); unidades.push({ p, n, k: p.chave + '|' + i }); }
+  for (const k of marcadas) if (!unidades.some(u => u.k === k)) marcadas.delete(k);
   const total = unidades.length;
   const porFolha = c.cols * c.rows;
-  const pular = Math.min(Math.max(0, parseInt($('pular').value) || 0), porFolha - 1);
+  const pular = usadosNaFolha(c), pediu = parseInt($('pular').value) || 0;
+  $('pular').max = porFolha - 1; $('folhaNova').hidden = !pular;
+  $('ondeComeca').textContent = pular ? `Começa no ${pular + 1}º adesivo.${pediu > pular ? ` O máximo é ${pular}.` : ''}` : '';
   const escala = Math.min(c.w / BASE_W, c.h / BASE_H);
   const offX = (c.w - BASE_W * escala) / 2, offY = (c.h - BASE_H * escala) / 2;
   const contorno = $('contorno').checked;
 
   const posicoes = Array(pular).fill(null).concat(unidades);
   let folha = null, nFolhas = 0;
-  posicoes.forEach((p, i) => {
+  posicoes.forEach((u, i) => {
     const pos = i % porFolha;
     if (pos === 0) { folha = document.createElement('div'); folha.className = 'folha'; area.appendChild(folha); nFolhas++; }
-    const ci = pos % c.cols, li = Math.floor(pos / c.cols);
     const d = document.createElement('div');
     d.className = 'etq contorno' + (contorno ? ' imprimir-contorno' : '');
-    d.style.cssText = `left:${c.mx + c.dx + ci * (c.w + c.gx)}mm;top:${c.my + c.dy + li * (c.h + c.gy)}mm;width:${c.w}mm;height:${c.h}mm`;
-    if (p) d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, i - pular + 1, total, logo)}</div>`;
+    d.style.cssText = lugar(c, pos);
+    if (u) {
+      const { p, n, k } = u;
+      d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, n, conta.get(p.pl), logo)}</div>`;
+      d.dataset.k = k; d.dataset.ids = `${p.maq || (p.semMaq ? p.item : '')}|${p.idPeca}`; d.dataset.t = p.peca + ' ' + p.modulo;
+      if (marcadas.has(k)) d.classList.add('marcada');
+      tecla(d); d.setAttribute('aria-pressed', marcadas.has(k)); d.setAttribute('aria-label', `Marcar para imprimir: ${p.peca}`);
+      d.onclick = () => { const on = d.classList.toggle('marcada'); on ? marcadas.add(k) : marcadas.delete(k); d.setAttribute('aria-pressed', on); mostrarMarcas(); };
+    }
     folha.appendChild(d);
   });
+  mostrarMarcas();
   if (vista === 'mapas') return;
-  const np = planilhas.length;
+  const np = conta.size;
   $('resumo').textContent = `${np} planilha${np > 1 ? 's' : ''} · ${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
   $('btnImprimir').disabled = false;
+}
+
+// ---------- hora de imprimir ----------
+// So as marcadas: os mesmos adesivos mudam de lugar (a logo ja esta carregada) e voltam depois.
+let mexeu = false;
+window.addEventListener('beforeprint', () => {
+  if (esperaMontar) montarJa();
+  const area = $('folhas'), l = [...area.querySelectorAll('.etq.marcada')];
+  if (vista === 'etiquetas' && l.length) {
+    const c = cfg(), pf = c.cols * c.rows, ini = usadosNaFolha(c), folhas = [];
+    l.forEach((d, i) => {
+      const pos = i + ini, q = Math.floor(pos / pf);
+      if (!folhas[q]) { folhas[q] = document.createElement('div'); folhas[q].className = 'folha'; }
+      d.style.cssText = lugar(c, pos % pf); folhas[q].appendChild(d);
+    });
+    area.replaceChildren(...folhas); mexeu = true;
+  }
+  document.body.classList.toggle('nada', !document.querySelector({ etiquetas: '#folhas', mapas: '#mapas', montagem: '#montagem' }[vista] + ' .folha'));
+});
+window.addEventListener('afterprint', () => { if (mexeu) { mexeu = false; montar(); } });
+async function imprimir() {
+  if (esperaMontar) montarJa();
+  await Promise.all([...document.querySelectorAll('.folha img')].map(i => i.complete ? 0 : i.decode().catch(() => 0)));
+  window.print();
 }
 
 // ---------- mapa das chapas ----------
@@ -707,7 +878,7 @@ function desenhoChapa(ch, m) {
     if (p.sobra) linhas = b < 130 ? [[`sobra ${med}`, 44, 400]] : [['sobra', 52, 700], [med, 42, 400]];
     else if (b < 150) linhas = [[`${p.cod}  ·  ${med}${verso ? '  ·  VERSO' : ''}`, 62, 800]];
     else linhas = [[String(p.cod), 150, 900], ...(x && b > 330 ? [[x.desc, 44, 700]] : []), [med, 46, 400], ...(verso ? [['FURAR VERSO', 42, 800]] : [])];
-    linhas = linhas.map(([txt, mx, peso]) => [txt, Math.min(mx, b * 0.75 / linhas.length * (linhas.length > 1 && mx > 100 ? 1.6 : 1), a * 0.92 / (txt.length * 0.6)), peso]);
+    linhas = linhas.map(([txt, mx, peso]) => [txt, Math.min(mx, b * 0.75 / linhas.length * (linhas.length > 1 && mx > 100 ? 1.6 : 1), a * 0.92 / (txt.length * (peso >= 800 ? 0.75 : 0.6))), peso]);
     const alt = linhas.reduce((v, l) => v + l[1] * 1.15, 0);
     let y = cy - alt / 2, g = '';
     for (const [txt, fs, peso] of linhas) { g += `<text x="${cx}" y="${y + fs * 0.92}" font-size="${fs.toFixed(1)}" font-weight="${peso}" text-anchor="middle">${esc(txt)}</text>`; y += fs * 1.15; }
@@ -719,15 +890,15 @@ function desenhoChapa(ch, m) {
 function montarMapas() {
   const area = $('mapas'), logo = logoAtual();
   area.innerHTML = '';
-  for (const m of maquinas) m.chapas.forEach((ch, i) => {
+  for (const m of maquinas) if (!m.plan || !m.plan.naoImprime) m.chapas.forEach((ch, i) => {
     const pl = m.plan, boas = ch.pecas.filter(p => !p.sobra), x0 = pl && pl.pecas[0];
     const linhas = [...boas].sort((a, b) => a.cod - b.cod).map(p => {
       const x = pl ? pl.casou.porCod.get(p.cod) : null, v = m.versos.find(v => v.cod === p.cod);
-      return `<tr><td>${esc(p.cod)}</td><td>${esc(x ? x.peca : '—')}${v ? `<br><b>Furar verso: ${esc(v.arq)}</b>` : ''}</td><td>${fmt(p.C)} × ${fmt(p.L)}</td><td>${esc(x ? x.acab : '—')}</td></tr>`;
+      return `<tr data-ids="${esc(p.cod)}|${esc(x ? x.idPeca : '')}" data-t="${esc(x ? x.peca : '')}"><td>${esc(p.cod)}</td><td>${esc(x ? x.peca : '—')}${v ? `<br><b>Furar verso: ${esc(v.arq)}</b>` : ''}</td><td>${fmt(p.C)} × ${fmt(p.L)}</td><td>${esc(x ? x.acab : '—')}</td></tr>`;
     }).join('');
     const d = document.createElement('div');
     d.className = 'folha mapa';
-    d.innerHTML = `<div class="m-cab"><div><h2>${esc(ch.material)}</h2><p>${pl ? `<b>${esc(pl.cliente)}</b> · ${esc(x0.projeto)}` : esc(m.nome)}</p><p>Chapa ${i + 1} de ${m.chapas.length} · ${esc(ch.arq)}</p></div>${logo ? `<img src="${logo}" alt="">` : ''}</div>
+    d.innerHTML = `<div class="m-cab"><div><h2>${esc(ch.material)}</h2><p>${pl ? `<b>${esc(pl.cliente)}</b> · ${esc(x0.projeto)}` : esc(m.nome)}</p><p>Chapa ${i + 1} de ${m.chapas.length} · ${esc(ch.arq)}</p></div>${logo ? `<img src="${esc(logo)}" alt="">` : ''}</div>
       <div class="m-corpo">${desenhoChapa(ch, m)}<table><thead><tr><th>Nº</th><th>PEÇA</th><th>C × L (mm)</th><th>FITA</th></tr></thead><tbody>${linhas}</tbody></table></div>
       <div class="m-rod">${boas.length} peça(s) e ${ch.pecas.length - boas.length} sobra(s) nesta chapa. Tracejado = sobra. Ponto = furo. Círculo = caneco de dobradiça (35 mm).</div>`;
     area.appendChild(d);
@@ -778,6 +949,7 @@ function deduzir(mod) {
   const nominal = mm(base.material) || 15, serve = v => v >= nominal - 0.3 && v <= nominal + 1.5;
   const espV = pl.maq ? pl.maq.versos.filter(v => { const x = pl.casou.porCod.get(v.cod); return x && pecas.includes(x) && v.esp && serve(v.esp); }).map(v => v.esp)[0] : null;
   const espP = por.prateleira.map(p => (base.comp - p.comp) / 2).find(serve);
+  if (!espV && espP && Math.abs(espP - nominal - 0.5) > 0.3) sup.push(`Espessura real da chapa de ${fmt(espP)} mm, tirada da prateleira. Se ela tiver folga nas laterais, a altura muda um pouco.`);
   const T = espV || espP || nominal + 0.5;
   if (!espV && !espP) sup.push(`Espessura real da chapa de ${fmt(T)} mm (a planilha só diz ${fmt(nominal)} mm).`);
 
@@ -869,8 +1041,8 @@ function deduzir(mod) {
       });
       ok.push(`A altura e a largura das portas fecham com a caixa, com folga de ${fmt(g)} mm.`);
       const can = pt.map(p => furosDe(pl, p).filter(f => f.d > 30));
-      if (can.every(c => c.length >= 2 && c.every(f => Math.min(f.l, l - f.l) < 40))) ok.push(`Cada porta tem ${can[0].length} canecos de dobradiça no lado que abre.`);
-      if (nP !== 2) sup.push('O lado em que cada porta abre.');
+      if (can.every(c => c.length >= 2 && c.length === can[0].length && (c.every(f => f.l < 40) || c.every(f => l - f.l < 40)))) ok.push(`Cada porta tem ${can[0].length} canecos de dobradiça numa borda só.`);
+      sup.push(nP === 1 ? 'O lado em que a porta abre.' : nP === 2 ? 'Qual porta é a esquerda e qual é a direita.' : 'O lugar de cada porta e o lado em que ela abre.');
     } else for (const p of pt) fora.push([p, 'a medida não fecha com a frente da caixa']);
   }
   // gavetas: cada uma e um grupo de pecas seguidas na lista (contra frente, traseira, laterais, fundo e frente)
@@ -889,7 +1061,17 @@ function deduzir(mod) {
     const deitada = cabe(f0.comp) !== null && cabe(f0.larg) === null, wf = deitada ? f0.comp : f0.larg, gx = cabe(wf);
     if (gx === null || gavs.some(g => !perto(deitada ? g.frente.comp : g.frente.larg, wf))) return 'a largura das frentes não fecha com os vãos do móvel';
     const alt = g => deitada ? g.frente.larg : g.frente.comp;
-    const cols = Array.from({ length: nc }, (_, i) => gavs.slice(i * m, i * m + m)), sobra = cols.map(c => H - c.reduce((s, g) => s + alt(g), 0));
+    // a ordem vem do numero da gaveta na observacao; sem numero, vale a ordem da lista
+    const numero = g => +(Object.values(g).map(p => (/Gaveta (\d+)/.exec(p.peca) || [])[1]).find(Boolean) || 0);
+    let emOrdem = gavs;
+    if (gavs.every(numero) && new Set(gavs).size === gavs.length) {
+      const por = new Map(); for (const g of gavs) por.set(numero(g), (por.get(numero(g)) || []).concat(g));
+      const ns = [...por.keys()].sort((x, y) => x - y), q = [...por.values()].map(l => l.length);
+      if (q.every(v => v === 1)) emOrdem = ns.map(n => por.get(n)[0]);
+      else if (q.every(v => v === nc)) emOrdem = Array.from({ length: nc }, (_, i) => ns.map(n => por.get(n)[i])).flat();
+      else return 'a numeração das gavetas não fecha com os vãos do móvel';
+    }
+    const cols = Array.from({ length: nc }, (_, i) => emOrdem.slice(i * m, i * m + m)), sobra = cols.map(c => H - c.reduce((s, g) => s + alt(g), 0));
     if (sobra.some(s => s < 0)) return 'a soma das frentes é maior que a altura do móvel';
     if (sobra.some(s => !perto(s, sobra[0]))) return 'as colunas de gavetas têm alturas diferentes';
     // altura: folgas iguais; ou um vao de pegada em cima de cada gaveta e uma folga embaixo
@@ -898,7 +1080,7 @@ function deduzir(mod) {
     if (igual <= 6) ok.push(`As frentes das gavetas fecham com a altura do móvel, com folga de ${fmt(igual)} mm.`);
     else if (pega >= 10 && pega <= 45 && Math.abs(pega - Math.round(pega)) < 0.06) {
       topoG = entre = pega;
-      ok.push(`A altura fecha exata: ${m} frentes de ${fmt(alt(gavs[0]))} + ${m} vãos de ${fmt(Math.round(pega))} mm + ${fmt(gx)} mm de folga = ${fmt(H)} mm.`);
+      ok.push(`A altura fecha exata: ${cols[0].every(g => perto(alt(g), alt(cols[0][0]), 0.02)) ? `${m} frentes de ${fmt(alt(cols[0][0]))}` : `frentes de ${cols[0].map(g => fmt(alt(g))).join(' + ')}`} + ${m} vãos de ${fmt(Math.round(pega))} mm + ${fmt(gx)} mm de folga = ${fmt(H)} mm.`);
       sup.push(`O vão de ${fmt(Math.round(pega))} mm (para abrir com a mão) fica em cima de cada gaveta.`);
     } else sup.push(`Sobram ${fmt(R)} mm na altura das frentes. Dividi em partes iguais.`);
     const paredes = [T, ...caixas.filter(c => divs.includes(c.p)).flatMap(c => [c.b[0], c.b[1]]).sort((x, y) => x - y), W - T];
@@ -909,9 +1091,10 @@ function deduzir(mod) {
       const v0 = paredes[2 * ci], v1 = paredes[2 * ci + 1], fx = gx + ci * (wf + gx);
       const lado = nc === 1 ? '' : nc === 2 ? (ci ? ' (direita)' : ' (esquerda)') : ` (coluna ${ci + 1})`;
       col.forEach((g, k) => {
-        const h = alt(g), ex = { gav: id++, rot: `Gaveta ${k + 1}${lado}`, abre: (k + 1) / m }, sai = [0, 0, D * 0.95], bota = (p, b, e2, e) => add(p, p.desc, b, e || sai, Object.assign({ e2 }, ex));
+        const h = alt(g), ex = { gav: id++, rot: `Gaveta ${numero(g) || k + 1}${lado}`, abre: (k + 1) / m }, sai = [(ci - (nc - 1) / 2) * wf * 0.25, ((m - 1) / 2 - k) * h * 0.7, D * 1.1], // separadas, abrem em leque para dar para ver cada uma
+           bota = (p, b, e2, e) => add(p, p.desc, b, e || sai, Object.assign({ e2 }, ex));
         const { esq: L, dir: Q, contra: C, tras: B, fundo: F } = g, yf = y - h;
-        bota(g.frente, [fx, fx + wf, yf, y, D, D + eT(g.frente)], [0, 0, D * 0.75], [0, 0, D * 1.2]);
+        bota(g.frente, [fx, fx + wf, yf, y, D, D + eT(g.frente)], [0, 0, D * 0.75], [sai[0], sai[1], D * 1.35]);
         y = yf - entre;
         const resto = [L, Q, C, B, F].filter(Boolean);
         const wc = (C || B || {}).comp, fl = (v1 - v0 - wc - 2 * T) / 2, prof = L && L.comp;
@@ -947,7 +1130,7 @@ function deduzir(mod) {
     if (caixas.slice(0, i).some(({ b: B }) => [0, 2, 4].every(k => Math.min(A[k + 1], B[k + 1]) - Math.max(A[k], B[k]) > 0.5))) { fora.push([caixas[i].p, 'bateria em outra peça']); caixas.splice(i, 1); }
   }
   const zs = caixas.flatMap(c => [c.b[4], c.b[5]]);
-  for (const c of caixas) { const cod = pl.casou && pl.casou.codDe.get(c.p); c.num = String(cod || c.p.item); }
+  for (const c of caixas) { const cod = pl.casou && pl.casou.codDe.get(c.p); c.num = cod ? String(cod) : pl.casou ? '—' : String(c.p.item); }
   return { W, H, D, P: Math.max(...zs) - Math.min(...zs), T, caixas, ok, sup, fora, unidades: n };
 }
 
@@ -1058,15 +1241,16 @@ function montarMontagem() {
   if (!M.caixas) { tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p></div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
-  const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => a.num - b.num), foraTxt = resumoFora(M.fora), semMaq = !mod.pl.casou;
+  const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9)), foraTxt = resumoFora(M.fora), semMaq = !mod.pl.casou;
   const medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, mod.nome].filter(Boolean).join(' · ');
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
   if (cena.modo === 'gaveta' && !temGav) cena.modo = 'tudo';
   if (!M.caixas.some(c => c.gav === cena.gav)) cena.gav = 0;
-  const linha = c => `<li data-c="${M.caixas.indexOf(c)}"><b>${esc(c.num)}</b>${esc(c.nome)}<span>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</span></li>`;
+  const linha = c => `<li tabindex="0" role="button" data-c="${M.caixas.indexOf(c)}" data-ids="${esc(c.num)}|${esc(c.p.idPeca)}" data-t="${esc(c.nome)} ${esc(c.rot || '')}"><b>${esc(c.num)}</b>${esc(c.nome)}<span>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</span></li>`;
   const daCaixa = lista.filter(c => c.gav === undefined), gavetas = [...new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav))];
   const doGav = g => lista.filter(c => c.gav === g);
-  tela.innerHTML = `${escolha}<div class="movel-in"><div class="cena"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar">+</button><button data-z="0.8333" title="Afastar">−</button></div><div class="ajuda">Arraste para girar. Clique numa peça para destacar.</div></div>
+  tela.innerHTML = `${escolha}<div class="movel-in"><div class="cena"><div class="palco"><div class="desenho"></div><div class="zoom"><button data-z="1.2" title="Aproximar" aria-label="Aproximar">+</button><button data-z="0.8333" title="Afastar" aria-label="Afastar">−</button></div><div class="ajuda">Arraste para girar. Toque numa peça para destacar.</div>
+    <div class="angulos"><button data-a="18,-32">Canto</button><button data-a="0,0">Frente</button><button data-a="0,-90">Lado</button><button data-a="80,0">Cima</button><button data-a="18,148">Trás</button></div></div></div>
     <div class="lado"><h2>${esc(titulo)}</h2><div class="medida">${medida}</div><p>Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}.${M.unidades > 1 ? ` São ${M.unidades} iguais.` : ''}${M.fora.length ? ` <b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.` : ''}</p>
       ${abre ? `<div class="modos"><button data-m="caixa">Só a caixa</button><button data-m="tudo">Completo</button>${temGav ? '<button data-m="gaveta">Uma gaveta</button>' : ''}</div>` : ''}
       ${abre ? `<label class="reg" data-so="tudo">Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}"></label>` : ''}
@@ -1088,7 +1272,7 @@ function montarMontagem() {
   const modo = m => {
     cena.modo = m;
     if (cena.sel && (m === 'caixa' ? cena.sel.porta || cena.sel.gav !== undefined : m === 'gaveta' && cena.sel.gav !== cena.gav)) cena.sel = null;
-    tela.querySelectorAll('.modos button').forEach(b => b.classList.toggle('ativo', b.dataset.m === m));
+    tela.querySelectorAll('.modos button').forEach(b => { b.classList.toggle('ativo', b.dataset.m === m); b.setAttribute('aria-pressed', b.dataset.m === m); });
     tela.querySelectorAll('[data-so]').forEach(e => { e.hidden = m !== 'tudo'; e.style.display = m !== 'tudo' ? 'none' : ''; });
     tela.querySelector('[data-parte=caixa]').hidden = m === 'gaveta';
     tela.querySelector('[data-parte=porta]').hidden = m !== 'tudo';
@@ -1100,23 +1284,34 @@ function montarMontagem() {
     if (cena.sel && c.gav !== undefined) { cena.gav = c.gav; dets.forEach(d => { if (+d.dataset.g === c.gav) d.open = true; }); }
     des();
   };
-  lis.forEach(el => { el.onclick = () => marca(M.caixas[+el.dataset.c]); });
+  lis.forEach(el => { el.onclick = () => marca(M.caixas[+el.dataset.c]); el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }; });
   dets.forEach(d => { d.querySelector('summary').onclick = () => { if (cena.modo === 'gaveta' && !d.open) { cena.gav = +d.dataset.g; cena.sel = null; dets.forEach(o => { if (o !== d) o.open = false; }); des(); } }; });
-  tela.querySelectorAll('.modos button').forEach(b => { b.onclick = () => modo(b.dataset.m); });
+  tela.querySelectorAll('.modos button').forEach(b => { b.onclick = () => { cena.zoom = 1; modo(b.dataset.m); }; });
+  tela.querySelectorAll('.angulos button').forEach(b => { b.onclick = () => { [cena.rx, cena.ry] = b.dataset.a.split(',').map(Number); cena.zoom = 1; des(); }; });
   tela.querySelectorAll('input[type=range]').forEach(r => { r.oninput = () => { cena[r.dataset.k] = +r.value; des(); }; });
   tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => { cena.zoom = Math.max(0.5, Math.min(4, cena.zoom * b.dataset.z)); des(); }; });
   const palco = tela.querySelector('.cena');
   let g = null;
-  palco.onpointerdown = e => { if (!e.target.closest('.zoom')) { g = { x: e.clientX, y: e.clientY, andou: 0, alvo: e.target.closest('[data-i]') }; palco.setPointerCapture(e.pointerId); } };
-  palco.onpointermove = e => {
-    if (!g) return;
-    const dx = e.clientX - g.x, dy = e.clientY - g.y;
-    g.x = e.clientX; g.y = e.clientY; g.andou += Math.abs(dx) + Math.abs(dy);
-    if (g.andou < 4) return;
-    cena.ry += dx * 0.4; cena.rx = Math.max(-89, Math.min(89, cena.rx + dy * 0.4)); des();
+  const dedos = new Map(), abertura = () => { const [p, q] = [...dedos.values()]; return Math.hypot(p.x - q.x, p.y - q.y); };
+  palco.onpointerdown = e => {
+    if (e.target.closest('button')) return;
+    dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    g = { andou: dedos.size > 1 ? 99 : 0, alvo: e.target.closest('[data-i]'), abre: dedos.size === 2 ? abertura() : 0, zoom: cena.zoom };
+    palco.setPointerCapture(e.pointerId);
   };
-  palco.onpointerup = () => { if (g && g.andou < 4 && g.alvo) marca(M.caixas[+g.alvo.dataset.i]); g = null; };
-  palco.onpointercancel = () => { g = null; };
+  palco.onpointermove = e => {
+    const d = dedos.get(e.pointerId);
+    if (!g || !d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    d.x = e.clientX; d.y = e.clientY; g.andou += Math.abs(dx) + Math.abs(dy);
+    if (dedos.size === 2) { if (g.abre) { cena.zoom = Math.max(0.5, Math.min(4, g.zoom * abertura() / g.abre)); des(); } return; } // pinca: aproxima
+    if (g.andou < 4 || dedos.size > 1) return;
+    cena.ry += dx * 0.4;
+    if (e.pointerType !== 'touch') cena.rx = Math.max(-89, Math.min(89, cena.rx + dy * 0.4)); // no toque, o dedo na vertical rola a pagina
+    des();
+  };
+  palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && g.alvo) marca(M.caixas[+g.alvo.dataset.i]); if (!dedos.size) g = null; };
+  palco.onpointercancel = e => { dedos.delete(e.pointerId); if (!dedos.size) g = null; };
   modo(cena.modo);
 
   // folha A4 para imprimir
@@ -1127,8 +1322,8 @@ function montarMontagem() {
   const linhasGav = [...tiposGav.values()].map(l => `<tr><td>${l.length}×</td><td>${esc(l[0].nome)}<br>${semMaq ? 'itens' : 'nº'} ${l.map(c => esc(c.num)).join(', ')}</td><td>${fmt(l[0].p.comp)} × ${fmt(l[0].p.larg)}</td><td>${esc(l[0].p.acab)}</td></tr>`).join('');
   const d = document.createElement('div');
   d.className = 'folha mapa';
-  d.innerHTML = `<div class="m-cab"><div><h2>${esc(titulo)}</h2><p><b>${esc(mod.pl.cliente)}</b>${x0.idMod ? ` · ID módulo ${esc(x0.idMod)}` : ''}</p><p>${medida} (largura × altura × profundidade)${M.unidades > 1 ? ` · ${M.unidades} iguais` : ''}</p></div>${logo ? `<img src="${logo}" alt="">` : ''}</div>
-    <div class="vistas${temGav ? ' quatro' : ''}">${temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa montada', { modo: 'caixa' }) + v('3. Gaveta separada (todas iguais no encaixe)', { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado') + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
+  d.innerHTML = `<div class="m-cab"><div><h2>${esc(titulo)}</h2><p><b>${esc(mod.pl.cliente)}</b>${x0.idMod ? ` · ID módulo ${esc(x0.idMod)}` : ''}</p><p>${medida} (largura × altura × profundidade)${M.unidades > 1 ? ` · ${M.unidades} iguais` : ''}</p></div>${logo ? `<img src="${esc(logo)}" alt="">` : ''}</div>
+    <div class="vistas${temGav ? ' quatro' : ''}">${temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa montada', { modo: 'caixa' }) + v([...tiposGav.values()].every(l => l.length % gavetas.length === 0) ? '3. Gaveta separada (todas têm as mesmas medidas)' : `3. ${M.caixas.find(c => c.gav === 0).rot} separada`, { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado') + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
     <div class="m-corpo"><table><thead><tr><th>${semMaq ? 'ITEM' : 'Nº'}</th><th>PEÇA</th><th>C × L (mm)</th><th>FITA</th></tr></thead><tbody>${daCaixa.map(c => `<tr><td>${esc(c.num)}</td><td>${esc(c.nome)}</td><td>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</td><td>${esc(c.p.acab)}</td></tr>`).join('')}${linhasGav}</tbody></table>
     <div class="notas">${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}</div></div>
     <div class="m-rod">Montagem deduzida das medidas${semMaq ? '' : ' e dos furos'}. Confira com o projeto antes de montar.</div>`;
@@ -1136,6 +1331,17 @@ function montarMontagem() {
 }
 
 // ---------- leitura do arquivo da maquina ----------
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
+const crc32 = u => { let c = -1; for (const x of u) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+const LIMITE_ZIP = 100e6; // um zip pequeno pode crescer sem fim ao abrir
+async function descompactar(dados, resta) {
+  const r = new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), partes = [];
+  let n = 0;
+  for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > resta) { r.cancel(); throw amigavel('o arquivo compactado é grande demais.'); } partes.push(value); }
+  const out = new Uint8Array(n); n = 0;
+  for (const p of partes) { out.set(p, n); n += p.length; }
+  return out;
+}
 async function abrirZip(buf) { // aceita bytes a mais no inicio (o .rar do Upmobb e um ZIP com 2 bytes na frente)
   const v = new DataView(buf), u = new Uint8Array(buf);
   let e = -1;
@@ -1143,16 +1349,21 @@ async function abrirZip(buf) { // aceita bytes a mais no inicio (o .rar do Upmob
   if (e < 0) return null;
   const n = v.getUint16(e + 10, true), tamanho = v.getUint32(e + 12, true), ini = v.getUint32(e + 16, true), desl = e - tamanho - ini;
   const out = [];
-  let p = ini + desl;
+  let p = ini + desl, resta = LIMITE_ZIP;
   for (let k = 0; k < n && v.getUint32(p, true) === 0x02014b50; k++) {
-    const metodo = v.getUint16(p + 10, true), comp = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true);
+    const metodo = v.getUint16(p + 10, true), crc = v.getUint32(p + 16, true), comp = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true);
     const loc = v.getUint32(p + 42, true) + desl, nome = new TextDecoder().decode(u.subarray(p + 46, p + 46 + nl));
     p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
     if (nome.endsWith('/') || (metodo !== 0 && metodo !== 8)) continue;
+    if (/(^|[\\/])fails[\\/]/i.test(nome)) { out.push({ nome, dados: new ArrayBuffer(0) }); continue; }
+    if (!/\.(nc|csv)$/i.test(nome)) continue;
     const d = loc + 30 + v.getUint16(loc + 26, true) + v.getUint16(loc + 28, true);
-    let dados = u.slice(d, d + comp).buffer;
-    if (metodo === 8) dados = await new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
-    out.push({ nome, dados });
+    let dados = u.slice(d, d + comp);
+    if (metodo === 8) dados = await descompactar(dados, resta);
+    resta -= dados.length;
+    if (resta < 0) throw amigavel('o arquivo compactado é grande demais.');
+    if (crc32(dados) !== crc) throw amigavel(`o arquivo ${nome} dentro dele está danificado. Baixe de novo no Upmobb.`);
+    out.push({ nome, dados: dados.buffer });
   }
   return out;
 }
@@ -1199,14 +1410,14 @@ function lerNC(nome, txt) {
 }
 
 function lerPecas(txt) {
-  return parseCSV(txt).map((r, i) => {
-    const obs = obsLimpa(col(r, 'Observação'));
+  const pecas = parseCSV(txt).map((r, i) => {
+    const partes = obsLimpa(col(r, 'Observação')).split(' · ').filter(Boolean), gav = partes.filter(x => /^Gaveta \d+$/.test(x)), obs = partes.filter(x => !gav.includes(x));
     const desc = col(r, 'Descrição peça', 'Descricao peca', 'Peça');
     return {
       cliente: col(r, 'Cliente'),
       projeto: [col(r, 'Descrição projeto'), col(r, 'Meu codigo')].filter(Boolean).join(' · '),
       modulo: col(r, 'Produto final', 'Módulo'),
-      peca: desc + (obs ? ' · ' + obs : ''),
+      peca: [...gav, desc, ...obs].join(' · '), // a gaveta vem antes: se o texto for cortado, ela continua legivel
       desc,
       acab: (col(r, 'Acabamento') || 'SEM FITA').toUpperCase(),
       item: parseInt(col(r, 'item')) || i + 1,
@@ -1217,10 +1428,14 @@ function lerPecas(txt) {
       qtdN: Math.max(1, Math.round(num(col(r, 'quantity', 'Quantidade')) || 1)),
       comp: num(col(r, 'length', 'Comprimento')),
       larg: num(col(r, 'width', 'Largura')),
+      usiB: !!col(r, 'UsiB'), // tem usinagem no verso
       bFrente: !!col(r, 'border_front'), bTras: !!col(r, 'border_rear'),
       bEsq: !!col(r, 'border_left'), bDir: !!col(r, 'border_right'),
     };
   }).filter(p => p.desc);
+  const total = pecas.reduce((s, p) => s + p.qtdN, 0);
+  if (total > 5000) throw amigavel(`a planilha pede ${total} etiquetas. Confira a coluna de quantidade (o limite é 5000).`);
+  return pecas;
 }
 
 async function carregar(files) {
@@ -1232,16 +1447,25 @@ async function carregar(files) {
     if (!pecas.length) return false;
     const conteudo = JSON.stringify(pecas);
     if (planilhas.some(p => JSON.stringify(p.pecas) === conteudo)) return repetido(nome);
-    planilhas.push({ id: ++seqPlanilha, nome: nome.split(/[\\/]/).pop().replace(/\.(csv|txt)$/i, ''), cliente: pecas[0].cliente, pecas });
+    const curto = nome.split(/[\\/]/).pop().replace(/\.(csv|txt)$/i, '');
+    // mesma lista exportada de novo: troca no lugar, sem perder o nome digitado nem a maquina ja ligada
+    const ids = new Set(pecas.map(p => p.idPeca).filter(Boolean));
+    const velha = planilhas.find(p => { const l = p.pecas.map(x => x.idPeca).filter(Boolean); return l.length && l.filter(x => ids.has(x)).length >= Math.min(l.length, ids.size) / 2; });
+    if (velha && (velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está na página.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
+      if (velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
+      velha.pecas = pecas; velha.nome = curto;
+      return true;
+    }
+    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas });
     return true;
   };
   const addMaquina = (nome, arqs) => {
-    const m = { id: ++seqPlanilha, nome, chapas: [], versos: [], falhas: [] };
+    const m = { id: ++seqPlanilha, nome, chapas: [], versos: [], falhas: [], estranhos: [] };
     for (const a of arqs) {
       if (/(^|[\\/])fails[\\/]/i.test(a.nome)) { m.falhas.push(a.nome); continue; }
       if (!/\.nc$/i.test(a.nome)) continue;
       const r = lerNC(a.nome, decodificar(a.dados));
-      if (r.chapa) m.chapas.push(r.chapa); else if (r.verso) m.versos.push(r.verso);
+      if (r.chapa) m.chapas.push(r.chapa); else if (r.verso) m.versos.push(r.verso); else m.estranhos.push(a.nome.split(/[\\/]/).pop());
     }
     if (!m.chapas.length) return false;
     const conteudo = JSON.stringify([m.chapas, m.versos]);
@@ -1262,7 +1486,7 @@ async function carregar(files) {
         continue;
       }
       if (!addPlanilha(file.name, buf)) erros.push(`${file.name}: não encontrei peças. Confira se é o CSV da Lista de peças (colunas Cliente, Descrição peça, length, width…).`);
-    } catch (e) { erros.push(`${file.name}: o arquivo parece estar incompleto ou danificado.`); }
+    } catch (e) { erros.push(`${file.name}: ${e.amigavel ? e.message : 'o arquivo parece estar incompleto ou danificado.'}`); }
   }
   if (soltos.length && !addMaquina(soltos.length > 1 ? `${soltos.length} arquivos .nc` : soltos[0].nome, soltos)) erros.push('Os arquivos .nc enviados não têm o corte da chapa (só furos do verso, ou outro formato).');
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
@@ -1271,7 +1495,13 @@ async function carregar(files) {
 
 // ---------- eventos ----------
 $('btnLimpar').onclick = limparTudo;
-window.addEventListener('pagehide', () => { if (esperaSalvar) { clearTimeout(esperaSalvar); salvar(); } });
+window.addEventListener('pagehide', () => { if (esperaSalvar) { clearTimeout(esperaSalvar); esperaSalvar = 0; salvar(); } });
+const ajustaZoom = () => document.documentElement.style.setProperty('--z', Math.min(1, (document.documentElement.clientWidth - 16) / 794).toFixed(4));
+window.addEventListener('resize', ajustaZoom); ajustaZoom();
+$('folhaNova').onclick = () => { $('pular').value = 0; montar(); };
+$('todas').onclick = () => { marcadas.clear(); montar(); };
+let esperaAchar = 0;
+$('achar').oninput = () => { clearTimeout(esperaAchar); esperaAchar = setTimeout(() => achar(true), 350); };
 $('btnArquivo').onclick = () => $('arquivo').click();
 $('soltar').onclick = () => $('arquivo').click();
 $('arquivo').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) carregar(f); };
@@ -1281,29 +1511,40 @@ document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if
 $('arquivoLogo').onchange = e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const fr = new FileReader();
-  fr.onload = () => {
-    const nova = { id: 'p' + Date.now(), nome: f.name.replace(/\.[^.]+$/, '').slice(0, 20), src: fr.result };
+  fr.onload = async () => {
+    let src = fr.result;
+    if (src.length > 300000) try { // foto grande: reduz para caber no navegador (a etiqueta usa 44 mm)
+      const im = new Image(); im.src = src; await im.decode();
+      const z = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.naturalWidth * z); cv.height = Math.round(im.naturalHeight * z);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); src = cv.toDataURL('image/png');
+    } catch { alert('Não consegui abrir esta imagem. Tente PNG ou JPG.'); return; }
+    const nova = { id: 'p' + Date.now(), nome: f.name.replace(/\.[^.]+$/, '').slice(0, 20), src };
     logosProprias.push(nova);
-    try { localStorage.setItem('logosProprias', JSON.stringify(logosProprias)); }
-    catch { alert('A imagem é grande demais para guardar no navegador. Ela vale só até fechar a página; tente uma imagem menor.'); }
-    logoSel = nova.id; localStorage.setItem('logoSel', logoSel);
+    if (!gravar('logosProprias', JSON.stringify(logosProprias))) alert('Não coube no navegador. A logo vale só até fechar a página; tente uma imagem menor.');
+    logoSel = nova.id; gravar('logoSel', logoSel);
     renderLogos(); montar();
   };
   fr.readAsDataURL(f);
 };
 for (const k of [...Object.keys(PADRAO), 'pular']) $(k).addEventListener('input', montar);
 $('contorno').onchange = montar;
-$('ordemCorte').checked = localStorage.getItem('ordemCorte') !== 'nao';
-$('ordemCorte').onchange = () => { localStorage.setItem('ordemCorte', $('ordemCorte').checked ? 'sim' : 'nao'); montar(); };
+$('ordemCorte').checked = ler('ordemCorte') !== 'nao';
+$('ordemCorte').onchange = () => { gravar('ordemCorte', $('ordemCorte').checked ? 'sim' : 'nao'); montar(); };
 $('abaEtiquetas').onclick = () => { vista = 'etiquetas'; montar(); };
 $('abaMapas').onclick = () => { vista = 'mapas'; montar(); };
 $('abaMontagem').onclick = () => { vista = 'montagem'; montar(); };
-$('padrao').onclick = () => { localStorage.removeItem('cfgFolha'); lerCfg(); montar(); };
-$('btnImprimir').onclick = () => window.print();
-$('btnConfig').onclick = () => { $('fundoConfig').hidden = false; };
-$('fecharConfig').onclick = () => { $('fundoConfig').hidden = true; };
-$('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) $('fundoConfig').hidden = true; };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('fundoConfig').hidden = true; });
+$('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
+$('btnImprimir').onclick = imprimir;
+const abreConfig = sim => {
+  $('fundoConfig').hidden = !sim;
+  document.querySelectorAll('body > :not(#fundoConfig):not(script)').forEach(e => { e.inert = sim; }); // com a janela aberta, o teclado fica nela
+  (sim ? $('fecharConfig') : $('btnConfig')).focus();
+};
+$('btnConfig').onclick = () => abreConfig(true);
+$('fecharConfig').onclick = () => abreConfig(false);
+$('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) abreConfig(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fundoConfig').hidden) abreConfig(false); });
 renderLogos();
 restaurar();</script>
 </body>
