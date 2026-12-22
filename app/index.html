@@ -212,6 +212,7 @@ button, input, select { font-family: inherit; }
 .sem-montagem { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 30px; font-size: 14px; line-height: 1.6; }
 .sem-montagem h2 { font-size: 19px; margin-bottom: 8px; }
 #montagem .folha { display: none; }
+#montagem.medindo .folha { display: block; visibility: hidden; zoom: 1; width: 190mm; min-height: 0; padding: 0; } #montagem.medindo .m-rod { position: static; margin-top: 4mm; }
 .vistas { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4mm; }
 .vistas figure:first-child { grid-column: 1 / 3; }
 .vistas svg { width: 100%; height: 62mm; display: block; }
@@ -266,10 +267,12 @@ button, input, select { font-family: inherit; }
 .passo .pf.sg { background: none; border: 0.25mm dashed #b98a55; font-weight: 400; }
 .ferr-hd { display: flex; gap: 6mm; align-items: flex-start; } .ferr-hd > div:first-child { flex: none; width: 78mm; } .ferr-hd > div:last-child { flex: 1; min-width: 0; } .ferr-hd svg.mapa-hd { margin: 0 auto; } .ferr-hd .det { margin: 3mm 0 0; }
 .hd { display: grid; grid-template-columns: 4mm 22mm 1fr 12mm; gap: 1.5mm; border-top: 0.2mm solid #b9b2a4; padding: 1.5mm 0; break-inside: avoid; } .hd > .lt { align-self: start; margin: 0; } .hd > div { min-width: 0; } .hd h4 { font-size: 8.4pt; line-height: 1.2; } .hd p, .hd li { font-size: 7.2pt; line-height: 1.3; } .hd ul { list-style: none; margin: 0; padding: 0; } .hd .cod { font-weight: 800; color: #a3521a; font-size: 8.4pt; } .hd .qt { font-size: 13pt; text-align: right; line-height: 1; } .hd .qt small { display: block; font-size: 6.5pt; font-weight: 400; margin-top: 0.6mm; } .hd i { font-size: 6.4pt; color: #5f646d; white-space: nowrap; } .hd.opc .lt { background: #fff; color: #16181d; outline: 0.25mm solid #16181d; }
-.porpeca { margin-top: 4mm; border-top: 0.3mm solid var(--cobre); padding-top: 2mm; } .porpeca > div { display: flex; justify-content: space-around; gap: 4mm; } .porpeca figure { margin: 0; text-align: center; } .porpeca figcaption { font-size: 8.5pt; font-weight: 700; } .porpeca figcaption b { font-size: 12pt; margin-right: 1mm; } #montagem .manual .porpeca svg { margin: 0 auto; } .porpeca figure p { font-size: 7.5pt; max-width: 56mm; margin: 0.5mm auto 0; }
+.porpeca.marcas-p { margin: 0 0 6mm; border-top: 0; padding-top: 0; } #montagem .manual .marcas-p figure svg { margin: 0 auto; }
+.porpeca:not(.marcas-p) { margin-top: 4mm; border-top: 0.3mm solid var(--cobre); padding-top: 2mm; } .porpeca > div { display: flex; justify-content: space-around; gap: 4mm; } .porpeca figure { margin: 0; text-align: center; } .porpeca figcaption { font-size: 8.5pt; font-weight: 700; } .porpeca figcaption b { font-size: 12pt; margin-right: 1mm; } #montagem .manual .porpeca svg { margin: 0 auto; } .porpeca figure p { font-size: 7.5pt; max-width: 56mm; margin: 0.5mm auto 0; }
 .corr { display: flex; gap: 6mm; } .corr > div:first-child { flex: none; width: 98mm; } .corr > div { min-width: 0; } .corr h4 { font-size: 8.5pt; margin-bottom: 1mm; } .corr p { font-size: 7.8pt; line-height: 1.35; margin-top: 1.6mm; }
 .mapa.manual table.alt { width: 100%; margin-top: 2mm; font-size: 8pt; } .mapa.manual table.compras { width: 100%; font-size: 8pt; } .mapa.manual table.compras td { vertical-align: middle; padding: 0.8mm; } .mapa.manual table.compras th { font-size: 7pt; } .compras tr.opc { color: #5f646d; } .compras i { font-size: 6.8pt; }
 .det.cantos { margin-top: 3mm; } .det.cantos .par { display: flex; gap: 3mm; justify-content: center; }
+.manual .junta { margin-top: 7mm !important; }
 .manual .conta { font-size: 8pt; margin-top: 3mm; }
 .qual-corr { border: 1px solid #ecc999; background: #fffaf2; border-radius: 8px; padding: 10px 14px 12px; margin: 18px 0; } .qual-corr legend { font-weight: 700; padding: 0 6px; } .qual-corr label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 6px 0; cursor: pointer; } .qual-corr input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--cobre); flex: none; } .qual-corr small { display: block; color: var(--cinza); }
 .ficha[hidden] { display: none; }
@@ -415,6 +418,7 @@ button, input, select { font-family: inherit; }
   .por-fora { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; } .medida { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--cobre-texto); }
   .rodape-lado .nota { font-size: 11px; line-height: 1.35; color: var(--cinza); margin-top: 2px; } .saem { font-size: 12.5px; font-weight: 600; margin-top: 8px; }
   .rodape-lado .aviso { font-size: 12px; line-height: 1.4; padding: 7px 10px; margin-top: 8px; }
+  .com-manuais { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; } .com-manuais input { margin-top: 2px; flex: none; accent-color: var(--cobre); }
   .acoes { display: flex; gap: 8px; margin-top: 10px; } .acoes .btn { white-space: nowrap; height: 42px; padding: 0 12px; justify-content: center; } .acoes .btn-cobre { flex: 1; } .acoes .ic { width: 17px; height: 17px; } #copiou:empty { display: none; } #copiou { font-size: 12px; color: #2c7a4b; font-weight: 600; margin-top: 6px; }
   .nao-montou { overflow-y: auto; } .nao-montou .topo-movel { border-bottom: 1px solid var(--linha); border-radius: 10px; margin-bottom: 10px; }
 }
@@ -428,7 +432,7 @@ button, input, select { font-family: inherit; }
   .lat-fina .lat-cab { flex-direction: column; gap: 14px; padding: 0; } .lat-fina .lat-marca { width: 25px; overflow: hidden; } .lat-fina .lat-cab button svg { transform: scaleX(-1); } .lat-fina .lat-site { display: none; } .lat-fina .abas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lat-fina .abas button { justify-content: center; padding: 0; }
 }
 @media screen and (min-width: 901px) and (max-width: 1499px) { .liga button:not([data-cheia]) .ic { display: none; } .controles { gap: 6px 14px; } .controles input { width: 70px; } }
-@media screen and (min-width: 901px) and (max-width: 1180px) { .movel-in { grid-template-columns: minmax(0, 1fr) 312px; } .com-projeto[data-vista=montagem] #resumo, .escolha span, .linha-imp > label { font-size: 0; } .ajuda { display: none; } .etapas button { padding: 0 8px; } .acoes .btn { font-size: 13px; } .acoes .seta { display: none; } }
+@media screen and (min-width: 901px) and (max-width: 1180px) { .movel-in { grid-template-columns: minmax(0, 1fr) 312px; } .com-projeto[data-vista=montagem] #resumo, .escolha span, .linha-imp > label { font-size: 0; } .ajuda { display: none; } .ficha { margin-top: 62px; max-height: calc(100% - 72px); } .etapas button { padding: 0 8px; } .acoes .btn { font-size: 13px; } .acoes .seta { display: none; } }
 @media screen and (max-width: 900px) { /* celular: desenho parado em cima, a lista e uma gaveta embaixo dele */
   .com-projeto .topo { background: var(--grafite2); } .com-projeto .topo-in { padding: 0 12px; } .com-projeto #tituloVista { display: none; } .com-projeto .topo .marca img { height: 24px; }
   .com-projeto #btnConfig { color: #fff; border-color: rgba(255,255,255,.4); padding: 0 11px; } #btnConfig .ic { display: block; } .com-projeto #btnConfig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -444,10 +448,10 @@ button, input, select { font-family: inherit; }
   .por-cima { position: absolute; inset: 6px 6px auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .ferramentas, .vistas-tela { position: static; width: auto; flex: none; display: flex; padding: 2px; box-shadow: 0 2px 6px rgba(22,24,29,.08); } .modos { display: flex; border: 0; padding: 0; margin: 0; } .ferramentas button { width: 40px; min-height: 40px; } .ferramentas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .zoom { display: none; } .vistas-tela button { width: 40px; height: 40px; }
-  .ajuda { left: 12px; top: auto; bottom: 6px; max-width: 80%; font-size: 11px; } .movel:has(.etapas) .ajuda, .movel:has(.escondidas:not([hidden])) .ajuda { display: none; } .pe-cena { left: 6px; right: 6px; bottom: 6px; }
+  .ajuda { left: 12px; top: auto; bottom: 4px; max-width: 80%; font-size: 11px; } .movel:has(.etapas) .ajuda, .movel:has(.escondidas:not([hidden])) .ajuda { display: none; } .pe-cena { left: 6px; right: 6px; bottom: 6px; }
   .controles { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 12px; min-height: 0; padding: 3px 10px; border-width: 1px 0 0; border-radius: 0; } .controles .reg { display: block; font-size: 11px; line-height: 1.2; } .controles input { display: block; width: 92px; height: 26px; }
   .liga { flex-wrap: nowrap; } .liga button { width: 44px; padding: 0; justify-content: center; } .liga span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .liga .ic { width: 19px; height: 19px; }
-  .painel { display: flex; flex-direction: column; flex: none; height: 42%; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 -4px 18px rgba(22,24,29,.14); z-index: 4; overflow: hidden; } [data-gaveta="0"] .painel { height: 96px; } [data-gaveta="2"] .painel { height: 62%; } [data-gaveta="2"] .etapas { display: none; }
+  .painel { display: flex; flex-direction: column; flex: none; height: 36%; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 -4px 18px rgba(22,24,29,.14); z-index: 4; overflow: hidden; } [data-gaveta="0"] .painel { height: 96px; } [data-gaveta="2"] .painel { height: 62%; } [data-gaveta="2"] .etapas { display: none; }
   .alca { display: block; flex: none; width: 100%; height: 22px; min-height: 22px !important; border: 0; background: none; touch-action: none; cursor: grab; } .alca::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: #cfc6b5; margin: 0 auto; }
   .rolo { display: block; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .ficha { margin: 0 10px 10px; width: auto; max-height: none; overflow: visible; box-shadow: none; border-color: #ecc999; background: #fffaf2; }
@@ -1116,6 +1120,7 @@ async function imprimir() {
   await qrPronto;
   if (vista === 'etiquetas' && await subir() === false && !confirm('Não consegui salvar o móvel online. O QR destas etiquetas só vai abrir no celular que já leu a folha de montagem. Imprimir assim mesmo?')) return;
   if (esperaMontar) montarJa();
+  if (vista === 'montagem') await juntaManuais();
   window.print();
 }
 
@@ -1993,7 +1998,7 @@ function desenhoTrilho(p, t, fs = 13, mm = 0, largMax = 1e9) { // a peca em pe, 
   const txt = (x, y, v, anc = 'middle', extra = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="${fs}" font-weight="700" fill="#8f5510" ${extra}>${v}</text>`;
   let s = `<rect x="${x0.toFixed(1)}" y="${y0}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#fff" stroke="#4d4a45" stroke-width="1.2"/>`;
   s += t.alt.map(a => `<path d="M${xc.toFixed(1)} ${Y(a).toFixed(1)}H${X(t.dist[t.dist.length - 1]).toFixed(1)}" stroke="#b9c6ee" stroke-dasharray="3 3"/>`).join('') + `<path d="M${xc - 5} ${Y(0).toFixed(1)}h10" stroke="#8f5510"/>`;
-  dv.forEach((v, i) => { const a = i ? Y(t.alt[i - 1]) : Y(0), b = Y(t.alt[i]); s += seta(xc, a, xc, b) + txt(esq ? xc - 7 : xc + 7, (a + b) / 2 + 4.5, v, esq ? 'end' : 'start'); });
+  dv.forEach((v, i) => { const a = i ? Y(t.alt[i - 1]) : Y(0), b = Y(t.alt[i]); s += seta(xc, a, xc, b) + txt(esq ? xc - 7 : xc + 7, (a + b) / 2 + 4.5, v, esq ? 'end' : 'start').replace(`font-size="${fs}"`, a - b < fs + 2 ? `font-size="${fs - 3}"` : `font-size="${fs}"`); });
   dh.forEach((v, i) => { const a = i ? X(t.dist[i - 1]) : X(0), b = X(t.dist[i]), aperta = Math.abs(b - a) < 24; s += seta(a, y0 - 9, b, y0 - 9) + txt(aperta && !i ? a + (esq ? 2 : -2) : (a + b) / 2, y0 - 15, v, aperta && !i ? (esq ? 'end' : 'start') : 'middle'); });
   s += t.alt.flatMap(a => t.dist.map(d => `<circle class="furo-mao" cx="${X(d).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="4" fill="${cor}"/>`)).join('');
   const xf = esq ? 24 : 346, ym = y0 + h / 2, a = mm ? esq ? 10 : Math.min(x0 - 8, x0 + w / 2 - 34) : 0, b = mm ? esq ? Math.max(x0 + w + 8, x0 + w / 2 + 34) : 360 : 370, alto = y0 + h + 24, hm = Math.min(mm, largMax * alto / (b - a));
@@ -2146,7 +2151,7 @@ function vaosDe(M, mod) { // espacos livres da caixa: entre duas pecas deitadas 
   }).filter(v => v.x1 - v.x0 > 1 && v.y1 - v.y0 > 1);
 }
 function vistaInterna(M, largMm, altMm) { // de frente, sem as portas
-  const cx = M.caixas.filter(c => !c.porta && !c.fundo && (c.gav === undefined || c.frente)).sort((a, b) => a.b[5] - b.b[5]), junto = !!M.conjunto;
+  const cx = M.caixas.filter(c => !c.porta && !c.fundo && (c.gav === undefined || c.frente)).sort((a, b) => a.b[5] - b.b[5]), junto = !!M.conjunto, rv = v => M.exato ? String(Math.round(v)) : r1(v);
   const X0 = Math.min(...cx.map(c => c.b[0])), X1 = Math.max(...cx.map(c => c.b[1])), Y0 = Math.min(...cx.map(c => c.b[2])), Y1 = Math.max(...cx.map(c => c.b[3]));
   const mods = [...new Set(cx.filter(c => !c.mold).map(c => c.mod))], vaos = mods.flatMap(m => vaosDe(M, m).map(v => ({ ...v, mod: m }))), comFrente = vaos.filter(v => v.frentes.length), cadeia = comFrente.length && !junto ? comFrente.filter(v => v.x0 === comFrente[0].x0) : [];
   const escondidos = !junto && comFrente.some(v => v.frentes[0].b[5] > M.D + 1), calcos = junto ? [] : cx.filter(c => c.calco), af = M.tampona ? 3 : 0, me = cadeia.length ? 17 + af : 3, md = 9, mc = escondidos ? 8 : 3, mb = calcos.length || junto ? 14 : 8;
@@ -2160,7 +2165,7 @@ function vistaInterna(M, largMm, altMm) { // de frente, sem as portas
     const [a, b, e, f] = c.b, w = (b - a) * k, h = (f - e) * k, mx = x((a + b) / 2), my = y((e + f) / 2);
     if (c.frente) { cima += letra(x(a + (b - a) * 0.16), my, c.num, Math.min(5, h * 0.5)); continue; }
     if (c.mold || c.calco) continue; // vao na legenda, para nao tapar o desenho
-    const chave = [Math.round(a), Math.round(e), Math.round(b)].join(), iguais = cx.filter(o => !o.frente && [Math.round(o.b[0]), Math.round(o.b[2]), Math.round(o.b[1])].join() === chave); // reguas da frente e de tras no mesmo lugar
+    const ch = v => (M.exato ? [v[0], v[2]] : [v[0], v[2], v[1]]).map(Math.round).join(), chave = ch(c.b), iguais = cx.filter(o => !o.frente && ch(o.b) === chave && finoDe(o.b) === finoDe(c.b)); // reguas da frente e de tras no mesmo lugar
     if (vistos.has(chave)) continue; vistos.add(chave);
     const cola = junto && w < h ? cx.filter(o => !o.mold && !o.frente && !o.calco && o.mod !== c.mod && (o.b[1] - o.b[0]) < (o.b[3] - o.b[2]) && Math.abs(o.b[2] - e) < 1) : [];
     if (cola.some(o => Math.abs(o.b[1] - a) < 1)) continue; // quem escreve as duas e a da esquerda
@@ -2180,19 +2185,19 @@ function vistaInterna(M, largMm, altMm) { // de frente, sem as portas
       });
       continue;
     }
-    cima += cota(x(v.x0) + w * 0.26, y(v.y1), x(v.x0) + w * 0.26, y(v.y0), r1(v.y1 - v.y0));
+    cima += cota(x(v.x0) + w * 0.26, y(v.y1), x(v.x0) + w * 0.26, y(v.y0), rv(v.y1 - v.y0));
     const alto = h > 40 ? 0.34 : 0.2; // longe do numero da lateral
     const baixo = vaos.some(o => o.mod === v.mod && !o.frentes.length && Math.abs(o.x0 - v.x0) < 1 && Math.abs(o.x1 - v.x1) < 1 && Math.abs(o.y1 - v.y0) < 60 && o.y1 < v.y1);
-    if (!baixo && h > 6) cima += cota(x(v.x0), y(v.y0) - h * alto, x(v.x1), y(v.y0) - h * alto, r1(v.x1 - v.x0));
+    if (!baixo && h > 6) cima += cota(x(v.x0), y(v.y0) - h * alto, x(v.x1), y(v.y0) - h * alto, rv(v.x1 - v.x0));
   }
   const guia = (a, b, c, d) => `<path d="M${a.toFixed(2)} ${b.toFixed(2)}L${c.toFixed(2)} ${d.toFixed(2)}" stroke="#a3521a" stroke-width=".1" fill="none"/>`;
   if (cadeia.length) for (const v of cadeia) { // a esquerda: frentes com as folgas, e por fora o vao inteiro
     const dentro = v.frentes[0].b[5] <= M.D + 1, de = dentro ? v.y0 : 0, ate = dentro ? v.y1 : M.H, pts = [de, ...v.frentes.flatMap(c => [c.b[2], c.b[3]]), ate];
-    for (let i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] > 0.4) { s += guia(me - 5.5 - af, y(pts[i]), me, y(pts[i])); cima += cota(me - 4.5 - af, y(pts[i]), me - 4.5 - af, y(pts[i - 1]), r1(pts[i] - pts[i - 1]), { fs: 2.4, lado: -1 }); }
+    for (let i = 1; i < pts.length; i++) if (pts[i] - pts[i - 1] > 0.4) { s += guia(me - 5.5 - af, y(pts[i]), me, y(pts[i])); cima += cota(me - 4.5 - af, y(pts[i]), me - 4.5 - af, y(pts[i - 1]), (i % 2 ? rv : r1)(pts[i] - pts[i - 1]), { fs: 2.4, lado: -1 }); }
     s += guia(me - 13.5 - af, y(v.y0), me, y(v.y0)) + guia(me - 13.5 - af, y(v.y1), me, y(v.y1));
-    cima += cota(me - 12.5 - af, y(v.y1), me - 12.5 - af, y(v.y0), r1(v.y1 - v.y0));
+    cima += cota(me - 12.5 - af, y(v.y1), me - 12.5 - af, y(v.y0), rv(v.y1 - v.y0));
   }
-  if (escondidos) for (const v of comFrente.filter(v => Math.abs(v.y1 - Math.max(...comFrente.map(o => o.y1))) < 1)) { s += guia(x(v.x0), mc - 5, x(v.x0), y(v.y1)) + guia(x(v.x1), mc - 5, x(v.x1), y(v.y1)); cima += cota(x(v.x0), mc - 4, x(v.x1), mc - 4, 'vão ' + r1(v.x1 - v.x0)); }
+  if (escondidos) for (const v of comFrente.filter(v => Math.abs(v.y1 - Math.max(...comFrente.map(o => o.y1))) < 1)) { s += guia(x(v.x0), mc - 5, x(v.x0), y(v.y1)) + guia(x(v.x1), mc - 5, x(v.x1), y(v.y1)); cima += cota(x(v.x0), mc - 4, x(v.x1), mc - 4, 'vão ' + rv(v.x1 - v.x0)); }
   const yb = mc + (Y1 - Y0) * k;
   if (calcos.length) {
     const vao = comFrente[0], esq = Math.max(...calcos.filter(c => c.b[0] < M.W / 2).map(c => c.b[1])), dir = Math.min(...calcos.filter(c => c.b[0] > M.W / 2).map(c => c.b[0]));
@@ -2206,16 +2211,18 @@ function vistaInterna(M, largMm, altMm) { // de frente, sem as portas
   return papel(W, A, s + cima, 'interna');
 }
 const canecosDe = (pl, c) => { // altura de cada dobradica a partir de baixo da porta, e se ela muda ao virar a porta de ponta-cabeca
+  if (c.can) return { ys: c.can, certo: true, brutos: c.can }; // Promob: o projeto diz o lugar
   const l = furosDe(pl, c.p).filter(f => f.d >= 34 && f.d <= 36).map(f => f.c).sort((a, b) => a - b), v = l.map(x => c.p.comp - x).sort((a, b) => a - b);
   return { ys: l.map((x, i) => (x + v[i]) / 2), certo: l.every((x, i) => Math.abs(x - v[i]) <= 1.6), brutos: l };
 };
 function vistaPortas(M, pl, largMm, altMm) { // por fora, com o tamanho e as dobradicas de cada porta
-  const ps = M.caixas.filter(c => c.porta), k = Math.min((largMm - 4) / M.W, (altMm - 4) / M.H), x = v => 2 + v * k, y = v => 2 + (M.H - v) * k;
+  const ps = M.caixas.filter(c => c.porta || c.tomba), k = Math.min((largMm - 4) / M.W, (altMm - 4) / M.H), x = v => 2 + v * k, y = v => 2 + (M.H - v) * k;
   let s = ret(x(0), y(M.H), M.W * k, M.H * k, '#cfc9bc'), cima = '';
   for (const c of ps) {
     const [a, b, e, f] = c.b, w = (b - a) * k, h = (f - e) * k, xd = c.porta < 0 ? a + 22 : b - 22, pequena = w < 20;
     s += ret(x(a), y(f), w, h, '#fff');
-    for (const v of canecosDe(pl, c).ys) s += `<circle cx="${x(xd).toFixed(2)}" cy="${y(e + v).toFixed(2)}" r=".8" fill="#f7dcb8" stroke="#8f5510" stroke-width=".2"/>`;
+    if (c.tomba) for (const v of c.canX) s += `<circle cx="${x(v).toFixed(2)}" cy="${y(c.tomba === 'baixo' ? e + 22 : f - 22).toFixed(2)}" r=".8" fill="#f7dcb8" stroke="#8f5510" stroke-width=".2"/>`;
+    else for (const v of canecosDe(pl, c).ys) s += `<circle cx="${x(xd).toFixed(2)}" cy="${y(e + v).toFixed(2)}" r=".8" fill="#f7dcb8" stroke="#8f5510" stroke-width=".2"/>`;
     cima += letra(x((a + b) / 2), y((e + f) / 2) - 2, c.num, pequena ? 4 : 5.5) + letra(x((a + b) / 2), y((e + f) / 2) + 2.6, fmt(Math.round((f - e) * 100) / 100), 2.5, 'text-anchor="middle" fill="#16181d"') + letra(x((a + b) / 2), y((e + f) / 2) + 5.6, '× ' + fmt(Math.round((b - a) * 100) / 100), 2.5, 'text-anchor="middle" fill="#16181d"');
   }
   return papel(M.W * k + 4, M.H * k + 4, s + cima);
@@ -2252,6 +2259,7 @@ function detalheCanal(M, larg) { // corte de frente no canto de baixo da gaveta:
 }
 // ---------- passo a passo ----------
 function ligacoes(M, pl) { // para cada furo de parafuso, a peca encostada atras dele. Sem encaixe provado, nao conta
+  if (M.ligasFeitas) return M.ligasFeitas;
   const out = [], sobra = [];
   for (const a of M.caixas) {
     if (a.porta || a.frente || a.fundo) continue;
@@ -2433,6 +2441,7 @@ function icone(t, c = 0) { // desenho pequeno de cada ferragem, em mm
   }
   if (t === 'dob') return papel(W, H, p('M1.5 2.5h6v8h-6z') + bola(3, 4, 0.6) + bola(3, 9, 0.6) + bola(6, 4, 0.6) + bola(6, 9, 0.6) + p('M4 5h9l2 .8v1.4l-2 .8H4z', '#c4c0b7') + p('M15.4 1h2.6v11h-2.6z') + bola(16.7, 2.2, 0.6) + bola(16.7, 10.8, 0.6) + bola(16.2, 6.5, 3.2, '#c4c0b7') + bola(16.2, 6.5, 2.2, aco));
   if (t === 'cor') return papel(W, H, p('M1 3.6h13v4H1z') + p('M1 7.6h20v2H1z', '#c4c0b7') + p('M20 5.4h1v2.2h-1z') + [2.6, 4, 6.8, 11.4].map(x => bola(x, 4.7, 0.4) + bola(x, 6.4, 0.4)).join(''));
+  if (t === 'pux') return papel(W, H, p('M4 8.2v-3a1.2 1.2 0 0 1 1.2-1.2h11.6a1.2 1.2 0 0 1 1.2 1.2v3h-1.8v-2.4H5.8v2.4z', '#c4c0b7'));
   if (t === 'tubo') return papel(W, H, p('M3 4.5h16a1 2 0 0 1 0 4H3a1 2 0 0 1 0-4z', '#c4c0b7') + `<ellipse cx="3" cy="6.5" rx="1" ry="2" fill="#fff" ${tr}/>`);
   if (t === 'sup') return papel(W, H, p('M8 2.5h6v5a3 3 0 0 1-6 0z') + p('M9.4 2.5h3.2v4.4a1.6 1.6 0 0 1-3.2 0z', '#fff') + bola(11, 9.3, 0.5));
   if (t === 'cen') return papel(W, H, p('M6 1.5h10v1.4H6z') + p('M10.4 2.9h1.2V6h-1.2z') + p('M9 6h4v4.5a2 2 0 0 1-4 0z') + p('M10 7h2v3.3a1 1 0 0 1-2 0z', '#fff'));
@@ -2495,7 +2504,8 @@ function mapaFerragens(M, pl, linhas, larg, alt) { // de frente, sem as portas: 
   const cxa = linhas.find(l => l.t === 'par' && l.partes.some(p => /laterais na|divisória e/.test(p.onde))), poe = (a, b, l) => { c1 += disco(a, b, l.letra, l.opc); };
   if (cxa) { const vis = new Set(); for (const { a, b } of ligacoes(M, pl).ligas) { if (a.gav !== undefined || b.gav !== undefined) continue;
     const f = finoDe(a.b), my = (b.b[2] + b.b[3]) / 2, px = f === 0 ? (a.b[0] < M.W / 2 && a.b[1] < b.b[1] ? x(a.b[0]) - 2.4 : x(a.b[1]) + 2.4) : x((b.b[0] + b.b[1]) / 2), py = f === 0 ? y(my) : a.b[2] < b.b[2] ? y(a.b[2]) + 2.4 : y(a.b[3]) - 2.4, ch = [Math.round(px), Math.round(py)].join(); if (!vis.has(ch)) { vis.add(ch); poe(px, Math.min(Math.max(py, 2), alt - 2), cxa); } } }
-  if (L('dob')) for (const c of M.caixas.filter(c => c.porta)) for (const v of canecosDe(pl, c).ys) { const e = c.porta < 0, h = y(c.b[2] + v), px = e ? x(M.T) + 2.4 : x(M.W - M.T) - 2.4, no = c.b[0] < 10 || c.b[1] > M.W - 10; if (no) { poe(px, h, L('dob')); poe(px + (e ? 3.7 : -3.7), h, L('ova')); } }
+  if (M.exato) for (const c of M.caixas.filter(c => c.can || c.canX)) for (const v of c.can || c.canX) { const l = c.curva ? L('dobc') : L('dob'), px = c.canX ? x(v) : c.porta < 0 ? x(c.b[0]) + 3.6 : x(c.b[1]) - 3.6, py = c.canX ? y(c.dona ? c.dona.b[3] : c.b[2]) - 2.2 : y(c.b[2] + v); if (l) poe(px, py, l); }
+  else if (L('dob')) for (const c of M.caixas.filter(c => c.porta)) for (const v of canecosDe(pl, c).ys) { const e = c.porta < 0, h = y(c.b[2] + v), px = e ? x(M.T) + 2.4 : x(M.W - M.T) - 2.4, no = c.b[0] < 10 || c.b[1] > M.W - 10; if (no) { poe(px, h, L('dob')); poe(px + (e ? 3.7 : -3.7), h, L('ova')); } }
   const fr = cx.filter(c => c.frente);
   for (const c of fr) { const h = y((c.b[2] + c.b[3]) / 2), m = x((c.b[0] + c.b[1]) / 2), l = [L('cor'), linhas.find(l => l.trilho), linhas.find(l => l.partes.some(p => /frente da gaveta/.test(p.onde)))].filter(Boolean); l.forEach((o, i) => poe(m + (i - (l.length - 1) / 2) * 3.9, h, o)); }
   const cal = M.caixas.filter(c => c.calco), lc = linhas.find(l => l.partes.some(p => /cada régua$/.test(p.onde))); if (cal.length && lc) for (const px of [x(M.T) + 1.2, x(M.W - M.T) - 1.2]) poe(px, y(cal[0].b[3]) + 3.4, lc);
@@ -2555,25 +2565,27 @@ function comprasInteiro(mod, M) { // soma dos modulos, mais o que so existe no m
 }
 const temDentro = M => { const g = new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav)).size, d = M.caixas.some(c => tipoDe(c.p) === 'divisoria' && !c.fundo), p = M.caixas.filter(c => tipoDe(c.p) === 'prateleira').length, x = [g && `${g} ${g > 1 ? 'gavetas' : 'gaveta'}`, p && `${p} ${p > 1 ? 'prateleiras' : 'prateleira'}`, d && 'divisória'].filter(Boolean); return x.length ? ` · ${listaE(x)}` : ''; };
 function paginasManual(mod, M, F, titulo) { // devolve o miolo de cada folha que vem depois da primeira
-  if (M.exato) return []; // Promob: o passo a passo foi feito para o roupeiro do Upmobb; na cozinha (canto, painel avulso) sairia instrucao errada
+  let alvo = null; // Promob: passo a passo proprio, so para armario reto com todos os furos casados
+  if (M.exato) { alvo = alvoPromob(mod, M); if (!alvo) return []; alvo.K.nTomba = mod.pl.pecas.filter(p => p.dob && p.dob[1] > 1).length; mod = alvo.m; M = alvo.K; }
   if (M.dupla) return []; // duas chapas coladas: a primeira folha ja mostra tudo
   const todo = M; if (M.tampona) M = { ...M, ...M.soCaixa, caixas: M.caixas.filter(c => !c.capa) };
-  const inteiro = !!mod.conjunto, { pl } = mod, alto = M.H > M.W * 1.25 && !inteiro, folhas = [], calcos = M.caixas.filter(c => c.calco), portas = M.caixas.filter(c => c.porta);
+  const inteiro = !!mod.conjunto, { pl } = mod, alto = M.H > M.W * 1.25 && !inteiro, folhas = [], calcos = M.caixas.filter(c => c.calco), portas = M.caixas.filter(c => c.porta || c.tomba);
   const legenda = [calcos.length && !inteiro && `Réguas das gavetas: ${numsDe(calcos)}.`, inteiro && M.caixas.some(c => c.mold) && 'Em volta, a moldura.', M.tampona && `Só a caixa, sem o tamponamento (${numsDe(todo.caixas.filter(c => c.capa))}): ele tem um passo próprio.`].filter(Boolean).join(' ');
   const intro = `<p class="leg">Sem as portas, visto de frente. Em laranja, as medidas em mm: os vãos livres${M.caixas.some(c => c.frente) ? ' e, nas gavetas, as frentes e a folga entre elas' : ''}.${legenda ? ' ' + legenda : ''}</p>`, dL = alto ? 72 : 88, dets = inteiro ? '' : detalheMeia(M, dL) + detalheCanal(M, dL);
-  const fora = !inteiro && portas.length ? `<section class="det"><h3>Por fora</h3>${vistaPortas(M, pl, dL, dets ? 88 : alto ? 150 : 70)}<p>Tamanho de cada porta (altura × largura).${portas.some(c => canecosDe(pl, c).ys.length) ? ' As bolinhas são as dobradiças.' : ''}</p></section>` : '';
-  folhas.push(`<div class="interna-fl${alto ? ' alto' : ''}"><div><h3>Vista por dentro</h3>${intro}${vistaInterna(M, alto ? 113 : 190, alto ? 236 : inteiro ? 170 : dets || fora ? 125 : 200)}</div>${dets || fora ? `<div class="dets">${dets}${fora}</div>` : ''}</div>${inteiro ? detalheMoldura(M) : ''}`);
-  const { passos, conta } = inteiro ? passosInteiro(mod, M) : passosDe(mod, M, F, todo), hd = inteiro ? [] : ferragensHD(mod, M, F, passos), selo = l => l ? `<b class="lt">${l.letra}</b>` : '';
+  const fora = !inteiro && portas.length ? `<section class="det"><h3>Por fora</h3>${vistaPortas(M, pl, dL, dets ? 88 : alto ? 150 : 70)}<p>Tamanho de cada porta (altura × largura).${portas.some(c => c.canX || canecosDe(pl, c).ys.length) ? ' As bolinhas são as dobradiças.' : ''}</p></section>` : '';
+  folhas.push(`<div class="interna-fl${alto ? ' alto' : ''}"><div><h3>Vista por dentro</h3>${intro}${vistaInterna(alvo ? { ...M, caixas: M.caixas.filter(c => !c.folha) } : M, alto ? 113 : 190, alto ? 236 : inteiro ? 170 : dets || fora ? 125 : 200)}</div>${dets || fora ? `<div class="dets">${dets}${fora}</div>` : ''}</div>${inteiro ? detalheMoldura(M) : ''}`);
+  const { passos, conta } = alvo ? passosPromob(mod, M, alvo) : inteiro ? passosInteiro(mod, M) : passosDe(mod, M, F, todo), hd = alvo ? ferrPromob(mod, M, passos) : inteiro ? [] : ferragensHD(mod, M, F, passos), selo = l => l ? `<b class="lt">${l.letra}</b>` : '';
   if (inteiro) folhas.push(comprasInteiro(mod, M));
   else if (hd.length) {
-    const det = detalheDobradica(M, pl, 78, hd.md);
-    folhas.push(`<h3>Ferragens: qual usar e onde</h3><p class="leg">Códigos do catálogo da HD Ferragens. <b>Projeto</b>: o arquivo pede. <b>Sugestão</b>: o arquivo não diz, e esta medida serve. <b>Se quiser</b>: o arquivo não lista.</p><div class="ferr-hd"><div>${mapaFerragens(M, pl, hd, 78, det ? 158 : 200)}<p class="leg">As letras mostram onde vai cada uma.${hd.some(l => l.id === 'fla') ? ' Tracejado: o fundo, por trás.' : ''}</p>${det}</div><div>${hd.map(linhaHD).join('')}</div></div>`);
+    const det = alvo ? '' : detalheDobradica(M, pl, 78, hd.md);
+    folhas.push(`<h3>Ferragens: qual usar e onde</h3><p class="leg">Códigos do catálogo da HD Ferragens. <b>Projeto</b>: o arquivo pede. ${alvo ? '<b>Pelos furos</b>: contei no projeto. ' : ''}<b>Sugestão</b>: o arquivo não diz, e esta medida serve.${alvo ? ' A loja pode ter trocado alguma depois: confira com a lista dela.' : ' <b>Se quiser</b>: o arquivo não lista.'}</p><div class="ferr-hd"><div>${mapaFerragens(M, pl, hd, 78, det ? 158 : alvo ? 120 : 200)}<p class="leg">As letras mostram onde vai cada uma.${hd.some(l => l.id === 'fla') ? ' Tracejado: o fundo, por trás.' : ''}</p>${det}</div><div>${hd.map(linhaHD).join('')}</div></div>`);
+    if (alvo) { const f = folhaMarcas(M); if (f) folhas.push(f); }
     if (M.corr) folhas.push(folhaCorredica(M, hd));
   }
-  const larga = M.W > M.H * 1.25, POR = passos.length > 8 ? 6 : 8, solta = POR === 6 && !larga, [dw, dh] = inteiro ? [84, passos.length > 4 ? 41 : 54] : larga ? [42, 42] : solta ? [40, 72] : [34, 54];
-  const cartao = (p, i) => `<article class="passo${p.destaque ? ' destaque' : ''}"><div class="des">${desenhoPasso(mod, p.diagonal ? M : todo, p, dw, dh)}</div><div><h3><i>${i + 1}</i>${esc(p.tit)}</h3>${p.novas.length && !p.semNumeros && !p.gaveta && p.novas.length <= 14 ? `<p class="pn">${p.novas.length > 1 ? 'Peças' : 'Peça'} ${esc(numsDe(p.novas))}</p>` : ''}<ul>${p.txt.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${p.tabela || ''}${p.ferr.length ? `<p class="pf">${p.ferr.map(f => { const l = p.liga && p.liga.get(f); return selo(l) + esc(f) + (l && l.cod && !f.includes(`cód. ${l.cod}`) ? ` · HD\u00a0${esc(String(l.cod))}` : ''); }).join('<br>')}</p>` : ''}${p.sug ? `<p class="pf sg">${p.sug.map(([f, l]) => selo(l) + esc(f) + (l && l.cod && !f.includes(`cód. ${l.cod}`) ? ` · HD\u00a0${esc(String(l.cod))}` : '')).join('<br>')}</p>` : ''}${p.sup.length ? [['Suposição', p.sup.filter(s => s[0] !== '!')], ['Confirme', p.sup.filter(s => s[0] === '!').map(s => s.slice(1))]].map(([t, l]) => l.length ? `<p class="sup">${t}: ${esc(l.join(' '))}</p>` : '').join('') : ''}</div></article>`;
-  for (let i = 0; i < passos.length; i += POR) folhas.push(`<div class="passos-fl${inteiro ? ' inteiro' + (passos.length > 4 ? ' cinco' : '') : larga ? ' larga' : solta ? ' solta' : ''}"><h3>Passo a passo${i ? ' (continuação)' : ''}</h3>${i ? '' : `<p class="leg">Em laranja, as peças que entram em cada passo. ${hd.length ? 'As letras são as da folha de ferragens; tracejado é sugestão. ' : ''}A ordem é a mais usada pelos montadores; ela não vem nos arquivos.</p>`}<div class="grade">${passos.slice(i, i + POR).map((p, k) => cartao(p, i + k)).join('')}</div>${i + POR >= passos.length && conta.length ? `<p class="conta"><b>Confira:</b> ${conta.map(esc).join(' ')}</p>` : ''}</div>`);
-  const nome = `${esc(titulo)}${!inteiro && mod.pecas[0].idMod ? ` · ID módulo ${esc(mod.pecas[0].idMod)}${temDentro(M)}` : ''}`;
+  const larga = M.W > M.H * 1.25, POR = alvo || passos.length > 8 ? 6 : 8, solta = POR === 6 && !larga && !alvo, [dw, dh] = inteiro ? [84, passos.length > 4 ? 41 : 54] : larga ? [42, 42] : solta ? [40, 72] : [34, 54];
+  const cartao = (p, i) => `<article class="passo${p.destaque ? ' destaque' : ''}"><div class="des">${desenhoPasso(mod, p.mundo || (alvo || p.diagonal ? M : todo), p, dw, dh)}</div><div><h3><i>${i + 1}</i>${esc(p.tit)}</h3>${p.novas.length && !p.semNumeros && !p.gaveta && p.novas.length <= 14 ? `<p class="pn">${p.novas.length > 1 ? 'Peças' : 'Peça'} ${esc(numsDe(p.novas))}</p>` : ''}<ul>${p.txt.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${p.tabela || ''}${p.ferr.length ? `<p class="pf">${p.ferr.map(f => { const l = p.liga && p.liga.get(f); return selo(l) + esc(f) + (l && l.cod && !f.includes(`cód. ${l.cod}`) ? ` · HD\u00a0${esc(String(l.cod))}` : ''); }).join('<br>')}</p>` : ''}${p.sug ? `<p class="pf sg">${p.sug.map(([f, l]) => selo(l) + esc(f) + (l && l.cod && !f.includes(`cód. ${l.cod}`) ? ` · HD\u00a0${esc(String(l.cod))}` : '')).join('<br>')}</p>` : ''}${p.sup.length ? [['Suposição', p.sup.filter(s => s[0] !== '!')], ['Confirme', p.sup.filter(s => s[0] === '!').map(s => s.slice(1))]].map(([t, l]) => l.length ? `<p class="sup">${t}: ${esc(l.join(' '))}</p>` : '').join('') : ''}</div></article>`;
+  for (let i = 0; i < passos.length; i += POR) folhas.push(`<div class="passos-fl${inteiro ? ' inteiro' + (passos.length > 4 ? ' cinco' : '') : larga ? ' larga' : solta ? ' solta' : ''}"><h3>Passo a passo${i ? ' (continuação)' : ''}</h3>${i ? '' : `<p class="leg">Em laranja, as peças que entram em cada passo. ${hd.length ? 'As letras são as da folha de ferragens; tracejado é sugestão. ' : ''}A ordem é a mais usada pelos montadores; ela não vem nos arquivos.${alvo ? ' Medidas arredondadas, em mm.' : ''}</p>`}<div class="grade">${passos.slice(i, i + POR).map((p, k) => cartao(p, i + k)).join('')}</div>${i + POR >= passos.length && conta.length ? `<p class="conta"><b>Confira:</b> ${conta.map(esc).join(' ')}</p>` : ''}</div>`);
+  const nome = `${esc(alvo ? titulo.replace(/m[óo]vel (\w+) - .*/i, 'Móvel $1') : titulo)}${!inteiro && mod.pecas[0].idMod ? ` · ID módulo ${esc(mod.pecas[0].idMod)}${temDentro(M)}` : ''}`;
   return folhas.map((x, i) => `<div class="cab-p"><b>${nome}</b><span>${esc(pl.cliente)} · folha ${i + 2} de ${folhas.length + 1}</span></div>${x}`);
 }
 const ICONES = { olho: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z', olhoNao: 'M4 4l16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 7.6A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.2',
@@ -2586,7 +2598,7 @@ const cubo = k => { // um cubo com o lado da vista pintado; trás e esquerdo apa
   const face = ['', '4,7.5 12,12 12,21 4,16.5', '12,3 20,7.5 20,16.5 12,12', '12,3 4,7.5 4,16.5 12,12', '20,7.5 12,12 12,21 20,16.5', '12,3 20,7.5 12,12 4,7.5'][k], avesso = k === 2 || k === 3;
   return `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${face ? `<polygon class="cheio" points="${face}"/>` : ''}<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z${avesso ? 'M12 3v9l8 4.500M12 12l-8 4.5' : 'M4 7.500l8 4.5 8-4.500M12 12v9'}"/></svg>`;
 };
-let refaz = () => {}, quadro = 0; const vigia = new ResizeObserver(() => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(() => refaz()); }); // a area mudou de tamanho: desenha de novo
+let refaz = () => {}, quadro = 0, jaMexeu = false; const vigia = new ResizeObserver(() => { cancelAnimationFrame(quadro); quadro = requestAnimationFrame(() => refaz()); }); // a area mudou de tamanho: desenha de novo
 async function fotoMovel(M, o, titulo, medida) { // o desenho como esta na tela, recortado, com o nome embaixo
   const svg = desenhoMovel(M, { ...o, justo: true }), [, , w, h] = /viewBox="([^"]+)"/.exec(svg)[1].split(' ').map(Number), k = 2000 / Math.max(w, h), im = new Image(), cv = document.createElement('canvas');
   if (!(w > 0 && w < 1e8)) return; // tudo escondido: nao ha o que salvar
@@ -2594,6 +2606,31 @@ async function fotoMovel(M, o, titulo, medida) { // o desenho como esta na tela,
   await im.decode(); cv.width = Math.max(1200, Math.round(w * k) + 160); cv.height = Math.round(h * k) + 300;
   const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, (cv.width - w * k) / 2, 80); x.textAlign = 'center'; x.fillStyle = '#16181d'; x.font = '700 44px Inter, Arial, sans-serif'; x.fillText(titulo, cv.width / 2, cv.height - 110, cv.width - 80); x.fillStyle = '#5f646d'; x.font = '34px Arial, sans-serif'; x.fillText(medida, cv.width / 2, cv.height - 56);
   const b = await new Promise(r => cv.toBlob(r, 'image/png')), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `Foto - ${titulo.replace(/[\\/:*?"<>|]+/g, ' ')}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+const LIMITE_FOLHA = 273; // mm uteis no A4, com sobra
+const alturaFolha = f => { const mm = f.getBoundingClientRect().width / 190; return mm ? (f.lastElementChild.getBoundingClientRect().bottom - f.firstElementChild.getBoundingClientRect().top) / mm : 0; };
+function juntaFolhas(area) { // o que cabe sobe para a folha anterior, para nao gastar papel; so a parte inteira, ou uma linha inteira de passos
+  let l = [...area.querySelectorAll('.folha.manual')]; if (!l.length || !alturaFolha(l[0])) return;
+  for (let i = 1; i < l.length; i++) {
+    const de = l[i], para = l[i - 1], g = de.querySelector('.grade'), g0 = para.querySelector('.grade');
+    if (g && g0) {
+      while (g.children.length) { const par = [...g.children].slice(0, 2); g0.append(...par); if (alturaFolha(para) > LIMITE_FOLHA) { g.prepend(...par); break; } }
+      if (g.children.length) continue;
+      const c = de.querySelector('.conta'); if (c) para.lastElementChild.append(c);
+      if (c && alturaFolha(para) > LIMITE_FOLHA) { g.after(c); const par = [...g0.children].slice(-2); g.append(...par); continue; }
+    } else {
+      const partes = [...de.children].slice(1); partes[0].classList.add('junta'); para.append(...partes);
+      if (alturaFolha(para) > LIMITE_FOLHA) { de.append(...partes); partes[0].classList.remove('junta'); continue; }
+    }
+    de.remove(); l.splice(i--, 1);
+  }
+  l.forEach((f, i) => { const s = f.querySelector('.cab-p span'); s.textContent = s.textContent.replace(/folha \d+ de \d+$/, `folha ${i + 2} de ${l.length + 1}`); });
+}
+async function juntaManuais() { // projeto inteiro do Promob: na impressao, a folha de cada movel vai atras da folha geral
+  const cm = $('montagem').querySelector('#comManuais'); if (!cm || !cm.checked) return;
+  const area = $('montagem'), volta = cena.mod, sel = cena.sel, chaves = [...area.querySelectorAll('.letras [data-vai]')].map(b => b.dataset.vai).filter(c => c !== volta), folhas = [];
+  for (const c of chaves) { cena.mod = c; cena.sel = null; montarMontagem(); await qrPronto; folhas.push(...area.querySelectorAll('.folha')); }
+  cena.mod = volta; cena.sel = sel; montarMontagem(); await qrPronto; area.append(...folhas); mexeu = true;
 }
 function montarMontagem() {
   const area = $('montagem'), mods = planilhas.flatMap(modulosDe);
@@ -2620,10 +2657,10 @@ function montarMontagem() {
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
   const etapas = mod.conjunto && M.caixas.some(c => c.etapa !== undefined) ? [...new Set(M.caixas.map(c => c.etapa))].sort() : [], gDe = c => grupos ? 'g' + grupos.findIndex(g => g.l.some(x => x.i === c.mod)) : 'm' + c.mod;
   const temPorta = M.caixas.some(c => c.porta), temGav = M.caixas.some(c => c.gav !== undefined), abre = temPorta || temGav, lista = [...M.caixas].sort((a, b) => (+a.num || 1e9) - (+b.num || 1e9)), foraTxt = resumoFora(M.fora), semMaq = !temMaq(mod.pl);
-  const ferr = ferragens(mod, M), medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, mod.nome].filter(Boolean).join(' · ');
+  const ferr = ferragens(mod, M), medida = `${fmt(M.W)} × ${fmt(M.H)} × ${fmt(M.P)} mm`, titulo = [x0.projeto, M.exato ? mod.nome.replace(/^m[óo]vel (\w+) - .*/i, 'Móvel $1') : mod.nome].filter(Boolean).join(' · ');
   const semMedida = mod.pecas.filter(p => !(p.comp > 0 && p.larg > 0)).reduce((s, p) => s + p.qtdN, 0);
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
-  const paginas = paginasManual(mod, M, ferr, titulo), semManual = paginas.length ? '' : M.dupla ? 'São duas chapas coladas: uma folha só mostra tudo, sem passo a passo.' : M.exato ? (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo: a página ainda não faz isso para projeto do Promob. A folha traz o desenho, as peças e as ferragens.' : (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo. A folha traz o desenho, as peças e as ferragens.';
+  const paginas = paginasManual(mod, M, ferr, titulo), semManual = paginas.length ? '' : M.dupla ? 'São duas chapas coladas: uma folha só mostra tudo, sem passo a passo.' : M.exato ? grupos ? '' : `Sai sem o passo a passo: ${M.grupo && M.grupo.solto ? 'são peças que não encostam em nenhum móvel' : M.grupo && M.grupo.base ? 'é o rodapé' : M.grupo ? motivoSemManual(M.grupo.l[0]) : motivoSemManual({ m: mod, M })}. A folha traz o desenho, as peças e as ferragens.` : (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo. A folha traz o desenho, as peças e as ferragens.';
   const inteiro = mod.conjunto;
   if (cena.modo === 'gaveta' && (!temGav || inteiro)) cena.modo = 'tudo';
   if (!M.caixas.some(c => c.gav === cena.gav)) cena.gav = 0;
@@ -2643,13 +2680,13 @@ function montarMontagem() {
     </div>
     <div class="controles">
       ${abre ? `<label class="reg" data-so="tudo" title="Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}">Abrir<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}" aria-label="Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}"></label>` : ''}
-      ${inteiro ? `<label class="reg">${M.grupo && !M.grupo.base ? 'Separar acabamentos' : 'Separar módulos'}<input type="range" data-k="sep" min="0" max="1" step="0.01" value="${cena.sep || 0}"></label>` : ''}
+      ${inteiro ? `<label class="reg">${M.grupo && !M.grupo.base ? 'Separar acabamentos' : 'Separar módulos'}<input type="range" data-k="sep" aria-label="${M.grupo && !M.grupo.base ? 'Separar os acabamentos' : 'Separar os módulos'}" min="0" max="1" step="0.01" value="${cena.sep || 0}"></label>` : ''}
       <label class="reg" title="Separar as peças">${inteiro ? 'Peças' : 'Separar peças'}<input type="range" data-k="ex" aria-label="Separar as peças" min="0" max="1" step="0.01" value="${cena.ex}"></label>
       <div class="liga">${botao('cotas', 'Medidas')}${grupos ? botao('letras', 'Letras') : botao('numeros', 'Números')}${temFuro ? botao('furos', 'Furos', 'Furos da corrediça, para fazer à mão') : ''}${abre ? botao('frentes', temPorta ? 'Portas' : 'Frentes', temPorta ? 'Mostrar as portas' : 'Mostrar as frentes') : ''}${botao('limpo', 'Apresentação', 'Só o móvel, sem números nem medidas')}${document.fullscreenEnabled ? `<button data-cheia title="Tela cheia" aria-label="Tela cheia">${ic('cheia')}</button>` : ''}</div>
     </div>
     <div class="painel"><button class="alca" aria-label="Subir ou descer a lista"></button><div class="rolo"><div class="ficha" hidden></div>
     <div class="lado">
-      <div class="cab"><h2>${esc(titulo)}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}${M.unidades > 1 ? `<p>São ${M.unidades} iguais.</p>` : ''}${M.fora.length ? `<p><b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.</p>` : ''}${confirmar ? `<button class="pede" data-abre="conferencia">${ic('alerta')}${confirmar} ${confirmar > 1 ? 'pontos para confirmar' : 'ponto para confirmar'} no projeto</button>` : ''}${M.corr && M.corr.opcoes ? `<button class="pede" data-abre="ferragens">${ic('alerta')}Escolha a corrediça</button>` : ''}</div>
+      <div class="cab"><h2>${esc([...new Set(titulo.split(' · '))].join(' · '))}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}${M.unidades > 1 ? `<p>São ${M.unidades} iguais.</p>` : ''}${M.fora.length ? `<p><b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.</p>` : ''}${confirmar ? `<button class="pede" data-abre="conferencia">${ic('alerta')}${confirmar} ${confirmar > 1 ? 'pontos para confirmar' : 'ponto para confirmar'} no projeto</button>` : ''}${M.corr && M.corr.opcoes ? `<button class="pede" data-abre="ferragens">${ic('alerta')}Escolha a corrediça</button>` : ''}</div>
       <div class="abas-lado" role="tablist">${[['pecas', 'Peças'], ['ferragens', 'Ferragens'], ['conferencia', 'Conferência']].map(([k, n]) => `<button id="aba-${k}" role="tab" data-aba="${k}" aria-controls="painel-${k}">${n}</button>`).join('')}</div>
       <div class="corpo">
       <div id="painel-pecas" role="tabpanel" aria-labelledby="aba-pecas">
@@ -2674,7 +2711,7 @@ function montarMontagem() {
         <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
         <div class="por-fora"><span>Por fora</span><div class="medida">${medida}</div></div>
         <p class="nota">Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}. Chapa e fita sem contar perda no corte e na colagem.${semMedida ? ` <b>${semMedida} peça(s) sem medida ficaram fora da soma.</b>` : ''}</p>
-        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : '<p class="saem"></p>'}
+        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : grupos ? '' : '<p class="saem"></p>'}${grupos ? `<label class="aviso com-manuais"><input type="checkbox" id="comManuais"${cena.semManuais ? '' : ' checked'}> <span>Imprimir junto a folha de cada móvel, com o passo a passo. ${grupos.length > 1 ? `Dá umas ${Math.round(grupos.length * 0.4) * 10} folhas. ` : ''}Para um só, escolha a letra dele acima.</span></label>` : ''}
         <div class="acoes"><button class="btn btn-cobre" id="imprimeMovel">Imprimir montagem <span class="seta">→</span></button><button class="btn btn-claro" id="copiarLink" title="Copiar link deste móvel para o montador" aria-label="Copiar link deste móvel para o montador">${ic('link')}<span>Copiar link</span></button></div>
         <p id="copiou" role="status"></p>
       </div>
@@ -2705,7 +2742,7 @@ function montarMontagem() {
   const des = () => {
     const c = cena.sel, w = area3d.clientWidth, h = area3d.clientHeight; if (!w || !h) return; // escondido: desenha quando aparecer
     if (!c && cena.raioQR) cena.raio = cena.raioQR = false; // fechou a peca do QR: o movel volta ao normal
-    const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 ? 58 : 8 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: etapas.length > 1 ? 62 : 14, ficha: c ? 396 : 0 };
+    const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 ? 58 : jaMexeu ? 8 : 24 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: etapas.length > 1 ? 62 : 14, ficha: c ? 396 : 0 };
     area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto }));
     tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
     if (naFicha !== c) {
@@ -2715,7 +2752,7 @@ function montarMontagem() {
         const b = document.createElement('button'); b.className = 'btn-link some'; b.innerHTML = ic('olhoNao') + 'Esconder esta peça e ver o que está atrás'; b.onclick = () => esconde([c], true); fi.querySelector('dl').after(b);
       }
     }
-    el('.ajuda').innerHTML = c ? `<b>${esc(c.num)} · ${esc(c.nome)}</b><br>${c.rot ? esc(c.rot) + ' · ' : ''}${fmt(c.p.comp)} × ${fmt(c.p.larg)} mm` : cena.limpo ? '' : `Arraste para girar. ${grupos && cena.letras ? 'Toque numa letra para abrir o móvel.' : 'Toque numa peça para ver a ficha.'}`;
+    el('.ajuda').innerHTML = c ? `<b>${esc(c.num)} · ${esc(c.nome)}</b><br>${c.rot ? esc(c.rot) + ' · ' : ''}${fmt(c.p.comp)} × ${fmt(c.p.larg)} mm` : cena.limpo || estreita() && jaMexeu ? '' : `Arraste para girar. ${grupos && cena.letras ? 'Toque numa letra para abrir o móvel.' : 'Toque numa peça para ver a ficha.'}`;
     tela.classList.toggle('com-peca', !!c);
     pintaBotoes(); salvarLogo();
     lis.forEach(x => x.classList.toggle('on', M.caixas[+x.dataset.c] === cena.sel));
@@ -2792,6 +2829,7 @@ function montarMontagem() {
     d.x = e.clientX; d.y = e.clientY; g.andou += Math.abs(dx) + Math.abs(dy);
     if (dedos.size === 2) { if (g.abre) { cena.zoom = Math.max(0.5, Math.min(6, g.zoom * abertura() / g.abre)); cena.mx -= dx / 2 * visto.un; cena.my -= dy / 2 * visto.un; des(); } return; } // dois dedos: aproxima e anda
     if (g.andou < 4 || dedos.size > 1) return;
+    jaMexeu = true;
     if (g.anda) { cena.mx -= dx * visto.un; cena.my -= dy * visto.un; } // botao direito ou Shift: anda com o movel
     else { cena.ry += dx * 0.4; cena.rx = Math.max(-89, Math.min(89, cena.rx + dy * 0.4)); }
     des();
@@ -2799,7 +2837,7 @@ function montarMontagem() {
   palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && !g.anda && g.placa) { vaiPara(g.placa); return; } if (g && g.andou < 4 && !g.anda && g.alvo) { marca(M.caixas[+g.alvo.dataset.i]); rolaFicha(); } if (!dedos.size) g = null; };
   palco.onpointercancel = e => { dedos.delete(e.pointerId); if (!dedos.size) g = null; };
   // celular: a lista e uma gaveta que sobe com o dedo; o toque na alca tambem troca a altura
-  const alca = el('.alca'), painel = el('.painel'), alturas = () => { const h = el('.movel-in').clientHeight; return [96, h * 0.42, h * 0.62]; }; let puxa = null;
+  const alca = el('.alca'), painel = el('.painel'), alturas = () => { const h = el('.movel-in').clientHeight; return [96, h * 0.36, h * 0.62]; }; let puxa = null;
   const poe = k => { cena.gaveta = k; el('.movel-in').dataset.gaveta = k; painel.style.height = ''; };
   alca.onpointerdown = e => { puxa = { y: e.clientY, h: painel.offsetHeight, andou: 0 }; alca.setPointerCapture(e.pointerId); };
   alca.onpointermove = e => { if (!puxa) return; puxa.andou = Math.max(puxa.andou, Math.abs(e.clientY - puxa.y)); const [a, , b] = alturas(); if (puxa.andou > 4) painel.style.height = Math.max(a, Math.min(b, puxa.h + puxa.y - e.clientY)) + 'px'; };
@@ -2808,6 +2846,7 @@ function montarMontagem() {
   alca.onclick = () => { if (!(puxa && puxa.foi)) poe((cena.gaveta + 1) % 3); };
   poe(cena.gaveta ?? 1);
   olhos(); aba(['pecas', 'ferragens', 'conferencia'].includes(cena.aba) ? cena.aba : 'pecas');
+  const cm = tela.querySelector('#comManuais'); if (cm) cm.onchange = () => { cena.semManuais = !cm.checked; };
   modo(cena.modo);
   vigia.disconnect(); refaz = des; vigia.observe(area3d);
   queueMicrotask(() => { const n = area.querySelectorAll('.folha').length, e = el('.saem'); if (e) e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}, com o passo a passo.`; });
@@ -2833,11 +2872,12 @@ function montarMontagem() {
   d.innerHTML = `<div class="m-cab"><div><h2>${esc(titulo)}</h2><p><b>${esc(mod.pl.cliente)}</b>${grupos ? ` · ${grupos.filter(g => g.letra).length} móveis, em ${inteiro.length} módulos` : M.grupo ? ` · ${esc(M.grupo.oque)}` : inteiro ? ` · ${inteiro.length} módulos, cada um com a sua folha` : x0.idMod ? ` · ID módulo ${esc(x0.idMod)}${temDentro(M)}` : ''}</p><p>${medida} (largura × altura × profundidade)${M.unidades > 1 ? ` · ${M.unidades} iguais` : ''}</p>${cores ? `<p>${cores}</p>` : ''}</div>${logo ? `<img src="${esc(logo)}" alt="">` : ''}</div>
     <div class="vistas${temGav || inteiro ? ' quatro' : ''}${M.H > M.W * 1.6 ? ' alto' : ''}">${etapas.length > 2 ? v('Onde fica cada móvel', { cotas: true, letras: true, numeros: false }) + etapas.slice(0, 3).map((e, n) => v(`${n + 1}. ${ETAPAS[e]}`, { etapa: e, letras: true, numeros: false })).join('') : inteiro ? v('1. Montado', { cotas: true }) + (abre ? v(temPorta ? '2. Portas abertas' : '2. Gavetas abertas', { ab: 105 }) : v('2. Vista de trás', { ry: 148 })) + v(M.grupo && !M.grupo.base ? '3. Acabamentos separados' : '3. Módulos separados', { sep: 1 }) + v('4. Caixas por dentro, sem as frentes', { modo: 'caixa', sep: 0.35, ry: -12 }) : temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa, sem as frentes', { modo: 'caixa', cotas: true }) + v([...tiposGav.values()].every(l => l.length % gavetas.length === 0) ? `3. Gaveta separada (medidas iguais nas ${gavetas.length})` : `3. ${M.caixas.find(c => c.gav === 0).rot} separada`, { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado', { cotas: true }) + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
     <div class="m-corpo"><table><thead><tr><th>${grupos ? 'MÓVEL' : semMaq ? 'ITEM' : 'Nº'}</th><th>PEÇA${grupos ? 'S' : ''}</th><th>${grupos ? 'L × A × P (mm)' : 'C × L (mm)'}</th><th>${grupos ? '' : 'FITA'}</th></tr></thead><tbody>${grupos ? linhasLetra : M.grupo ? linhasGrupo : inteiro ? linhasInteiro : daCaixa.filter(c => !calcos.includes(c)).map(c => `<tr><td>${esc(c.num)}</td><td>${esc(c.nome)}</td><td>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</td><td>${esc(c.p.acab)}</td></tr>`).join('')}${calcos.length && !inteiro ? `<tr><td>${calcos.length}×</td><td>${esc(calcos[0].p.desc)} (das gavetas)<br>${semMaq ? 'itens' : 'nº'} ${calcos.map(c => esc(c.num)).join(', ')}</td><td>${fmt(calcos[0].p.comp)} × ${fmt(calcos[0].p.larg)}</td><td>${esc(calcos[0].p.acab)}</td></tr>` : ''}${inteiro ? '' : linhasGav}</tbody></table>
-    <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}${bloco('SEM PASSO A PASSO', semManual && !M.dupla ? [semManual] : [])}</div></div>
+    <div class="notas"><div class="qr-movel"></div>${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}${bloco('SEM PASSO A PASSO', semManual && !M.dupla ? [semManual.replace(/^Sai sem o passo a passo: (.)/, (_, c) => c.toUpperCase())] : [])}${grupos ? bloco('PASSO A PASSO', ['Está na folha de cada móvel. Para sair junto, use o botão Imprimir da página.']) : ''}</div></div>
     <div class="ferr-folha"><div>${bloco(ferr.projeto ? 'FERRAGENS DO PROJETO' : 'FERRAGENS PROVÁVEIS', ferr.itens.map(([q, n]) => [q, n].filter(x => x !== '').join(' ')))}</div><div>${bloco('FERRAMENTAS', [ferr.uso.map(([n]) => n).join(', ') + '.'])}</div><div>${bloco('CONFIRME ANTES DE SEPARAR', [ferr.confirme.join('. ') + '.'])}</div></div>
     <div class="m-rod">${M.exato ? 'Peças no lugar gravado no projeto do Promob' : `Montagem deduzida das medidas${!temFuros(mod.pl) ? '' : ' e dos furos'}`}. Confira com o projeto antes de montar.</div>`;
   area.appendChild(d);
   for (const x of paginas) { const f = document.createElement('div'); f.className = 'folha mapa manual'; f.innerHTML = x; area.appendChild(f); }
+  if (M.exato) { area.classList.add('medindo'); if (alturaFolha(d) > LIMITE_FOLHA) d.classList.add('compacta'); juntaFolhas(area); area.classList.remove('medindo'); } // a folha so aparece na impressao: mostra um instante para medir
   const [modQR, MQR] = M.grupo && !M.grupo.base && !M.grupo.solto ? [M.grupo.l[0].m, M.grupo.l[0].M] : [mod, M];
   if (inteiro && modQR === mod) { d.querySelector('.qr-movel').remove(); tela.querySelector('#copiarLink').hidden = true; qrPronto = Promise.resolve(); return; } // o QR leva um modulo por vez
   qrPronto = linkMovel(modQR, MQR).then(async link => {
@@ -3630,6 +3670,7 @@ async function lerPromob(dat, promob) {
     if (pose && [pose.axes.x, pose.axes.y, pose.axes.z].every(a => Math.max(...a.map(Math.abs)) > 0.9999)) {
       const V = pose.vertices_world, L = k => Math.min(...V.map(v => v[k])), G = k => Math.max(...V.map(v => v[k])), ponto = (X, Y) => [0, 1, 2].map(k => pose.base[k] + pose.axes.x[k] * (pose.local_box.min_x + X) + pose.axes.y[k] * (pose.local_box.min_y + Y));
       p.pos = [L(0), G(0), L(2), G(2), -G(1), -L(1)].map(r2);
+      const lado3 = v => [v[0], v[2], -v[1]], canto = ponto(0, 0), ao = d => d.map((s, i) => Math.round(s - canto[i])); p.eixo = [lado3(canto).map(r2), lado3(ao(ponto(1, 0))), lado3(ao(ponto(0, 1)))]; // canto 0,0 da peca e para onde correm o comprimento e a largura: da o lugar de cada furo no movel
       const face = faceDe(pose.axes.z), k = p.idMod;
       if (j.CATEGORIA === 'FRENTES' && face >= 0) {
         p.dob = [face, -1]; const can = p.furos.filter(f => f.d >= 34 && f.d <= 36);
@@ -3696,12 +3737,183 @@ function montado(mod) {
   for (const c of caixas) if ((c.p.rasgos || []).length) for (const d of caixas) if (d !== c && entra(c.b, d.b) > 0.6) { c.partes = (c.partes || [c.b]).flatMap(q => entra(q, d.b) > 0.1 ? menos(q, d.b) : [q]); noRasgo++; }
   if (noRasgo) ok.push('O fundo da gaveta entra no rasgo das laterais, na posição que a máquina corta.');
   const paradas = caixas.filter(c => c.frente && !c.porta && c.gav === undefined), alto = paradas.filter(c => c.p.dob[1] > 1).length;
-  if (alto) sup.push(`${alto} porta(s) abrem para cima ou para baixo. No desenho elas ficam fechadas.`);
+  if (alto) sup.push(`${alto} ${alto > 1 ? 'portas abrem' : 'porta abre'} para cima ou para baixo. No desenho elas ficam fechadas.`);
   if (paradas.length > alto) sup.push(`${paradas.length - alto} frente(s) sem furo de dobradiça: no desenho não abrem.`);
   if (pecas.some(p => p.qtdN > 1)) sup.push('Peça com mais de uma unidade aparece uma vez só no desenho.');
   if (pecas.some(p => p.torta)) sup.push('Peça com corte curvo ou em ângulo aparece reta.');
   for (const c of caixas) c.num = String(c.p.item);
   return { W: Math.round(W * 10) / 10, H: Math.round(H * 10) / 10, D, P: Math.round(P * 10) / 10, T, caixas, ok, sup, fora, unidades: 1, folgaGav, exato: true, giro: k, origem: o };
+}
+// ---------- manual de montagem do Promob ----------
+// O projeto traz o lugar de cada furo. Um parafuso so conta quando o furo que atravessa uma peca cai em cima do furo de outra: nada e deduzido.
+function furosNoMovel(M, c) { // cada furo da peca com o lugar dele no movel, e para que lado ele olha
+  const { p } = c; if (!p.eixo) return [];
+  const gira = v => { const g = giraCaixa([v[0], v[0], v[1], v[1], v[2], v[2]], M.giro); return [g[0], g[2], g[4]]; }, [O, X, Y] = p.eixo.map(gira), fino = finoDe(c.b), meio = (c.b[2 * fino] + c.b[2 * fino + 1]) / 2;
+  const n = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]], em = (a, l) => O.map((v, i) => i === fino ? meio : v + X[i] * a + Y[i] * l - M.origem[i]);
+  return [...(p.furos || []).map(f => ({ f, d: f.d, prof: f.prof, q: em(f.c, f.l), fino, olha: Math.sign(n[fino]) * (f.verso ? -1 : 1), passa: f.prof >= p.esp - 0.6 })),
+    ...(p.topos || []).map(f => ({ f, d: f.d, prof: f.prof, topo: true, q: em(f.lado === 0 ? 0 : f.lado === 1 ? p.comp : f.a, f.lado === 2 ? 0 : f.lado === 3 ? p.larg : f.a) }))];
+}
+function ligasPromob(M) { // { ligas: [{ a: peca furada de lado a lado, b: peca que recebe, n, pts }], sobra, duplo }
+  const fs = new Map(M.caixas.map(c => [c, furosNoMovel(M, c)])), g = new Map(), sobra = [], passam = M.caixas.flatMap(c => fs.get(c).filter(f => f.passa && f.d < 5).map(f => ({ c, f }))), usados = new Map();
+  for (const b of M.caixas) for (const r of fs.get(b).filter(f => f.topo && f.d < 5)) {
+    const par = passam.find(({ c, f }) => c !== b && [0, 1, 2].every(i => i === f.fino ? Math.abs(f.q[i] - r.q[i]) < (c.b[2 * i + 1] - c.b[2 * i]) / 2 + 1.5 : Math.abs(f.q[i] - r.q[i]) < 1.6));
+    if (!par) { sobra.push([b, 1]); continue; }
+    const k = M.caixas.indexOf(par.c) + '|' + M.caixas.indexOf(b); if (!g.has(k)) g.set(k, { a: par.c, b, n: 0, pts: [] }); const l = g.get(k); l.n++; l.pts.push(r.q);
+    const u = [M.caixas.indexOf(par.c), ...par.f.q.map(Math.round)].join(); usados.set(u, (usados.get(u) || new Set()).add(b));
+  }
+  return { ligas: [...g.values()], sobra, duplo: [...usados.values()].filter(s => s.size > 1).map(s => [...s]) };
+}
+const kitProjeto = (pl, re) => pl.pecas.flatMap(p => p.kitsGeral || []).filter(k => re.test(k[1]));
+function semManual(m, M) { // por que este movel do Promob sai sem o passo a passo; vazio quando sai com ele
+  if (!M.caixas || !M.exato) return '';
+  const solta = c => c.gav === undefined && !c.frente, lat = M.caixas.filter(c => solta(c) && tipoDe(c.p) === 'lateral'), base = M.caixas.filter(c => solta(c) && tipoDe(c.p) === 'base');
+  if (/canto/i.test(m.nome)) return 'é um móvel de canto, e o passo a passo ainda não está pronto para ele';
+  if (lat.length !== 2 || !base.length) return 'não é um armário: é painel, rodapé ou acabamento';
+  if (M.caixas.some(c => !c.p.eixo)) return 'este projeto foi aberto antes desta novidade. Limpe tudo e anexe o .rar de novo';
+  if (M.fora.length) return 'há peça que o projeto não diz onde fica';
+  if (M.caixas.some(c => c.p.torta)) return 'há peça com corte curvo ou em ângulo';
+  const { ligas, sobra } = ligasPromob(M), n = ligas.reduce((s, l) => s + l.n, 0);
+  return n && sobra.length <= n * 0.1 ? '' : 'há furos do projeto que não encontram a peça vizinha';
+}
+const motivoSemManual = x => semManual(x.m, x.M) || 'não consegui casar os furos';
+function alvoPromob(mod, M) { // o armario de que o manual fala, com o que a pagina sabe de cada peca. No conjunto por letra, e o movel sem os acabamentos
+  const g = M.grupo; if (mod.conjunto && (!g || g.base || g.solto)) return null;
+  const [m, B, extras] = g ? [g.l[0].m, g.l[0].M, g.l.slice(1)] : [mod, M, []]; if (semManual(m, B)) return null;
+  const K = { ...B, caixas: B.caixas.map(c => ({ ...c })) }, { ligas, sobra, duplo } = ligasPromob(K), fs = new Map(K.caixas.map(c => [c, furosNoMovel(K, c)])), marca = f => !f.topo && f.d < 5 && f.prof < 3;
+  for (const c of K.caixas) {
+    c.marcas = fs.get(c).filter(marca); if (c.gav === undefined && tipoDe(c.p) === 'fundo') c.fundo = true;
+    if (c.p.dob && c.gav === undefined) { const can = fs.get(c).filter(f => f.d >= 34 && f.d <= 36); c.folha = true; if (c.porta) c.can = can.map(f => f.q[1] - c.b[2]).sort((a, b) => a - b); else if (can.length) { c.tomba = c.p.dob[1] === 3 ? 'baixo' : 'cima'; c.canX = can.map(f => f.q[0]).sort((a, b) => a - b); } }
+  }
+  const eixoP = c => c.tomba ? 1 : 0; // onde a porta cobre a peca do calco: por inteiro e dobradica reta; pela metade, curva
+  for (const c of K.caixas) if (c.porta || c.tomba) {
+    const e = eixoP(c), cans = c.tomba ? c.canX : c.can.map(v => v + c.b[2]), o = e ? 0 : 1, lado = c.tomba ? (c.tomba === 'baixo' ? c.b[2] : c.b[3]) : c.porta < 0 ? c.b[0] : c.b[1];
+    const dona = K.caixas.filter(k => !k.folha && k.gav === undefined && k.marcas.length && cans.every(v => k.marcas.filter(f => Math.abs(f.q[o] - v) < 20).length >= 2)).sort((a, b) => Math.abs((a.b[2 * e] + a.b[2 * e + 1]) / 2 - lado) - Math.abs((b.b[2 * e] + b.b[2 * e + 1]) / 2 - lado))[0];
+    c.dona = dona; c.cobre = dona ? Math.min(c.b[2 * e + 1], dona.b[2 * e + 1]) - Math.max(c.b[2 * e], dona.b[2 * e]) : 0; c.curva = !!dona && c.cobre < 10;
+  }
+  const face = []; // furo que atravessa uma peca e cai na face de outra: a frente da gaveta, presa por dentro
+  for (const a of K.caixas) for (const b of K.caixas) if (a !== b && a.gav !== undefined && a.gav === b.gav && b.frente) { const n = fs.get(a).filter(f => f.passa && f.d < 5 && fs.get(b).some(r => !r.topo && !r.passa && r.prof > 2 && r.d < 5 && Math.hypot(r.q[0] - f.q[0], r.q[1] - f.q[1]) < 1.6)).length; if (n) face.push({ a, b, n }); }
+  K.ligasFeitas = { ligas: ligas.concat(face), sobra, duplo };
+  return { m, K, extras, grupo: g, conj: g && M };
+}
+function dobradicasPromob(pl) { // o projeto so lista o total de cada tipo: a conta das portas tem de bater com ele para o tipo valer
+  if (dobradicasPromob.de === pl.pecas) return dobradicasPromob.certo;
+  const n = [0, 0]; let outras = 0;
+  for (const m of modulosDe(pl)) { const M = deduzir(m), a = alvoPromob(m, M); if (a) for (const c of a.K.caixas) n[c.curva ? 1 : 0] += (c.can || c.canX || []).length; else outras += m.pecas.reduce((s, p) => s + p.qtdN * (p.furos || []).filter(f => f.d >= 34 && f.d <= 36).length, 0); }
+  const q = re => kitProjeto(pl, re).reduce((s, k) => s + k[2], 0), curva = q(/^dobradi.a.*curva/i), todas = q(/^dobradi.a/i);
+  dobradicasPromob.de = pl.pecas; return dobradicasPromob.certo = todas > 0 && n[1] === curva && n[0] + n[1] + outras === todas;
+}
+function entornoPromob(mod, K, alvo) { // o que esta em volta do movel no projeto: piso, parede e vizinhos
+  const R = p => giraCaixa(p.pos, K.giro), lim = l => [0, 1, 2, 3, 4, 5].map(i => (i % 2 ? Math.max : Math.min)(...l.map(b => b[i]))), com = mod.pl.pecas.filter(p => p.pos), tudo = lim(com.map(R)), eu = lim(mod.pecas.map(R)), chao = tudo[2], n = v => Math.round(v), junto = (a, b) => [1, 2].every(i => Math.min(a[2 * i + 1], b[2 * i + 1]) - Math.max(a[2 * i], b[2 * i]) > 50);
+  const viz = modulosDe(mod.pl).filter(m => m.pecas[0] !== mod.pecas[0] && /^m[óo]vel [a-z]{1,2} - /i.test(m.nome) && !/rodap/i.test(m.nome) && m.pecas.every(p => p.pos)).map(m => ({ nome: m.nome.replace(/^m[óo]vel (\w+) - .*/i, 'Móvel $1'), m, b: lim(m.pecas.map(R)) })).filter(v => junto(v.b, eu));
+  const lados = [[0, 'Na esquerda', v => eu[0] - v.b[1]], [1, 'Na direita', v => v.b[0] - eu[1]]].flatMap(([d, k, vao]) => {
+    const v = viz.filter(v => vao(v) > -2 && vao(v) < 60).sort((a, b) => vao(a) - vao(b))[0]; if (!v) return [];
+    const faixa = d ? [eu[1], v.b[0]] : [v.b[1], eu[0]], meio = com.filter(p => { const b = R(p); return !mod.pecas.includes(p) && !v.m.pecas.includes(p) && b[0] > faixa[0] - 3 && b[1] < faixa[1] + 3 && junto(b, eu); }), resta = vao(v) - (meio.length ? Math.max(...meio.map(p => R(p)[1])) - Math.min(...meio.map(p => R(p)[0])) : 0);
+    return [`${k}, o ${v.nome}${meio.length ? `, com a ${listaE(meio.map(p => p.item))} entre os dois` : resta > 1.5 ? `, com ${n(resta)} mm de vão` : ', encostado'}.`];
+  });
+  return { alto: n(eu[2] - chao), longe: eu[4] - tudo[4], lados, topo: rod => n(Math.max(...rod.flatMap(x => x.m.pecas.map(p => p.pos[3]))) - chao), atras: c => R(c.p)[5] < eu[4] + 1 };
+}
+function passosPromob(mod, K, alvo) {
+  const { pl } = mod, r1 = v => String(Math.round(v)), { ligas, sobra, duplo } = K.ligasFeitas, passos = [], T = K.T, caixa = K.caixas.filter(c => c.gav === undefined && !c.folha), tipo = t => caixa.filter(c => tipoDe(c.p) === t && !c.fundo), aereo = alvo.grupo ? alvo.grupo.alto : /a[eé]reo|superior|\bAER/i.test(mod.nome);
+  const laterais = tipo('lateral'), base = tipo('base').sort((a, b) => a.b[2] - b.b[2]), reguas = tipo('regua'), divs = tipo('divisoria'), prats = tipo('prateleira').sort((a, b) => a.b[2] - b.b[2]), fundo = caixa.filter(c => c.fundo), portas = K.caixas.filter(c => c.porta || c.tomba), fixas = K.caixas.filter(c => c.folha && !c.porta && !c.tomba), resto = caixa.filter(c => ![laterais, base, reguas, divs, prats, fundo].some(l => l.includes(c)));
+  const gavs = [...new Set(K.caixas.filter(c => c.gav !== undefined).map(c => c.gav))].map(g => K.caixas.filter(c => c.gav === g)).sort((a, b) => Math.min(...a.map(c => c.b[2])) - Math.min(...b.map(c => c.b[2])));
+  const postas = new Set(), soma = l => l.reduce((s, x) => s + x.n, 0), entre = novas => ligas.filter(l => (novas.includes(l.a) || novas.includes(l.b)) && [l.a, l.b].every(c => novas.includes(c) || postas.has(c)));
+  const onde = l => { const g = new Map(); for (const a of new Set(l.map(x => x.a))) { const k = listaE(l.filter(x => x.a === a).sort((x, y) => x.b.num - y.b.num).map(x => `${x.n} na ${x.b.num}`)); g.set(k, (g.get(k) || []).concat(a.num)); } return [...g].map(([alvo, as]) => `Parafuse ${listaE(as.map(n => 'pela ' + n))}${as.length > 1 ? '. Em cada uma' : ''}: ${alvo}.`); };
+  const passo = (tit, novas, txt, o = {}) => { passos.push({ tit, novas, antes: [...postas], txt: txt.filter(Boolean), ferr: [], uso: (o.uso || []).filter(u => u && u.q), sup: (o.sup || []).filter(Boolean), ...o.des }); novas.forEach(c => postas.add(c)); };
+  const paraf = (q, lugar) => ({ id: 'par', q, onde: lugar, txt: `${q} parafusos 4 × 40 mm` }), semFuro = l => l.filter(c => !ligas.some(x => x.a === c || x.b === c)), solto = l => { const s = semFuro(l), maior = s.length === 1 && reguas.includes(s[0]) ? Math.max(...reguas.map(k => k.b[1] - k.b[0])) - (s[0].b[1] - s[0].b[0]) : 0; return s.length ? `!A ${numsDe(s)} não tem furo no projeto${maior > 1 ? ` e é ${r1(maior)} mm mais curta que as outras` : ''}: confirme como ela é presa.` : ''; };
+
+  const pares = []; for (const a of portas) for (const b of portas) if (a.num < b.num && a.p.comp === b.p.comp && a.p.larg === b.p.larg && a.porta && a.porta === -b.porta) pares.push([a, b]);
+  const gemeas = [...K.caixas.reduce((g, c) => c.folha || c.frente ? g : g.set([c.p.comp, c.p.larg].join(), (g.get([c.p.comp, c.p.larg].join()) || []).concat(c)), new Map()).values()].map(l => [l, l.filter(c => c.marcas.length)]).filter(([l, m]) => m.length && m.length < l.length && l.some(c => c.gav !== undefined)).map(([l, m]) => `As peças ${numsDe(l)} têm o mesmo tamanho. As que têm a marca do trilho são a ${numsDe(m)}.`);
+  passo('Separe e confira', [], ['Confira o número de cada etiqueta com a lista da primeira folha.', 'Separe as ferragens pelas letras.', laterais.length === 2 && `Não troque as laterais: a ${laterais[0].b[0] < laterais[1].b[0] ? numsDe([laterais[0]]) + ' é a esquerda e a ' + laterais[1].num : laterais[1].num + ' é a esquerda e a ' + laterais[0].num} é a direita.`, ...pares.map(([a, b]) => `As portas ${a.num} e ${b.num} têm o mesmo tamanho: a ${a.porta < 0 ? a.num : b.num} é a da esquerda.`), ...gemeas], { des: { tudo: true } });
+  const nDob = portas.reduce((s, c) => s + (c.can || c.canX).length, 0), donas = [...new Set(portas.map(c => c.dona).filter(Boolean))].sort((a, b) => a.b[0] - b.b[0]), trilhos = caixa.filter(c => c.marcas.length && !donas.includes(c)), nTr = trilhos.reduce((s, c) => s + c.marcas.length, 0);
+  if (donas.length || trilhos.length) passo(donas.length ? trilhos.length ? 'Prenda os calços e as corrediças' : 'Prenda os calços da dobradiça' : 'Prenda as corrediças', [], [
+    donas.length && `Calços, com as peças ainda deitadas: ${listaE(donas.map(d => `${portas.filter(p => p.dona === d).reduce((s, p) => s + (p.can || p.canX).length, 0)} na ${d.num}`))}.`,
+    trilhos.length && `Corrediças: separe as duas partes de cada trilho. A parte do móvel vai na ${numsDe(trilhos)}, um par por gaveta.`, donas.length && 'O calço vem junto com a dobradiça.', 'Prenda em cima das marcas rasas da chapa. Se ela veio sem as marcas, as medidas estão na folha "Onde prender as ferragens".'],
+    { uso: [donas.length && { id: 'ova', q: 2 * nDob, onde: '2 em cada calço', txt: `${2 * nDob} parafusos 4 × 16 mm, nos calços` }, nTr && { id: 'cor', q: gavs.length, onde: '1 par por gaveta', txt: `${gavs.length} ${gavs.length > 1 ? 'pares' : 'par'} de corrediça` }, nTr && { id: 'ptr', q: nTr, onde: 'na parte do móvel, 1 em cada marca', txt: `${nTr} parafusos 3,5 × 14 mm` }], des: { mostra: donas.concat(trilhos), novasDes: donas.concat(trilhos) } });
+  const corpo = [...base, ...laterais, ...reguas], lc = entre(corpo);
+  passo('Monte a caixa', corpo, [`Junte ${numsDe(base)} (${base.length > 1 ? 'bases' : 'base'}), ${numsDe(laterais)} (laterais)${reguas.length ? ` e ${numsDe(reguas)} (${reguas.length > 1 ? 'travessas' : 'travessa'}, deitada${reguas.length > 1 ? 's' : ''} em cima)` : ''}.`, ...onde(lc), 'Antes de cada parafuso, continue o furo da ponta com broca de 3 mm: ele tem 10 mm de fundo e o parafuso entra uns 25. Sem isso a chapa pode abrir.', 'Não aperte tudo ainda.'], { uso: [paraf(soma(lc), `laterais na base${reguas.length ? ', travessas nas laterais' : ''}`)], sup: [solto(corpo)], des: { ex: 0.55 } });
+  const E = Math.min(...laterais.map(c => c.b[1])), Dd = Math.max(...laterais.map(c => c.b[0])), chao = base[0].b[3], frenteL = Math.max(...laterais.map(c => c.b[5]));
+  if (divs.length) { const l = entre(divs), v = [E, ...divs.flatMap(c => [c.b[0], c.b[1]]).sort((a, b) => a - b), Dd], vaos = v.filter((_, i) => i % 2 === 0).map((a, i) => r1(v[2 * i + 1] - a));
+    passo(divs.length > 1 ? 'Coloque as divisórias' : 'Coloque a divisória', divs, [`Da esquerda para a direita, vãos livres de ${listaE(vaos)} mm.`, ...onde(l)], { uso: [paraf(soma(l), `na${divs.length > 1 ? 's divisórias' : ' divisória e na base'}`)], sup: [solto(divs)], des: { ex: 0.55, sai: new Map(divs.map(c => [c, [0, 0, K.D * 0.9]])) } }); }
+  if (prats.length) { const l = entre(prats), recuo = c => Math.round((frenteL - c.b[5]) * 10) / 10, dup = duplo.filter(s => s.every(c => prats.includes(c))), pares2 = [...new Set(dup.map(s => numsDe(s)))];
+    passo(prats.length > 1 ? 'Coloque as prateleiras' : 'Coloque a prateleira', prats, [`Do lado de cima da base até o lado de baixo da prateleira: ${prats.map(c => `${c.num} → ${r1(c.b[2] - chao)} mm`).join(', ')}.`, ...prats.filter(c => recuo(c) > 1).map(c => `A ${c.num} fica ${r1(recuo(c))} mm para dentro da frente.`), ...onde(l)], { uso: [paraf(soma(l), prats.length > 1 ? 'laterais na prateleira e na divisória' : 'laterais na prateleira')], sup: [solto(prats), ...pares2.map(n => `!As prateleiras ${n} usam os mesmos furos da divisória: os parafusos de um lado batem nos do outro. Sugestão: use os furos numa e prenda a outra com cantoneira por baixo.`)], des: { ex: 1, sai: new Map(prats.map(c => [c, [0, 0, K.D * 1.1]])) } }); }
+  if (resto.length) { const l = entre(resto); passo('Coloque as outras peças da caixa', resto, [listaE(resto.map(c => `${c.num} (${c.nome.toLowerCase()})`)) + '.', ...onde(l)], { uso: [paraf(soma(l), 'outras peças da caixa')], sup: [solto(resto)] }); }
+  const dentro = fundo.filter(c => c.p.esp > 10 && c.b[0] > E - T - 0.5 && laterais.every(l => l.b[5] > c.b[5]) && c.b[0] >= E - 1 && c.b[1] <= Dd + 1), nF = fundo.filter(c => !dentro.includes(c)).reduce((s, c) => s + Math.ceil(2 * (c.p.comp + c.p.larg) / 200), 0);
+  passo(fundo.length ? 'Tire o esquadro e prenda o fundo' : 'Tire o esquadro', fundo, [`Meça as duas diagonais da caixa, de canto a canto: têm de dar iguais, perto de ${Math.round(Math.hypot(K.W, K.H))} mm.`, 'Se não derem, empurre pelo canto da medida maior. Só então aperte tudo.', fundo.length && `${dentro.length ? 'Ponha' : 'Prenda'} o fundo ${numsDe(fundo)} (${fmt(fundo[0].p.comp)} × ${fmt(fundo[0].p.larg)} mm) ${dentro.length ? 'por dentro da caixa, rente às costas' : 'por trás'}.`], { uso: [nF && { id: 'fla', q: nF, onde: 'em volta do fundo, 1 a cada 20 cm', sug: true, txt: `cerca de ${nF} parafusos 3,5 × 25 mm` }], sup: [dentro.length && `!O projeto não traz os furos do fundo ${numsDe(dentro)}, que é de ${fmt(dentro[0].p.esp)} mm: confirme como ele é preso.`], des: { diagonal: true } });
+  if (gavs.length) {
+    const corpos = gavs.map(g => g.filter(c => !c.frente)), todosC = corpos.flat(), lg = ligas.filter(l => todosC.includes(l.a) && todosC.includes(l.b)), ng = todosC.reduce((s, c) => s + c.marcas.length, 0), g0 = corpos[0], acha = (g, re) => g.filter(c => re.test(sem(c.p.desc))), comum = acha(g0, /^lateral/).length === 2, f = acha(g0, /^fundo/)[0], cf = acha(g0, /contra/)[0], tr = acha(g0, /traseir/)[0], naCanal = f && acha(g0, /^lateral/).some(c => (c.p.rasgos || []).length), entraF = naCanal ? Math.min(...acha(g0, /^lateral/).map(c => Math.min(c.b[1], f.b[1]) - Math.max(c.b[0], f.b[0]))) : 0;
+    const tabela = comum ? `<table class="gavs"><tr><th>Gaveta</th><th>Laterais</th><th>Contra</th><th>Traseira</th><th>Fundo</th><th>Frente</th></tr>${gavs.map((g, i) => `<tr><td>${nGav(g)}${i ? '' : ' (de baixo)'}</td>${[/^lateral/, /contra/, /traseir/, /^fundo/].map(re => `<td>${acha(g.filter(c => !c.frente), re).map(c => esc(c.num)).join(' ')}</td>`).join('')}<td>${g.filter(c => c.frente).map(c => esc(c.num)).join(' ')}</td></tr>`).join('')}</table>` : '';
+    passo(gavs.length > 1 ? `Monte as ${gavs.length} gavetas` : 'Monte a gaveta', todosC, [comum ? `Parafuse a contra frente e a traseira entre as duas laterais, pelas laterais: ${listaE(gavs.map((g, i) => `${soma(lg.filter(l => g.includes(l.a)))} na gaveta ${nGav(g)}`))}.` : '', ...(comum ? [] : onde(lg)), naCanal && `Corra o fundo pelos rasgos das laterais: ele entra ${Math.round(entraF)} mm de cada lado${cf && f.b[3] <= cf.b[2] + 0.6 && tr && f.b[3] <= tr.b[2] + 0.6 ? ', por baixo da contra frente e da traseira' : ''}.`, ng && `Prenda a outra parte do trilho por fora da gaveta${avessas(K).length ? `. Na ${numsDe(avessas(K))} a marca está por dentro: use as medidas da folha "Lugar das gavetas"` : ', nas marcas'}.`, 'Confira o esquadro pelas diagonais.'],
+      { uso: [paraf(soma(lg), gavs.length > 1 ? 'caixas das gavetas' : 'caixa da gaveta'), ng && { id: 'ptr', q: ng, onde: 'na parte da gaveta, 1 em cada marca', txt: `${ng} parafusos 3,5 × 14 mm, nos trilhos` }], sup: [f && naCanal && '!Prenda o fundo na traseira, por baixo, para ele não correr: o projeto não traz esse furo.'], des: { gaveta: true, so: g0, ex: 1, sai: new Map(g0.map(c => [c, c === f ? [0, 0, -K.D * 0.75] : [0, 0, 0]])), tabela } });
+    todosC.forEach(c => postas.delete(c));
+  }
+  const kg = Math.round([...postas].reduce((s, c) => s + c.p.comp * c.p.larg * (c.p.esp || T), 0) * 7.3e-7 / 5) * 5, rod = alvo.grupo && alvo.grupo.rodape || [], parede = kitProjeto(pl, /cantoneira/i)[0];
+  const extrasCaixa = alvo.conj ? alvo.conj.caixas.filter(c => c.mod > 0) : [];
+  const ent = entornoPromob(mod, K, alvo), atras = extrasCaixa.filter(c => ent.atras(c));
+  passo('Coloque no lugar e nivele', [], [kg >= 40 && `Só a caixa pesa uns ${kg} kg. Levante em ${kg > 60 ? '3' : '2'} pessoas.`, rod.length ? `Vai em cima do rodapé ${listaE(rod.map(x => numerosDe(x.m.pecas)))}: monte e nivele o rodapé antes. A base fica a ${ent.alto} mm do piso.` : aereo ? `Marque a linha de nível na parede: no projeto, embaixo da caixa fica a ${ent.alto} mm do piso.` : ent.alto > 3 ? `Embaixo da caixa fica a ${ent.alto} mm do piso: precisa de uma base dessa altura.` : 'Nivele a partir do ponto mais alto do piso.', ...ent.lados, atras.length && `A ${numsDe(atras)} vai atrás: veja o último passo antes de fixar.`, ent.longe > 300 ? ent.lados.length && 'Prenda no móvel vizinho.' : `Prenda na parede${ent.lados.length ? ' e nos móveis vizinhos' : ''}.`], { sup: [ent.longe > 300 && '!No projeto este móvel não encosta em parede: confirme como ele é preso.', rod.length && Math.abs(ent.alto - ent.topo(rod)) > 1 && `!No projeto o rodapé tem ${ent.topo(rod)} mm e esta caixa está a ${ent.alto}. Confirme a altura para alinhar com os vizinhos.`, (t => t && `!O rodapé ${numerosDe(t.x.m.pecas)} está solto no projeto, mas mede o mesmo que este móvel${t.com.length ? ` junto com o ${t.com[0]} (${t.soma} = ${Math.round(t.L)} mm)` : ` (${Math.round(t.L)} mm)`}: confirme se é o dele.`)(alvo.grupo && alvo.grupo.talvez), ent.longe > 300 ? '' : parede ? `!Cantoneiras de parede: o projeto lista ${parede[2]} para o ambiente inteiro e não diz quantas vão em cada móvel.` : '!A fixação na parede não aparece no projeto.'] });
+  if (gavs.length) {
+    const fr = gavs.map(g => g.find(c => c.frente)).filter(Boolean), lf = ligas.filter(l => fr.includes(l.b)), nf = soma(lf), folgas = fr.slice(1).map((c, i) => [fr[i], c, c.b[2] - fr[i].b[3]]).filter(x => x[2] > 0);
+    passo(gavs.length > 1 ? 'Coloque as gavetas e as frentes' : 'Coloque a gaveta e a frente', gavs.flat(), ['Encaixe a gaveta nos trilhos e teste se corre.', fr.length && `Prenda a${fr.length > 1 ? 's frentes' : ' frente'} ${numsDe(fr)}${fr.length > 1 ? ', de baixo para cima' : ''}. ${fr.length > 1 ? 'A de baixo fica' : 'Ela fica'} a ${r1(fr[0].b[2])} mm da ponta de baixo da lateral, com ${r1(fr[0].b[0])} mm de folga de cada lado.`, ...folgas.map(([a, b, v]) => `Entre a ${a.num} e a ${b.num}: ${r1(v)} mm.`), nf ? `Parafuse por dentro da gaveta: ${listaE(fr.map(c => [soma(lf.filter(l => l.b === c)), c]).filter(v => v[0]).map(([n, c]) => `${n} na ${c.num}`))}.` : ''], { uso: [nf && { id: 'pfr', q: nf, onde: 'frente da gaveta, por dentro da contra frente', txt: `${nf} parafusos 4 × 25 mm` }], sup: [fr.length && !nf && '!O projeto não traz o furo que prende a frente nesta gaveta.'], des: { mostra: fr, antesTudo: true, ab: 38, soFrente: fr } });
+  }
+  if (portas.length) {
+    const deLado = portas.filter(c => c.porta), y0 = Math.min(...portas.map(c => c.b[2])), y1 = K.H - Math.max(...portas.map(c => c.b[3])), x0 = Math.min(...portas.map(c => c.b[0])), x1 = K.W - Math.max(...portas.map(c => c.b[1])), ord = [...portas].sort((a, b) => a.b[0] - b.b[0]), meio = [...new Set(ord.slice(1).map((c, i) => r1(c.b[0] - ord[i].b[1])))], diz = f => listaE(portas.filter(f).map(c => `${(c.can || c.canX).length} na ${c.num}`)), tomba = portas.filter(c => c.tomba), pist = kitProjeto(pl, /pist.o/i)[0], nT = pist ? K.nTomba : 0, porPorta = nT && pist[2] % nT === 0 ? pist[2] / nT : 0;
+    passo('Pendure e regule as portas', portas, [portas.some(c => !c.curva) && `Dobradiça reta: ${diz(c => !c.curva)}.`, portas.some(c => c.curva) && `Dobradiça curva: ${diz(c => c.curva)}. Ali a porta cobre só metade da ${numsDe(portas.filter(c => c.curva).map(c => c.dona))}.`, `Regule as folgas: ${r1(x0)} mm na esquerda, ${r1(x1)} na direita, ${r1(y0)} embaixo e ${r1(y1)} em cima${meio.length ? `; entre as portas, ${listaE(meio)}` : ''}.`, tomba.length && `${tomba.length > 1 ? 'As portas abrem' : 'A porta abre'} para ${tomba[0].tomba}${porPorta ? `, com ${porPorta} pistões em cada uma` : ''}.`],
+      { uso: [{ id: 'dob', q: portas.filter(c => !c.curva).reduce((s, c) => s + (c.can || c.canX).length, 0), onde: diz(c => !c.curva), txt: n => `${n} dobradiças retas` }, { id: 'dobc', q: portas.filter(c => c.curva).reduce((s, c) => s + (c.can || c.canX).length, 0), onde: diz(c => c.curva), txt: n => `${n} dobradiças curvas` }, { id: 'ova', q: 2 * nDob, onde: '2 em cada caneco, na porta', txt: `${2 * nDob} parafusos 4 × 16 mm, nas portas` }, porPorta && { id: 'pis', q: porPorta * tomba.length, onde: `${porPorta} por porta`, txt: `${porPorta * tomba.length} pistões` }], sup: [meio.some(v => +v < 2) && `!O projeto deixa só ${Math.min(...meio.map(Number))} mm entre as portas: nos outros móveis são 3.`.replace(': nos outros móveis são 3', ''), tomba.length && '!O lugar do pistão não está no projeto: siga a folha que vem com ele.', !dobradicasPromob(pl) && '!Dobradiça reta ou curva: saiu pelo quanto a porta cobre a lateral, e a conta não bateu com a lista do projeto.'], des: { ab: 70 } });
+  }
+  if (fixas.length) passo('Prenda a frente fixa', fixas, [`Peça ${numsDe(fixas)}: não abre. Prenda por dentro.`], { sup: ['!O projeto não traz o furo que prende esta frente.'] });
+  const nPux = K.caixas.reduce((s, c) => s + (c.p.pux || 0), 0), pux = kitProjeto(pl, /puxador/i);
+  if (nPux && passos.length) { const p = passos[passos.length - 1]; p.txt.push(`Puxador: 1 em cada ${gavs.length && !portas.length ? 'frente' : portas.length && gavs.length ? 'porta e frente' : 'porta'}.`); p.uso.push({ id: 'pux', q: nPux, onde: '1 por porta ou frente', txt: `${nPux} ${nPux > 1 ? 'puxadores' : 'puxador'}${pux.length === 1 ? ' ' + nomeKit(pux[0][1]).replace(/^Puxador /, '') : ''}` }); p.sup.push('!O lugar do puxador não está no projeto.'); }
+  if (extrasCaixa.length) {
+    const lim6 = l => [0, 1, 2, 3, 4, 5].map(i => (i % 2 ? Math.max : Math.min)(...l.map(c => c.b[i]))), cx = alvo.conj.caixas.filter(c => c.mod === 0), lim = lim6(cx), frenteCx = lim6(cx.filter(c => !c.porta && !c.frente && !c.p.dob))[5], frenteDe = lim[5] <= frenteCx + 1 ? 'da caixa' : portas.length ? 'das portas' : 'das gavetas', g = new Map(), chaoP = Math.min(...pl.pecas.filter(p => p.pos).map(p => p.pos[2]));
+    const toca = (a, b, e) => [0, 1, 2].every(i => i === e ? Math.abs(Math.max(a.b[2 * i], b.b[2 * i]) - Math.min(a.b[2 * i + 1], b.b[2 * i + 1])) < 1 : Math.min(a.b[2 * i + 1], b.b[2 * i + 1]) - Math.max(a.b[2 * i], b.b[2 * i]) > 1);
+    for (const c of extrasCaixa) {
+      const [d, k, e] = [[lim[0] - c.b[1], 'Na esquerda', 0], [c.b[0] - lim[1], 'Na direita', 0], [lim[2] - c.b[3], 'Embaixo', 1], [c.b[2] - lim[3], 'Em cima', 1], [lim[4] - c.b[5], 'Atrás', 2], [c.b[4] - lim[5], 'Na frente', 2]].sort((a, b) => b[0] - a[0])[0], onde = d > -8 ? k : 'Junto da caixa', fr = c.b[5] - lim[5], fc = c.b[5] - frenteCx, piso = c.p.pos[2] - chaoP;
+      const diz = [e === 1 && d > -8 && (finoDe(c.b) === 1 ? 'deitada' : 'em pé'), d > 1.5 && !extrasCaixa.some(o => o !== c && toca(o, c, e)) && `a ${r1(d)} mm da caixa`, e !== 2 && (fr > 1 ? `passa ${r1(fr)} mm da frente ${frenteDe}` : Math.abs(fr) <= 1 ? `rente à frente ${frenteDe}` : Math.abs(fc) <= 1 ? 'rente à frente da caixa' : fc < 0 && fc > -60 ? `${r1(-fc)} mm para dentro da frente da caixa` : c.b[4] - lim[4] < 3 ? 'encostada atrás' : ''), e === 0 && Math.abs(c.b[2] - lim[2]) > 3 && (piso > 1 ? `começa a ${r1(piso)} mm do piso` : 'vai até o piso')].filter(Boolean).join(', '), ch = onde + '|' + diz;
+      g.set(ch, (g.get(ch) || []).concat(c));
+    }
+    const mundo = { giro: 0, origem: [0, 0, 0], caixas: alvo.conj.caixas.map(c => ({ ...c, b: c.p.pos })) }, L = ligasPromob(mundo), le = L.ligas.filter(l => l.a.mod > 0 || l.b.mod > 0), presas = new Set(le.flatMap(l => [l.a.num, l.b.num])), soltas = extrasCaixa.filter(c => !presas.has(c.num)); sobra.push(...L.sobra.filter(([c]) => c.mod > 0));
+    passos.push({ tit: 'Ponha o acabamento', novas: extrasCaixa, antes: cx, mundo: alvo.conj, txt: [le.length && `Antes, na bancada: ${onde(le).join(' ').replace(/^P/, 'p')}`, ...[...g].map(([k, l]) => `${k.split('|')[0]}: ${listaE(l.sort((a, b) => a.num - b.num).map(c => `${c.num} (${fmt(c.p.comp)} × ${fmt(c.p.larg)})`))}${k.split('|')[1] ? ', ' + (l.length > 1 ? k.split('|')[1].replace('deitada', 'deitadas').replace('passa ', 'passam ').replace('começa ', 'começam ').replace('vai até', 'vão até').replace('rente ', 'rentes ').replace('encostada', 'encostadas') : k.split('|')[1]) : ''}.`), (l => l.length && `A ${numsDe(l)} passa${l.length > 1 ? 'm' : ''} da largura deste móvel e pega${l.length > 1 ? 'm' : ''} os vizinhos: prenda depois que eles estiverem no lugar.`)(extrasCaixa.filter(c => c.b[1] - c.b[0] > lim[1] - lim[0] + 40)), 'Confira o alinhamento e só depois prenda.'].filter(Boolean), ferr: [], uso: [paraf(soma(le), 'peças do acabamento, entre si')].filter(u => u.q), sup: [le.length ? `!O projeto não diz como este conjunto${soltas.length ? ` e a ${numsDe(soltas)}` : ''} se prende${soltas.length ? 'm' : ''} no móvel: cola ou parafuso.` : '!Cola ou parafuso: o projeto não diz como estas chapas são presas.', alvo.grupo.palpite.length && (l => `O projeto não diz de que móvel ${l.length > 1 ? 'são' : 'é a peça'} ${listaE(l)}. ${l.length > 1 ? 'Ficaram aqui porque encostam' : 'Ficou aqui porque encosta'} nele.`)(alvo.grupo.palpite.flatMap(x => x.m.pecas.map(p => p.item)).sort((a, b) => a - b))].filter(Boolean), ex: 0, destaque: true });
+  }
+  const conta = []; if (sobra.length) conta.push(`Furo sem par no projeto: ${[...new Set(sobra.map(([c]) => c))].map(c => `${sobra.filter(x => x[0] === c).length} na ${c.num}`).join(', ')}. ${sobra.length > 1 ? 'Ficam' : 'Ele fica'} sem parafuso.`);
+  return { passos, conta };
+}
+const nGav = g => (/Gaveta (\d+)/.exec((g.find(c => c.rot) || {}).rot) || [])[1] || '1'; // o mesmo numero da primeira folha: a 1 e a de cima
+const numerosDe = l => { const n = l.map(p => p.item).sort((a, b) => a - b), seg = n.every((v, i) => !i || v === n[i - 1] + 1); return n.length > 2 && seg ? `${n[0]} a ${n[n.length - 1]}` : listaE(n); };
+const nomeKit = t => String(t).replace(/\s+-\s+(A.o Niquelado|Anodizado Cinza|Cinza Multimarca|Leve Multimarca|Multimarcas?)\b/gi, '').replace(/(\d)\s*mm/g, '$1 mm').trim();
+function ferrPromob(mod, K, passos) { // uma linha por produto, na ordem em que aparece nos passos
+  const { pl } = mod, codigo = re => pl.pecas.some(p => (p.kitsGeral || []).some(k => re.test(k[0]))), linhas = [], kit = re => (kitProjeto(pl, re)[0] || [])[1], comp = Math.max(0, ...K.caixas.filter(c => c.gav !== undefined && !c.frente).map(c => c.b[5] - c.b[4])), certo = dobradicasPromob(pl);
+  const trilho = kitProjeto(pl, /trilho|corredi.a/i).map(k => [k, +(/(\d{3})\s*mm/.exec(k[1]) || [])[1]]).filter(([, n]) => n && !/parafuso/i.test(n)).map(([k, n]) => [k, n, Math.abs(n - comp)]).sort((a, b) => a[2] - b[2])[0], gavN = new Set(K.caixas.filter(c => c.gav !== undefined).map(c => c.gav)).size, fg = K.folgaGav, gavFundo = trilho && trilho[2] < 40;
+  const P = { par: { t: 'par', c: 40, nome: 'Parafuso 4 × 40 mm, cabeça chata', cod: 421, tag: 'Pelos furos', nota: codigo(/^paraf_40/) ? 'A quantidade vem dos furos. A lista do projeto pede o de 40 mm (paraf_40).' : 'A quantidade vem dos furos. O tamanho o projeto não diz: 4 × 40 é o usual em chapa de 15.' }, pfr: { t: 'par', c: 25, nome: 'Parafuso 4 × 25 mm, cabeça chata', cod: 418, tag: 'Pelos furos', nota: 'Atravessa a contra frente e entra 10 mm na frente, a fundura do furo.' },
+    ova: { t: 'ova', c: 16, nome: 'Parafuso 4 × 16 mm, cabeça oval', cod: 490, tag: 'Sugestão', nota: `Um em cada marca da chapa.${codigo(/^paraf_16/) ? ' A lista do projeto pede o de 16 mm (paraf_16).' : ''}` }, ptr: { t: 'par', c: 14, nome: 'Parafuso 3,5 × 14 mm, cabeça chata', cod: 408, tag: 'Sugestão', nota: `A cabeça tem de sumir no trilho, senão ele não corre.${codigo(/^paraf_16/) ? ' A lista do projeto pede o de 16 mm, que quase atravessa a chapa de 15.' : ''}`, trilho: true }, fla: { t: 'fla', c: 25, nome: 'Parafuso 3,5 × 25 mm, flangeado', cod: 483, tag: 'Sugestão', nota: 'A cabeça larga segura a chapa fina. Fure antes com broca de 2,5 mm.' },
+    dob: { t: 'dob', nome: 'Dobradiça reta de 35 mm, com amortecedor', cod: 379, tag: certo ? 'Projeto' : 'Pelas medidas', nota: `${kit(/dobradi.a reta(?!.*165)/i) ? `O projeto pede ${/FGV/i.test(kit(/dobradi.a reta(?!.*165)/i)) ? 'a da FGV' : nomeKit(kit(/dobradi.a reta(?!.*165)/i))}; esta é a da HD do mesmo tipo.` : ''} Não misture as marcas: o calço muda.` }, dobc: { t: 'dob', nome: 'Dobradiça curva de 35 mm, com amortecedor', cod: 380, tag: certo ? 'Projeto' : 'Pelas medidas', nota: 'Só nas portas que fecham na divisória, onde ela divide o lugar com outra porta.' },
+    cor: { t: 'cor', un: gavN > 1 ? 'pares' : 'par', nome: gavFundo ? nomeKit(trilho[0][1]) : 'Corrediça', tag: gavFundo ? 'Projeto' : 'Confirme', nota: `${gavFundo ? '' : 'Não achei na lista do projeto uma que feche com a gaveta. '}${fg === undefined ? 'Meça a folga antes de comprar.' : `A gaveta tem ${r1(fg)} mm de folga de cada lado${fg >= 12.5 && fg <= 13.6 ? ', certo para o trilho telescópico comum, que pede 12,7' : '. Confirme se o trilho aceita'}.`}` },
+    pis: { t: 'tubo', nome: kit(/pist.o/i) ? nomeKit(kit(/pist.o/i)) : 'Pistão', tag: 'Projeto' }, pux: { t: 'pux', nome: kitProjeto(pl, /puxador/i).length === 1 ? nomeKit(kit(/puxador/i)) : 'Puxador', tag: 'Projeto' } };
+  const ordem = ['par', 'pfr', 'dob', 'dobc', 'ova', 'cor', 'ptr', 'fla', 'pis', 'pux'];
+  passos.forEach((p, i) => { for (const u of p.uso) { let l = linhas.find(x => x.id === u.id); if (!l) linhas.push(l = { id: u.id, partes: [], ...P[u.id] }); l.partes.push({ q: u.q, onde: `Passo ${i + 1}: ${u.onde}`, tag: l.tag }); } });
+  linhas.sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id)).forEach((l, i) => { l.letra = String.fromCharCode(65 + i); l.q = l.partes.reduce((s, p) => s + p.q, 0); });
+  for (const p of passos) { p.liga = new Map(); for (const u of p.uso) { const l = linhas.find(x => x.id === u.id), t = typeof u.txt === 'function' ? u.txt(u.q) : u.txt; if (l.tag === 'Sugestão') (p.sug = p.sug || []).push([t, l]); else { p.ferr.push(t); p.liga.set(t, l); } } }
+  return linhas;
+}
+function desenhoDeitada(c, t) { // base vista por cima, com a frente embaixo: porta que abre para baixo prende nela
+  const W = 640, k = W / (c.b[1] - c.b[0]), h = 150, x0 = 40, y0 = 14, X = v => x0 + v * k, d = inteiros(t.alt), yf = y0 + h, yp = yf - Math.max(14, t.dist[0] * k), yc = yf + 20, s1 = 'stroke="#8f5510" fill="none"';
+  const n = (x, y, v, fs = 15, anc = 'middle') => `<text x="${x.toFixed(1)}" y="${y}" text-anchor="${anc}" font-size="${fs}" font-weight="700" fill="#8f5510">${v}</text>`, seta = (a, b) => `<path d="M${a.toFixed(1)} ${yc}H${b.toFixed(1)}M${a.toFixed(1)} ${yc - 5}v10M${b.toFixed(1)} ${yc - 5}v10" ${s1}/>`;
+  let s = `<rect x="${x0}" y="${y0}" width="${W}" height="${h}" fill="#fff" stroke="#4d4a45" stroke-width="1.2"/>`;
+  d.forEach((v, i) => { const a = i ? X(t.alt[i - 1]) : X(0), b = X(t.alt[i]), aperta = b - a < 26; s += seta(a, b) + n((a + b) / 2, yc + (aperta ? 34 : 19), v, aperta ? 13 : 15); });
+  s += t.alt.map(v => `<path d="M${X(v).toFixed(1)} ${yp}V${yc}" stroke="#b9c6ee" stroke-dasharray="3 3"/><circle class="furo-mao" cx="${X(v).toFixed(1)}" cy="${yp.toFixed(1)}" r="4" fill="#1a46d8"/>`).join('') + `<path d="M${x0 - 10} ${yp.toFixed(1)}V${yf}M${x0 - 15} ${yp.toFixed(1)}h10M${x0 - 15} ${yf}h10" ${s1}/>` + n(x0 - 18, (yp + yf) / 2 + 5, Math.round(t.dist[0]), 15, 'end');
+  return `<svg style="width:180mm;height:${(180 * 250 / 700).toFixed(1)}mm" viewBox="0 0 700 250" font-family="Arial, Helvetica, sans-serif">${s}<text x="${x0 + W / 2}" y="${y0 + 24}" text-anchor="middle" font-size="13" font-weight="700">TRÁS</text><text x="${x0 + W / 2}" y="${yc + 56}" text-anchor="middle" font-size="14" font-weight="700">FRENTE</text><text x="${x0 + 8}" y="${y0 + h / 2}" font-size="12" font-weight="700">ESQUERDA</text></svg>`;
+}
+const avessas = K => K.caixas.filter(c => c.gav !== undefined && !c.frente && c.marcas.length && c.marcas[0].fino === 0 && c.marcas[0].olha !== ((c.b[0] + c.b[1]) / 2 < K.W / 2 ? -1 : 1)); // lateral de gaveta com a marca do trilho virada para dentro
+function folhaMarcas(K) { // onde parafusar calco e trilho: as marcas do projeto, de uma a outra, em numero inteiro
+  const donas = K.caixas.filter(c => c.marcas.length && c.gav === undefined && !c.folha).sort((a, b) => a.b[0] - b.b[0]); if (!donas.length) return '';
+  const un = l => l.sort((a, b) => a - b).filter((v, i) => !i || v - l[i - 1] > 0.6), daPorta = new Set(K.caixas.filter(c => c.dona).map(c => c.dona)), larg = (188 - 4 * (donas.length - 1)) / donas.length;
+  const fig = (c, alt) => { const deitada = c.marcas[0].fino === 1, t = { lados: [deitada ? -1 : c.marcas[0].olha], dist: un(c.marcas.map(f => Math.round(c.b[5] - f.q[2] + 0.1))), alt: un(c.marcas.map(f => Math.round((deitada ? f.q[0] - c.b[0] : f.q[1] - (c.b[2] < 0.5 ? 0 : c.b[2])) + 0.1))) };
+    return `<figure><figcaption><b>${esc(c.num)}</b> ${esc(c.nome)}</figcaption>${deitada ? desenhoDeitada(c, t) : desenhoTrilho(c.p, t, 15, alt, larg)}<p>${daPorta.has(c) ? 'Calços da dobradiça' : 'Corrediças'}, ${deitada ? 'no lado de cima' : tipoDe(c.p) === 'divisoria' ? `no lado ${t.lados[0] > 0 ? 'direito' : 'esquerdo'} dela` : 'no lado de dentro'}.</p></figure>`; };
+  const gavs = [...new Set(K.caixas.filter(c => c.gav !== undefined).map(c => c.gav))].map(g => K.caixas.filter(c => c.gav === g && !c.frente)).sort((a, b) => Math.min(...a.map(c => c.b[2])) - Math.min(...b.map(c => c.b[2])));
+  let gav = '';
+  if (gavs.length) {
+    const lim = gavs.map(g => { const l = g.filter(c => c.marcas.length); return [Math.min(...g.map(c => c.b[2])), Math.max(...g.map(c => c.b[3])), l[0], nGav(g), l]; }), chao = Math.max(...K.caixas.filter(c => c.gav === undefined && tipoDe(c.p) === 'base').map(c => c.b[3]).filter(v => v < lim[0][0] + 1));
+    gav = `<h3>Lugar das gavetas</h3><table class="alt"><tr><th>Gaveta</th><th>Espaço embaixo da caixa dela</th><th>Altura da caixa</th><th>Furos do trilho nas laterais da gaveta (mm)</th></tr>${lim.map(([a, b, c, n, l], i) => `<tr><td>${n}${i ? '' : ' (de baixo)'}</td><td>${Math.round(a - (i ? lim[i - 1][1] : chao))} mm, ${i ? `até a caixa da gaveta ${lim[i - 1][3]}` : 'até a base'}</td><td>${Math.round(b - a)} mm</td><td>${c ? `${listaE(l.map(c => esc(c.num)))}: a ${Math.round(c.marcas[0].q[1] - c.b[2] + 0.1)} da beirada de baixo; da frente: ${inteiros(un(c.marcas.map(f => Math.round(c.b[5] - f.q[2] + 0.1)))).join(', depois ')}` : ''}</td></tr>`).join('')}</table><p class="leg">Para calço: ponha a tira com o espaço da tabela embaixo da caixa da gaveta.${avessas(K).length ? ` <b>Atenção:</b> na ${numsDe(avessas(K))} a marca do projeto está no lado de dentro da gaveta, e o trilho vai por fora. Passe as medidas acima para o lado de fora.` : ''}</p>`;
+  }
+  return `<section class="porpeca marcas-p"><h3>Onde prender as ferragens</h3><p class="leg">Medidas em mm, de um furo ao outro, em número inteiro. O projeto manda a máquina deixar uma marca rasa (1 mm) em cada bolinha azul. Se a chapa veio sem as marcas, use estas medidas. Cada peça está vista pelo lado das marcas.</p><div>${donas.map(c => fig(c, donas.length > 2 ? 84 : 96)).join('')}</div></section>${gav}`;
 }
 const ETAPAS = ['Rodapés', 'Balcões', 'Aéreos', 'Painéis e acabamentos'];
 function gruposPromob(l) { // junta os modulos pela letra do movel; o que nao tem letra vai para o movel em que mais encosta
@@ -3726,6 +3938,9 @@ function gruposPromob(l) { // junta os modulos pela letra do movel; o que nao te
   }
   if (bases.length) saida.unshift({ letra: '', base: true, nome: 'Rodapés', oque: `${bases.length} ${bases.length > 1 ? 'bases' : 'base'} no chão`, medida: '', l: bases, palpite: [] });
   for (const x of bases) { x.etapa = 0; x.sob = saida.filter(g => !g.base && g.l.some(y => y.etapa === 1 && encosta(x, y) > 0)).map(g => g.letra); }
+  for (const g of saida) g.rodape = bases.filter(x => g.letra && x.sob.includes(g.letra));
+  const semBase = saida.filter(g => g.letra && !g.alto && !g.rodape.length); // rodape desenhado longe do movel: se a medida fecha com um ou dois moveis sem rodape, sugere
+  for (const x of bases.filter(x => !x.sob.length)) { const L = Math.max(x.M.W, x.M.P), W = g => g.l[0].M.W, op = semBase.flatMap((a, i) => [[a], ...semBase.slice(i + 1).map(b => [a, b])]).filter(l => Math.abs(l.reduce((s, g) => s + W(g), 0) - L) < 1); if (op.length === 1) for (const g of op[0]) g.talvez = { x, L, com: op[0].filter(o => o !== g).map(o => o.nome), soma: op[0].map(o => Math.round(W(o))).join(' + ') }; }
   if (resto.length) saida.push({ letra: '', solto: true, nome: 'Avulsos', oque: 'sem móvel encostado', medida: '', l: resto, palpite: [] });
   return saida;
 }
@@ -3745,7 +3960,7 @@ function casa(l, K = 0, so) { // l: modulos com o lugar gravado; K: o lado que f
     for (const [a, b] of juntas) { const [x, y] = vezes.get(a) >= vezes.get(b) ? [a, b] : [b, a]; if (!g.has(x)) g.set(x, []); g.get(x).push(y.num); }
     sup.push(`No projeto, estas peças ocupam o mesmo espaço; confira se é recorte no local: ${[...g].map(([x, l]) => `a ${x.num} com ${l.join(', ')}`).join('; ')}.`);
   }
-  if (altas) sup.push(`${altas} porta(s) abrem para cima ou para baixo. No desenho elas ficam fechadas.`);
+  if (altas) sup.push(`${altas} ${altas > 1 ? 'portas abre' : 'porta abre'}m para cima ou para baixo. No desenho elas ficam fechadas.`);
   return { W: dec(W), H: dec(H), D: 570, T: l[0].M.T, P: dec(P), caixas, ok: [`${so ? 'As' : `Os ${l.length} módulos e`} peças${so ? '' : ' avulsas'} estão no lugar gravado no projeto do Promob.`], sup, fora, unidades: 1, conjunto: true, exato: true };
 }
 function ambiente(mods, deds) { // o projeto inteiro do Promob, cada modulo no seu lugar na casa, e depois um conjunto por letra
@@ -3784,7 +3999,9 @@ function faixaLetras(mods, deds, mod) { // no lugar da lista comprida: uma letra
   }).join('');
 }
 function ferragensPromob(mod, itens, uso, confirme) {
-  const { pecas } = mod; uso = uso.filter(([n]) => !/^(Lápis e gabarito|Escareador|Broca de 2,5)/.test(n)); // o calco e a corredica ja vem marcados na chapa
+  const { pecas } = mod; const fino = pecas.some(p => tipoDe(p) === 'fundo' && p.esp < 10); uso = uso.filter(([n]) => !/^(Lápis e gabarito|Escareador|Broca de 2,5)/.test(n)); // o calco e a corredica ja vem marcados na chapa
+  if (fino) uso.push(['Broca de 2,5 mm', 'furar o fundo antes do parafuso']);
+  if (mod.tudo && pecas.some(p => (p.kitsGeral || []).some(k => /bucha_8/.test(k[0])))) uso.push(['Furadeira de impacto e broca de 8 mm', 'buchas na parede']);
   const geral = mod.tudo && pecas.flatMap(p => p.kitsGeral || []);
   const fundos = itens.filter(([, n]) => /^Parafusos para o fundo/.test(n) && pecas.some(p => tipoDe(p) === 'fundo' && p.esp < 10)), fica = confirme.filter(x => !/^(Comprimento e tipo do parafuso|Modelo da dobradiça|Tipo e comprimento da corrediça|Corrediça oculta|Quantidade de corrediças|Puxador|Pés ou rodapé)/.test(x));
   if (geral && geral.length) return { itens: geral.map(([cod, nome, q]) => [q, nome, 'Código no projeto: ' + cod]), uso, confirme: ['Se a loja trocou alguma ferragem depois, a lista daqui não sabe: ela é a que saiu do Promob', ...fica], projeto: true };
@@ -3794,7 +4011,7 @@ function ferragensPromob(mod, itens, uso, confirme) {
   bota(conta('furos', f => f.d >= 34 && f.d <= 36), 'Dobradiças de caneco de 35 mm', 'uma por furo de caneco. O tipo (reta, curva, 165°) está na lista do projeto inteiro');
   for (const p of lat) porComp.set(p.comp, (porComp.get(p.comp) || 0) + p.qtdN);
   for (const [c, q] of porComp) bota(q / 2, `Par${q > 2 ? 'es' : ''} de corrediça de ${fmt(c)} mm`, 'um por gaveta, no comprimento da lateral');
-  bota(pecas.reduce((s, p) => s + (p.pux || 0) * p.qtdN, 0), 'Puxadores', 'um por porta ou frente que tem puxador no projeto');
+  (n => bota(n, n > 1 ? 'Puxadores' : 'Puxador', 'um por porta ou frente que tem puxador no projeto'))(pecas.reduce((s, p) => s + (p.pux || 0) * p.qtdN, 0));
   return { itens: [...l, ...fundos], uso, confirme: [...(pecas.some(p => /utilit/.test(sem(p.desc))) ? ['A corrediça deste móvel está na lista do projeto inteiro'] : []), 'Marca, modelo e cor: veja a lista do projeto inteiro', ...fica], projeto: true };
 }
 
