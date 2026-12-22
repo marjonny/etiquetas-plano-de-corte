@@ -13,20 +13,50 @@ body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #e9ea
 .painel { position: sticky; top: 0; z-index: 5; background: #16181d; color: #f4f1ea; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
 .painel h1 { font-size: 18px; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .painel h1 small { font-size: 12px; font-weight: normal; color: #b9b3a8; }
-.grupo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cfc9bf; }
-.grupo input[type=number] { width: 64px; }
-.grupo input, .grupo select { font-size: 14px; padding: 5px 6px; border-radius: 5px; border: 1px solid #555; background: #22252c; color: #fff; }
-.linha { display: flex; gap: 6px; }
 .btn { font-size: 15px; font-weight: bold; padding: 9px 16px; border-radius: 6px; border: 0; cursor: pointer; }
 .btn-arquivo { background: #f4f1ea; color: #16181d; }
+.btn-config { background: #22252c; color: #f4f1ea; border: 1px solid #555; }
 .btn-imprimir { background: #da7c2d; color: #fff; }
 .btn-imprimir:disabled { background: #555; color: #999; cursor: not-allowed; }
-.btn-link { background: none; border: 0; color: #e2cca8; text-decoration: underline; cursor: pointer; font-size: 12px; }
-.check { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #f4f1ea; }
-#resumo { font-size: 14px; color: #e2cca8; font-weight: bold; }
-details.avancado summary { cursor: pointer; font-size: 13px; color: #e2cca8; }
-details.avancado[open] { width: 100%; }
-details.avancado .linha { flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.btn-link { background: none; border: 0; color: #da7c2d; text-decoration: underline; cursor: pointer; font-size: 13px; }
+#resumo { font-size: 14px; color: #e2cca8; font-weight: bold; margin-left: auto; align-self: center; }
+.logo-atual { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #b9b3a8; }
+.logo-atual span.mini { background: #fff; border-radius: 4px; height: 34px; width: 90px; display: flex; align-items: center; justify-content: center; padding: 3px; color: #777; font-size: 11px; }
+.logo-atual img { max-height: 28px; max-width: 84px; }
+
+/* lista de planilhas */
+.planilhas { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.planilhas:empty { display: none; }
+.chip { display: flex; align-items: center; gap: 8px; background: #22252c; border: 1px solid #444; border-radius: 20px; padding: 5px 6px 5px 12px; font-size: 13px; }
+.chip b { color: #e2cca8; }
+.chip .cli { display: flex; align-items: center; gap: 5px; color: #b9b3a8; font-size: 12px; }
+.chip .cli input { font-size: 13px; font-weight: bold; padding: 3px 7px; border-radius: 4px; border: 1px solid #da7c2d; background: #fff; color: #111; width: 150px; }
+.chip button { background: #444; color: #fff; border: 0; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 14px; line-height: 1; }
+.chip button:hover { background: #b33; }
+
+/* janela de configuracoes */
+.fundo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: flex; justify-content: flex-end; }
+.fundo-modal[hidden] { display: none; }
+.modal { width: min(460px, 100%); height: 100%; overflow-y: auto; background: #fff; padding: 22px 24px 40px; box-shadow: -4px 0 20px rgba(0,0,0,.3); }
+.modal h2 { font-size: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.modal h2 button { background: none; border: 0; font-size: 26px; cursor: pointer; color: #555; }
+.modal h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: #16181d; margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 2px solid #da7c2d; }
+.modal p.nota { font-size: 12px; color: #666; line-height: 1.45; margin-top: 8px; }
+.logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.card-logo { position: relative; border: 2px solid #ddd; border-radius: 8px; height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 6px; background: #fff; gap: 4px; }
+.card-logo:hover { border-color: #e2cca8; }
+.card-logo.ativo { border-color: #da7c2d; box-shadow: 0 0 0 2px #da7c2d33; }
+.card-logo img { max-width: 100%; max-height: 40px; object-fit: contain; }
+.card-logo small { font-size: 11px; color: #555; }
+.card-logo .sem { font-size: 13px; color: #888; }
+.card-logo .excluir { position: absolute; top: 3px; right: 3px; border: 0; background: #eee; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; }
+.card-logo .excluir:hover { background: #b33; color: #fff; }
+.card-logo.enviar { border-style: dashed; color: #da7c2d; font-weight: bold; font-size: 13px; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #444; }
+.campo input { font-size: 15px; padding: 6px 8px; border: 1px solid #bbb; border-radius: 5px; width: 100%; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: #222; margin-top: 10px; cursor: pointer; }
+.check input { width: 18px; height: 18px; }
 
 .vazio { max-width: 640px; margin: 60px auto; background: #fff; border: 3px dashed #b9b3a8; border-radius: 12px; padding: 48px 30px; text-align: center; cursor: pointer; }
 .vazio.arrastando { border-color: #da7c2d; background: #fff7ef; }
@@ -88,49 +118,51 @@ details.avancado .linha { flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 
 <div class="painel">
   <h1>Etiquetas do Plano de Corte <small>A planilha é lida só neste computador. Nada é enviado para a internet.</small></h1>
-  <div class="grupo">
-    <button class="btn btn-arquivo" id="btnArquivo">📂 Escolher planilha (CSV)</button>
-  </div>
-  <div class="grupo">Logo
-    <select id="logo">
-      <option value="logos/prime.png">Prime</option>
-      <option value="logos/mobcortes.svg">MobCortes</option>
-      <option value="propria">Minha logo (enviar imagem)</option>
-      <option value="">Sem logo</option>
-    </select>
-  </div>
-  <div class="grupo">Pular etiquetas já usadas
-    <input type="number" id="pular" min="0" max="99" value="0" title="Quantos adesivos da 1ª folha já foram usados">
-  </div>
-  <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno (teste em papel comum)</label>
-  <div class="grupo">
-    <span id="resumo"></span>
-    <button class="btn btn-imprimir" id="btnImprimir" disabled>🖨 Imprimir</button>
-  </div>
-  <details class="avancado">
-    <summary>Medidas da folha de adesivos (mm)</summary>
-    <div class="linha">
-      <div class="grupo">Largura etiqueta<input type="number" step="0.1" id="w"></div>
-      <div class="grupo">Altura etiqueta<input type="number" step="0.1" id="h"></div>
-      <div class="grupo">Colunas<input type="number" id="cols" min="1" max="6"></div>
-      <div class="grupo">Linhas<input type="number" id="rows" min="1" max="20"></div>
-      <div class="grupo">Margem lateral<input type="number" step="0.1" id="mx"></div>
-      <div class="grupo">Margem em cima<input type="number" step="0.1" id="my"></div>
-      <div class="grupo">Espaço entre colunas<input type="number" step="0.1" id="gx"></div>
-      <div class="grupo">Espaço entre linhas<input type="number" step="0.1" id="gy"></div>
-      <div class="grupo">Ajuste → (dx)<input type="number" step="0.5" id="dx"></div>
-      <div class="grupo">Ajuste ↓ (dy)<input type="number" step="0.5" id="dy"></div>
-      <div class="grupo">&nbsp;<button class="btn-link" id="padrao">voltar ao padrão</button></div>
-    </div>
-  </details>
-  <input type="file" id="arquivo" accept=".csv,.txt,text/csv" hidden>
+  <button class="btn btn-arquivo" id="btnArquivo">📂 Adicionar planilhas (CSV)</button>
+  <button class="btn btn-config" id="btnConfig">⚙ Configurações</button>
+  <div class="logo-atual">Logo: <span class="mini" id="logoMini"></span></div>
+  <span id="resumo"></span>
+  <button class="btn btn-imprimir" id="btnImprimir" disabled>🖨 Imprimir</button>
+  <div class="planilhas" id="planilhas"></div>
+  <input type="file" id="arquivo" accept=".csv,.txt,text/csv" multiple hidden>
   <input type="file" id="arquivoLogo" accept="image/*" hidden>
+</div>
+
+<div class="fundo-modal" id="fundoConfig" hidden>
+  <div class="modal" role="dialog" aria-label="Configurações">
+    <h2>Configurações <button id="fecharConfig" title="Fechar">×</button></h2>
+
+    <h3>Logo da etiqueta</h3>
+    <div class="logos" id="listaLogos"></div>
+    <p class="nota">Clique numa logo para usar. "Enviar logo" aceita PNG, JPG ou SVG (de preferência com fundo transparente). A logo enviada fica guardada neste navegador.</p>
+
+    <h3>Impressão</h3>
+    <div class="campos">
+      <label class="campo">Pular adesivos já usados na 1ª folha<input type="number" id="pular" min="0" max="99" value="0"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="contorno"> Imprimir contorno dos adesivos (teste em papel comum)</label>
+
+    <h3>Folha de adesivos (mm)</h3>
+    <div class="campos">
+      <label class="campo">Largura do adesivo<input type="number" step="0.1" id="w"></label>
+      <label class="campo">Altura do adesivo<input type="number" step="0.1" id="h"></label>
+      <label class="campo">Colunas<input type="number" id="cols" min="1" max="6"></label>
+      <label class="campo">Linhas<input type="number" id="rows" min="1" max="20"></label>
+      <label class="campo">Margem lateral<input type="number" step="0.1" id="mx"></label>
+      <label class="campo">Margem em cima<input type="number" step="0.1" id="my"></label>
+      <label class="campo">Espaço entre colunas<input type="number" step="0.1" id="gx"></label>
+      <label class="campo">Espaço entre linhas<input type="number" step="0.1" id="gy"></label>
+      <label class="campo">Ajuste fino → (direita +)<input type="number" step="0.5" id="dx"></label>
+      <label class="campo">Ajuste fino ↓ (para baixo +)<input type="number" step="0.5" id="dy"></label>
+    </div>
+    <p class="nota">Padrão: A4 com 10 adesivos de 99 × 56 mm, margens de 6 mm nas laterais e 8 mm em cima. Se a impressão sair deslocada, use o ajuste fino (em mm). <button class="btn-link" id="padrao">Voltar ao padrão</button></p>
+  </div>
 </div>
 
 <div id="erro" class="erro" hidden></div>
 <div id="vazio" class="vazio">
-  <h2>Arraste a planilha aqui</h2>
-  <p>ou clique para escolher o arquivo <b>CSV</b> exportado (Lista de peças).<br>As etiquetas aparecem logo abaixo, prontas para imprimir.</p>
+  <h2>Arraste as planilhas aqui</h2>
+  <p>ou clique para escolher os arquivos <b>CSV</b> exportados (Lista de peças).<br>Pode escolher <b>várias de uma vez</b>. As etiquetas aparecem logo abaixo, prontas para imprimir.</p>
 </div>
 <p class="dica" id="dica">Na hora de imprimir: escala <b>100% / Tamanho real</b>, margens <b>Nenhuma</b> e sem cabeçalhos e rodapés.</p>
 <div id="folhas"></div>
@@ -139,14 +171,13 @@ details.avancado .linha { flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 const PADRAO = { w: 99, h: 56, cols: 2, rows: 5, mx: 6, my: 8, gx: 0, gy: 0, dx: 0, dy: 0 };
 const BASE_W = 99, BASE_H = 56; // medidas em que o desenho da etiqueta foi feito
 const $ = id => document.getElementById(id);
-let pecas = [];
-let logoPropria = localStorage.getItem('logoPropria') || '';
+let planilhas = [];   // [{id, nome, pecas}]
+let seqPlanilha = 0;
 
 // ---------- configuração salva ----------
 function lerCfg() {
   const c = Object.assign({}, PADRAO, JSON.parse(localStorage.getItem('cfgFolha') || '{}'));
   for (const k in PADRAO) $(k).value = c[k];
-  $('logo').value = localStorage.getItem('logo') ?? 'logos/prime.png';
 }
 function cfg() {
   const c = {};
@@ -154,6 +185,68 @@ function cfg() {
   return c;
 }
 lerCfg();
+
+// ---------- logos ----------
+const LOGOS_FIXAS = [
+  { id: 'prime', nome: 'Prime', src: 'logos/prime.png' },
+  { id: 'mobcortes', nome: 'MobCortes', src: 'logos/mobcortes.svg' },
+];
+let logosProprias = JSON.parse(localStorage.getItem('logosProprias') || '[]');
+let logoSel = localStorage.getItem('logoSel') ?? 'prime';
+const todasLogos = () => LOGOS_FIXAS.concat(logosProprias);
+const logoAtual = () => (todasLogos().find(l => l.id === logoSel) || {}).src || '';
+
+function renderLogos() {
+  const lista = $('listaLogos');
+  lista.innerHTML = '';
+  const card = (id, conteudo, excluivel) => {
+    const d = document.createElement('div');
+    d.className = 'card-logo' + (logoSel === id ? ' ativo' : '');
+    d.innerHTML = conteudo + (excluivel ? '<button class="excluir" title="Apagar esta logo">×</button>' : '');
+    d.onclick = e => {
+      if (e.target.classList.contains('excluir')) {
+        if (!confirm('Apagar esta logo deste navegador?')) return;
+        logosProprias = logosProprias.filter(l => l.id !== id);
+        localStorage.setItem('logosProprias', JSON.stringify(logosProprias));
+        if (logoSel === id) logoSel = 'prime';
+      } else logoSel = id;
+      localStorage.setItem('logoSel', logoSel);
+      renderLogos(); montar();
+    };
+    lista.appendChild(d);
+  };
+  for (const l of todasLogos()) card(l.id, `<img src="${l.src}" alt=""><small>${esc(l.nome)}</small>`, !LOGOS_FIXAS.includes(l));
+  card('', '<span class="sem">Sem logo</span>', false);
+  const env = document.createElement('div');
+  env.className = 'card-logo enviar';
+  env.textContent = '+ Enviar logo';
+  env.onclick = () => $('arquivoLogo').click();
+  lista.appendChild(env);
+  const src = logoAtual();
+  $('logoMini').innerHTML = src ? `<img src="${src}" alt="">` : 'sem logo';
+}
+
+// ---------- lista de planilhas ----------
+function renderPlanilhas() {
+  const area = $('planilhas');
+  area.innerHTML = '';
+  for (const p of planilhas) {
+    const n = p.pecas.reduce((s, x) => s + x.qtdN, 0);
+    const d = document.createElement('div');
+    d.className = 'chip';
+    d.innerHTML = `<span>${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b><button title="Tirar esta planilha">×</button>`;
+    d.querySelector('input').oninput = e => { p.cliente = e.target.value; montar(); };
+    d.querySelector('button').onclick = () => { planilhas = planilhas.filter(x => x.id !== p.id); atualizar(); };
+    area.appendChild(d);
+  }
+}
+function atualizar() {
+  renderPlanilhas();
+  const tem = planilhas.length > 0;
+  $('vazio').hidden = tem; $('dica').hidden = tem;
+  document.title = tem ? 'Etiquetas - ' + planilhas.map(p => p.cliente || p.nome).join(', ') : 'Etiquetas do Plano de Corte';
+  montar();
+}
 
 // ---------- leitura do CSV ----------
 function decodificar(buf) {
@@ -254,13 +347,12 @@ function miolo(p, n, total, logo) {
 function montar() {
   const c = cfg();
   localStorage.setItem('cfgFolha', JSON.stringify(c));
-  localStorage.setItem('logo', $('logo').value);
   const area = $('folhas');
   area.innerHTML = '';
+  const pecas = planilhas.flatMap(pl => pl.pecas.map(p => Object.assign({}, p, { cliente: pl.cliente })));
   if (!pecas.length) { $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
 
-  const sel = $('logo').value;
-  const logo = sel === 'propria' ? logoPropria : sel;
+  const logo = logoAtual();
   const unidades = [];
   for (const p of pecas) for (let i = 0; i < p.qtdN; i++) unidades.push(p);
   const total = unidades.length;
@@ -279,75 +371,81 @@ function montar() {
     const d = document.createElement('div');
     d.className = 'etq contorno' + (contorno ? ' imprimir-contorno' : '');
     d.style.cssText = `left:${c.mx + c.dx + ci * (c.w + c.gx)}mm;top:${c.my + c.dy + li * (c.h + c.gy)}mm;width:${c.w}mm;height:${c.h}mm`;
-    if (p) {
-      const n = i - pular + 1;
-      d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, n, total, logo)}</div>`;
-    } else d.classList.add('so-tela-vazia');
+    if (p) d.innerHTML = `<div class="miolo" style="transform:translate(${offX}mm,${offY}mm) scale(${escala})">${miolo(p, i - pular + 1, total, logo)}</div>`;
     folha.appendChild(d);
   });
-  $('resumo').textContent = `${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
+  const np = planilhas.length;
+  $('resumo').textContent = `${np} planilha${np > 1 ? 's' : ''} · ${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
   $('btnImprimir').disabled = false;
 }
 
-function carregar(file) {
+function lerPecas(txt) {
+  return parseCSV(txt).map(r => {
+    const obs = obsLimpa(col(r, 'Observação'));
+    const desc = col(r, 'Descrição peça', 'Descricao peca', 'Peça');
+    return {
+      cliente: col(r, 'Cliente'),
+      projeto: [col(r, 'Descrição projeto'), col(r, 'Meu codigo')].filter(Boolean).join(' · '),
+      modulo: col(r, 'Produto final', 'Módulo'),
+      peca: desc + (obs ? ' · ' + obs : ''),
+      desc,
+      acab: (col(r, 'Acabamento') || 'SEM FITA').toUpperCase(),
+      idPeca: col(r, 'Id Peça'),
+      idMod: col(r, 'Id Master', 'Id Módulo'),
+      material: col(r, 'material'),
+      qtd: col(r, 'quantity', 'Quantidade') || '1',
+      qtdN: Math.max(1, Math.round(num(col(r, 'quantity', 'Quantidade')) || 1)),
+      comp: num(col(r, 'length', 'Comprimento')),
+      larg: num(col(r, 'width', 'Largura')),
+      bFrente: !!col(r, 'border_front'), bTras: !!col(r, 'border_rear'),
+      bEsq: !!col(r, 'border_left'), bDir: !!col(r, 'border_right'),
+    };
+  }).filter(p => p.desc);
+}
+
+async function carregar(files) {
   $('erro').hidden = true;
-  const fr = new FileReader();
-  fr.onload = () => {
-    const linhas = parseCSV(decodificar(fr.result));
-    pecas = linhas.map(r => {
-      const obs = obsLimpa(col(r, 'Observação'));
-      const desc = col(r, 'Descrição peça', 'Descricao peca', 'Peça');
-      return {
-        cliente: col(r, 'Cliente'),
-        projeto: [col(r, 'Descrição projeto'), col(r, 'Meu codigo')].filter(Boolean).join(' · '),
-        modulo: col(r, 'Produto final', 'Módulo'),
-        peca: desc + (obs ? ' · ' + obs : ''),
-        desc,
-        acab: (col(r, 'Acabamento') || 'SEM FITA').toUpperCase(),
-        idPeca: col(r, 'Id Peça'),
-        idMod: col(r, 'Id Master', 'Id Módulo'),
-        material: col(r, 'material'),
-        qtd: col(r, 'quantity', 'Quantidade') || '1',
-        qtdN: Math.max(1, Math.round(num(col(r, 'quantity', 'Quantidade')) || 1)),
-        comp: num(col(r, 'length', 'Comprimento')),
-        larg: num(col(r, 'width', 'Largura')),
-        bFrente: !!col(r, 'border_front'), bTras: !!col(r, 'border_rear'),
-        bEsq: !!col(r, 'border_left'), bDir: !!col(r, 'border_right'),
-      };
-    }).filter(p => p.desc);
-    if (!pecas.length) {
-      $('erro').textContent = 'Não encontrei peças nesse arquivo. Confira se é o CSV da Lista de peças (com as colunas Cliente, Descrição peça, length, width…).';
-      $('erro').hidden = false;
-      return;
-    }
-    $('vazio').hidden = true; $('dica').hidden = true;
-    document.title = 'Etiquetas - ' + (pecas[0].cliente || file.name);
-    montar();
-  };
-  fr.readAsArrayBuffer(file);
+  const ruins = [];
+  for (const file of files) {
+    const pecas = lerPecas(decodificar(await file.arrayBuffer()));
+    if (!pecas.length) { ruins.push(file.name); continue; }
+    planilhas.push({ id: ++seqPlanilha, nome: file.name.replace(/\.(csv|txt)$/i, ''), cliente: pecas[0].cliente, pecas });
+  }
+  if (ruins.length) {
+    $('erro').textContent = 'Não encontrei peças em: ' + ruins.join(', ') + '. Confira se é o CSV da Lista de peças (colunas Cliente, Descrição peça, length, width…).';
+    $('erro').hidden = false;
+  }
+  atualizar();
 }
 
 // ---------- eventos ----------
 $('btnArquivo').onclick = () => $('arquivo').click();
 $('vazio').onclick = () => $('arquivo').click();
-$('arquivo').onchange = e => { if (e.target.files[0]) carregar(e.target.files[0]); e.target.value = ''; };
+$('arquivo').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) carregar(f); };
 ['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('vazio').classList.add('arrastando'); }));
 ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('vazio').classList.remove('arrastando'); }));
-document.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) carregar(f); });
-$('logo').onchange = () => {
-  if ($('logo').value === 'propria' && !logoPropria) $('arquivoLogo').click();
-  montar();
-};
+document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if (f.length) carregar(f); });
 $('arquivoLogo').onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const fr = new FileReader();
-  fr.onload = () => { logoPropria = fr.result; try { localStorage.setItem('logoPropria', logoPropria); } catch {} montar(); };
+  fr.onload = () => {
+    const nova = { id: 'p' + Date.now(), nome: f.name.replace(/\.[^.]+$/, '').slice(0, 20), src: fr.result };
+    logosProprias.push(nova);
+    try { localStorage.setItem('logosProprias', JSON.stringify(logosProprias)); }
+    catch { alert('A imagem é grande demais para guardar no navegador. Ela vale só até fechar a página; tente uma imagem menor.'); }
+    logoSel = nova.id; localStorage.setItem('logoSel', logoSel);
+    renderLogos(); montar();
+  };
   fr.readAsDataURL(f);
 };
 for (const k of [...Object.keys(PADRAO), 'pular']) $(k).addEventListener('input', montar);
 $('contorno').onchange = montar;
 $('padrao').onclick = () => { localStorage.removeItem('cfgFolha'); lerCfg(); montar(); };
 $('btnImprimir').onclick = () => window.print();
-</script>
+$('btnConfig').onclick = () => { $('fundoConfig').hidden = false; };
+$('fecharConfig').onclick = () => { $('fundoConfig').hidden = true; };
+$('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) $('fundoConfig').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('fundoConfig').hidden = true; });
+renderLogos();</script>
 </body>
 </html>
