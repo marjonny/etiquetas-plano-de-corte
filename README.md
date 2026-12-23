@@ -30,6 +30,8 @@ O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só ap
 
 Fita de LED: rasgo de 14 × 7 mm de ponta a ponta (`ledsDe`). Com a usinagem de rebaixo no `.json` é certo; só pela medida, sai como provável. Os metros são a soma dos rasgos.
 
+No 3D, a corrediça abre junto com a gaveta e aparecem o vão entre as gavetas e o lugar dos furos. Só com altura provada no projeto; sem ela, a corrediça é ilustrativa e a página diz isso.
+
 A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
 
 ## Projeto do Promob
@@ -73,7 +75,9 @@ A aba "Manual" mostra as próprias folhas de montagem da impressão (`montarManu
 - Todo projeto anexado fica salvo sozinho no banco do navegador (IndexedDB `mobcortesProjetos`: `lista` tem a ficha, `dados` o conteúdo). Nada disso vai para o servidor.
 - A lista de peças (ou `.json`) e o arquivo da máquina ligado a ela são um projeto só. Anexar de novo o mesmo abre o que estava salvo; se a lista mudou, a página pergunta antes de trocar.
 - "Fechar projeto" e o x tiram da tela e o projeto continua salvo. Só "Excluir" apaga, com pergunta. O x ao lado de "Máquina" tira só o arquivo da máquina.
-- Clicar em um projeto fecha os outros e abre ele; "Abrir junto" mantém os que já estão abertos.
+- Fica um projeto aberto por vez. Abrir ou anexar outro tira o anterior da tela, e ele continua salvo. Vários de uma vez: a página salva todos e pede para escolher.
+- As etapas seguem a ordem do trabalho: Projetos, Móvel montado, Mapa das chapas, Etiquetas, Manual. Anexar abre no Móvel montado, para conferir se é ele mesmo.
+- Lista e arquivo da máquina se juntam em qualquer ordem, mesmo com um deles guardado em Projetos, desde que as medidas batam e só exista uma opção.
 - `projetosV1`, no localStorage, guarda o que está aberto na tela. Quando não cabe, guarda só quais são, e o conteúdo vem da lista.
 - Sem espaço ou com o banco bloqueado, a página avisa e nunca apaga um projeto por conta própria.
 - Móvel aberto pelo QR Code não entra na lista.
