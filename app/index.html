@@ -3208,6 +3208,7 @@ function montarMontagem() {
   const semMedida = mod.pecas.filter(p => !(p.comp > 0 && p.larg > 0)).reduce((s, p) => s + p.qtdN, 0);
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
   const paginas = paginasManual(mod, M, ferr, titulo), semManual = paginas.length ? '' : M.dupla ? 'São duas chapas coladas: uma folha só mostra tudo, sem passo a passo.' : M.exato ? grupos ? '' : `Sai sem o passo a passo: ${M.grupo && M.grupo.solto ? 'são peças que não encostam em nenhum móvel' : M.grupo && M.grupo.base ? 'é o rodapé' : M.grupo ? motivoSemManual(M.grupo.l[0]) : motivoSemManual({ m: mod, M })}. A folha traz o desenho, as peças e as ferragens.` : (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo. A folha traz o desenho, as peças e as ferragens.';
+  const modConf = M.grupo && !M.grupo.base && !M.grupo.solto ? M.grupo.l[0].m : mod, partesConf = modConf === mod ? [mod] : mod.conjunto; // a conferencia e de cada parte do movel, como no QR da etiqueta
   const inteiro = mod.conjunto; partesDoMovel = inteiro && !M.exato ? inteiro.filter(m => deds[mods.indexOf(m)].caixas).map(m => m.chave) : [];
   if (cena.modo === 'gaveta' && (!temGav || inteiro)) cena.modo = 'tudo';
   if (!M.caixas.some(c => c.gav === cena.gav)) cena.gav = 0;
@@ -3247,7 +3248,7 @@ function montarMontagem() {
         ${telaFerragens(ferr, M)}
       </div>
       <div id="painel-conferencia" role="tabpanel" aria-labelledby="aba-conferencia">
-        ${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
+        ${NUVEM && (!inteiro || modConf !== mod) ? '<div id="conferencia"></div>' : ''}
         ${M.sup.length ? `<h3 class="eyebrow">Suposição, confirme no projeto</h3><ul class="prova duvida">${li(M.sup)}</ul>` : ''}
         ${foraTxt.length ? `<h3 class="eyebrow">Fora do desenho</h3><ul class="prova fora">${li(foraTxt)}</ul>` : ''}
         <h3 class="eyebrow">Conferido pela página</h3><ul class="prova">${li(M.ok)}</ul>
@@ -3297,7 +3298,7 @@ function montarMontagem() {
     area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto }));
     tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
     if (naFicha !== c) {
-      naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, mod, c.p);
+      naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, partesConf.find(m => m.pecas.includes(c.p)) || mod, c.p);
       if (c) {
         fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
         const b = document.createElement('button'); b.className = 'btn-link some'; b.innerHTML = ic('olhoNao') + 'Esconder esta peça e ver o que está atrás'; b.onclick = () => esconde([c], true); fi.querySelector('dl').after(b);
@@ -3406,7 +3407,7 @@ function montarMontagem() {
   vigia.disconnect(); refaz = des; vigia.observe(area3d);
   queueMicrotask(() => { const e = el('.saem'); if (!e || !e.isConnected || vista !== 'montagem') return; const n = papeis(area); // o mesmo que sai na impressora
     e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}${partesDoMovel.length ? ', só do conjunto. O passo a passo de cada módulo sai na etapa Manual.' : semManual ? '.' : ', com o passo a passo.'}`; });
-  ligaConf(tela, mods, mod, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
+  ligaConf(tela, mods, modConf, partesConf, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
   corpo.scrollTop = rolagens.get(mod.chave + cena.aba) || 0; if (estreita() && !cena.sel) rolo.scrollTop = corpo.scrollTop || rolagens.get(mod.chave + cena.aba) || 0;
 
   // folha A4 para imprimir
@@ -3782,7 +3783,7 @@ function fichaConf(fi, mod, p) { // o botao grande, logo abaixo do nome da peca
   if (b('menos')) b('menos').onclick = () => { if (!cedo()) desmarcaUma(mod, agora()); };
   if (focado && e.querySelector('button')) e.querySelector('button').focus();
 }
-function ligaConf(tela, mods, mod, abre) {
+function ligaConf(tela, mods, mod, partes, abre) { // partes: o movel e os acabamentos dele, cada um com a sua conferencia
   const area = tela.querySelector('#conferencia');
   telaConf = null;
   if (!area) return;
@@ -3794,7 +3795,7 @@ function ligaConf(tela, mods, mod, abre) {
   area.innerHTML = `${titulo}<div class="conta" role="status"></div><div class="trilho"><i style="width:0"></i></div><div id="confAviso" role="status"></div>
     <details data-det="faltam"><summary></summary><ul data-lista="faltam"></ul></details><details data-det="feitas"><summary></summary><ul data-lista="feitas"></ul></details>
     <label class="check"><input type="checkbox" id="confAuto"${ler('confAuto') === '1' ? ' checked' : ''}> Marcar sozinha ao apontar a câmera para a etiqueta</label>
-    <p class="nota">Vale para este aparelho. Peça com mais de uma unidade sempre pede o toque.</p>
+    <p class="nota">Vale para este aparelho. Peça com mais de uma unidade sempre pede o toque.</p>${partes.length > 1 ? '<p class="nota">Esta lista não conta os acabamentos. Para marcar um deles, toque na peça no desenho.</p>' : ''}
     <button class="btn-link" id="confZerar" hidden>Recomeçar a conferência</button>`;
   const q = s => area.querySelector(s), c = confDe(cod);
   q('#confAuto').onchange = e => gravar('confAuto', e.target.checked ? '1' : '0');
@@ -3805,10 +3806,10 @@ function ligaConf(tela, mods, mod, abre) {
     if (!area.isConnected) return;
     const s = situacao(mod), n = pendentes(cod).size;
     q('#confAviso').textContent = c.estado === 'nao' ? 'A conferência não está disponível para este móvel. Confira se a etiqueta é a mais nova.' : c.estado === 'erro' ? 'O servidor não aceitou agora. Vou tentar de novo sozinha.' : c.estado !== 'falhou' ? '' : n ? `Sem conexão. ${n === 1 ? 'Uma marcação ficou guardada neste aparelho e será enviada' : n + ' marcações ficaram guardadas neste aparelho e serão enviadas'} quando a internet voltar, com esta página aberta.` : 'Sem conexão. A lista pode estar desatualizada.';
-    if (cena.sel) fichaConf(tela.querySelector('.ficha'), mod, cena.sel.p);
+    if (cena.sel) fichaConf(tela.querySelector('.ficha'), partes.find(m => m.pecas.includes(cena.sel.p)) || mod, cena.sel.p);
     tela.querySelectorAll('.cartao[data-n]').forEach(b => { const t = situacao(mods[+b.dataset.n]); b.querySelector('.feitas').textContent = t ? `✓ ${t.feitas}/${t.total}` : ''; });
     tela.querySelectorAll('.escolha option').forEach(o => { const t = o.value !== '' && situacao(mods[+o.value]); if (!o.dataset.t) o.dataset.t = o.textContent; o.textContent = o.dataset.t + (t ? ` · ${t.feitas} de ${t.total} conferidas` : ''); });
-    const retrato = s ? JSON.stringify(s.pecas.map(x => x.on)) : 'nada ' + c.estado;
+    const todas = partes.map(situacao), retrato = s ? JSON.stringify(todas.map(t => t && t.pecas.map(x => x.on))) : 'nada ' + c.estado;
     if (retrato === antes) return;
     if (antes && !antes.startsWith('nada')) redesenhou = performance.now();
     antes = retrato;
@@ -3827,7 +3828,7 @@ function ligaConf(tela, mods, mod, abre) {
       });
     }
     if (pos) { const l = q(`[data-lista=${pos[0]}]`), li = l.children[Math.min(pos[1], l.children.length - 1)]; if (li) li.querySelector(pos[2].includes('marcar') ? '.marcar' : '.qual').focus(); }
-    const prontas = new Set(s ? s.pecas.filter(x => !x.off).map(x => x.id) : []);
+    const prontas = new Set(todas.flatMap(t => t ? t.pecas.filter(x => !x.off).map(x => x.id) : []));
     tela.querySelectorAll('.pecas li').forEach(li => { li.classList.toggle('conferida', prontas.has(li.dataset.ids.split('|')[1])); });
   };
   telaConf = pinta;
