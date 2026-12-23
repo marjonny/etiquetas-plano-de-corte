@@ -42,6 +42,8 @@ O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só ap
 
 Fita de LED: rasgo de 14 × 7 mm de ponta a ponta (`ledsDe`). Com a usinagem de rebaixo no `.json` é certo; só pela medida, sai como provável. Os metros são a soma dos rasgos.
 
+No 3D, a corrediça abre junto com a gaveta e aparecem o vão entre as gavetas e o lugar dos furos. Só com altura provada no projeto; sem ela, a corrediça é ilustrativa e a página diz isso.
+
 A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
 
 ## Projeto do Promob
@@ -89,6 +91,7 @@ A aba "Manual" mostra as próprias folhas de montagem da impressão (`montarManu
 - Vários projetos anexados de uma vez: todos ficam salvos e a página deixa escolher na lista.
 - Arquivo da máquina que não confere com o projeto aberto não é ligado a ele: a página avisa e guarda à parte.
 - Projeto que saiu da tela antes de caber na lista fica em `aGuardar`, dentro de `projetosV1`, até conseguir salvar.
+- Lista e arquivo da máquina se juntam em qualquer ordem, mesmo com um deles guardado em Projetos, desde que as medidas batam e só exista uma opção.
 - `projetosV1`, no localStorage, guarda o que está aberto na tela. Quando não cabe, guarda só quais são, e o conteúdo vem da lista.
 - Sem espaço ou com o banco bloqueado, a página avisa e nunca apaga um projeto por conta própria.
 - Móvel aberto pelo QR Code não entra na lista. Com um projeto aberto, ele aparece sozinho na tela, e a lista ganha um botão para voltar a ele (`doQR`).
