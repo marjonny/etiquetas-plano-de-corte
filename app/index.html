@@ -3413,7 +3413,7 @@ function montarMontagem() {
   modo(cena.modo);
   vigia.disconnect(); refaz = des; vigia.observe(area3d);
   queueMicrotask(() => { const e = el('.saem'); if (!e || !e.isConnected || vista !== 'montagem') return; const n = papeis(area); // o mesmo que sai na impressora
-    e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}${partesDoMovel.length ? ', só do conjunto. O passo a passo de cada módulo sai na etapa Manual.' : semManual ? '.' : ', com o passo a passo.'}`; });
+    e.textContent = `${n > 1 ? 'Saem' : 'Sai'} ${n} folha${n > 1 ? 's' : ''}${partesDoMovel.length ? ', só do conjunto. O passo a passo de cada módulo sai na etapa Manual.' : semManual ? '.' : ', com o passo a passo.'}`; });
   ligaConf(tela, mods, modConf, partesConf, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
   corpo.scrollTop = rolagens.get(mod.chave + cena.aba) || 0; if (estreita() && !cena.sel) rolo.scrollTop = corpo.scrollTop || rolagens.get(mod.chave + cena.aba) || 0;
 
