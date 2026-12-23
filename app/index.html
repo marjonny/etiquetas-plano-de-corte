@@ -3167,9 +3167,9 @@ function montarManual(topo) {
   montarMontagem();
   const quais = manuaisDentro(), junta = quais.length > 0 && !cena.semManuais;
   const barra = () => {
-    const n = faltaJuntar ? 1 : papeis(area), porque = area.querySelector('.sem-manual'); if (!n) return;
+    const n = faltaJuntar ? 1 : papeis(area), porque = area.querySelector('.sem-manual'), so = !quais.length && area.querySelectorAll('.cartao').length > 1 && (area.querySelector('.cartao.ativo strong') || {}).textContent; if (!n) return;
     const b = document.createElement('div'); b.className = 'barra-manual';
-    b.innerHTML = `<p class="quantas" role="status">${faltaJuntar ? 'Juntando as folhas de cada móvel…' : `<b>${n} folha${n > 1 ? 's' : ''}</b> · igua${n > 1 ? 'is às' : 'l à'} que sa${n > 1 ? 'em' : 'i'} na impressora<span class="dedos">. Para ampliar a folha, abra dois dedos sobre ela.</span>`}</p>${quais.length ? `<label><input type="checkbox" id="juntoNoManual"${junta ? ' checked' : ''}>Com o manual de cada ${area.querySelector('.letras') ? 'móvel' : 'módulo'}</label>` : ''}${porque ? `<p class="aviso">${esc(porque.textContent)}</p>` : ''}<button class="btn btn-cobre" id="imprimeManual">Imprimir manual <span class="seta">→</span></button>`;
+    b.innerHTML = `<p class="quantas" role="status">${faltaJuntar ? 'Juntando as folhas de cada móvel…' : `<b>${n} folha${n > 1 ? 's' : ''}</b> · igua${n > 1 ? 'is às' : 'l à'} que sa${n > 1 ? 'em' : 'i'} na impressora${so ? `. Só do móvel aberto, ${esc(so)}: para outro, escolha acima` : ''}<span class="dedos">. Para ampliar a folha, abra dois dedos sobre ela.</span>`}</p>${quais.length ? `<label><input type="checkbox" id="juntoNoManual"${junta ? ' checked' : ''}>Com o manual de cada ${area.querySelector('.letras') ? 'móvel' : 'módulo'}</label>` : ''}${porque ? `<p class="aviso">${esc(porque.textContent)}</p>` : ''}<button class="btn btn-cobre" id="imprimeManual">Imprimir manual <span class="seta">→</span></button>`;
     area.querySelector('.movel').after(b);
     b.querySelector('#imprimeManual').onclick = imprimir;
     const c = b.querySelector('#juntoNoManual'); if (c) c.onchange = () => { cena.semManuais = !c.checked; salvarLogo(); montarManual(true); $('juntoNoManual').focus(); };
@@ -3258,7 +3258,7 @@ function montarMontagem() {
         <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
         <div class="por-fora"><span>Por fora</span><div class="medida">${medida}</div></div>
         <p class="nota">Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}. Chapa e fita sem contar perda no corte e na colagem.${semMedida ? ` <b>${semMedida} peça(s) sem medida ficaram fora da soma.</b>` : ''}</p>
-        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : grupos ? '' : '<p class="saem"></p>'}${grupos ? `<label class="aviso com-manuais"><input type="checkbox" id="comManuais"${cena.semManuais ? '' : ' checked'}> <span>Imprimir junto a folha de cada móvel, com o passo a passo. ${grupos.length > 1 ? `Dá umas ${Math.round(grupos.length * 0.4) * 10} folhas. ` : ''}Para um só, escolha a letra dele acima.</span></label>` : ''}
+        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : ''}${grupos ? '' : '<p class="saem"></p>'}${grupos ? `<label class="aviso com-manuais"><input type="checkbox" id="comManuais"${cena.semManuais ? '' : ' checked'}> <span>Imprimir junto a folha de cada móvel, com o passo a passo. ${grupos.length > 1 ? `Dá umas ${Math.round(grupos.length * 0.4) * 10} folhas. ` : ''}Para um só, escolha a letra dele acima.</span></label>` : ''}
         <div class="acoes"><button class="btn btn-cobre" id="imprimeMovel">Imprimir montagem <span class="seta">→</span></button><button class="btn btn-claro" id="copiarLink" title="Copiar link deste móvel para o montador" aria-label="Copiar link deste móvel para o montador">${ic('link')}<span>Copiar link</span></button></div>
         <p id="copiou" role="status"></p>
       </div>
@@ -3404,7 +3404,8 @@ function montarMontagem() {
   const cm = tela.querySelector('#comManuais'); if (cm) cm.onchange = () => { cena.semManuais = !cm.checked; };
   modo(cena.modo);
   vigia.disconnect(); refaz = des; vigia.observe(area3d);
-  queueMicrotask(() => { const n = area.querySelectorAll('.folha').length, e = el('.saem'); if (e) e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}, com o passo a passo.`; });
+  queueMicrotask(() => { const e = el('.saem'); if (!e || !e.isConnected || vista !== 'montagem') return; const n = papeis(area); // o mesmo que sai na impressora
+    e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}${partesDoMovel.length ? ', só do conjunto. O passo a passo de cada módulo sai na etapa Manual.' : semManual ? '.' : ', com o passo a passo.'}`; });
   ligaConf(tela, mods, mod, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
   corpo.scrollTop = rolagens.get(mod.chave + cena.aba) || 0; if (estreita() && !cena.sel) rolo.scrollTop = corpo.scrollTop || rolagens.get(mod.chave + cena.aba) || 0;
 
