@@ -88,6 +88,7 @@ button, input, select { font-family: inherit; }
 .avisos { display: grid; gap: 8px; margin-top: 12px; }
 .avisos:empty { display: none; }
 .aviso { font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; background: #fff7e8; border: 1px solid #ecd3a4; color: #5c4210; }
+.aviso p + p { margin-top: 4px; }
 .aviso.grave { background: #fdecea; border-color: #f3c4bf; color: #8a1c12; }
 
 /* configuracoes */
@@ -1136,7 +1137,10 @@ const naoConfere = (m, p) => { const c = casar(p, m); return `${m.nome}: não co
 function renderPlanilhas() {
   const area = $('planilhas'), avisos = $('avisos');
   area.innerHTML = ''; avisos.innerHTML = '';
-  const avisar = (txt, grave) => { const d = document.createElement('div'); d.className = 'aviso' + (grave ? ' grave' : ''); d.textContent = txt; avisos.appendChild(d); };
+  const avisar = (txt, grave) => { // os importantes ficam cada um no seu quadro; os outros, juntos num so
+    const d = !grave && avisos.querySelector('.aviso:not(.grave)') || document.createElement('div'), l = document.createElement('p');
+    d.className = 'aviso' + (grave ? ' grave' : ''); l.textContent = txt; d.append(l, ' '); if (grave) avisos.append(d); else avisos.prepend(d);
+  };
   for (const p of planilhas) if (p.qr) {
     const d = document.createElement('div'); d.className = 'chip';
     d.innerHTML = `<span class="arq">${esc(p.nome)}</span><b>${p.pecas.length} peças, pelo QR Code</b><button class="tirar" title="Tirar este móvel" aria-label="Tirar este móvel">×</button>`;
@@ -4745,7 +4749,7 @@ const carregar = files => filaAnexos = filaAnexos.then(() => { lendo = true; ret
 async function anexar(files) {
   $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
   await listaPronta;
-  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = [], vistaIni = vista; let reabriu = 0;
+  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = [], vistaIni = vista, semMaquina = antes && antes.p && !antes.m ? antes.p : null; let reabriu = 0;
   const reabre = d => { poeNaTela(d); reabriu++; reabertos.add((d.p || d.m).pid); return true; };
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
   const addPlanilha = async (nome, dados, pronta) => {
@@ -4832,6 +4836,7 @@ async function anexar(files) {
   else if (reabriu) avisos.push('Este projeto já estava salvo: abri o que você tinha.');
   if (juntou.length) avisos.push(`Juntei com ${juntou.join(', ')}, que estava guardado em Projetos.`);
   if (trocou && atual) saiu = atual;
+  if (semMaquina && fica && fica.p === semMaquina && fica.m) avisos.push('As peças agora usam o número da máquina, no lugar do número do item. O que você já imprimiu tem o número antigo: imprima de novo.');
   if (saiu && !saiu.p && fica.p) avisos.push(`A lista não confere com ${saiu.m.nome}, então são dois projetos.`);
   if (grupos.length) ficaUm(fica);
   if (trocou) { const pular = $('pular').value; zeraTela(); if (!antes) $('pular').value = pular; }
