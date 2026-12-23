@@ -4738,7 +4738,7 @@ const carregar = files => filaAnexos = filaAnexos.then(() => { lendo = true; ret
 async function anexar(files) {
   $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
   await listaPronta;
-  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = []; let reabriu = 0;
+  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = [], vistaIni = vista; let reabriu = 0;
   const reabre = d => { poeNaTela(d); reabriu++; reabertos.add((d.p || d.m).pid); return true; };
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
   const addPlanilha = async (nome, dados, pronta) => {
@@ -4832,6 +4832,7 @@ async function anexar(files) {
   if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); // pede ao navegador para nao apagar sozinho quando faltar espaco
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
+  if (trocou || escolher || erros.length || vista !== vistaIni) scrollTo(0, 0); // o que abriu, ou o recado do erro, aparece desde o comeco
   if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`Projeto anterior ${jaSalvo(saiu) ? 'salvo' : 'continua'} em Projetos.`); }
   if (avisos.length) recado(avisos.join(' '));
 }
