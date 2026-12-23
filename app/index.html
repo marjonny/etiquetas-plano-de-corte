@@ -449,7 +449,7 @@ button, input, select { font-family: inherit; }
   .salvo i { flex: none; position: relative; width: 76px; height: 62px; display: grid; place-items: center; color: var(--cinza); } .salvo i img { width: 100%; height: 100%; object-fit: contain; display: block; position: absolute; inset: 0; } .salvo i .ic { width: 30px; height: 30px; }
   .salvo .q { min-width: 0; flex: 1; } .salvo .q > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .salvo strong { font-size: 16px; line-height: 1.3; } .salvo .arq { font-size: 13px; color: var(--cinza); line-height: 1.45; } .salvo small { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--cinza); }
   .salvo time { flex: none; font-size: 13px; color: var(--cinza); } .salvo .selo { flex: none; font-size: 12px; font-weight: 700; color: #1f5c38; background: #e6f4ea; border-radius: 999px; padding: 3px 10px; }
-  .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
+  .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz [data-faz=abrir] { border: 1px solid var(--linha); padding: 0 16px; } .salvo .faz [data-faz=abrir]:hover { border-color: var(--cobre); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
   .guardados .nota { font-size: 13px; line-height: 1.55; color: var(--cinza); margin-top: 16px; }
   .salvo .dia { display: none; }
   .nao-montou { overflow-y: auto; } .nao-montou .topo-movel { border-bottom: 1px solid var(--linha); border-radius: 10px; margin-bottom: 10px; }
@@ -464,7 +464,6 @@ button, input, select { font-family: inherit; }
   .lat-fina .lat-cab { flex-direction: column; gap: 14px; padding: 0; } .lat-fina .lat-marca { width: 25px; overflow: hidden; } .lat-fina .lat-cab button svg { transform: scaleX(-1); } .lat-fina .lat-site { display: none; } .lat-fina .abas .longo { display: none; } .lat-fina .abas button { position: relative; flex-direction: column; justify-content: center; gap: 4px; height: 58px; padding: 6px 0 0; font-size: 11px; } .lat-fina .abas .n { position: absolute; left: 3px; top: 4px; width: 15px; height: 15px; font-size: 9.5px; }
 }
 @media screen and (min-width: 901px) and (max-width: 1499px) { .liga button:not([data-cheia]) .ic { display: none; } .controles { gap: 6px 14px; } .controles input { width: 70px; } }
-@media screen and (min-width: 901px) { [data-vista=montagem] > #desfazer { bottom: 78px; } }
 @media screen and (min-width: 901px) and (max-width: 1699px) { :is([data-vista=montagem], [data-vista=manual]) #resumo { display: none; } }
 @media screen and (min-width: 901px) and (max-width: 1499px) { #btnProjetos { max-width: 300px; } }
 @media screen and (min-width: 901px) and (max-width: 1299px) { .com-projeto #btnConfig { padding: 0 11px; } .com-projeto #btnConfig span, #btnTrocar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #btnProxima .longo:first-child { display: none; } #btnProjetos { max-width: 260px; } }
@@ -477,7 +476,7 @@ button, input, select { font-family: inherit; }
   :is([data-vista=montagem], [data-vista=manual]).com-projeto #btnImprimir { display: none; }
   :is([data-vista=montagem], [data-vista=manual]) .barra { left: 0; } .qual button, #btnTrocar { height: 42px; background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; } #nProjetos small { color: var(--areia); }
   .qual { left: 12px; } .com-projeto .topo-in { justify-content: flex-end; } .com-projeto:not([data-vista=projetos], .so-qr) .topo .marca { display: none; } #btnTrocar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #btnProjetos { max-width: calc(100vw - 236px); } :is([data-vista=etiquetas], [data-vista=mapas]) :is(#nAvisos, #btnProjetos .ic) { display: none; } body #desfazer { bottom: 74px; width: calc(100vw - 24px); justify-content: space-between; } :is([data-vista=montagem], [data-vista=manual]) #btnProjetos { max-width: calc(100vw - 134px); } .so-qr[data-vista] .barra { left: 96px; } .so-qr[data-vista] #btnProjetos { max-width: calc(100vw - 180px); }
+  #btnProjetos { max-width: calc(100vw - 236px); } :is([data-vista=etiquetas], [data-vista=mapas]) :is(#nAvisos, #btnProjetos .ic) { display: none; } :is([data-vista=montagem], [data-vista=manual]) #btnProjetos { max-width: calc(100vw - 134px); } .so-qr[data-vista] .barra { left: 96px; } .so-qr[data-vista] #btnProjetos { max-width: calc(100vw - 180px); }
   .com-projeto #btnProxima { position: fixed; z-index: 6; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 44px; padding: 0 14px; } .com-projeto:not([data-vista=montagem]) #btnProxima { box-shadow: 0 6px 20px rgba(22,24,29,.28); } #btnProxima .longo { display: inline; } [data-vista=montagem] #btnProxima .longo { display: none; }
   .com-projeto[data-vista=montagem]:not(.so-qr) .acoes { padding-right: 112px; } .com-projeto:not(.so-qr) #copiarLink span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #falta { padding: 24px 12px 80px; }
   #nAvisos { overflow: hidden; text-overflow: ellipsis; }
@@ -515,8 +514,8 @@ button, input, select { font-family: inherit; }
 #usados { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #usados[hidden] { display: none; }
 .chip .tirar-maq { margin-left: -8px; background: none; }
 .achada { box-shadow: 0 0 0 1mm #2c7a4b; background: #eaf7ee !important; }
-#desfazer { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; background: var(--grafite2); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: 94vw; }
-#desfazer[hidden] { display: none; } #desfazer button { background: none; border: 0; color: var(--areia); font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px; }
+#desfazer { margin: 8px 12px 0; flex: none; background: #e6f4ea; color: #1f5c38; border: 1px solid #b9dcc5; padding: 7px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.4; display: flex; gap: 14px; align-items: center; } /* fica no fluxo da pagina, para nao tapar botao nenhum */
+#desfazer[hidden] { display: none; } #desfazer button { background: none; border: 0; color: #1f5c38; text-decoration: underline; font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px; }
 #nadaImprimir { display: none; }
 :focus-visible { outline: 3px solid var(--cobre) !important; outline-offset: 2px; }
 @media screen { .folha { zoom: var(--z, 1); } }
@@ -575,6 +574,7 @@ button, input, select { font-family: inherit; }
 
 <div id="erro" class="erro" role="alert" hidden></div>
 <div id="avisoSalvar" class="erro" role="alert" hidden></div>
+<div id="desfazer" role="status" hidden></div>
 
 <section class="abertura" id="vazio">
   <div class="conversa">
@@ -669,7 +669,6 @@ button, input, select { font-family: inherit; }
 <div id="montagem" hidden></div>
 <div id="falta" hidden></div>
 
-<div id="desfazer" role="status" hidden></div>
 <div id="nadaImprimir">Não há nada para imprimir nesta tela.</div>
 <footer class="rodape"><div><span>MOB CORTES · Corte e fitagem de chapas MDF · Parauapebas-PA</span><a href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a></div></footer>
 <script>
@@ -957,7 +956,7 @@ function pintaSalvos() {
   $('listaSalvos').innerHTML = aLista().map(x => {
     const on = naTela(x.pid), nome = esc(nomeSalvo(x)), d = new Date(x.mexido);
     const conta = x.pecas ? [x.modulos ? plural(x.moveis, 'módulo', 'módulos') : plural(x.moveis, 'móvel', 'móveis'), plural(x.pecas, 'peça', 'peças'), x.maq && 'com o arquivo da máquina'] : ['só o arquivo da máquina', plural(x.chapas, 'chapa', 'chapas')];
-    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}<div class="faz">${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : ''}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
+    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}<div class="faz">${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : `<button data-faz="abrir" aria-label="Abrir ${nome}">Abrir</button>`}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
   }).join('') || '<li class="nota">Nenhum projeto salvo ainda.</li>';
   if (foco) { const b = area.querySelector(`[data-pid="${foco[0]}"] [data-faz=${foco[1]}]`); if (b) b.focus(); }
 }
@@ -4476,15 +4475,15 @@ async function anexar(files) {
   } else if (escolher) { const boas = listas.filter(l => casar(l.p, g.m).ok); if (boas.length) erros.push(`${g.m.nome}: serve em mais de uma planilha (${boas.map(nomeGrupo).join(', ')}). Abra o projeto certo e anexe este arquivo de novo nele.`); }
   if (escolher) avisos.push(`${novos.length} projetos salvos. Escolha qual abrir.`);
   else if (reabriu) avisos.push('Este projeto já estava salvo: abri o que você tinha.');
-  if (trocou && atual && !reabriu && fica.p) avisos.push('Projeto novo aberto.');
-  if (trocou && atual) saiu = [(atual.p || !fica.p ? '' : `A lista não confere com ${atual.m.nome}, então são dois projetos. `) + nomeGrupo(atual), atual];
+  if (trocou && atual) saiu = atual;
+  if (saiu && !saiu.p && fica.p) avisos.push(`A lista não confere com ${saiu.m.nome}, então são dois projetos.`);
   if (grupos.length) ficaUm(fica);
   if (trocou) { const pular = $('pular').value; zeraTela(); if (!antes) $('pular').value = pular; }
   if (escolher) vista = 'projetos'; else if (fica && (trocou || vista === 'projetos' || !antes.p && fica.p)) vista = lugarDe(fica);
   if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); // pede ao navegador para nao apagar sozinho quando faltar espaco
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
-  if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`${saiu[0]} continua ${(naLista.get(saiu[1].pid) || {}).salvo ? 'salvo ' : ''}em Projetos.`); }
+  if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`Projeto anterior ${(naLista.get(saiu.pid) || {}).salvo ? 'salvo' : 'continua'} em Projetos.`); }
   if (avisos.length) recado(avisos.join(' '));
 }
 
