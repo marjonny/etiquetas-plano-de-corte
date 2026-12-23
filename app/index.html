@@ -906,6 +906,7 @@ async function leSalvo(pid) { // { p, m } pronto para a tela, ou null
 }
 function poeNaTela(d) { const pid = (d.p || d.m).pid, espera = aGuardar.some(g => g.pid === pid); aGuardar = aGuardar.filter(g => g.pid !== pid); if (d.p) planilhas.push(d.p); if (d.m) maquinas.push(d.m); const g = { p: d.p || null, m: d.m || null }; if (!espera) naLista.set(pid, { cara: caraDe(g), salvo: true }); }
 const carregaLista = () => listaPronta = noBanco('readonly', l => l.getAll()).then(l => { salvosLista = l.sort((a, b) => b.mexido - a.mexido); }, () => {}).then(() => { if (comecou && !planilhas.length && !maquinas.length && (vista === 'projetos') !== temLista()) atualizar(); else pintaSalvos(); });
+let lendo = false; // enquanto le os arquivos, um toque nas abas ou na lista nao pode separar a lista da maquina que ainda vai chegar
 let comecou = false; // so depois de ler o que estava aberto da para saber que tela mostrar
 const nomeGrupo = g => g.p ? nomeSalvo(g.p) : g.m.nome;
 const lugarDe = g => !g.p ? 'mapas' : modulosDe(g.p).some(m => deduzir(m).caixas) ? 'montagem' : 'etiquetas'; // onde o projeto abre: no movel, para conferir se e ele mesmo
@@ -922,6 +923,7 @@ function zeraTela() {
   Object.assign(cena, { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null }); ocultas.clear(); rolagens.clear();
 }
 function fechar() { // sai da tela e continua salvo
+  if (lendo) return;
   const meu = proprio();
   if (!meu && !confirm('O móvel aberto pelo QR Code também sai da tela. Para ver de novo, aponte a câmera para a etiqueta.\n\nFechar?')) return;
   if (meu) ficaUm(null);
@@ -930,6 +932,7 @@ function fechar() { // sai da tela e continua salvo
 }
 let vistaAntes = 'montagem';
 async function abrirSalvo(pid) { // o que estava aberto sai da tela e continua salvo
+  if (lendo) await filaAnexos;
   if (naTela(pid)) { vista = vistaAntes; atualizar(); return; }
   const d = await leSalvo(pid).catch(() => null);
   if (naTela(pid)) return; // dois cliques seguidos
@@ -939,6 +942,7 @@ async function abrirSalvo(pid) { // o que estava aberto sai da tela e continua s
 }
 const nomeSalvo = x => [x.cliente, x.nome].filter(Boolean).join(' · ');
 async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
+  if (lendo) await filaAnexos;
   const x = aLista().find(x => x.pid === pid);
   if (!x || !confirm(`Excluir o projeto "${nomeSalvo(x)}" deste navegador?\n\nNão dá para desfazer. O que já está salvo online para o QR Code das etiquetas não muda.`)) return;
   clearTimeout(esperaSalvar); esperaSalvar = 0; $('desfazer').hidden = true; $('erro').hidden = true;
@@ -1149,8 +1153,9 @@ function pintaEtapa() { // o nome do projeto no alto, o botao da proxima etapa e
   if (f && f[2]) area.querySelector('button').onclick = () => $('arquivo').click();
   return !!f;
 }
-const irPara = v => { vista = v; montar(); scrollTo(0, 0); };
+const irPara = v => { vista = v; if (!lendo) montar(); scrollTo(0, 0); };
 function atualizar() {
+  if (lendo) return; // o anexo desenha tudo quando terminar
   vincular(); ficaUm();
   renderPlanilhas(); armaTela();
   nomeArquivo();
@@ -4533,7 +4538,7 @@ async function lerPlanilha(nome, dados) {
 }
 
 let filaAnexos = Promise.resolve();
-const carregar = files => filaAnexos = filaAnexos.then(() => anexar(files)).catch(e => { console.error(e); atualizar(); }); // um anexo de cada vez
+const carregar = files => filaAnexos = filaAnexos.then(() => { lendo = true; return anexar(files); }).catch(e => { console.error(e); lendo = false; atualizar(); }); // um anexo de cada vez
 async function anexar(files) {
   $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
   await listaPronta;
@@ -4612,7 +4617,7 @@ async function anexar(files) {
     else if (boas.length) erros.push(`${p.nome}: ${boas.length} arquivos da máquina guardados servem nesta lista (${boas.map(d => d.m.nome).join(', ')}). Anexe de novo o arquivo certo.`);
   }
   // um projeto por vez: arquivos do mesmo trabalho ja se juntaram; de outro trabalho, o novo abre e o anterior continua salvo
-  vincular();
+  lendo = false; vincular();
   const grupos = projetosAbertos(), atual = antes && grupos.find(g => antes.p ? g.p === antes.p : g.m === antes.m), novos = grupos.filter(g => g !== atual), listas = novos.filter(g => g.p), maqs = novos.filter(g => !g.p), avisos = []; let saiu = null;
   const escolher = listas.length > 1 || !listas.length && maqs.length > 1 && !(atual && atual.p);
   const fica = escolher ? atual || null : listas[0] || (atual && atual.p ? atual : maqs[0] || atual || null), trocou = !!fica && fica !== atual;
