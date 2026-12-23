@@ -68,6 +68,8 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 
 A aba "Manual" mostra as próprias folhas de montagem da impressão (`montarManual`), uma embaixo da outra. Não existe uma segunda versão: o que muda na folha muda nos dois lugares. No projeto inteiro, a caixa junta as folhas de cada móvel ou módulo.
 
+As folhas de montagem seguem a identidade de mobcortes.com.br: logo MOB CORTES em todas (a logo escolhida em Configurações vale só para as etiquetas e o mapa das chapas), traço cobre nos títulos e as letras do site, Inter e IBM Plex Mono, embutidas e reduzidas (licença SIL Open Font 1.1). O estilo fica num bloco só, no fim do CSS, sempre com `#montagem .folha` na frente.
+
 ## Projetos salvos
 
 - Todo projeto anexado fica salvo sozinho no banco do navegador (IndexedDB `mobcortesProjetos`: `lista` tem a ficha, `dados` o conteúdo). Nada disso vai para o servidor.
