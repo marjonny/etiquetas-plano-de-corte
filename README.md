@@ -19,6 +19,15 @@ Um projeto aberto por vez. O cliente e o nome do arquivo ficam sempre no alto, c
 
 Os números mostram a sequência, mas qualquer etapa abre a qualquer hora. Só com o arquivo da máquina, o projeto abre no mapa; se nada monta, abre nas etiquetas.
 
+## Numeração por letra
+
+Cada móvel tem uma letra e cada peça um número dentro dela: A1, A2, B1 (`siglasDe`, `numDe`). É o mesmo número na etiqueta, no mapa das chapas, no móvel montado e no manual.
+
+- No Promob vale a letra do projeto. Peça sem letra sai como SL1, SL2. No Upmobb, os módulos ganham A, B, C na ordem, e as peças avulsas ficam juntas na última letra.
+- O número sai do tipo, do nome, da medida e do ID da peça, e não da ordem do arquivo: por isso é o mesmo por qualquer arquivo do projeto.
+- O número da máquina, o da lista e o ID ficam na ficha, e "Achar peça" continua achando por eles.
+- QR impresso antes da letra abre com o número que está no papel. As ferragens do manual usam letra minúscula (a, b, c), para não confundir com o móvel.
+
 ## Como está montado
 
 - `app/`: a página. `servidor.js`: serve a página e guarda os móveis (Node, sem dependências).
@@ -50,15 +59,36 @@ A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas
 
 Solte o `.rar` inteiro que o Promob gera (pacote do Smart Cabinets). A página abre o RAR 5 sozinha (`abrirRar`) e lê `INTEGRACAO/INTEGRACAO.dat`, um banco SQLite (`lerBanco`), e o `.promob`, um ZIP (`lerPromob`). Nada sai do navegador.
 
-- **Peças:** medida, material, fita e a cor dela (só sai na etiqueta quando não é a da chapa). O número é o do romaneio; o ID e o módulo são os do Promob.
+- **Peças:** medida, material, fita e a cor dela (só sai na etiqueta quando não é a da chapa). O ID e o módulo são os do Promob.
 - **Furos:** face da frente, verso e topo. X e Y contam do canto da peça; no rasgo, a medida da largura é a linha do meio da serra. Furo de 1 mm é só marca.
 - **Montagem:** cada peça tem o lugar gravado no projeto (`montado`, `ambiente`), então nada é deduzido. O campo `pos` da peça é a caixa dela na casa; `giro`, para que lado o módulo olha; `dob`, para que lado a porta olha e onde está a dobradiça (pelos furos de caneco).
 - **Letras (`gruposPromob`):** os módulos são juntados pela letra do móvel. Primeiro vale a letra que o Promob põe no nome do módulo ou da peça (`A_PNL`); sem letra, a peça vai para o móvel em que mais encosta (até 10 mm) e isso aparece como suposição. Os rodapés formam um grupo próprio, com o móvel que fica em cima de cada um. Projeto sem letras continua com a lista.
 - **Etapas:** rodapés, balcões, aéreos e acabamentos. É uma sugestão, a página diz isso.
 - **Ferragens:** no projeto inteiro, a lista do almoxarifado (`Price.Smart`); em cada móvel, a ferragem pendurada nas peças dele na cena (`.ambient3d`, lida por `ferrDaCena`), com o mesmo código. Parafuso de caixa, cavilha e cantoneira contam pelo desenho deles, e só valem se a soma der igual ao almoxarifado. O parafuso de 16 mm vem das marcas da chapa, porque o projeto só dá o total. O tapa-furo fica só no total. Projeto salvo antes disso pede para anexar o `.rar` de novo.
 - **QR:** leva o lugar das peças, e o furo de topo vai com 5 números. Os QR antigos continuam abrindo.
-- **O que não traz:** mapa das chapas. Só o `..._CORTECLOUD.json`, sozinho, dá as etiquetas, sem ID, QR nem montagem.
+- **O que não traz:** mapa das chapas. Ele vem no `NESTING_ETIQUETAS.json` (abaixo).
 - **Não sei ler:** RAR antigo (versão 4), com senha, em volumes ou "sólido". A página avisa.
+
+## Corte Cloud (`..._CORTECLOUD.json`)
+
+Traz peças, fita, furos e rasgos, mas não o lugar das peças nem o ID. O móvel é montado pelos furos (`montaFuros`): a peça só entra quando os furos dela caem em cima dos furos da vizinha. O que não casa fica de fora e é avisado. Móvel de canto é recusado. Sai sem QR e sem passo a passo.
+
+## Mapa das chapas do Promob (`NESTING_ETIQUETAS.json`)
+
+Traz cada peça com a chapa, o lugar em que sai, o contorno e os furos da frente (`lerNesting`). Abre sozinho, com etiquetas, mapa e móvel montado; junto com o `.rar` ou o `..._CORTECLOUD.json` do mesmo projeto, em qualquer ordem, entra como o mapa dele (`casarNest`).
+
+- **Não traz:** a medida da chapa, as sobras, a fundura dos furos, os furos do verso e os de topo. A folha diz isso.
+- **Fundura (`fundurasNest`):** é deduzida pelo desenho dos furos. No teste, em quatro projetos que trazem a fundura, só 3 marcas de uma travessa saem diferentes.
+- **Móvel montado:** o recuo das prateleiras e travessas é suposição. Móvel preso com tambor de 20 mm e móvel de canto são recusados.
+
+## Listagem do Promob (CSV)
+
+O `..._LISTAGEM.csv` do Promob é reconhecido pelo cabeçalho (`lerListagem`), sem perguntar as colunas.
+
+- **Etiquetas:** medida, material, fita por lado (`FITA_1C`, `2C`, `1P`, `2P`), letra do móvel, o que ele é ("Aéreo, 3 portas", `oQueE`) e nome da peça em português. Peça sem letra sai como "Sem letra".
+- **Móvel montado (`montaListagem`):** só com nomes e medidas. O teste monta assim os móveis do `Promob_cozinha.rar` e compara com o lugar gravado: até 1,6 mm na largura e na altura e 6 mm na profundidade. É suposição, e aparece como tal: altura das prateleiras, ordem das gavetas e lado da divisória (vem do nome da porta sozinha). Móvel de canto é recusado.
+- **O que não sai:** QR, passo a passo e mapa das chapas. A listagem não traz ID nem furos; para isso, solte o `.rar` inteiro.
+- **Fita em dúvida:** se o `ROTEIRO` ou as colunas `LAM` não batem com as colunas de fita, a página avisa os números das peças. A etiqueta segue as colunas de fita.
 
 ## Planilhas de outros programas
 
