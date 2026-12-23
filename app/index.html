@@ -3778,7 +3778,7 @@ async function apontouPeca(mod, id) { // marca sozinha; peca com mais de uma uni
   const c = confDe(cod); await preparaConf(c, [x]); muda(mod, [marcaNova(c, x)], 1);
 }
 function fichaConf(fi, mod, p) { // o botao grande, logo abaixo do nome da peca
-  if (!codConf(mod)) return;
+  if (!codConf(mod) || !fi.querySelector('header')) return; // no manual a ficha nao e desenhada
   let e = fi.querySelector('.confere');
   if (!e) { e = document.createElement('div'); e.className = 'confere'; fi.querySelector('header').after(e); }
   const s = situacao(mod), c = confDe(codConf(mod)), x = s && s.pecas.find(x => x.id === idConf(p));
