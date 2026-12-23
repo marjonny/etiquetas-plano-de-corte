@@ -88,6 +88,7 @@ button, input, select { font-family: inherit; }
 .avisos { display: grid; gap: 8px; margin-top: 12px; }
 .avisos:empty { display: none; }
 .aviso { font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; background: #fff7e8; border: 1px solid #ecd3a4; color: #5c4210; }
+.aviso p + p { margin-top: 4px; }
 .aviso.grave { background: #fdecea; border-color: #f3c4bf; color: #8a1c12; }
 
 /* configuracoes */
@@ -661,7 +662,7 @@ button, input, select { font-family: inherit; }
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <div class="privado">Seus arquivos não são enviados para a internet. Os projetos ficam salvos só neste navegador, até você excluir.</div>
+    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Para o QR Code da etiqueta abrir no celular, as peças de cada móvel, com o nome do projeto e do móvel, são salvas online embaralhadas: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, elas não são enviadas.</div>
   </div>
 </section>
 
@@ -669,7 +670,7 @@ button, input, select { font-family: inherit; }
   <div class="g-cab"><div><div class="eyebrow">Salvos neste navegador</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
   <ul class="salvos" id="listaSalvos"></ul>
   <button class="btn-link" id="verQR" hidden></button>
-  <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho, só neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
+  <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
 </section>
 
 <section class="barra" id="barra" hidden>
@@ -1138,7 +1139,10 @@ const naoConfere = (m, p) => { const c = casar(p, m); return `${m.nome}: não co
 function renderPlanilhas() {
   const area = $('planilhas'), avisos = $('avisos');
   area.innerHTML = ''; avisos.innerHTML = '';
-  const avisar = (txt, grave) => { const d = document.createElement('div'); d.className = 'aviso' + (grave ? ' grave' : ''); d.textContent = txt; avisos.appendChild(d); };
+  const avisar = (txt, grave) => { // os importantes ficam cada um no seu quadro; os outros, juntos num so
+    const d = !grave && avisos.querySelector('.aviso:not(.grave)') || document.createElement('div'), l = document.createElement('p');
+    d.className = 'aviso' + (grave ? ' grave' : ''); l.textContent = txt; d.append(l, ' '); if (grave) avisos.append(d); else avisos.prepend(d);
+  };
   for (const p of planilhas) if (p.qr) {
     const d = document.createElement('div'); d.className = 'chip';
     d.innerHTML = `<span class="arq">${esc(p.nome)}</span><b>${p.pecas.length} peças, pelo QR Code</b><button class="tirar" title="Tirar este móvel" aria-label="Tirar este móvel">×</button>`;
@@ -1155,7 +1159,7 @@ function renderPlanilhas() {
     if (p.maq) d.querySelector('.tirar-maq').onclick = () => tirarDaTela(p, p.maq);
     area.appendChild(d);
     if (!modulosDe(p).some(m => deduzir(m).caixas)) avisar(`${p.nome}: não consegui montar nenhum móvel deste projeto. O motivo está em Móvel montado.`);
-    if (p.lida) { avisar(`${p.nome}: ${p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
+    if (p.lida) { avisar(`${p.nome}: ${p.maq ? p.lida[0].replace(' O número da máquina e o mapa das chapas só vêm com o arquivo da máquina.', '') : p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
     if (p.pecas.some(x => x.usiB === undefined)) avisar(`${p.nome}: foi guardado por uma versão antiga da página, que não lia o furo no verso. Anexe a planilha de novo para a etiqueta sair com FURAR VERSO onde precisa.`, true);
     const semMed = p.pecas.filter(x => x.comp === null || x.larg === null), grande = p.pecas.filter(x => Math.max(x.comp, x.larg) > 2800 || Math.min(x.comp, x.larg) > 1900);
     if (semMed.length) avisar(`${p.nome}: ${semMed.length} peça(s) sem medida na planilha: ${semMed.slice(0, 6).map(x => x.desc).join(', ')}.`, true);
@@ -1345,13 +1349,25 @@ function mostrarMarcas() {
   $('marcas').className = n ? 'forte' : ''; $('todas').hidden = !n;
   if (vista === 'etiquetas') $('oQueImprime').textContent = n ? `${n} marcada${n > 1 ? 's' : ''}` : 'etiquetas';
 }
+function acharNoutro(q) { // o movel que tem a peca: { mod, M, p }. No Promob, o movel da letra, com os acabamentos
+  const mods = planilhas.flatMap(modulosDe), deds = mods.map(deduzir), bate = (m, p) => /^\d+$/.test(q) ? [numDe(m.pl, p), p.idPeca].includes(q) : sem([p.peca, p.desc].join(' ')).includes(q);
+  const conj = conjuntosDe(mods, deds).map(([mod, M]) => ({ mod, M })), letras = conj.filter(x => x.M.grupo), inteiros = conj.filter(x => !x.M.grupo);
+  const l = [...letras, ...mods.map((mod, k) => ({ mod, M: deds[k] })), ...inteiros].map(x => ({ ...x, p: x.mod.pecas.find(p => bate(x.mod, p)) })).filter(x => x.p);
+  return l.find(x => x.M.caixas && x.M.caixas.some(c => c.p === x.p)) || l.find(x => x.M.caixas) || l[0];
+}
 function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
   document.querySelectorAll('.achada').forEach(e => e.classList.remove('achada'));
   const q = sem($('achar').value), area = $({ etiquetas: 'folhas', mapas: 'mapas', montagem: 'montagem' }[vista]);
   if (!q || !area) { $('achou').textContent = ''; return; }
   const l = [...area.querySelectorAll('[data-ids]')].filter(e => /^\d+$/.test(q) ? e.dataset.ids.split('|').includes(q) : sem(e.dataset.t).includes(q));
   l.forEach(e => e.classList.add('achada'));
-  $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : 'Não achei nesta aba.';
+  $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : vista === 'mapas' ? 'Não achei no mapa das chapas.' : 'Não achei neste projeto.';
+  if (!l.length && vista === 'montagem') { // a peca pode ser de outro movel: abre ele
+    const o = acharNoutro(q); if (!o) return;
+    if (rolar && o.mod.chave !== cena.mod) { Object.assign(cena, { mod: o.mod.chave, modo: 'tudo', sel: null, ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); montar(); if (o.M.caixas) return achar(true); }
+    $('achou').textContent = `${o.p.peca || o.p.desc}: ${o.mod.chave !== cena.mod ? `está em ${o.mod.nome}.` : o.M.avulsa ? 'é uma peça avulsa.' : 'é deste móvel, mas ficou fora do desenho.'}`;
+    return;
+  }
   if (!rolar || !l.length) return;
   if (vista === 'montagem') document.querySelector('#aba-pecas')?.click();
   const d = l[0].closest('details'); if (d) d.open = true;
@@ -3256,9 +3272,9 @@ function montarManual(topo) {
   montarMontagem();
   const quais = manuaisDentro(), junta = quais.length > 0 && !cena.semManuais;
   const barra = () => {
-    const n = faltaJuntar ? 1 : papeis(area), porque = area.querySelector('.sem-manual'); if (!n) return;
+    const n = faltaJuntar ? 1 : papeis(area), porque = area.querySelector('.sem-manual'), so = !quais.length && area.querySelectorAll('.cartao').length > 1 && (area.querySelector('.cartao.ativo strong') || {}).textContent; if (!n) return;
     const b = document.createElement('div'); b.className = 'barra-manual';
-    b.innerHTML = `<p class="quantas" role="status">${faltaJuntar ? 'Juntando as folhas de cada móvel…' : `<b>${n} folha${n > 1 ? 's' : ''}</b> · igua${n > 1 ? 'is às' : 'l à'} que sa${n > 1 ? 'em' : 'i'} na impressora<span class="dedos">. Para ampliar a folha, abra dois dedos sobre ela.</span>`}</p>${quais.length ? `<label><input type="checkbox" id="juntoNoManual"${junta ? ' checked' : ''}>Com o manual de cada ${area.querySelector('.letras') ? 'móvel' : 'módulo'}</label>` : ''}${porque ? `<p class="aviso">${esc(porque.textContent)}</p>` : ''}<button class="btn btn-cobre" id="imprimeManual">Imprimir manual <span class="seta">→</span></button>`;
+    b.innerHTML = `<p class="quantas" role="status">${faltaJuntar ? 'Juntando as folhas de cada móvel…' : `<b>${n} folha${n > 1 ? 's' : ''}</b> · igua${n > 1 ? 'is às' : 'l à'} que sa${n > 1 ? 'em' : 'i'} na impressora${so ? `. Só do móvel aberto, ${esc(so)}: para outro, escolha acima` : ''}<span class="dedos">. Para ampliar a folha, abra dois dedos sobre ela.</span>`}</p>${quais.length ? `<label><input type="checkbox" id="juntoNoManual"${junta ? ' checked' : ''}>Com o manual de cada ${area.querySelector('.letras') ? 'móvel' : 'módulo'}</label>` : ''}${porque ? `<p class="aviso">${esc(porque.textContent)}</p>` : ''}<button class="btn btn-cobre" id="imprimeManual">Imprimir manual <span class="seta">→</span></button>`;
     area.querySelector('.movel').after(b);
     b.querySelector('#imprimeManual').onclick = imprimir;
     const c = b.querySelector('#juntoNoManual'); if (c) c.onchange = () => { cena.semManuais = !c.checked; salvarLogo(); montarManual(true); $('juntoNoManual').focus(); };
@@ -3289,6 +3305,13 @@ function montarMontagem() {
   const cartoes = faixaLetras(mods, deds, mod) + faixaModulos(mods, deds, mod, soltos), lista0 = (soltos.length > 1 || soltos.length && mods.length > soltos.length ? `<label class="escolha"><span>Ir para</span><select aria-label="Escolher o módulo">${soltos.includes(i) ? '' : '<option value="" selected>Escolha</option>'}${soltos.map(k => [mods[k], k]).map(([m, k]) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.conjunto ? `${m.conjunto.length} módulos` : m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : deds[k].avulsa ? ' (peça avulsa)' : ' (não montado)'}</option>`).join('')}</select></label>` : ''), escolha = cartoes || lista0 ? `<div class="topo-movel"><div class="faixa">${cartoes}</div>${lista0}</div>` : '';
   const ligaEscolha = () => { const f = tela.querySelector('.faixa'), a = f && f.querySelector('.ativo'); if (a) f.scrollLeft = a.offsetLeft - (f.clientWidth - a.offsetWidth) / 2; const s = tela.querySelector('.escolha select'); if (s) s.onchange = e => { if (e.target.value === '') return; cena.mod = mods[+e.target.value].chave; cena.sel = null; desenhaMovel(); }; tela.querySelectorAll('.faixa [data-vai]').forEach(b => { b.onclick = () => vaiPara(b.dataset.vai); }); };
   const vaiPara = chave => { Object.assign(cena, { mod: chave, sel: null, ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); desenhaMovel(); };
+  if (!M.caixas) partesDoMovel = []; // sem isto, o manual juntava as folhas do movel visto antes
+  if (M.avulsa) {
+    const k = deds.findIndex(d => d.caixas && d.caixas.some(c => c.p === x0));
+    tela.classList.add('nao-montou'); tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Peça avulsa</h2><p><b>${esc(x0.peca || x0.desc)}</b>, ${fmt(x0.comp)} × ${fmt(x0.larg)} mm. É uma peça só, não tem o que montar${vista === 'manual' ? ', por isso não tem manual' : ''}. A etiqueta dela sai normalmente.</p>${k < 0 ? '' : `<p><button class="btn-link" id="ondeVai">Ver onde ela vai, em ${esc(mods[k].nome)}</button></p>`}</div>`;
+    if (k >= 0) tela.querySelector('#ondeVai').onclick = () => { vista = 'montagem'; Object.assign(cena, { mod: mods[k].chave, modo: 'tudo', sel: deds[k].caixas.find(c => c.p === x0), ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); montar(); };
+    ligaEscolha(); return;
+  }
   if (!M.caixas) { tela.classList.add('nao-montou'); tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p>${mod.pecas.every(p => /^Peça \d+$/.test(p.desc)) ? '' : `<div class="lado solto">${telaFerragens(ferragens(mod, M))}</div>`}</div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
@@ -3298,6 +3321,7 @@ function montarMontagem() {
   const semMedida = mod.pecas.filter(p => !(p.comp > 0 && p.larg > 0)).reduce((s, p) => s + p.qtdN, 0);
   const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
   const paginas = paginasManual(mod, M, ferr, titulo), semManual = paginas.length ? '' : M.dupla ? 'São duas chapas coladas: uma folha só mostra tudo, sem passo a passo.' : M.exato ? grupos ? '' : `Sai sem o passo a passo: ${M.grupo && M.grupo.solto ? 'são peças que não encostam em nenhum móvel' : M.grupo && M.grupo.base ? 'é o rodapé' : M.grupo ? motivoSemManual(M.grupo.l[0]) : motivoSemManual({ m: mod, M })}. A folha traz o desenho, as peças e as ferragens.` : (M.grupos ? 'O projeto inteiro' : 'Este móvel') + ' sai sem o passo a passo. A folha traz o desenho, as peças e as ferragens.';
+  const modConf = M.grupo && !M.grupo.base && !M.grupo.solto ? M.grupo.l[0].m : mod, partesConf = modConf === mod ? [mod] : mod.conjunto; // a conferencia e de cada parte do movel, como no QR da etiqueta
   const inteiro = mod.conjunto; partesDoMovel = inteiro && !M.exato ? inteiro.filter(m => deds[mods.indexOf(m)].caixas).map(m => m.chave) : [];
   if (cena.modo === 'gaveta' && (!temGav || inteiro)) cena.modo = 'tudo';
   if (!M.caixas.some(c => c.gav === cena.gav)) cena.gav = 0;
@@ -3338,7 +3362,7 @@ function montarMontagem() {
         ${M.alvo ? `<div class="onde-prende">${folhaMarcas(M.alvo, true)}</div>` : ''}
       </div>
       <div id="painel-conferencia" role="tabpanel" aria-labelledby="aba-conferencia">
-        ${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
+        ${NUVEM && (!inteiro || modConf !== mod) ? '<div id="conferencia"></div>' : ''}
         ${M.sup.length ? `<h3 class="eyebrow">Suposição, confirme no projeto</h3><ul class="prova duvida">${li(M.sup)}</ul>` : ''}
         ${foraTxt.length ? `<h3 class="eyebrow">Fora do desenho</h3><ul class="prova fora">${li(foraTxt)}</ul>` : ''}
         <h3 class="eyebrow">Conferido pela página</h3><ul class="prova">${li(M.ok)}</ul>
@@ -3349,7 +3373,7 @@ function montarMontagem() {
         <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
         <div class="por-fora"><span>Por fora</span><div class="medida">${medida}</div></div>
         <p class="nota">Largura × altura × profundidade${temPorta ? ', com as portas' : temGav ? ', com as frentes' : ''}. Chapa e fita sem contar perda no corte e na colagem.${semMedida ? ` <b>${semMedida} peça(s) sem medida ficaram fora da soma.</b>` : ''}</p>
-        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : grupos ? '' : '<p class="saem"></p>'}${grupos ? `<label class="aviso com-manuais"><input type="checkbox" id="comManuais"${cena.semManuais ? '' : ' checked'}> <span>Imprimir junto a folha de cada móvel, com o passo a passo. ${grupos.length > 1 ? `Dá umas ${Math.round(grupos.length * 0.4) * 10} folhas. ` : ''}Para um só, escolha a letra dele acima.</span></label>` : ''}
+        ${semManual ? `<p class="aviso sem-manual">${esc(semManual)}</p>` : ''}${grupos ? '' : '<p class="saem"></p>'}${grupos ? `<label class="aviso com-manuais"><input type="checkbox" id="comManuais"${cena.semManuais ? '' : ' checked'}> <span>Imprimir junto a folha de cada móvel, com o passo a passo. ${grupos.length > 1 ? `Dá umas ${Math.round(grupos.length * 0.4) * 10} folhas. ` : ''}Para um só, escolha a letra dele acima.</span></label>` : ''}
         <div class="acoes"><button class="btn btn-cobre" id="imprimeMovel">Imprimir montagem <span class="seta">→</span></button><button class="btn btn-claro" id="copiarLink" title="Copiar link deste móvel para o montador" aria-label="Copiar link deste móvel para o montador">${ic('link')}<span>Copiar link</span></button></div>
         <p id="copiou" role="status"></p>
       </div>
@@ -3388,7 +3412,7 @@ function montarMontagem() {
     area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto, pl: mod.pl }));
     tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
     if (naFicha !== c) {
-      naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, mod, c.p);
+      naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, partesConf.find(m => m.pecas.includes(c.p)) || mod, c.p);
       if (c) {
         fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
         const b = document.createElement('button'); b.className = 'btn-link some'; b.innerHTML = ic('olhoNao') + 'Esconder esta peça e ver o que está atrás'; b.onclick = () => esconde([c], true); fi.querySelector('dl').after(b);
@@ -3496,8 +3520,9 @@ function montarMontagem() {
   const cm = tela.querySelector('#comManuais'); if (cm) cm.onchange = () => { cena.semManuais = !cm.checked; };
   modo(cena.modo);
   vigia.disconnect(); refaz = des; vigia.observe(area3d);
-  queueMicrotask(() => { const n = area.querySelectorAll('.folha').length, e = el('.saem'); if (e) e.textContent = `Sai${n > 1 ? 'em' : ''} ${n} folha${n > 1 ? 's' : ''}, com o passo a passo.`; });
-  ligaConf(tela, mods, mod, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
+  queueMicrotask(() => { const e = el('.saem'); if (!e || !e.isConnected || vista !== 'montagem') return; const n = papeis(area); // o mesmo que sai na impressora
+    e.textContent = `${n > 1 ? 'Saem' : 'Sai'} ${n} folha${n > 1 ? 's' : ''}${partesDoMovel.length ? ', só do conjunto. O passo a passo de cada módulo sai na etapa Manual.' : semManual ? '.' : ', com o passo a passo.'}`; });
+  ligaConf(tela, mods, modConf, partesConf, p => { const c = M.caixas.find(c => c.p === p); if (c) { if (cena.modo !== 'tudo') modo('tudo'); if (cena.sel !== c) marca(c); rolaFicha(); } });
   corpo.scrollTop = rolagens.get(mod.chave + cena.aba) || 0; if (estreita() && !cena.sel) rolo.scrollTop = corpo.scrollTop || rolagens.get(mod.chave + cena.aba) || 0;
 
   // folha A4 para imprimir
@@ -3857,7 +3882,7 @@ async function apontouPeca(mod, id) { // marca sozinha; peca com mais de uma uni
   const c = confDe(cod); await preparaConf(c, [x]); muda(mod, [marcaNova(c, x)], 1);
 }
 function fichaConf(fi, mod, p) { // o botao grande, logo abaixo do nome da peca
-  if (!codConf(mod)) return;
+  if (!codConf(mod) || !fi.querySelector('header')) return; // no manual a ficha nao e desenhada
   let e = fi.querySelector('.confere');
   if (!e) { e = document.createElement('div'); e.className = 'confere'; fi.querySelector('header').after(e); }
   const s = situacao(mod), c = confDe(codConf(mod)), x = s && s.pecas.find(x => x.id === idConf(p));
@@ -3873,7 +3898,7 @@ function fichaConf(fi, mod, p) { // o botao grande, logo abaixo do nome da peca
   if (b('menos')) b('menos').onclick = () => { if (!cedo()) desmarcaUma(mod, agora()); };
   if (focado && e.querySelector('button')) e.querySelector('button').focus();
 }
-function ligaConf(tela, mods, mod, abre) {
+function ligaConf(tela, mods, mod, partes, abre) { // partes: o movel e os acabamentos dele, cada um com a sua conferencia
   const area = tela.querySelector('#conferencia');
   telaConf = null;
   if (!area) return;
@@ -3885,7 +3910,7 @@ function ligaConf(tela, mods, mod, abre) {
   area.innerHTML = `${titulo}<div class="conta" role="status"></div><div class="trilho"><i style="width:0"></i></div><div id="confAviso" role="status"></div>
     <details data-det="faltam"><summary></summary><ul data-lista="faltam"></ul></details><details data-det="feitas"><summary></summary><ul data-lista="feitas"></ul></details>
     <label class="check"><input type="checkbox" id="confAuto"${ler('confAuto') === '1' ? ' checked' : ''}> Marcar sozinha ao apontar a câmera para a etiqueta</label>
-    <p class="nota">Vale para este aparelho. Peça com mais de uma unidade sempre pede o toque.</p>
+    <p class="nota">Vale para este aparelho. Peça com mais de uma unidade sempre pede o toque.</p>${partes.length > 1 ? '<p class="nota">Esta lista não conta os acabamentos. Para marcar um deles, toque na peça no desenho.</p>' : ''}
     <button class="btn-link" id="confZerar" hidden>Recomeçar a conferência</button>`;
   const q = s => area.querySelector(s), c = confDe(cod);
   q('#confAuto').onchange = e => gravar('confAuto', e.target.checked ? '1' : '0');
@@ -3896,10 +3921,10 @@ function ligaConf(tela, mods, mod, abre) {
     if (!area.isConnected) return;
     const s = situacao(mod), n = pendentes(cod).size;
     q('#confAviso').textContent = c.estado === 'nao' ? 'A conferência não está disponível para este móvel. Confira se a etiqueta é a mais nova.' : c.estado === 'erro' ? 'O servidor não aceitou agora. Vou tentar de novo sozinha.' : c.estado !== 'falhou' ? '' : n ? `Sem conexão. ${n === 1 ? 'Uma marcação ficou guardada neste aparelho e será enviada' : n + ' marcações ficaram guardadas neste aparelho e serão enviadas'} quando a internet voltar, com esta página aberta.` : 'Sem conexão. A lista pode estar desatualizada.';
-    if (cena.sel) fichaConf(tela.querySelector('.ficha'), mod, cena.sel.p);
+    if (cena.sel) fichaConf(tela.querySelector('.ficha'), partes.find(m => m.pecas.includes(cena.sel.p)) || mod, cena.sel.p);
     tela.querySelectorAll('.cartao[data-n]').forEach(b => { const t = situacao(mods[+b.dataset.n]); b.querySelector('.feitas').textContent = t ? `✓ ${t.feitas}/${t.total}` : ''; });
     tela.querySelectorAll('.escolha option').forEach(o => { const t = o.value !== '' && situacao(mods[+o.value]); if (!o.dataset.t) o.dataset.t = o.textContent; o.textContent = o.dataset.t + (t ? ` · ${t.feitas} de ${t.total} conferidas` : ''); });
-    const retrato = s ? JSON.stringify(s.pecas.map(x => x.on)) : 'nada ' + c.estado;
+    const todas = partes.map(situacao), retrato = s ? JSON.stringify(todas.map(t => t && t.pecas.map(x => x.on))) : 'nada ' + c.estado;
     if (retrato === antes) return;
     if (antes && !antes.startsWith('nada')) redesenhou = performance.now();
     antes = retrato;
@@ -3918,7 +3943,7 @@ function ligaConf(tela, mods, mod, abre) {
       });
     }
     if (pos) { const l = q(`[data-lista=${pos[0]}]`), li = l.children[Math.min(pos[1], l.children.length - 1)]; if (li) li.querySelector(pos[2].includes('marcar') ? '.marcar' : '.qual').focus(); }
-    const prontas = new Set(s ? s.pecas.filter(x => !x.off).map(x => x.id) : []);
+    const prontas = new Set(todas.flatMap(t => t ? t.pecas.filter(x => !x.off).map(x => x.id) : []));
     tela.querySelectorAll('.pecas li').forEach(li => { li.classList.toggle('conferida', prontas.has(li.dataset.ids.split('|')[1])); });
   };
   telaConf = pinta;
@@ -4835,7 +4860,7 @@ const carregar = files => filaAnexos = filaAnexos.then(() => { lendo = true; ret
 async function anexar(files) {
   $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
   await listaPronta;
-  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = []; let reabriu = 0;
+  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = [], vistaIni = vista, semMaquina = antes && antes.p && !antes.m ? antes.p : null; let reabriu = 0;
   const reabre = d => { poeNaTela(d); reabriu++; reabertos.add((d.p || d.m).pid); return true; };
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
   const addPlanilha = async (nome, dados, pronta) => {
@@ -4922,6 +4947,7 @@ async function anexar(files) {
   else if (reabriu) avisos.push('Este projeto já estava salvo: abri o que você tinha.');
   if (juntou.length) avisos.push(`Juntei com ${juntou.join(', ')}, que estava guardado em Projetos.`);
   if (trocou && atual) saiu = atual;
+  if (semMaquina && fica && fica.p === semMaquina && fica.m) avisos.push('As peças agora usam o número da máquina, no lugar do número do item. O que você já imprimiu tem o número antigo: imprima de novo.');
   if (saiu && !saiu.p && fica.p) avisos.push(`A lista não confere com ${saiu.m.nome}, então são dois projetos.`);
   if (grupos.length) ficaUm(fica);
   if (trocou) { const pular = $('pular').value; zeraTela(); if (!antes) $('pular').value = pular; }
@@ -4929,6 +4955,7 @@ async function anexar(files) {
   if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); // pede ao navegador para nao apagar sozinho quando faltar espaco
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
+  if (trocou || escolher || erros.length || vista !== vistaIni) scrollTo(0, 0); // o que abriu, ou o recado do erro, aparece desde o comeco
   if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`Projeto anterior ${jaSalvo(saiu) ? 'salvo' : 'continua'} em Projetos.`); }
   if (avisos.length) recado(avisos.join(' '));
 }
