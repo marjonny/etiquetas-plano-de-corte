@@ -1153,7 +1153,7 @@ function renderPlanilhas() {
     if (p.maq) d.querySelector('.tirar-maq').onclick = () => tirarDaTela(p, p.maq);
     area.appendChild(d);
     if (!modulosDe(p).some(m => deduzir(m).caixas)) avisar(`${p.nome}: não consegui montar nenhum móvel deste projeto. O motivo está em Móvel montado.`);
-    if (p.lida) { avisar(`${p.nome}: ${p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
+    if (p.lida) { avisar(`${p.nome}: ${p.maq ? p.lida[0].replace(' O número da máquina e o mapa das chapas só vêm com o arquivo da máquina.', '') : p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
     if (p.pecas.some(x => x.usiB === undefined)) avisar(`${p.nome}: foi guardado por uma versão antiga da página, que não lia o furo no verso. Anexe a planilha de novo para a etiqueta sair com FURAR VERSO onde precisa.`, true);
     const semMed = p.pecas.filter(x => x.comp === null || x.larg === null), grande = p.pecas.filter(x => Math.max(x.comp, x.larg) > 2800 || Math.min(x.comp, x.larg) > 1900);
     if (semMed.length) avisar(`${p.nome}: ${semMed.length} peça(s) sem medida na planilha: ${semMed.slice(0, 6).map(x => x.desc).join(', ')}.`, true);
