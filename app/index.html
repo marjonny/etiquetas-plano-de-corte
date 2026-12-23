@@ -380,7 +380,9 @@ button, input, select { font-family: inherit; }
   .escondidas { display: flex; align-items: center; gap: 12px; padding: 4px 6px 4px 14px; font-size: 13px; } .escondidas[hidden] { display: none; } .escondidas button { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 700; cursor: pointer; } .escondidas button:hover { background: var(--papel); } .escondidas .ic { width: 17px; height: 17px; }
   @media screen and (min-width: 901px) { .com-peca .pe-cena { left: 396px; } }
   .notas-3d { max-width: min(430px, 100%); padding: 5px 11px; border: 1px solid var(--linha); border-radius: 8px; background: rgba(255,255,255,.94); font-size: 12px; line-height: 1.35; } .notas-3d[hidden] { display: none; } .notas-3d p { margin: 0; padding-left: 14px; position: relative; } .notas-3d p + p { margin-top: 3px; }
-  .notas-3d p::before { content: ''; position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cinza); } .notas-3d .n-azul::before { background: #1a46d8; } .notas-3d .n-laranja::before { background: #c87e24; } .rolo > .notas-3d { grid-area: cena; margin: 0 10px 8px; max-width: none; } .notas-3d .n-falta, .notas-3d .n-ilustra { color: var(--cobre-texto); font-weight: 600; } .notas-3d .n-falta::before, .notas-3d .n-ilustra::before { background: #c87e24; border-radius: 1px; }
+  .notas-3d p::before { content: ''; position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cinza); } .notas-3d .n-azul::before { background: #1a46d8; } .notas-3d .n-laranja::before { background: #c87e24; } .notas-3d .n-verde::before { background: #2c7a56; } .notas-3d .n-vazado::before { background: #fff; box-shadow: inset 0 0 0 1.5px var(--cinza); } .notas-3d .n-zoom::before { content: none; } .notas-3d .n-ruim { color: #a3320b; font-weight: 700; } .notas-3d .n-ruim::before { background: #a3320b; border-radius: 1px; } .rolo > .notas-3d { grid-area: cena; margin: 0 10px 8px; max-width: none; } .notas-3d .n-falta, .notas-3d .n-ilustra { color: var(--cobre-texto); font-weight: 600; } .notas-3d .n-falta::before, .notas-3d .n-ilustra::before { background: #c87e24; border-radius: 1px; }
+  .onde-prende { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linha); } .onde-prende h3 { margin: 0 0 6px; font-size: 14px; } .onde-prende .porpeca > div { display: grid; gap: 12px; justify-items: center; } .onde-prende figure { width: 100%; max-width: 300px; margin: 0; text-align: center; font-size: 13px; } .onde-prende svg { width: 100%; height: auto; } .onde-prende .leg { font-size: 12.5px; }
+  .onde-prende table.alt, .ficha table.alt { width: 100%; margin: 6px 0 10px; border-collapse: collapse; font-size: 12px; } .onde-prende .alt :is(th, td), .ficha .alt :is(th, td) { padding: 5px 6px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
   .etapas { justify-self: center; display: flex; gap: 2px; padding: 4px; max-width: 100%; overflow-x: auto; } .etapas button { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; } .etapas b { width: 20px; height: 20px; border-radius: 50%; background: var(--creme); color: var(--cobre-texto); display: grid; place-items: center; font-size: 11px; }
 
   /* barra de baixo */
@@ -1908,7 +1910,7 @@ function poeTrilhos(M, dados = {}) {
       const vao = c => s > 0 ? L.b[0] - c.b[1] : c.b[0] - L.b[1], ps = soltas.filter(c => c.b[1] - c.b[0] < 60 && vao(c) > 0.5 && vao(c) < 30 && c.b[2] < L.b[3] && c.b[3] > L.b[2] && c.b[5] > z1 - 150), g = Math.min(...ps.map(vao)), P = ps.filter(c => perto(vao(c), g, 0.1)).sort((a, b) => b.b[5] - a.b[5])[0]; if (!P) break;
       const x0 = s > 0 ? P.b[1] : P.b[0], e = L.b[1] - L.b[0], menor = 2 * (g + e), tele = g >= 12 && g <= 13.5, oculta = !tele && !M.exato && menor >= 39.95 && menor <= 44.55 && fundo; if (!tele && !oculta) break; // folga que nao e de nenhum dos dois tipos: nao desenha
       const cx = (u0, u1, v0, v1, a, b) => [s > 0 ? x0 + u0 : x0 - u1, s > 0 ? x0 + u1 : x0 - u0, v0, v1, a, b];
-      let partes, certo, nom, za, furos = [];
+      let partes, certo, nom, za, furos = [], desce = 0;
       if (oculta) {
         nom = corr ? corr.nom : Math.round(L.b[5] - L.b[4]); za = corr ? M.D - (corr.f1 - 35) : z1 - 2; const zb = za - nom + 2, y = fundo.b[2] - 27.5, i = g + e; certo = !!(corr && corr.marcado);
         const t = certo && trilhoNa(M, P); if (t && t.lados.includes(s)) for (const a of t.alt) if (perto(P.b[2] + a, y + 36.5, 1.5)) for (const d of t.dist) furos.push([x0, P.b[2] + a, P.b[5] - d]);
@@ -1916,16 +1918,20 @@ function poeTrilhos(M, dados = {}) {
         partes = [{ k: 0, b: cx(0, 1.5, y, y + 41, zb, za), pts: furos, azul: true }, { k: 0, b: cx(1.5, i + 1.5, y, y + 3.5, zb, za) }, { k: 0.5, b: cx(5, i + 1.5, y + 3.5, topo, zb, za) },
           { k: 1, b: cx(i + 1.5, i + 13, y + 5, y + 27.5, zb, za), faixas: [[cx(i + 1.5, i + 13, y + 5, y + 21, za - trava, za - 4), '#3b424c'], ...(corr && corr.d3 ? [[cx(i + 1.5, i + 13, y + 8, y + 18, za - 66, za - 50), '#d98a2b']] : [])] }]; // a trava que prende na gaveta; a 3D tem o regulador
       } else {
-        const ml = marcas(L).map(f => f.q), mp = marcas(P).map(f => f.q), y = ml.length ? ml[0][1] : (L.b[2] + L.b[3]) / 2, daqui = mp.filter(q => perto(q[1], y, 1.5)), kit = (dados.kits || []).map(n => [n, Math.abs(n - fz)]).sort((a, b) => a[1] - b[1])[0];
+        const ml = marcas(L).map(f => f.q), mp = marcas(P).map(f => f.q), y = ml.length ? ml[0][1] : (L.b[2] + L.b[3]) / 2, dy = mp.map(v => v[1] - y).sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0, casa = Math.abs(dy) <= 1.5, daqui = mp.filter(q => Math.abs(dy) < 40 && perto(q[1], y + dy, 1.5)), kit = (dados.kits || []).map(n => [n, Math.abs(n - fz)]).sort((a, b) => a[1] - b[1])[0];
+        desce = casa ? 0 : dy;
+        if (ml.length && mp.length && !casa) { // a gaveta e o movel nao marcam a mesma altura: avisa, sem corrigir
+          const n = Math.round(Math.abs(dy) * 10) / 10, qual = (/Gaveta \d+/.exec(l.map(c => c.rot).join()) || ['gaveta'])[0]; for (const c of l) c.descasa = `${qual}: a corrediça não casa. A marca do móvel está ${fmt(n)} mm ${dy > 0 ? 'acima' : 'abaixo'} da marca da gaveta. Confira no projeto.`;
+        }
         certo = ml.length > 0 && daqui.length > 0 && !!kit && kit[1] < 40; nom = certo ? kit[0] : Math.round(fz); za = z1; const zb = za - nom;
-        partes = [{ k: 0, b: cx(0, 1.8, y - 22.5, y + 22.5, zb, za), pts: certo ? daqui : [] }, { k: 0, b: cx(1.8, 9, y + 20.5, y + 22.5, zb, za) }, { k: 0, b: cx(1.8, 9, y - 22.5, y - 20.5, zb, za) },
+        partes = [{ k: 0, b: cx(0, 1.8, y - 22.5, y + 22.5, zb, za), pts: certo ? daqui : [], azul: true }, { k: 0, b: cx(1.8, 9, y + 20.5, y + 22.5, zb, za) }, { k: 0, b: cx(1.8, 9, y - 22.5, y - 20.5, zb, za) },
           { k: 0.5, b: cx(1.8, 8, y - 18, y + 18, zb, za), faixas: [[cx(1.8, 8, y - 18, y + 18, za - 9, za), '#4a515c']] }, { k: 1, b: cx(8, g, y - 13, y + 13, zb, za), pts: certo ? ml : [] }];
       }
       const curso = Math.min(nom * (oculta ? 1 : 0.9), L.abre * (L.prof || M.D) * 0.75), anda = (b, k) => [...b.slice(0, 5), b[5] + curso * k], outras = c => c.gav !== gav && !c.porta && (c.partes || [c.b]);
       const piso = Math.max(...partes[0].b.slice(2, 3), ...soltas.filter(c => bate(c.b, partes[0].b) && c.b[3] < partes[0].b[2] + 8).map(c => c.b[3])); // sem a altura provada, a de baixo pode encostar na base: fica em cima dela
       partes = partes.map(q => ({ ...q, b: q.b.map((v, i) => i === 2 ? Math.max(v, piso) : v) })).filter(q => q.b[3] - q.b[2] > 0.8);
       if (caixas.some(c => (outras(c) || []).some(b => partes.some(q => bate(anda(q.b, q.k), b)))) || l.some(c => (c.partes || [c.b]).some(b => partes.some(q => bate(q.k < 1 ? anda(q.b, 1) : q.b, q.k < 1 ? anda(b, 1) : b))))) break; // nao cabe: nao desenha
-      par.push({ gav, s, tipo: oculta ? 'oculta' : 'telescopica', certo, nom, iL: caixas.indexOf(L), iP: caixas.indexOf(P), partes });
+      par.push({ gav, s, tipo: oculta ? 'oculta' : 'telescopica', certo, nom, iL: caixas.indexOf(L), iP: caixas.indexOf(P), partes, dy: tele ? desce : 0 });
     }
     if (par.length < 2) continue; // so com os dois lados
     lista.push(...par); for (const c of caixas) if (c.gav === gav) c.curso = par[0].nom * (par[0].tipo === 'oculta' ? 1 : 0.9); // o desenho nao abre a gaveta mais do que a corredica deixa: a oculta da HD e de extracao total; a telescopica do projeto nao diz
@@ -1933,8 +1939,36 @@ function poeTrilhos(M, dados = {}) {
   return lista;
 }
 function paredesDe(M, marcas) { // onde furar em cada lateral, divisoria ou regua: as mesmas medidas da ficha e da folha
-  const l = []; for (const t of M.trilhos) if (t.certo && !l.some(p => p.iP === t.iP)) { const P = M.caixas[t.iP], ys = M.trilhos.filter(x => x.iP === t.iP).map(x => x.partes[0].b[2] + 22.5), m = marcas ? medidasMarcas(P, marcas(P).filter(f => ys.some(y => Math.abs(f.q[1] - y) < 1.5))) : trilhoNa(M, P); if (m) l.push({ iP: t.iP, ...m, corr: M.corr }); }
+  const l = []; for (const t of M.trilhos) if (t.certo && !l.some(p => p.iP === t.iP)) { const P = M.caixas[t.iP], ys = M.trilhos.filter(x => x.iP === t.iP).map(x => x.partes[0].b[2] + 22.5 + x.dy), m = marcas ? medidasMarcas(P, marcas(P).filter(f => ys.some(y => Math.abs(f.q[1] - y) < 1.5))) : trilhoNa(M, P); if (m) l.push({ iP: t.iP, ...m, corr: M.corr }); }
   return l;
+}
+// Furos da peca escolhida, no lugar deles no movel. No Promob o projeto diz o lugar. Na lista e no .json a peca pode estar virada:
+// so vale quando cada furo cai na peca que ele prende (ou na dobradica da porta) e nenhuma outra virada serve. Na duvida, nao desenha e a ficha avisa.
+function furosDaPeca(M, pl, c) {
+  const { p, b } = c, perto = (x, y, t) => Math.abs(x - y) <= t, uso = f => f.topo || f.passa || f.d < 5 && f.prof >= 3 ? 'liga' : 'outro';
+  if (p.eixo) {
+    const L = M.lugar || M, eu = M.caixas.indexOf(c), ys = (M.trilhos || []).filter(t => t.certo && (t.iP === eu || t.iL === eu)).map(t => t.partes[0].b[2] + 22.5 + (t.iP === eu ? t.dy : 0)), rasa = f => !f.topo && f.d < 5 && f.prof < 3;
+    const l = furosNoMovel(L, c), dobras = c.porta || !l.some(rasa) ? [] : M.caixas.filter(o => o.porta).flatMap(o => furosNoMovel(L, o).filter(f => f.d >= 34 && f.d <= 36).map(f => f.q[1]));
+    return { l: l.map(f => ({ ...f, uso: f.d >= 34 && f.d <= 36 ? 'dob' : !rasa(f) ? uso(f) : ys.some(y => perto(y, f.q[1], 1.5)) ? 'corr' : dobras.some(y => perto(y, f.q[1], 20)) ? 'dob' : 'outro' })) };
+  }
+  const fs = furosDe(pl, p), marcas = trilhoNa(M, c) ? [] : p.marcas || []; if (!fs.length && !marcas.length) return { l: [] };
+  const nao = { l: [], duvida: true }, fino = finoDe(b), altura = M.caixas.some(o => o.porta) && (M.ok || []).some(x => /^As marcas da dobradiça nas laterais batem/.test(x));
+  if (c.porta) {
+    const k = canecosDe(pl, c), can = fs.filter(f => f.d >= 34 && f.d <= 36), dl = v => Math.min(v, p.larg - v), q = (y, d) => [c.porta < 0 ? b[0] + d : b[1] - d, b[2] + y, b[4]];
+    if (!can.length || !k.certo && !altura || can.some(f => dl(f.l) > 40) || can.length < fs.length) return nao;
+    return { l: k.ys.flatMap(y => [{ q: q(y, dl(can[0].l)), d: can[0].d, fino, olha: -1, uso: 'dob' }, ...marcas.filter(m => perto(m.c, can[0].c, 40)).map(m => ({ q: q(y + m.c - can[0].c, dl(m.l)), d: 3, fino, olha: -1, uso: 'dob' }))]) };
+  }
+  const [e1, e2] = [0, 1, 2].filter(k => k !== fino), tam = k => b[2 * k + 1] - b[2 * k], A = perto(tam(e1), p.comp, 0.6) && perto(tam(e2), p.larg, 0.6) ? e1 : perto(tam(e2), p.comp, 0.6) && perto(tam(e1), p.larg, 0.6) ? e2 : -1, B = A === e1 ? e2 : e1;
+  if (A < 0 || perto(p.comp, p.larg, 1) || fs.some(f => f.semFace) || (M.sup || []).some(x => /altura das prateleiras pode estar invertida/i.test(x))) return nao;
+  const canecos = altura ? M.caixas.filter(o => o.porta).flatMap(o => canecosDe(pl, o).ys.map(y => o.b[2] + y)) : [];
+  const alvo = q => M.caixas.some(o => o !== c && [0, 1].some(s => perto(o.b[2 * fino + 1 - s], b[2 * fino + s], 1)) && [A, B].every(k => q[k] > o.b[2 * k] - 0.5 && q[k] < o.b[2 * k + 1] + 0.5) && [A, B].some(k => o.b[2 * k + 1] - o.b[2 * k] < 40 && perto(q[k], (o.b[2 * k] + o.b[2 * k + 1]) / 2, 2.5)));
+  const calco = q => canecos.some(y => { const d = Math.abs(q[1] - y); return d > 12 && d < 20; }) && b[5] - q[2] < 60;
+  const poe = (va, vb) => [...fs.map(f => [f, false]), ...marcas.map(f => [f, true])].map(([f, rasa]) => { const q = [0, 0, 0]; q[A] = va ? b[2 * A + 1] - f.c : b[2 * A] + f.c; q[B] = vb ? b[2 * B + 1] - f.l : b[2 * B] + f.l; return { q, d: f.d || 3, rasa }; });
+  const casos = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([x, y]) => poe(x, y)), bons = casos.filter(l => l.every(f => f.rasa ? calco(f.q) : f.d < 10 && alvo(f.q))), l = bons.length ? bons : casos;
+  if (l.some(x => !x.every(f => l[0].some(g => [A, B].every(k => perto(f.q[k], g.q[k], 1.6)))))) return nao;
+  if (!bons.length && marcas.length) return nao; // sem a peca do outro lado nao da para dizer a face
+  const olha = [1, -1].find(s => M.caixas.some(o => o !== c && !o.porta && tipoDe(o.p) !== 'lateral' && perto(o.b[2 * fino + (s > 0 ? 0 : 1)], b[2 * fino + (s > 0 ? 1 : 0)], 1))) || 1;
+  return { l: l[0].map(f => ({ q: f.q, d: f.d, fino, olha, passa: !f.rasa, uso: f.rasa ? 'dob' : 'liga' })) };
 }
 function vaosGav(M, gav, frentes) { // vao livre entre uma gaveta e outra, na coluna dela: da base ate a primeira caixa, entre as caixas, e da ultima ate o que vem em cima
   const caixa = g => { const l = M.caixas.filter(c => c.gav === g && !c.frente === !frentes); return l.length && [0, 1, 2, 3, 4, 5].map(k => (k & 1 ? Math.max : Math.min)(...l.map(c => c.b[k]))); }, eu = caixa(gav); if (!eu) return null;
@@ -2155,6 +2189,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   const lim = [1e9, -1e9, 1e9, -1e9], aramado = o.volume && o.raio && !so; // aramado: raio-x sem peca escolhida, so os contornos
   const fio = (o.volume ? un ? un * 0.8 : R / 260 : R / 330).toFixed(2), tinta = aramado ? '#46505f' : o.volume ? '#77726a' : '#4d4a45', fundoDe = o.volume ? cantoEscuro(M, todas, o) : null, vidro = aramado ? '.05' : '.16';
   const escolha = o.volume ? ['#f2b01e', '.42', '#b96f12', un ? un * 2 : R / 150, '#f8e2ac'] : ['#e08a1e', '.45', '#8f5510', R / 150, '#efc48e']; let brilho = '';
+  let furosPeca = null, vazaram = false;
   const pontos = (t, b, sinal, cheio) => t.alt.flatMap(a => t.dist.map(d => { const [x, y] = proj([sinal > 0 ? b[1] : b[0], b[2] + a, b[5] - d]); return `<circle class="furo-mao" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R * 0.011).toFixed(1)}" ${cheio ? 'fill="#1a46d8" stroke="#fff"' : 'fill="#fff" fill-opacity=".7" stroke="#1a46d8"'} stroke-width="${(R * (cheio ? 0.004 : 0.006)).toFixed(2)}"/>`; })).join('');
   const metal = ({ t, q: parte, d, b }) => { // aco claro, com os furos dos parafusos e as pontas de plastico
     const passa = o.raio ? so ? 0.16 : 0.75 : 1, longo = [0, 1, 2].reduce((m, k) => b[2 * k + 1] - b[2 * k] > b[2 * m + 1] - b[2 * m] ? k : m, 0), perto = !un || un < 3; let s = `<g data-t="${t}"${passa < 1 ? ` opacity="${passa}"` : ''}>`;
@@ -2216,8 +2251,22 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
         if (so) porCima += num; else s += num;
       }
     }
+    if (tri && o.sel === c && !vistos.size) vazaram = true;
     if (tri && o.sel === c && !vistos.size) porCima += pontos(tri, b, tri.lados[0], false); // a face dos furos esta do outro lado: so o contorno deles
     s += '</g>';
+  }
+  if (o.sel && o.furos && o.trilhos !== undefined) { // os furos da peca escolhida, por cima dela
+    const c = o.sel, eu = cx.filter(v => v.c === c), orig = c.partes || [c.b]; furosPeca = eu.length ? furosDaPeca(M, o.pl, c).l : [];
+    if (furosPeca.length) {
+      const anda = [0, 1, 2].map(k => Math.min(...eu.map(v => v.b[2 * k])) - Math.min(...orig.map(q => q[2 * k]))), b = c.b.map((v, k) => v + anda[k >> 1]), gira = giraPorta(c, b, abertura(c, o.ab)), cor = { corr: '#1a46d8', dob: '#2c7a56', liga: '#6b6660', outro: '#6b6660' };
+      for (const f of furosPeca) {
+        const face = s => { const q = f.q.map((v, k) => k === f.fino ? b[2 * k + (s > 0 ? 1 : 0)] : v + anda[k]), a = [...q]; a[f.fino] += s; const u = gira(q), w = gira(a); return [u, u.reduce((v, x, k) => v + (w[k] - x) * (cam[k] - x), 0) > 0]; };
+        let [q, ve] = face(f.olha); if (!ve && f.passa && !f.topo) [q, ve] = face(-f.olha); f.ve = ve;
+        const [x, y] = proj(q), r = f.uso === 'corr' ? Math.max(un ? un * 3.4 : 0, R * 0.011) : Math.max(un ? un * 2.6 : 0, f.d / 2), t = cor[f.uso];
+        porCima += `<circle class="furo-peca" data-uso="${f.uso}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" ${ve ? `fill="${t}" stroke="#fff"` : `fill="#fff" fill-opacity=".7" stroke="${t}"`} stroke-width="${(un ? un * (ve ? 1 : 1.3) : R * 0.004).toFixed(2)}"/>`;
+      }
+    }
+    if (vazaram) furosPeca.push({ uso: 'corr', ve: false });
   }
   let placas = '';
   if (o.letras) { // uma placa com a letra na frente de cada movel; as que se cobrem se afastam, com um risco ate o movel
@@ -2251,7 +2300,7 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
   if (o.cotas && o.trilhos !== undefined && !o.ex && !o.ab && !o.sep && o.modo !== 'gaveta') { // por dentro: vao entre as gavetas (laranja) e os furos da corredica (azul). Um lugar de cada vez, para nao amontoar
     const T = M.trilhos || [], grande = M.conjunto && !M.grupo, some = c => !!(o.ocultas && o.ocultas.has(c)), sel = o.sel, dirX = cam[0] > cen[0] ? 1 : -1, fs = un ? 12 * un : R * 0.05, notas = [], semGav = g => o.modo === 'caixa' || M.caixas.every(c => c.gav !== g || c.frente || some(c)), daqui = t => !(M.caixas[t.iL].sai && M.caixas[t.iL].sai[2] < 0.9);
     const face = (p, s) => M.caixas[p.iP].b[s > 0 ? 1 : 0], olhando = (p, s) => (cam[0] - face(p, s)) * s > 0, livres = o.etapa >= 0 ? [] : (M.paredes || []).flatMap(p => p.lados.map(s => ({ p, s }))).filter(({ p, s }) => olhando(p, s) && !some(M.caixas[p.iP]) && T.some(t => t.iP === p.iP && t.s === s) && T.every(t => t.iP !== p.iP || t.s !== s || semGav(t.gav)));
-    const ds = sel && (M.paredes || []).find(p => M.caixas[p.iP] === sel), par = ds ? { p: ds, s: ds.lados.find(s => olhando(ds, s)) || ds.lados[0] } : sel || grande ? null : livres.sort((a, b) => b.s * face(b.p, b.s) - a.s * face(a.p, a.s))[0];
+    const ds = sel && (M.medidas || M.paredes || []).find(p => M.caixas[p.iP] === sel && !p.vira), daGav = !!(ds && sel.gav !== undefined), par = ds ? { p: ds, s: ds.lados.find(s => olhando(ds, s)) || ds.lados[0] } : sel || grande ? null : livres.sort((a, b) => b.s * face(b.p, b.s) - a.s * face(a.p, a.s))[0];
     const seta = (A, B, cor) => { const n = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, u = (B[0] - A[0]) / n * fs * 0.35, v = (B[1] - A[1]) / n * fs * 0.35, p = (E, k) => `M${pol([[E[0] + k * u - v / 2, E[1] + k * v + u / 2]])}L${pol([E])}L${pol([[E[0] + k * u + v / 2, E[1] + k * v - u / 2]])}`; return `<path d="M${pol([A])}L${pol([B])}${p(A, 1)}${p(B, -1)}" stroke="${cor}" stroke-width="${(fs * 0.11).toFixed(2)}" fill="none"/>`; };
     const cabeT = (x, y, w) => { for (const [a, b] of [[x - w / 2, y - fs], [x + w / 2, y + fs]]) { lim[0] = Math.min(lim[0], a); lim[1] = Math.max(lim[1], a); lim[2] = Math.min(lim[2], b); lim[3] = Math.max(lim[3], b); } }, larg = v => fs * (String(v).length * 0.6 + 0.5);
     const rotulo = (x, y, v, cor, cls) => { const w = larg(v); cabeT(x, y, w); return `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - fs * 0.62).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs * 1.24).toFixed(1)}" rx="${(fs * 0.25).toFixed(1)}" fill="#fff" fill-opacity=".92"/><text class="${cls}" x="${x.toFixed(1)}" y="${(y + fs * 0.36).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="700" text-anchor="middle" fill="${cor}">${esc(String(v))}</text>`; };
@@ -2260,30 +2309,40 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
       const { p, s } = par, c = M.caixas[p.iP], x = face(p, s), z0 = c.b[5], dv = inteiros(p.alt), dh = inteiros(p.dist), azul = '#1a46d8', zc = z0 + fs * 0.9, topoL = c.b[2] + p.alt[p.alt.length - 1] + fs * 1.1, fim = z0 - p.dist[p.dist.length - 1];
       let y = c.b[2], g = p.alt.map(a => `<path d="M${pol([proj([x, c.b[2] + a, zc])])}L${pol([proj([x, c.b[2] + a, fim])])}" stroke="${azul}" stroke-width="${(fs * 0.08).toFixed(2)}" stroke-dasharray="${(fs * 0.35).toFixed(1)} ${(fs * 0.3).toFixed(1)}"/>`).join('');
       const lado = proj([x, y, zc])[0] < proj([x, y, z0 - 100])[0] ? -1 : 1, vs = p.alt.map((a, i) => { const A = proj([x, y, zc]), B = proj([x, y = c.b[2] + a, zc]); return [A, B, dv[i]]; }), alto = ([A, B]) => Math.hypot(A[0] - B[0], A[1] - B[1]);
-      if (vs.slice(1).every(q => alto(q) > fs * 1.5) && Math.abs(vs[0][0][1] - vs[vs.length - 1][1][1]) > fs * 3) { for (const [A, B, v] of vs) g += seta(A, B, azul) + rotulo((A[0] + B[0]) / 2 + lado * (larg(v) / 2 + fs * 0.35), (A[1] + B[1]) / 2, v, azul, 'cota-furo alt'); } else faltou = true;
-      let z = z0; const hz = p.dist.map((d, i) => { const A = proj([x, topoL, z]), B = proj([x, topoL, z = z0 - d]); return [A, B, dh[i]]; });
-      if (hz.every(q => alto(q) > larg(q[2]) * 0.85)) for (const [A, B, v] of hz) g += seta(A, B, azul) + rotulo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - fs * 0.95, v, azul, 'cota-furo dist'); else faltou = true;
+      if (vs.slice(1).every(q => alto(q) > fs * 1.5) && Math.abs(vs[0][0][1] - vs[vs.length - 1][1][1]) > fs * (vs.length > 1 ? 3 : 1.1)) { for (const [A, B, v] of vs) g += seta(A, B, azul) + rotulo((A[0] + B[0]) / 2 + lado * (larg(v) / 2 + fs * 0.35), (A[1] + B[1]) / 2, v, azul, 'cota-furo alt'); } else faltou = true;
+      let z = z0; const hz = p.dist.map((d, i) => { const A = proj([x, topoL, z]), B = proj([x, topoL, z = z0 - d]); return [A, B, dh[i]]; }), junta = hz.slice(1).some(q => alto(q) < larg(q[2]) * 0.95);
+      if (hz.slice(1).every(q => alto(q) > larg(q[2]) * 0.45)) hz.forEach(([A, B, v], i) => { // a primeira medida e curta: o numero sai para fora da peca. As outras se revezam em duas alturas quando apertam
+        const fora = !i && alto([A, B]) < larg(v) * 0.95, n = alto([A, B]) || 1, a = larg(v) / 2 + fs * 0.3; g += seta(A, B, azul) + (fora ? rotulo(A[0] + (A[0] - B[0]) / n * a, A[1] + (A[1] - B[1]) / n * a, v, azul, 'cota-furo dist') : rotulo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - fs * (junta && i % 2 ? 2.2 : 0.95), v, azul, 'cota-furo dist'));
+        if (!i && daGav) { const w = fs * 0.3 + larg('FRENTE') / 2 + (fora ? larg(v) + fs * 0.3 : 0); g += rotulo(A[0] + (A[0] - B[0]) / n * w, A[1] + (A[1] - B[1]) / n * w, 'FRENTE', '#16181d', 'cota-frente'); } // na gaveta e facil contar da ponta errada
+      }); else faltou = true;
       const C = p.corr, nome = C ? `HD ${C.cod}` : 'telescópica';
-      if (C) { const q = proj([x, topoL, (z0 + fim) / 2]), w = `${nome}${C.difere ? ': não bate' : ''}`; g += rotulo(q[0] + lado * larg(w) / 2, q[1] - fs * 2.5, w, C.difere ? '#a3320b' : azul, 'cota-nome'); }
+      if (!C && !ds && o.furos) for (const a of p.alt) for (const d of p.dist) { const [u, w] = proj([x, c.b[2] + a, z0 - d]); g += `<circle class="furo-mao" cx="${u.toFixed(1)}" cy="${w.toFixed(1)}" r="${(R * 0.011).toFixed(1)}" fill="${azul}" stroke="#fff" stroke-width="${(R * 0.004).toFixed(2)}"/>`; }
       porCima += `<g class="furos-3d">${g}</g>`;
-      notas.push(['azul', !C ? 'Furos da corrediça, de um ao outro, pela marca do projeto.' : C.difere ? `Furos da corrediça, de um ao outro. A ${nome} do projeto não bate com a gaveta; a HD ${(/c[óo]d\. (\d+)/.exec(C.opcoes && C.opcoes[0]) || [])[1] || 'de Ferragens'} bate, nos mesmos furos.` : `Furos da ${nome} (${C.nome.replace(/^HD Trilho /, '')}), de um ao outro, pela marca do projeto.`]);
+      if (C && C.difere) notas.push(['ruim', `${nome} do projeto: não bate com a gaveta. A HD ${(/c[óo]d\. (\d+)/.exec(C.opcoes && C.opcoes[0]) || [])[1] || 'de Ferragens'} bate, nos mesmos furos.`]);
+      notas.push(['azul', C && !C.difere ? `Furos da ${nome} (${C.nome.replace(/^HD Trilho /, '')}), de um ao outro, pela marca do projeto.` : daGav ? 'Furos da corrediça na gaveta, contados da ponta da FRENTE, pela marca do projeto.' : 'Furos da corrediça, de um ao outro, pela marca do projeto.']);
     }
     const abertas = T.filter(t => daqui(t) && (o.modo === 'caixa' || !semGav(t.gav))), alvo = sel && sel.gav !== undefined ? T.find(t => t.gav === sel.gav) : ds ? T.find(t => t.iP === ds.iP && t.s === par.s) : sel || grande || o.etapa >= 0 ? null : o.modo === 'caixa' ? par && T.find(t => t.iP === par.p.iP && t.s === par.s) || abertas.find(t => !t.certo) : abertas.find(t => some(M.caixas[t.iP])) || (o.frentes === false || M.caixas.some(c => c.frente && c.gav !== undefined && some(c)) ? abertas.sort((a, b) => dirX * (M.caixas[b.iL].b[0] - M.caixas[a.iL].b[0]))[0] : null);
-    if (alvo && daqui(alvo)) {
+    if (alvo && daqui(alvo) && !daGav) { // com a lateral da gaveta escolhida, so os furos dela: o espaco esta na ficha
       const frentes = !!(sel && sel.frente), V = vaosGav(M, alvo.gav, frentes), certo = frentes ? !(M.sup || []).some(x => /altura das frentes|altura das portas/.test(x)) : alvo.certo;
       if (!certo) notas.push(['falta', frentes ? 'A altura das frentes não está provada nos arquivos.' : `Sem a distância entre as gavetas e sem o lugar dos furos: a altura ${M.exato ? 'não está no projeto' : 'só vem no .json do projeto'}.`]);
       else if (V) {
-        const b = V.cols[0], lat = !frentes && (ds || o.modo === 'caixa' || some(M.caixas[alvo.iP]) || sel), s = ds || o.modo === 'caixa' ? -alvo.s : some(M.caixas[alvo.iP]) ? -alvo.s : dirX, x = lat ? s > 0 ? b[1] : b[0] : b[0] + (b[1] - b[0]) * (dirX > 0 ? 0.8 : 0.2), z = lat ? par ? b[4] + (b[5] - b[4]) * 0.16 : b[5] - (b[5] - b[4]) * 0.3 : b[5];
-        const xv = ds || o.modo === 'caixa' ? face({ iP: alvo.iP }, alvo.s) : x; let g = '';
+        const b = V.cols[0], lat = !frentes && (ds && !daGav || o.modo === 'caixa' || some(M.caixas[alvo.iP]) || sel), s = ds && !daGav || o.modo === 'caixa' ? -alvo.s : some(M.caixas[alvo.iP]) ? -alvo.s : dirX, x = lat ? s > 0 ? b[1] : b[0] : b[0] + (b[1] - b[0]) * (dirX > 0 ? 0.8 : 0.2), z = lat ? par && !daGav ? b[4] + (b[5] - b[4]) * 0.16 : b[5] - (b[5] - b[4]) * 0.3 : b[5];
+        const xv = ds && !daGav || o.modo === 'caixa' ? face({ iP: alvo.iP }, alvo.s) : x; let g = '';
         if (o.modo === 'caixa') g += V.cols.map(q => `<polygon points="${pol([[q[3], q[4]], [q[3], q[5]], [q[2], q[5]], [q[2], q[4]]].map(([a, c]) => proj([xv, a, c])))}" fill="#fff" fill-opacity=".25" stroke="#77726a" stroke-width="${(fs * 0.09).toFixed(2)}" stroke-dasharray="${(fs * 0.5).toFixed(1)} ${(fs * 0.35).toFixed(1)}"/>`).join('');
         for (const [a, c] of V.vaos) { const A = proj([xv, a, z]), B = proj([xv, c, z]), v = frentes ? fmt(Math.round((c - a) * 10) / 10) : String(Math.round(c - a)); if (Math.hypot(A[0] - B[0], A[1] - B[1]) < (un ? 2.5 * un : 0)) { faltou = true; continue; } g += seta(A, B, '#a35c0e') + rotulo((A[0] + B[0]) / 2 + larg(v) / 2 + fs * 0.3, (A[1] + B[1]) / 2, v, '#8f5510', 'cota-vao'); }
         porCima += `<g class="vaos-3d">${g}</g>`;
         notas.push(['laranja', frentes ? `Vão entre as frentes das gavetas, não entre as caixas.${(M.sup || []).some(x => /^O vão de .* fica em cima/.test(x)) ? ' Suposição: ele fica em cima de cada gaveta.' : ''}` : 'Vão entre as caixas das gavetas, não entre as frentes.']);
       }
     }
+    for (const x of new Set(M.caixas.filter(c => c.descasa && (!sel || sel.gav === undefined || sel.gav === c.gav)).map(c => c.descasa))) if (!grande) notas.push(['ruim', x]);
     if (faltou) notas.push(['zoom', 'Aproxime para ver o resto das medidas.']);
     if (o.visto) o.visto.notas = notas;
   } else if (o.visto) o.visto.notas = [];
+  if (o.visto && furosPeca && furosPeca.length) { // legenda dos furos da peca escolhida
+    const l = [], tem = u => furosPeca.some(f => f.uso === u); if (tem('corr') && !o.visto.notas.some(([k]) => k === 'azul')) l.push(['azul', 'Furos da corrediça.']);
+    if (tem('dob')) l.push(['verde', 'Furos da dobradiça.']); if (tem('liga')) l.push(['cinza', 'Furos para prender nas outras peças.']); if (tem('outro')) l.push(['cinza', 'Outras marcas do projeto.']);
+    if (furosPeca.some(f => !f.ve)) l.push(['vazado', 'Bolinha vazada: o furo fica no outro lado.']); o.visto.notas = [...l.filter(([k]) => k !== 'vazado'), ...o.visto.notas, ...l.filter(([k]) => k === 'vazado')].sort((a, b) => (b[0] === 'ruim') - (a[0] === 'ruim'));
+  }
   if (o.plaquinhas) { // numero de tamanho fixo no papel; se bater em outro, anda pela peca
     const fs = Math.max((lim[1] - lim[0]) / o.mm[0], (lim[3] - lim[2]) / o.mm[1]) * 2.9, postos = [], feitas = new Set();
     for (const { c, b, num } of cx) {
@@ -2357,6 +2416,14 @@ function furosAMao(p, c, M) { // o que o projeto marca e a maquina nao fura
   l.forEach((m, i) => { const a = l[i - 1]; if (a && a.rotulo === undefined && Math.abs(a.l - m.l) < 1 && (m.c - a.c) * 300 / p.comp < 14) { a.rotulo = ''; m.rotulo = `${i}-${i + 1}`; m.desce = i % 4 === 1 ? 17 : 30; } }); // furos colados: um numero so para os dois
   return `<h4>Furos para fazer à mão</h4>${desenhoPeca(p, { furos: l })}<table><thead><tr><th>Furo</th><th>No comprimento</th><th>Na largura</th></tr></thead><tbody>${l.map((m, i) => `<tr><td>${i + 1}</td><td>${r1(m.c)}</td><td>${r1(m.l)}</td></tr>`).join('')}</tbody></table><p class="nota"><b>O projeto marca estes furos, mas a máquina não faz.</b> ${para} Medidas em mm a partir do canto com o ponto preto.</p>`;
 }
+function furosCorr(M, c) { // onde a ferragem prende nesta peca, com as contas da folha "Onde prender as ferragens"
+  if (!M || !M.caixas) return ''; const K = M.alvo, k = K && K.caixas.find(x => x.p === c.p), t = (M.medidas || []).find(x => M.caixas[x.iP] === c), aviso = c.descasa ? `<p class="nota"><b>${esc(c.descasa)}</b></p>` : '', C = M.corr;
+  const lugar = k && k.gav !== undefined && !k.frente ? `<h4>Lugar desta gaveta</h4>${lugarDasGavetas(K, k.gav).replace('<h3>Lugar das gavetas</h3>', '')}` : t && k ? lugarDasGavetas(K).replace('<h3>Lugar das gavetas</h3>', '<h4>Lugar das gavetas</h4>') : '';
+  const calco = !t && k && k.gav === undefined && !k.folha && k.marcas.length && K.caixas.some(x => x.dona === k), m = t || calco && medidasMarcas(k, k.marcas);
+  if (m) { const n = m.alt.length * m.dist.length; return `<h4>${calco ? 'Furos do calço da dobradiça' : 'Furos da corrediça'}</h4>${figuraMarcas(calco ? k : c, m)}<p class="nota"><b>A máquina já marca o ponto ${n > 1 ? `destes ${n} furos` : 'deste furo'}.</b> Medidas em mm, de um furo ao outro, em número inteiro${m.lados[0] && !(calco && k.marcas[0].fino === 1) ? ', a partir da ponta da FRENTE' : ''}.${calco ? '' : ` Ficam no lado ${c.gav !== undefined ? 'de fora da gaveta' : 'de dentro do móvel'}.`}</p>${aviso}${lugar}`; }
+  if (C && c.gav !== undefined && !c.frente && /^(lateral|traseira)/.test(sem(c.p.desc)) && (M.trilhos || []).some(x => x.gav === c.gav && x.tipo === 'oculta')) return `<h4>Corrediça desta gaveta</h4><p class="nota">${/^lateral/.test(sem(c.p.desc)) ? '<b>Esta corrediça não leva furo na lateral da gaveta:</b> ela fica embaixo. Os furos desta peça são só para montar a caixa. ' : ''}A ficha da HD ${C.cod} pede furo na traseira: ${C.d3 ? 6 : 7} mm, a 7 mm da lateral e 11 mm acima da face de baixo do fundo.</p>`;
+  return aviso + lugar;
+}
 function fichaPeca(pl, c, M) {
   const p = c.p, aMao = furosAMao(p, c, M), l = lados(p), furos = furosDe(pl, p), rasgos = rasgosDe(pl, p), led = ledDoMovel(pl, [p]), r1 = v => fmt(Math.round(v * 10) / 10), medido = p.comp > 0 && p.larg > 0;
   const face = (nome, f) => f.length ? `<h4>${nome}</h4>${desenhoPeca(p, { furos: f })}<table><thead><tr><th>Furo</th><th>Ø</th><th>No comprimento</th><th>Na largura</th>${f.some(x => x.prof) ? '<th>Fundura</th>' : ''}</tr></thead><tbody>${f.map((x, i) => `<tr><td>${i + 1}</td><td>${fmt(x.d)}</td><td>${fmt(Math.round(x.c * 10) / 10)}</td><td>${fmt(Math.round(x.l * 10) / 10)}</td>${x.prof ? `<td>${x.prof <= 2 ? 'só marca' : p.esp && x.prof >= p.esp - 0.1 ? 'atravessa' : r1(x.prof)}</td>` : ''}</tr>`).join('')}</tbody></table>` : '', topos = p.topos || [];
@@ -2364,8 +2431,10 @@ function fichaPeca(pl, c, M) {
   const semLista = aMao ? '' : !temFuros(pl) ? 'Os furos aparecem aqui quando você anexa o arquivo da máquina.' : furaVerso(pl, p) && !furos.some(f => f.verso) ? `A lista marca furo no verso, mas ele não veio no arquivo ${temMaq(pl) ? 'da máquina' : 'do projeto'}.${vemNoJson}` : furos.length || topos.length ? '' : temMaq(pl) ? `Sem furos no arquivo da máquina.${vemNoJson}` : 'Sem furos de máquina nesta peça.';
   return `<header><b>${esc(c.num)}</b><h3>${esc(c.nome)}${c.rot ? `<small>${esc(c.rot)}</small>` : ''}</h3><button aria-label="Fechar a ficha" title="Fechar a ficha">×</button></header>
     <dl><dt>Medida</dt><dd>${fmt(p.comp)} × ${fmt(p.larg)} mm</dd><dt>Material</dt><dd>${esc(p.material || '?')}</dd><dt>Fita</dt><dd>${esc(p.acab)}${fitaDe(p) ? ` · ${fmt(Math.round(fitaDe(p) * 100) / 100)} m` : ''}</dd><dt>ID da peça</dt><dd>${esc(p.idPeca || '?')}</dd></dl>
+    ${medido ? furosCorr(M, c) : ''}
     ${medido && l ? `<h4>Fita de borda, igual à etiqueta</h4>${desenhoPeca(p, { fita: l })}` : ''}
     ${medido ? aMao : ''}
+    ${M && M.caixas && M.caixas.includes(c) && furosDaPeca(M, pl, c).duvida ? '<p class="nota">Os furos desta peça não aparecem no móvel em 3D: os arquivos não provam de que lado eles ficam.</p>' : ''}
     ${medido ? face('Furos (não sei se frente ou verso: leia o QR novo)', furos.filter(f => f.semFace)) + face('Furos da frente', furos.filter(f => !f.verso && !f.semFace)) + face('Furos do verso', furos.filter(f => f.verso)) : ''}
     ${topos.length ? `<h4>Furos no topo</h4><table><thead><tr><th>Lado</th><th>Ø</th><th>A partir do canto</th><th>Fundura</th></tr></thead><tbody>${topos.map(x => `<tr><td>${['esquerdo', 'direito', 'de baixo', 'de cima'][x.lado] || '?'}</td><td>${fmt(x.d)}</td><td>${r1(x.a)}</td><td>${r1(x.prof)}</td></tr>`).join('')}</tbody></table>` : ''}
     ${medido && rasgos.length ? `<h4>${rasgos.every(r => r.passa) ? 'Recortes que atravessam' : rasgos.some(r => r.passa) ? 'Rasgos e recortes' : 'Rasgos rasos'}</h4>${desenhoPeca(p, { rasgos })}<table><thead><tr><th>Tamanho</th><th>Fundura</th><th>No comprimento</th><th>Na largura</th></tr></thead><tbody>${rasgos.map(r => `<tr><td>${r1(Math.max(r.c1 - r.c0, r.l1 - r.l0))} × ${r1(larguraRasgo(r))}</td><td>${r.passa ? 'atravessa' : r1(r.prof)}</td><td>${r1(r.c0)} a ${r1(r.c1)}</td><td>${r1(r.l0)} a ${r1(r.l1)}</td></tr>`).join('')}</tbody></table>${furos.length ? '' : '<p class="nota">Medidas em mm a partir do canto com o ponto preto. O desenho segue a máquina e pode estar virado em relação ao da fita.</p>'}` : ''}${led ? `<p class="nota"><b>${led.nome}: ${metrosLed(led.m / (p.qtdN || 1))}</b>, no rasgo de 14 × 7 mm. Perfil, fonte e passagem do fio: confirme, não estão no arquivo.</p>` : ''}
@@ -3021,6 +3090,7 @@ function montarMontagem() {
   let i = mods.findIndex(m => m.chave === cena.mod);
   if (i < 0) { i = Math.max(0, deds.findIndex(d => d.caixas && !d.dupla), deds.some(d => d.caixas && !d.dupla) ? 0 : deds.findIndex(d => d.caixas)); cena.mod = mods[i].chave; cena.sel = null; }
   const mod = mods[i], M = deds[i], x0 = mod.pecas[0];
+  M.alvo = M.caixas && M.exato && !M.grupos ? (alvoPromob(mod, M) || {}).K : null; // o movel da folha "Onde prender as ferragens"
   nomeArquivo(mod);
   $('resumo').textContent = `${feitos} de ${total} módulo${total > 1 ? 's' : ''} montado${feitos === 1 ? '' : 's'}${M.caixas && M.fora.length ? ' (parcial)' : ''}`;
   $('btnImprimir').disabled = !M.caixas;
@@ -3048,7 +3118,7 @@ function montarMontagem() {
   const grupo = (nome, l, g, o = {}) => l.length ? `<details class="grupo${o.cls || ''}" ${g}${o.aberto ? ' open' : ''}><summary>${o.topo || `<strong>${esc(nome)}</strong>`}<span class="conta-g"></span><button class="olho" data-nome="${esc(o.dica || nome)}">${ic('olho')}${ic('olhoNao')}</button></summary>${o.antes || ''}<ul class="pecas">${l.map(linha).join('')}</ul>${o.depois || ''}</details>` : '';
   const tipoG = c => c.capa ? 'Tamponamento' : c.fundo || tipoDe(c.p) === 'fundo' ? 'Fundo' : tipoDe(c.p) === 'prateleira' ? 'Prateleiras' : c.porta || c.frente ? 'Portas' : 'Estrutura';
   const daCaixa = lista.filter(c => c.gav === undefined), gavetas = [...new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav))];
-  const temFerr = !!(M.trilhos || []).length, semProva = (M.trilhos || []).some(t => !t.certo), temFuro = M.caixas.some(c => trilhoNa(M, c)), confirmar = M.sup.length + foraTxt.length;
+  const temFerr = !!(M.trilhos || []).length, semProva = (M.trilhos || []).some(t => !t.certo), temFuro = M.caixas.some(c => trilhoNa(M, c) || c.p.eixo && ((c.p.furos || []).length || (c.p.topos || []).length)) || !M.exato && M.caixas.some(c => furosDaPeca(M, mod.pl, c).l.length), confirmar = M.sup.length + foraTxt.length;
   const doGav = g => lista.filter(c => c.gav === g);
   const botao = (k, n, dica = n) => `<button data-l="${k}" title="${dica}">${ic(k)}<span>${n}</span></button>`, modoB = (m, n) => `<button data-m="${m}" title="${n}">${ic('m-' + m)}<span>${n}</span></button>`;
   tela.innerHTML = `<div class="movel-in">${escolha}
@@ -3062,7 +3132,7 @@ function montarMontagem() {
       ${abre ? `<label class="reg" data-so="tudo" title="Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}">Abrir<input type="range" data-k="ab" min="0" max="105" value="${cena.ab}" aria-label="Abrir ${temPorta && temGav ? 'portas e gavetas' : temPorta ? 'as portas' : 'as gavetas'}"></label>` : ''}
       ${inteiro ? `<label class="reg">${M.grupo && !M.grupo.base ? 'Separar acabamentos' : 'Separar módulos'}<input type="range" data-k="sep" aria-label="${M.grupo && !M.grupo.base ? 'Separar os acabamentos' : 'Separar os módulos'}" min="0" max="1" step="0.01" value="${cena.sep || 0}"></label>` : ''}
       <label class="reg" title="Separar as peças">${inteiro ? 'Peças' : 'Separar peças'}<input type="range" data-k="ex" aria-label="Separar as peças" min="0" max="1" step="0.01" value="${cena.ex}"></label>
-      <div class="liga">${botao('cotas', 'Medidas')}${grupos ? botao('letras', 'Letras') : botao('numeros', 'Números')}${temFuro ? botao('furos', 'Furos', 'Furos da corrediça, para fazer à mão') : ''}${temFerr ? botao('ferragens', 'Ferragens', 'Mostrar as corrediças') : ''}${abre ? botao('frentes', temPorta ? 'Portas' : 'Frentes', temPorta ? 'Mostrar as portas' : 'Mostrar as frentes') : ''}${botao('limpo', 'Apresentação', 'Só o móvel, sem números nem medidas')}${document.fullscreenEnabled ? `<button data-cheia title="Tela cheia" aria-label="Tela cheia">${ic('cheia')}</button>` : ''}</div>
+      <div class="liga">${botao('cotas', 'Medidas')}${grupos ? botao('letras', 'Letras') : botao('numeros', 'Números')}${temFuro ? botao('furos', 'Furos', 'Furos da corrediça e da peça escolhida') : ''}${temFerr ? botao('ferragens', 'Ferragens', 'Mostrar as corrediças') : ''}${abre ? botao('frentes', temPorta ? 'Portas' : 'Frentes', temPorta ? 'Mostrar as portas' : 'Mostrar as frentes') : ''}${botao('limpo', 'Apresentação', 'Só o móvel, sem números nem medidas')}${document.fullscreenEnabled ? `<button data-cheia title="Tela cheia" aria-label="Tela cheia">${ic('cheia')}</button>` : ''}</div>
     </div>
     <div class="painel"><button class="alca" aria-label="Subir ou descer a lista"></button><div class="rolo"><div class="notas-3d" role="note" hidden></div><div class="ficha" hidden></div>
     <div class="lado">
@@ -3078,6 +3148,7 @@ function montarMontagem() {
       <div id="painel-ferragens" role="tabpanel" aria-labelledby="aba-ferragens">
         ${M.corr && M.corr.opcoes ? `<fieldset class="qual-corr"><legend>Qual corrediça vai usar?</legend>${M.corr.opcoes.map((n, k) => `<label><input type="radio" name="qualCorr" value="${k ? '' : 1}"${!k === M.corr.trocada ? ' checked' : ''}><span>${esc(n)}<small>${k ? 'É a que o projeto pede, mas a medida das gavetas não bate com ela.' : 'Bate com a medida das gavetas.'}</small></span></label>`).join('')}</fieldset>` : ''}
         ${telaFerragens(ferr)}
+        ${M.alvo ? `<div class="onde-prende">${folhaMarcas(M.alvo, true)}</div>` : ''}
       </div>
       <div id="painel-conferencia" role="tabpanel" aria-labelledby="aba-conferencia">
         ${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
@@ -3125,7 +3196,7 @@ function montarMontagem() {
     const c = cena.sel, w = area3d.clientWidth, h = area3d.clientHeight; if (!w || !h) return; // escondido: desenha quando aparecer
     if (!c && cena.raioQR) cena.raio = cena.raioQR = false; // fechou a peca do QR: o movel volta ao normal
     const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 && cena.gaveta !== 2 ? 58 : jaMexeu ? 8 : 24 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: (etapas.length > 1 ? 62 : 14) + (altoNotas ? altoNotas + 8 : 0), ficha: c ? 396 : 0 };
-    area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto }));
+    area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto, pl: mod.pl }));
     tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
     if (naFicha !== c) {
       naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, mod, c.p);
@@ -4133,7 +4204,10 @@ function montado(mod) {
   const M = { W: Math.round(W * 10) / 10, H: Math.round(H * 10) / 10, D, P: Math.round(P * 10) / 10, T, caixas, ok, sup, fora, unidades: 1, folgaGav, exato: true, giro: k, origem: o };
   const marcas = c => furosNoMovel(M, c).filter(f => !f.topo && f.d < 5 && f.prof < 3 && f.fino === 0);
   if (frs.length) M.trilhos = poeTrilhos(M, { marcas, kits: kitProjeto(pl, /telesc/i).map(k => +(/(\d{3})\s*mm/.exec(k[1]) || [])[1]).filter(Boolean) }); // as marcas rasas do projeto dizem a altura e os furos
-  if (M.trilhos) M.paredes = paredesDe(M, marcas);
+  if (M.trilhos) { // na ficha entram tambem as laterais da gaveta
+    M.paredes = paredesDe(M, marcas); M.medidas = [...M.paredes];
+    for (const t of M.trilhos) if (t.certo && !M.medidas.some(p => p.iP === t.iL)) { const L = M.caixas[t.iL], m = medidasMarcas(L, marcas(L).filter(f => Math.abs(f.q[1] - t.partes[0].b[2] - 22.5) < 1.5)); if (m) M.medidas.push({ iP: t.iL, ...m }); }
+  }
   return M;
 }
 // ---------- manual de montagem do Promob ----------
@@ -4143,7 +4217,7 @@ function furosNoMovel(M, c) { // cada furo da peca com o lugar dele no movel, e 
   const gira = v => { const g = giraCaixa([v[0], v[0], v[1], v[1], v[2], v[2]], M.giro); return [g[0], g[2], g[4]]; }, [O, X, Y] = p.eixo.map(gira), fino = finoDe(c.b), meio = (c.b[2 * fino] + c.b[2 * fino + 1]) / 2;
   const n = [X[1] * Y[2] - X[2] * Y[1], X[2] * Y[0] - X[0] * Y[2], X[0] * Y[1] - X[1] * Y[0]], em = (a, l) => O.map((v, i) => i === fino ? meio : v + X[i] * a + Y[i] * l - M.origem[i]);
   return [...(p.furos || []).map(f => ({ f, d: f.d, prof: f.prof, q: em(f.c, f.l), fino, olha: Math.sign(n[fino]) * (f.verso ? -1 : 1), passa: f.prof >= p.esp - 0.6 })),
-    ...(p.topos || []).map(f => ({ f, d: f.d, prof: f.prof, topo: true, q: em(f.lado === 0 ? 0 : f.lado === 1 ? p.comp : f.a, f.lado === 2 ? 0 : f.lado === 3 ? p.larg : f.a) }))];
+    ...(p.topos || []).map(f => ({ f, d: f.d, prof: f.prof, topo: true, fino: [0, 1, 2].find(i => Math.abs((f.lado < 2 ? X : Y)[i]) > 0.5), olha: Math.sign((f.lado < 2 ? X : Y).find(v => Math.abs(v) > 0.5)) * (f.lado % 2 ? 1 : -1), q: em(f.lado === 0 ? 0 : f.lado === 1 ? p.comp : f.a, f.lado === 2 ? 0 : f.lado === 3 ? p.larg : f.a) }))];
 }
 function ligasPromob(M) { // { ligas: [{ a: peca furada de lado a lado, b: peca que recebe, n, pts }], sobra, duplo }
   const fs = new Map(M.caixas.map(c => [c, furosNoMovel(M, c)])), g = new Map(), sobra = [], passam = M.caixas.flatMap(c => fs.get(c).filter(f => f.passa && f.d < 5).map(f => ({ c, f }))), usados = new Map();
@@ -4298,17 +4372,18 @@ function medidasMarcas(c, ms) { // as marcas do projeto numa peca: distancia da 
   const un = l => l.sort((a, b) => a - b).filter((v, i) => !i || v - l[i - 1] > 0.6), deitada = ms.length && ms[0].fino === 1; if (!ms.length) return null;
   return { lados: [deitada ? -1 : ms[0].olha], dist: un(ms.map(f => Math.round(c.b[5] - f.q[2] + 0.1))), alt: un(ms.map(f => Math.round((deitada ? f.q[0] - c.b[0] : f.q[1] - (c.b[2] < 0.5 ? 0 : c.b[2])) + 0.1))) };
 }
-function folhaMarcas(K) { // onde parafusar calco e trilho: as marcas do projeto, de uma a outra, em numero inteiro
+const figuraMarcas = (c, t, ...tam) => c.gav === undefined && c.marcas && c.marcas.length && c.marcas[0].fino === 1 ? desenhoDeitada(c, t) : desenhoTrilho(c.gav === undefined ? c.p : { comp: c.b[3] - c.b[2], larg: c.b[5] - c.b[4] }, t, ...tam);
+function lugarDasGavetas(K, so) { // so: a linha de uma gaveta, para a ficha dela
+  const un = l => l.sort((a, b) => a - b).filter((v, i) => !i || v - l[i - 1] > 0.6), gavs = [...new Set(K.caixas.filter(c => c.gav !== undefined).map(c => c.gav))].map(g => K.caixas.filter(c => c.gav === g && !c.frente)).sort((a, b) => Math.min(...a.map(c => c.b[2])) - Math.min(...b.map(c => c.b[2]))); if (!gavs.length) return '';
+  const lim = gavs.map(g => { const l = g.filter(c => c.marcas.length); return [Math.min(...g.map(c => c.b[2])), Math.max(...g.map(c => c.b[3])), l[0], nGav(g), l]; }), chao = Math.max(...K.caixas.filter(c => c.gav === undefined && tipoDe(c.p) === 'base').map(c => c.b[3]).filter(v => v < lim[0][0] + 1));
+  return `<h3>Lugar das gavetas</h3><table class="alt"><tr><th>Gaveta</th><th>Espaço embaixo da caixa dela</th><th>Altura da caixa</th><th>Furos do trilho nas laterais da gaveta (mm)</th></tr>${lim.map(([a, b, c, n, l], i) => so !== undefined && gavs[i][0].gav !== so ? '' : `<tr><td>${n}${i ? '' : ' (de baixo)'}</td><td>${Math.round(a - (i ? lim[i - 1][1] : chao))} mm, ${i ? `até a caixa da gaveta ${lim[i - 1][3]}` : 'até a base'}</td><td>${Math.round(b - a)} mm</td><td>${c ? `${listaE(l.map(c => esc(c.num)))}: a ${Math.round(c.marcas[0].q[1] - c.b[2] + 0.1)} da beirada de baixo; da frente: ${inteiros(un(c.marcas.map(f => Math.round(c.b[5] - f.q[2] + 0.1)))).join(', depois ')}` : ''}</td></tr>`).join('')}</table>${so !== undefined ? '' : `<p class="leg">Para calço: ponha a tira com o espaço da tabela embaixo da caixa da gaveta.${avessas(K).length ? ` <b>Atenção:</b> na ${numsDe(avessas(K))} a marca do projeto está no lado de dentro da gaveta, e o trilho vai por fora. Passe as medidas acima para o lado de fora.` : ''}</p>`}`;
+}
+function folhaMarcas(K, tela) { // onde parafusar calco e trilho: as marcas do projeto, de uma a outra, em numero inteiro
   const donas = K.caixas.filter(c => c.marcas.length && c.gav === undefined && !c.folha).sort((a, b) => a.b[0] - b.b[0]); if (!donas.length) return '';
   const un = l => l.sort((a, b) => a - b).filter((v, i) => !i || v - l[i - 1] > 0.6), daPorta = new Set(K.caixas.filter(c => c.dona).map(c => c.dona)), larg = (188 - 4 * (donas.length - 1)) / donas.length;
   const fig = (c, alt) => { const deitada = c.marcas[0].fino === 1, t = medidasMarcas(c, c.marcas);
-    return `<figure><figcaption><b>${esc(c.num)}</b> ${esc(c.nome)}</figcaption>${deitada ? desenhoDeitada(c, t) : desenhoTrilho(c.p, t, 15, alt, larg)}<p>${daPorta.has(c) ? 'Calços da dobradiça' : 'Corrediças'}, ${deitada ? 'no lado de cima' : tipoDe(c.p) === 'divisoria' ? `no lado ${t.lados[0] > 0 ? 'direito' : 'esquerdo'} dela` : 'no lado de dentro'}.</p></figure>`; };
-  const gavs = [...new Set(K.caixas.filter(c => c.gav !== undefined).map(c => c.gav))].map(g => K.caixas.filter(c => c.gav === g && !c.frente)).sort((a, b) => Math.min(...a.map(c => c.b[2])) - Math.min(...b.map(c => c.b[2])));
-  let gav = '';
-  if (gavs.length) {
-    const lim = gavs.map(g => { const l = g.filter(c => c.marcas.length); return [Math.min(...g.map(c => c.b[2])), Math.max(...g.map(c => c.b[3])), l[0], nGav(g), l]; }), chao = Math.max(...K.caixas.filter(c => c.gav === undefined && tipoDe(c.p) === 'base').map(c => c.b[3]).filter(v => v < lim[0][0] + 1));
-    gav = `<h3>Lugar das gavetas</h3><table class="alt"><tr><th>Gaveta</th><th>Espaço embaixo da caixa dela</th><th>Altura da caixa</th><th>Furos do trilho nas laterais da gaveta (mm)</th></tr>${lim.map(([a, b, c, n, l], i) => `<tr><td>${n}${i ? '' : ' (de baixo)'}</td><td>${Math.round(a - (i ? lim[i - 1][1] : chao))} mm, ${i ? `até a caixa da gaveta ${lim[i - 1][3]}` : 'até a base'}</td><td>${Math.round(b - a)} mm</td><td>${c ? `${listaE(l.map(c => esc(c.num)))}: a ${Math.round(c.marcas[0].q[1] - c.b[2] + 0.1)} da beirada de baixo; da frente: ${inteiros(un(c.marcas.map(f => Math.round(c.b[5] - f.q[2] + 0.1)))).join(', depois ')}` : ''}</td></tr>`).join('')}</table><p class="leg">Para calço: ponha a tira com o espaço da tabela embaixo da caixa da gaveta.${avessas(K).length ? ` <b>Atenção:</b> na ${numsDe(avessas(K))} a marca do projeto está no lado de dentro da gaveta, e o trilho vai por fora. Passe as medidas acima para o lado de fora.` : ''}</p>`;
-  }
+    return `<figure><figcaption><b>${esc(c.num)}</b> ${esc(c.nome)}</figcaption>${tela ? figuraMarcas(c, t) : figuraMarcas(c, t, 15, alt, larg)}<p>${daPorta.has(c) ? 'Calços da dobradiça' : 'Corrediças'}, ${deitada ? 'no lado de cima' : tipoDe(c.p) === 'divisoria' ? `no lado ${t.lados[0] > 0 ? 'direito' : 'esquerdo'} dela` : 'no lado de dentro'}.</p></figure>`; };
+  const gav = lugarDasGavetas(K);
   return `<section class="porpeca marcas-p"><h3>Onde prender as ferragens</h3><p class="leg">Medidas em mm, de um furo ao outro, em número inteiro. O projeto manda a máquina deixar uma marca rasa (1 mm) em cada bolinha azul. Se a chapa veio sem as marcas, use estas medidas. Cada peça está vista pelo lado das marcas.</p><div>${donas.map(c => fig(c, donas.length > 2 ? 84 : 96)).join('')}</div></section>${gav}`;
 }
 const ETAPAS = ['Rodapés', 'Balcões', 'Aéreos', 'Painéis e acabamentos'];
@@ -4342,11 +4417,12 @@ function gruposPromob(l) { // junta os modulos pela letra do movel; o que nao te
 }
 const nomeParte = x => { const n = x.m.nome.replace(/\s*\([\d.,x]+\)\s*$/, '').replace(/^M[ÓO]VEL\s*[A-Z]{0,2}\s*-\s*/i, '').replace(/\s+Simples\b/, ''); return x.etapa === 1 || x.etapa === 2 ? `Móvel ${x.letra}` : x.sob ? `Rodapé ${fmt(Math.max(x.M.W, x.M.P))} mm · ${x.sob.length ? `embaixo de ${x.sob.join(', ').replace(/, (?=[^,]*$)/, ' e ')}` : 'sem móvel em cima, no projeto'}` : n; };
 function casa(l, K = 0, so) { // l: modulos com o lugar gravado; K: o lado que fica de frente; so: um conjunto, e nao a casa toda
-  const todas = l.flatMap(({ M }) => M.caixas.map(c => giraCaixa(c.p.pos, K))), o = [0, 2, 4].map(i => Math.min(...todas.map(b => b[i]))), W = Math.max(...todas.map(b => b[1])) - o[0], H = Math.max(...todas.map(b => b[3])) - o[1], P = Math.max(...todas.map(b => b[5])) - o[2], caixas = [], trilhos = [], paredes = [], dec = v => Math.round(v * 10) / 10, fora = [];
+  const todas = l.flatMap(({ M }) => M.caixas.map(c => giraCaixa(c.p.pos, K))), o = [0, 2, 4].map(i => Math.min(...todas.map(b => b[i]))), W = Math.max(...todas.map(b => b[1])) - o[0], H = Math.max(...todas.map(b => b[3])) - o[1], P = Math.max(...todas.map(b => b[5])) - o[2], caixas = [], trilhos = [], paredes = [], medidas = [], dec = v => Math.round(v * 10) / 10, fora = [];
   l.forEach(({ m, M, etapa, letra }, i) => {
     const k = 4 - M.giro & 3, volta = b => giraCaixa(giraCaixa(b.map((v, q) => v + M.origem[q >> 1]), k), K).map((v, q) => v - o[q >> 1]), vet = e => { const g = giraCaixa(giraCaixa([e[0], e[0], e[1], e[1], e[2], e[2]], k), K); return [g[0], g[2], g[4]]; };
     const bs = M.caixas.map(c => volta(c.b)), meio = [0, 2, 4].map(q => (Math.min(...bs.map(b => b[q])) + Math.max(...bs.map(b => b[q + 1]))) / 2), nome = m.nome.replace(/\s*\(.*\)\s*$/, '');
     for (const t of M.trilhos || []) trilhos.push(mudaTrilho(t, caixas.length, `${i}.${t.gav}`, volta));
+    for (const p of M.medidas || []) medidas.push({ ...mudaParede(p, caixas.length), vira: vet([0, 0, 1])[2] <= 0.9 });
     if (vet([0, 0, 1])[2] > 0.9) for (const p of M.paredes || []) paredes.push(mudaParede(p, caixas.length)); // so o que esta de frente
     M.caixas.forEach((c, q) => { const f = c.p.dob && (c.p.dob[0] - K & 3) * 1; caixas.push({ ...c, b: bs[q], e: vet(c.e), partes: c.partes && c.partes.map(volta), s: [(meio[0] - W / 2) * 0.6, so ? (meio[1] - H / 2) * 0.6 : 0, (meio[2] - P / 2) * 0.6], lim: 90, mod: i, etapa, letra, rot: [nome, c.rot].filter(Boolean).join(' · '), sai: vet([0, 0, 1]), prof: M.D, ...(c.porta ? { pino: PINO[f].slice(c.p.dob[1] * 2, c.p.dob[1] * 2 + 2) } : {}), ...(c.gav !== undefined ? { gav: `${i}.${c.gav}` } : {}) }); });
     fora.push(...M.fora);
@@ -4359,7 +4435,7 @@ function casa(l, K = 0, so) { // l: modulos com o lugar gravado; K: o lado que f
     sup.push(`No projeto, estas peças ocupam o mesmo espaço; confira se é recorte no local: ${[...g].map(([x, l]) => `a ${x.num} com ${l.join(', ')}`).join('; ')}.`);
   }
   if (altas) sup.push(`${altas} ${altas > 1 ? 'portas abre' : 'porta abre'}m para cima ou para baixo. No desenho elas ficam fechadas.`);
-  return { W: dec(W), H: dec(H), D: 570, T: l[0].M.T, P: dec(P), caixas, trilhos, paredes, ok: [`${so ? 'As' : `Os ${l.length} módulos e`} peças${so ? '' : ' avulsas'} estão no lugar gravado no projeto do Promob.`], sup, fora, unidades: 1, conjunto: true, exato: true };
+  return { W: dec(W), H: dec(H), D: 570, T: l[0].M.T, P: dec(P), caixas, trilhos, paredes, medidas, lugar: { giro: K, origem: o }, ok: [`${so ? 'As' : `Os ${l.length} módulos e`} peças${so ? '' : ' avulsas'} estão no lugar gravado no projeto do Promob.`], sup, fora, unidades: 1, conjunto: true, exato: true };
 }
 function ambiente(mods, deds) { // o projeto inteiro do Promob, cada modulo no seu lugar na casa, e depois um conjunto por letra
   const saida = [], por = new Map(); mods.forEach((m, i) => { if (!m.pl.qr && deds[i].exato && deds[i].caixas.length) { if (!por.has(m.pl)) por.set(m.pl, []); por.get(m.pl).push({ m, M: deds[i] }); } });
