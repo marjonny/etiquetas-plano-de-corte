@@ -4538,7 +4538,7 @@ const carregar = files => filaAnexos = filaAnexos.then(() => anexar(files)).catc
 async function anexar(files) {
   $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
   await listaPronta;
-  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = []; let reabriu = 0;
+  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = []; let reabriu = 0;
   const reabre = d => { poeNaTela(d); reabriu++; reabertos.add((d.p || d.m).pid); return true; };
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
   const addPlanilha = async (nome, dados, pronta) => {
@@ -4555,10 +4555,10 @@ async function anexar(files) {
     if (velha && (velha.qr || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está ${salvo ? 'salvo em Projetos' : 'na página'}.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas, em projetos separados.`))) {
       if (salvo) { poeNaTela(salvo.d); reabertos.add(velha.pid); }
       if (velha.qr || velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
-      velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr;
+      velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr; novasListas.push(velha);
       return true;
     }
-    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas, lida });
+    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas, lida }); novasListas.push(planilhas[planilhas.length - 1]);
     return true;
   };
   const addMaquina = async (nome, arqs) => {
@@ -4606,6 +4606,12 @@ async function anexar(files) {
       if (boas.length === 1) { reabre(boas[0]); m.escolha = boas[0].p.id; vincular(); } // a lista deste corte estava salva e fechada
     }
   }
+  vincular();
+  for (const p of novasListas) if (!p.maq && planilhas.includes(p) && !maquinas.some(m => casar(p, m).ok)) { // o corte desta lista chegou antes dela e estava guardado a parte
+    const boas = []; for (const x of aLista()) if (!x.pecas && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.m && !d.p && casar(p, d.m).ok) boas.push(d); }
+    if (boas.length === 1) { poeNaTela(boas[0]); boas[0].m.escolha = p.id; vincular(); juntou.push(boas[0].m.nome); }
+    else if (boas.length) erros.push(`${p.nome}: ${boas.length} arquivos da máquina guardados servem nesta lista (${boas.map(d => d.m.nome).join(', ')}). Anexe de novo o arquivo certo.`);
+  }
   // um projeto por vez: arquivos do mesmo trabalho ja se juntaram; de outro trabalho, o novo abre e o anterior continua salvo
   vincular();
   const grupos = projetosAbertos(), atual = antes && grupos.find(g => antes.p ? g.p === antes.p : g.m === antes.m), novos = grupos.filter(g => g !== atual), listas = novos.filter(g => g.p), maqs = novos.filter(g => !g.p), avisos = []; let saiu = null;
@@ -4616,6 +4622,7 @@ async function anexar(files) {
   } else if (escolher) { const boas = listas.filter(l => casar(l.p, g.m).ok); if (boas.length) erros.push(`${g.m.nome}: serve em mais de uma planilha (${boas.map(nomeGrupo).join(', ')}). Abra o projeto certo e anexe este arquivo de novo nele.`); }
   if (escolher) avisos.push(`${novos.length} projetos salvos. Escolha qual abrir.`);
   else if (reabriu) avisos.push('Este projeto já estava salvo: abri o que você tinha.');
+  if (juntou.length) avisos.push(`Juntei com ${juntou.join(', ')}, que estava guardado em Projetos.`);
   if (trocou && atual && !reabriu && fica.p) avisos.push('Projeto novo aberto.');
   if (trocou && atual) saiu = [(atual.p || !fica.p ? '' : `A lista não confere com ${atual.m.nome}, então são dois projetos. `) + nomeGrupo(atual), atual];
   if (grupos.length) ficaUm(fica);
