@@ -483,7 +483,7 @@ button, input, select { font-family: inherit; }
   .com-projeto .topo { background: var(--grafite2); } .com-projeto .topo-in { padding: 0 12px; } .com-projeto #tituloVista { display: none; } .com-projeto .topo .marca img { height: 24px; }
   .com-projeto #btnConfig { color: #fff; border-color: rgba(255,255,255,.4); padding: 0 11px; } #btnConfig .ic { display: block; } .com-projeto #btnConfig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lat-cab, .lat-site { display: none; } .abas { display: flex; } .abas button { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0 3px; font-size: 11px !important; white-space: nowrap; } .abas button.ativa { box-shadow: inset 0 -3px 0 var(--cobre2); } .abas .ic { width: 17px; height: 17px; }
-  .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; } .abas button { position: relative; } .abas .n { position: absolute; left: calc(50% - 27px); top: 7px; width: 15px; height: 15px; font-size: 9.5px; }
+  .so-qr .abas .n { display: none; } .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; } .abas button { position: relative; } .abas .n { position: absolute; left: calc(50% - 27px); top: 7px; width: 15px; height: 15px; font-size: 9.5px; }
   :is([data-vista=montagem], [data-vista=manual]).com-projeto #btnImprimir { display: none; }
   :is([data-vista=montagem], [data-vista=manual]) .barra { left: 0; } .qual button, #btnTrocar { height: 42px; background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; } #nProjetos small { color: var(--areia); }
   .qual { left: 12px; } .com-projeto .topo-in { justify-content: flex-end; } .com-projeto:not([data-vista=projetos], .so-qr) .topo .marca { display: none; } #btnTrocar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -662,7 +662,7 @@ button, input, select { font-family: inherit; }
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Para o QR Code da etiqueta abrir no celular, as peças de cada móvel, com o nome do projeto e do móvel, são salvas online embaralhadas: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, elas não são enviadas.</div>
+    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
   </div>
 </section>
 
@@ -875,14 +875,17 @@ window.addEventListener('storage', async e => { // outra aba mudou os projetos: 
   if (e.key === AVISO_LISTA) { carregaLista(); return; }
   if (e.key !== CHAVE && e.key !== null) return;
   clearTimeout(esperaSalvar); esperaSalvar = 0;
-  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.pid, x.nome, x.cliente, x.pecas, (x.qr || {}).cod, x.lido]), m.map(x => [x.id, x.escolha, x.chapas])]);
+  const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.pid, x.nome, x.cliente, x.pecas, (x.qr || {}).cod, (x.qr || {}).cods, x.lido]), m.map(x => [x.id, x.escolha, x.chapas])]);
   try {
     const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], aGuardar: [], doQR: [], seq: seqPlanilha };
     if (s.daLista) { await completa(s); if (ler(CHAVE) !== bruto) return; }
     aGuardar = s.aGuardar; doQR = s.doQR; // mesmo que ja exista na lista: la pode estar uma versao mais antiga. salvar() confere e limpa
     if (retrato(planilhas, maquinas) === retrato(s.planilhas, s.maquinas)) return;
     recebendo = true;
+    const sel = cena.sel, id = sel && sel.p.idPeca;
     planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = Math.max(seqPlanilha, s.seq || 0);
+    const pl = id && planilhas.find(p => p.id === parseInt(cena.mod) && moduloDaPeca(p, id)); // a ficha aberta aqui continua aberta
+    if (pl) { vincular(); if (pl.qr) cena.mod = movelNoQR(pl, id)[0].chave; cena.sel = { p: pl.pecas.find(p => p.idPeca === id), nome: sel.nome }; }
     atualizar();
   } catch {} finally { recebendo = false; }
 });
@@ -1022,7 +1025,7 @@ async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
   fila = fila.then(() => noBanco('readwrite', (l, d) => { l.delete(pid); d.delete(pid); })).then(() => { naLista.delete(pid); gravar(AVISO_LISTA, String(Date.now())); return carregaLista(); }).catch(() => { $('erro').textContent = `Não consegui excluir "${nomeSalvo(x)}". Atualize a página e tente de novo.`; $('erro').hidden = false; });
   await fila; atualizar(); $('tituloSalvos').focus();
 }
-function recado(txt) { const b = $('desfazer'); b.innerHTML = `<span>${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 9000); }
+function recado(txt, cls = '') { const b = $('desfazer'); b.innerHTML = `<span class="${cls}">${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 9000); }
 function pintaSalvos() {
   const area = $('guardados'); area.hidden = vista !== 'projetos'; if (area.hidden) return;
   $('verQR').hidden = !doQR.length; $('verQR').textContent = doQR.length > 1 ? `Ver os ${doQR.length} móveis abertos pelo QR Code` : 'Ver o móvel aberto pelo QR Code';
@@ -1113,7 +1116,7 @@ function casar(pl, mq) {
   return r;
 }
 function vincular() {
-  for (const pl of planilhas) { pl.maq = null; pl.casou = null; }
+  for (const pl of planilhas) { pl.maq = null; pl.casou = null; const m = pl.qr && pl.qr.projeto && pl.qr.projeto.maq, c = m && casar(pl, m); if (c && c.ok) { pl.maq = m; pl.casou = c; } }
   for (const m of maquinas) { m.plan = null; m.candidatas = []; }
   const liga = (m, pl, c) => { pl.maq = m; pl.casou = c; m.plan = pl; m.escolha = pl.id; }; // a ligacao feita fica valendo
   for (const m of maquinas) {
@@ -1196,10 +1199,10 @@ const proprio = () => maquinas.length > 0 || planilhas.some(p => !p.qr); // proj
 const temLista = () => salvosLista.length + aGuardar.length + doQR.length > 0;
 function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
   const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista();
-  if (!tem) vista = casa ? 'projetos' : 'etiquetas'; else if (soQR && vista !== 'projetos') vista = 'montagem';
+  if (!tem) vista = casa ? 'projetos' : 'etiquetas'; else if (soQR && vista !== 'projetos' && vista !== 'manual') vista = 'montagem';
   $('vazio').hidden = casa; $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
   document.body.classList.toggle('com-projeto', casa); document.body.classList.toggle('so-qr', soQR);
-  for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') { $(aba).hidden = soQR && v !== 'montagem'; $(aba).disabled = !tem; }
+  for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') { $(aba).hidden = soQR && v !== 'montagem' && v !== 'manual'; $(aba).disabled = !tem; }
   $('abaProjetos').hidden = $('btnTrocar').hidden = soQR && !temLista();
   $('btnFechar').textContent = soQR ? 'Fechar' : 'Fechar projeto'; $('btnExcluir').hidden = $('dica').hidden = soQR;
   if (!tem) abreProjetos(false); ajustaZoom();
@@ -1223,7 +1226,7 @@ function pintaEtapa() { // o nome do projeto no alto, o botao da proxima etapa e
   if (f && f[2]) area.querySelector('button').onclick = () => $('arquivo').click();
   return !!f;
 }
-const irPara = v => { vista = v; if (!lendo) montar(); scrollTo(0, 0); };
+const irPara = v => { if ($('desfazer').querySelector('.dica-manual')) $('desfazer').hidden = true; vista = v; if (!lendo) montar(); scrollTo(0, 0); };
 function atualizar() {
   if (lendo) return; // o anexo desenha tudo quando terminar
   vincular(); ficaUm();
@@ -1401,7 +1404,7 @@ function desenharTela() {
   vistaAntes = vista;
   if (semNada) { $('montagem').innerHTML = ''; $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
   if (vista === 'montagem') { montarMontagem(); return; }
-  if (vista === 'manual') { montarManual(chegou); return; }
+  if (vista === 'manual') { if (!semManualAqui()) montarManual(chegou); return; }
   const pecas = planilhas.filter(pl => !pl.qr).flatMap(pl => {
     const c = pl.casou;
     let lista = pl.pecas;
@@ -1536,7 +1539,7 @@ const TIPOS = [['gaveta', /gavet/], ['lateral', /^lateral/], ['base', /^base/], 
   ['fundo', /^fundo/], ['prateleira', /^prateleira/], ['divisoria', /^divis/], ['porta', /porta/]];
 const tipoDe = p => (TIPOS.find(([, r]) => r.test(sem(p.desc))) || ['outra'])[0];
 function furosDe(pl, p) { // posicao de cada furo dentro da peca: c no comprimento, l na largura
-  if (pl.qr || !pl.casou) return p.furos || [];
+  if (soMovel(pl) || !pl.casou) return p.furos || [];
   const cod = pl.casou && pl.casou.codDe.get(p), out = []; let troca = false;
   if (!cod) return out;
   for (const ch of pl.maq.chapas) {
@@ -1551,7 +1554,7 @@ function furosDe(pl, p) { // posicao de cada furo dentro da peca: c no comprimen
   return out;
 }
 function rasgosDe(pl, p) { // rasgos e recortes dentro da peca: c no comprimento, l na largura, no mesmo canto dos furos
-  if (pl.qr || !pl.casou) return p.rasgos || [];
+  if (soMovel(pl) || !pl.casou) return p.rasgos || [];
   const cod = pl.casou && pl.casou.codDe.get(p);
   if (cod) for (const ch of pl.maq.chapas) {
     const q = ch.pecas.find(q => q.cod === cod);
@@ -1570,6 +1573,7 @@ const larguraRasgo = r => Math.min(r.c1 - r.c0, r.l1 - r.l0);
 const ledsDe = (pl, p) => tipoDe(p) === 'gaveta' ? [] : rasgosDe(pl, p).filter(r => { const deitado = r.c1 - r.c0 >= r.l1 - r.l0, compr = deitado ? r.c1 - r.c0 : r.l1 - r.l0; return !r.passa && Math.abs(larguraRasgo(r) - 14) < 0.6 && Math.abs(r.prof - 7) < 0.6 && compr > 100 && compr > (deitado ? p.comp : p.larg) - 2; }).map(r => ({ mm: Math.max(r.c1 - r.c0, r.l1 - r.l0), certo: !!r.led }));
 const ledDoMovel = (pl, pecas) => { const l = pecas.flatMap(p => ledsDe(pl, p).map(x => ({ ...x, p, q: p.qtdN || 1 }))); return l.length ? { l, m: l.reduce((s, x) => s + x.mm * x.q, 0) / 1000, certo: l.every(x => x.certo), nome: l.every(x => x.certo) ? 'Fita de LED' : 'Provável fita de LED', pecas: [...new Set(l.map(x => x.p))] } : null; };
 const metrosLed = m => `${fmt(Math.round(m * 100) / 100)} m`;
+const soMovel = pl => !!pl.qr && !pl.qr.projeto; // o QR traz um movel so; com internet chega o projeto inteiro, e ai as contas sao as do computador
 const temMaq = pl => !!(pl.casou || (pl.qr && pl.qr.maq));
 const temFuros = pl => temMaq(pl) || pl.pecas.some(p => (p.furos || []).length || (p.rasgos || []).length); // o projeto .json traz os furos, mas nao o numero da maquina
 function modulosDe(pl) {
@@ -1600,7 +1604,7 @@ function duplada(mod) { // chapas iguais, coladas uma na outra
   if (l.length < 2 || l.length > 3 || !l.every(p => /duplag/.test(sem(p.peca)) && igual(p.comp, a.comp) && igual(p.larg, a.larg) && p.material === a.material)) return null;
   const T = a.esp || (mm(a.material) || 15) + 0.5, W = a.comp, D = a.larg, H = l.length * T, rasgo = p => rasgosDe(pl, p).some(r => !r.passa), onde = i => i === 0 ? 'embaixo' : i === l.length - 1 ? 'em cima' : 'no meio';
   l.sort((x, y) => rasgo(y) - rasgo(x));
-  const caixas = l.map((p, i) => { const cod = pl.qr ? p.cod : pl.casou && pl.casou.codDe.get(p); return { p, nome: `${p.desc} (${onde(i)})`, b: [0, W, i * T, (i + 1) * T, 0, D], e: [0, (i - (l.length - 1) / 2) * D * 0.6, 0], porta: 0, num: cod ? String(cod) : temMaq(pl) ? '—' : String(p.item) }; });
+  const caixas = l.map((p, i) => { const cod = soMovel(pl) ? p.cod : pl.casou && pl.casou.codDe.get(p); return { p, nome: `${p.desc} (${onde(i)})`, b: [0, W, i * T, (i + 1) * T, 0, D], e: [0, (i - (l.length - 1) / 2) * D * 0.6, 0], porta: 0, num: cod ? String(cod) : temMaq(pl) ? '—' : String(p.item) }; });
   return { W, H, D, P: D, T, espV: null, caixas, ok: [`As ${l.length} chapas têm a mesma medida, ${fmt(W)} × ${fmt(D)} mm: coladas uma na outra, formam uma peça só.`], fora: [], unidades: 1, tampona: true, dupla: true,
     sup: [`A peça pronta fica com ${fmt(H)} mm de espessura (contei ${fmt(T)} mm por chapa).`, ...(rasgo(l[0]) ? ['A chapa com o rasgo fica embaixo, com o rasgo para fora.'] : []), 'O lugar dela no móvel: no projeto ela é um módulo separado.'] };
 }
@@ -1793,7 +1797,7 @@ function deduzir(mod) {
       if (encaixe.provado) ok.push(`No projeto, a divisória fica inteira ${encaixe.naFrente ? 'atrás' : 'na frente'}: o recorte dela abre ${encaixe.naFrente ? 'na frente e o das prateleiras atrás' : 'atrás e o das prateleiras na frente'}.`);
       else sup.push('A divisória fica inteira na frente: o recorte dela abre atrás e o das prateleiras na frente. Pode ser o contrário.');
     }
-    if (cruza) sup.push(`${cruza === 1 ? 'Uma prateleira inteira cruza' : `${cruza} prateleiras inteiras cruzam`} a divisória. ${pl.qr ? 'Este QR não traz o recorte de encaixe' : temFuros(pl) ? 'Não achei recorte de encaixe no corte da máquina' : 'A planilha não diz como é o encaixe'}: confirme como elas se encaixam antes de montar.`);
+    if (cruza) sup.push(`${cruza === 1 ? 'Uma prateleira inteira cruza' : `${cruza} prateleiras inteiras cruzam`} a divisória. ${soMovel(pl) ? 'Este QR não traz o recorte de encaixe' : temFuros(pl) ? 'Não achei recorte de encaixe no corte da máquina' : 'A planilha não diz como é o encaixe'}: confirme como elas se encaixam antes de montar.`);
   }
 
   // fundo
@@ -2046,7 +2050,7 @@ function deduzir(mod) {
     if (caixas.slice(0, i).some(o => cxs(o).some(B => cxs(caixas[i]).some(A => [0, 2, 4].every(k => Math.min(A[k + 1], B[k + 1]) - Math.max(A[k], B[k]) > 0.5))))) { fora.push([caixas[i].p, 'bateria em outra peça']); caixas.splice(i, 1); }
   }
   const zs = caixas.flatMap(c => [c.b[4], c.b[5]]);
-  for (const c of caixas) { const cod = pl.qr ? c.p.cod : pl.casou && pl.casou.codDe.get(c.p); c.num = cod ? String(cod) : temMaq(pl) ? '—' : String(c.p.item); }
+  for (const c of caixas) { const cod = soMovel(pl) ? c.p.cod : pl.casou && pl.casou.codDe.get(c.p); c.num = cod ? String(cod) : temMaq(pl) ? '—' : String(c.p.item); }
   for (const c of caixas) if (veste.has(c.p)) c.capa = true;
   const M = { W, H, ...fora3, D, P: Math.max(...zs) - Math.min(...zs), T, espV, caixas, ok, sup, fora, unidades: n, folgaGav, encaixe, rasgoGav, corr, recuo, ...(trilhoLat ? { trilhoLat, trilho } : {}), ...(veste.size ? { tampona: true, soCaixa: { W, H } } : {}) };
   M.trilhos = poeTrilhos(M); M.paredes = paredesDe(M);
@@ -2193,7 +2197,7 @@ function moldura(avulsas, L, H, T) { // devolve o lugar de cada regua, ou null s
 }
 function conjuntosDe(mods, deds) {
   const g = new Map();
-  mods.forEach((m, i) => { if (m.pl.qr || deds[i].exato) return; const k = m.pl.id + '|' + m.pecas[0].projeto; if (!g.has(k)) g.set(k, []); g.get(k).push({ m, M: deds[i] }); });
+  mods.forEach((m, i) => { if (soMovel(m.pl) || deds[i].exato) return; const k = m.pl.id + '|' + m.pecas[0].projeto; if (!g.has(k)) g.set(k, []); g.get(k).push({ m, M: deds[i] }); });
   const saida = ambiente(mods, deds);
   for (const [k, l] of g) {
     const cx = l.filter(x => x.M.caixas), avulsas = l.filter(x => x.M.avulsa).map(x => x.m.pecas[0]), resto = l.filter(x => !x.M.caixas && !x.M.avulsa);
@@ -2309,8 +2313,13 @@ function desenhoMovel(M, o) { // o: rx, ry (graus), ab (graus), ex (0 a 1), modo
     const { w, h, esq = 0, dir = 0, cima = 0, baixo = 0 } = o.tela, roda = Math.hypot(lim3[0][1] - lim3[0][0], lim3[2][1] - lim3[2][0]) / 2, alto = (lim3[1][1] - lim3[1][0]) / 2;
     const meiaL = roda * 1.06 + R * 0.16, meiaA = (alto * cb + roda * Math.abs(sb)) * 1.08 + R * 0.12;
     const cabe = e => Math.max(2 * meiaL / Math.max(80, w - e - dir), 2 * meiaA / Math.max(80, h - cima - baixo)), solto = (w + esq - dir) / 2 - meiaL / cabe(esq) >= (o.tela.ficha || 0), x0 = solto ? esq : o.tela.ficha; // a ficha nao fica em cima do movel
-    un = cabe(x0) / (o.zoom || 1); if (o.visto) Object.assign(o.visto, { un, x: (w + x0 - dir) / 2, y: (h + cima - baixo) / 2 });
-    janela = [-(x0 + (w - x0 - dir) / 2) * un + (o.mx || 0), -(cima + (h - cima - baixo) / 2) * un + (o.my || 0), w * un, h * un];
+    un = cabe(x0) / (o.zoom || 1); const x = (w + x0 - dir) / 2, y = (h + cima - baixo) / 2, v = o.sel && cx.find(v => v.c === o.sel); let mx = o.mx || 0, my = o.my || 0;
+    if (o.visto) { // onde a peca escolhida esta na tela. Ao girar de perto, ela continua no mesmo lugar (o.fica)
+      const q = v && proj(giraPorta(v.c, v.g || v.b, abertura(v.c, o.ab))([0, 2, 4].map(k => (v.b[k] + v.b[k + 1]) / 2))), f = o.fica;
+      if (q && f) { mx += (q[0] - (f.x - x) * un - mx) * f.k; my += (q[1] - (f.y - y) * un - my) * f.k; }
+      Object.assign(o.visto, { un, x, y, mx, my, peca: q && { x: (q[0] - mx) / un + x, y: (q[1] - my) / un + y } });
+    }
+    janela = [mx - x * un, my - y * un, w * un, h * un];
   }
   // ordem de pintura: um plano separa cada par de pecas, e a do lado da camera cobre a outra.
   // Se dois planos discordam, ou se as sombras na tela nao se tocam, uma nao cobre a outra e o par nao entra na conta.
@@ -2647,7 +2656,7 @@ const nominais = (l, menos = 0) => new Map(l.map(n => [n - menos, n])), OCULTAS 
   { nome: 'Blum Movento 760H', de: 42, ate: 43.5, lat: nominais([250, 270, 300, 320, 350, 380, 400, 420, 450, 480, 500, 520, 550, 600], 10) }
 ];
 const pedePush = l => l.some(p => (p.kits || []).some(k => /_COR_.*_PUS_/i.test(k[0])));
-const trocouCorr = pecas => !!lerJ('corredicaV1', {})[pecas[0].idPeca]; // o dono disse na tela que vai usar a que bate com a medida, e nao a do projeto
+const trocouCorr = pecas => !!(pecas[0].corrTroca || lerJ('corredicaV1', {})[pecas[0].idPeca]); // o dono disse na tela que vai usar a que bate com a medida, e nao a do projeto
 const corrOculta = (menor, comps) => !comps.length ? [] : OCULTAS.filter(o => menor >= o.de - 0.05 && menor <= o.ate + 0.05 && comps.every(c => o.lat.has(Math.round(c)))); // modelos em que a largura e o comprimento batem
 const ordemCalco = l => { // reguas em pe vem de 4 em 4, as 2 da frente primeiro; a que tem a marca do trilho vai na frente
   const r = l.filter(p => tipoDe(p) === 'regua'), out = [...l]; if (r.length % 4 || !r.some(p => (p.marcas || []).length)) return l;
@@ -2919,7 +2928,7 @@ function passosDe(mod, M, F, todo = M) {
 
   // portas do mesmo tamanho em outro modulo, com a dobradica em outra altura: nao podem ser trocadas
   const furosPorta = p => furosDe(pl, p).filter(f => f.d >= 34 && f.d <= 36).map(f => f.c).sort((a, b) => a - b), igualPorta = (a, b) => { const x = furosPorta(a), y = furosPorta(b), v = y.map(c => b.comp - c).sort((p, q) => p - q); return x.length === y.length && [y, v].some(l => x.every((c, i) => Math.abs(c - l[i]) < 2)); };
-  const outras_ = pl.qr ? [] : pl.pecas.filter(p => tipoDe(p) === 'porta' && p.idMod !== mod.pecas[0].idMod), difere = (p, o) => o.comp === p.comp && o.larg === p.larg && furosPorta(o).length && !igualPorta(p, o), unicas = portas.filter(c => furosPorta(c.p).length && outras_.some(o => difere(c.p, o))), parecidas = outras_.filter(o => unicas.some(c => difere(c.p, o)));
+  const outras_ = soMovel(pl) ? [] : pl.pecas.filter(p => tipoDe(p) === 'porta' && p.idMod !== mod.pecas[0].idMod), difere = (p, o) => o.comp === p.comp && o.larg === p.larg && furosPorta(o).length && !igualPorta(p, o), unicas = portas.filter(c => furosPorta(c.p).length && outras_.some(o => difere(c.p, o))), parecidas = outras_.filter(o => unicas.some(c => difere(c.p, o)));
   const trocaPortas = unicas.length ? [`Não troque as portas ${numsDe(unicas)} com as de outro módulo (${parecidas.map(o => esc(numDe(pl, o))).join(', ')}): o tamanho é igual, mas a dobradiça fica em outra altura.`] : [];
   passo('Separe e confira', [], ['Confira o número de cada etiqueta com a lista da primeira folha.', 'Separe as ferragens pelas letras. Cuidado para não trocar a lateral esquerda com a direita.', ...trocaPortas, M.fora.length ? 'Há peças fora do desenho: veja a primeira folha.' : ''], { des: { tudo: true } });
   // laterais ainda soltas
@@ -2970,7 +2979,7 @@ function passosDe(mod, M, F, todo = M) {
   const led = ledDoMovel(pl, mod.pecas);
   if (led) { const onde_ = todo.caixas.filter(c => led.pecas.includes(c.p)); passo('Ponha a fita de LED', [], [`Vai no rasgo de 14 × 7 mm, de ponta a ponta: ${led.l.map(x => `${numDe(pl, x.p)} (${metrosLed(x.mm / 1000)})`).join(' e ')}.`, 'Resolva a passagem do fio antes de fechar e prender o móvel.'], { ferr: [`${metrosLed(led.m)} de fita de LED`], sup: [...(led.certo ? [] : ['O rasgo é para a fita de LED: pela medida, é o provável.']), '!Perfil, fonte e passagem do fio não estão no arquivo.'], des: { mostra: onde_, novasDes: onde_ } }); }
   const D = M.D + (fundo.length ? fundo[0].b[5] - fundo[0].b[4] : 0), pe = Math.hypot(M.H, D);
-  const irmaos = pl.qr ? [] : modulosDe(pl), conj = irmaos.length > 1 ? conjuntosDe(irmaos, irmaos.map(deduzir)).find(([c]) => c.conjunto.some(m => m.pecas[0] === mod.pecas[0])) : null, sobe = conj ? -Math.min(0, ...conj[1].caixas.filter(c => c.mold).map(c => c.b[2])) : 0;
+  const irmaos = soMovel(pl) ? [] : modulosDe(pl), conj = irmaos.length > 1 ? conjuntosDe(irmaos, irmaos.map(deduzir)).find(([c]) => c.conjunto.some(m => m.pecas[0] === mod.pecas[0])) : null, sobe = conj ? -Math.min(0, ...conj[1].caixas.filter(c => c.mold).map(c => c.b[2])) : 0;
   const kg = Math.round([...postas].reduce((s, c) => s + c.p.comp * c.p.larg * (c.p.esp || mm(c.p.material) || T), 0) * 7.3e-7 / 5) * 5; // MDF, cerca de 730 kg por metro cubico
   passo('Coloque no lugar e nivele', [], [sobe > 0 && 'Pare aqui até a moldura de baixo estar no lugar: esta caixa vai em cima dela. A ordem está na folha do móvel inteiro.', kg >= 40 && `${capas.length ? 'Com o tamponamento, pesa' : 'Só a caixa pesa'} uns ${kg} kg. Levante em ${kg > 100 ? '4' : kg > 60 ? '3' : '2'} pessoas.`, M.H > 1600 && `Para levantar em pé, o teto precisa de pelo menos ${fmt(Math.ceil((pe + sobe) / 10) / 100)} m${sobe ? `, já com os ${r1(sobe)} mm da moldura` : ' de altura'}.`, sobe ? '' : aereo ? 'Marque a linha de nível na parede.' : 'Nivele a partir do ponto mais alto do piso.', sobe ? '' : conj ? 'Junte com os outros módulos na ordem da folha do móvel inteiro, e prenda na parede.' : 'Prenda na parede.'], { sup: [aereo ? '!A altura e a fixação na parede não aparecem nos arquivos.' : '!Pés, rodapé e fixação na parede não aparecem nos arquivos.'], des: M.H > 1600 ? { levanta: [D, M.H, pe] } : {} });
   if (calcos.length) passo('Réguas e corrediças das gavetas', calcos, [`Réguas em pé, entre a base e a prateleira: ${calcos.length / 2} de cada lado${calcos.length > 4 ? `, em ${calcos.length / 4} camadas` : ''}${M.recuo ? `, ${r1(M.recuo)} mm para dentro da frente da caixa` : ''}.`, calcos.length > 2 && calcos.every(c => c.p.comp === calcos[0].p.comp && c.p.larg === calcos[0].p.larg) && `As ${calcos.length} são iguais: tanto faz qual vai em cada lugar.`, `Entre as réguas têm de sobrar ${r1(Math.min(...calcos.filter(c => c.b[0] > M.W / 2).map(c => c.b[0])) - Math.max(...calcos.filter(c => c.b[0] < M.W / 2).map(c => c.b[1])))} mm.`, gavs.length && `Prenda um par de corrediças por gaveta nas réguas. ${ondeFura}`], { ferr: [gavs.length && pares], sup: [...supoe(/réguas em pé/i), ...supoe(/^As gavetas e as réguas/).map(() => `O recuo de ${r1(M.recuo)} mm, para livrar a dobradiça da porta. Teste com a dobradiça na mão antes de prender.`), ...(calcos.some(c => furosDe(pl, c.p).length) ? [] : ['!Como prender as réguas: elas não têm furo.'])], des: { ex: 1, corta: calcos[0].b[3] + 150, sai: new Map(calcos.map(c => [c, [0, 0, M.D * 1.1]])) } });
@@ -3204,7 +3213,7 @@ function paginasManual(mod, M, F, titulo) { // devolve o miolo de cada folha que
   const cartao = (p, i) => `<article class="passo${p.destaque ? ' destaque' : ''}"><div class="des">${desenhoPasso(mod, p.mundo || (alvo || p.diagonal ? M : todo), p, dw, dh)}</div><div><h3><i>${i + 1}</i>${esc(p.tit)}</h3>${p.novas.length && !p.semNumeros && !p.gaveta && p.novas.length <= 14 ? `<p class="pn">${p.novas.length > 1 ? 'Peças' : 'Peça'} ${esc(numsDe(p.novas))}</p>` : ''}<ul>${p.txt.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${p.tabela || ''}${p.ferr.length ? `<p class="pf">${p.ferr.map(f => { const l = p.liga && p.liga.get(f); return selo(l) + esc(f) + (l && l.cod && !f.includes(`cód. ${l.cod}`) ? ` · HD\u00a0${esc(String(l.cod))}` : ''); }).join('<br>')}</p>` : ''}${p.sug ? `<p class="pf sg">${p.sug.map(([f, l]) => selo(l) + esc(f) + (l && l.cod && !f.includes(`cód. ${l.cod}`) ? ` · HD\u00a0${esc(String(l.cod))}` : '')).join('<br>')}</p>` : ''}${p.sup.length ? [['Suposição', p.sup.filter(s => s[0] !== '!')], ['Confirme', p.sup.filter(s => s[0] === '!').map(s => s.slice(1))]].map(([t, l]) => l.length ? `<p class="sup">${t}: ${esc(l.join(' '))}</p>` : '').join('') : ''}</div></article>`;
   for (let i = 0; i < passos.length; i += POR) folhas.push(`<div class="passos-fl${inteiro ? ' inteiro' + (passos.length > 4 ? ' cinco' : '') : larga ? ' larga' : solta ? ' solta' : ''}"><h3>Passo a passo${i ? ' (continuação)' : ''}</h3>${i ? '' : `<p class="leg">Em laranja, as peças que entram em cada passo. ${hd.length ? 'As letras são as da folha de ferragens; tracejado é sugestão. ' : ''}A ordem é a mais usada pelos montadores; ela não vem nos arquivos.${alvo ? ' Medidas arredondadas, em mm.' : ''}</p>`}<div class="grade">${passos.slice(i, i + POR).map((p, k) => cartao(p, i + k)).join('')}</div>${i + POR >= passos.length && conta.length ? `<p class="conta"><b>Confira:</b> ${conta.map(esc).join(' ')}</p>` : ''}</div>`);
   const nome = `${esc(alvo ? titulo.replace(/m[óo]vel (\w+) - .*/i, 'Móvel $1') : titulo)}${!inteiro && mod.pecas[0].idMod ? ` · ID módulo ${esc(mod.pecas[0].idMod)}${temDentro(M)}` : ''}`;
-  return folhas.map((x, i) => `<div class="cab-p"><img src="${LOGO_MANUAL}" alt=""><b>${nome}</b><span>${esc(pl.cliente)} · folha ${i + 2} de ${folhas.length + 1}</span></div>${x}`);
+  return folhas.map((x, i) => `<div class="cab-p"><img src="${LOGO_MANUAL}" alt=""><b>${nome}</b><span>${pl.cliente ? esc(pl.cliente) + ' · ' : ''}folha ${i + 2} de ${folhas.length + 1}</span></div>${x}`);
 }
 const ICONES = { chapa: 'M4.5 3.5h15v17h-15zM12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7', olho: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z', olhoNao: 'M4 4l16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 7.6A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.2',
   'm-tudo': 'M5 3.5h14v17H5zM12 3.5v17M10 11v2.5M14 11v2.5', 'm-caixa': 'M5 3.5h14v17H5zM5 9.5h14M5 15h14', 'm-gaveta': 'M3.5 9.5 7 5.5h10l3.5 4M3.5 9.5h17v9h-17zM10 14h4', raio: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12s2-3.2 5-3.2 5 3.2 5 3.2-2 3.2-5 3.2S7 12 7 12zM12 11.4v1.2',
@@ -3347,7 +3356,7 @@ function montarMontagem() {
     </div>
     <div class="painel"><button class="alca" aria-label="Subir ou descer a lista"></button><div class="rolo"><div class="ficha" hidden></div><div class="notas-3d" role="note" hidden></div>
     <div class="lado">
-      <div class="cab"><h2>${esc([...new Set(titulo.split(' · '))].join(' · '))}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}${M.unidades > 1 ? `<p>São ${M.unidades} iguais.</p>` : ''}${M.fora.length ? `<p><b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.</p>` : ''}${confirmar ? `<button class="pede" data-abre="conferencia">${ic('alerta')}${confirmar} ${confirmar > 1 ? 'pontos para confirmar' : 'ponto para confirmar'} no projeto</button>` : ''}${M.corr && M.corr.opcoes ? `<button class="pede" data-abre="ferragens">${ic('alerta')}Escolha a corrediça</button>` : ''}</div>
+      <div class="cab"><h2>${esc([...new Set(titulo.split(' · '))].join(' · '))}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}${M.unidades > 1 ? `<p>São ${M.unidades} iguais.</p>` : ''}${M.fora.length ? `<p><b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.</p>` : ''}${confirmar ? `<button class="pede" data-abre="conferencia">${ic('alerta')}${confirmar} ${confirmar > 1 ? 'pontos para confirmar' : 'ponto para confirmar'} no projeto</button>` : ''}${M.corr && M.corr.opcoes && !mod.pl.qr ? `<button class="pede" data-abre="ferragens">${ic('alerta')}Escolha a corrediça</button>` : ''}</div>
       <div class="abas-lado" role="tablist">${[['pecas', 'Peças'], ['ferragens', 'Ferragens'], ['conferencia', 'Conferência']].map(([k, n]) => `<button id="aba-${k}" role="tab" data-aba="${k}" aria-controls="painel-${k}">${n}</button>`).join('')}</div>
       <div class="corpo">
       <div id="painel-pecas" role="tabpanel" aria-labelledby="aba-pecas">
@@ -3357,7 +3366,7 @@ function montarMontagem() {
           : `<div data-parte="caixa">${['Estrutura', 'Fundo', 'Prateleiras', 'Tamponamento'].map(n => grupo(n, daCaixa.filter(c => !c.porta && tipoG(c) === n), `data-tipo="${n}"`, { aberto: true })).join('')}</div><div data-parte="porta">${grupo(temPorta ? 'Portas' : 'Frentes', daCaixa.filter(c => tipoG(c) === 'Portas' || c.porta), 'data-tipo="Portas"', { aberto: true })}</div>${gavetas.map(g => grupo(doGav(g)[0].rot, doGav(g), `data-g="${g}"`)).join('')}`}
       </div>
       <div id="painel-ferragens" role="tabpanel" aria-labelledby="aba-ferragens">
-        ${M.corr && M.corr.opcoes ? `<fieldset class="qual-corr"><legend>Qual corrediça vai usar?</legend>${M.corr.opcoes.map((n, k) => `<label><input type="radio" name="qualCorr" value="${k ? '' : 1}"${!k === M.corr.trocada ? ' checked' : ''}><span>${esc(n)}<small>${k ? 'É a que o projeto pede, mas a medida das gavetas não bate com ela.' : 'Bate com a medida das gavetas.'}</small></span></label>`).join('')}</fieldset>` : ''}
+        ${M.corr && M.corr.opcoes && !mod.pl.qr ? `<fieldset class="qual-corr"><legend>Qual corrediça vai usar?</legend>${M.corr.opcoes.map((n, k) => `<label><input type="radio" name="qualCorr" value="${k ? '' : 1}"${!k === M.corr.trocada ? ' checked' : ''}><span>${esc(n)}<small>${k ? 'É a que o projeto pede, mas a medida das gavetas não bate com ela.' : 'Bate com a medida das gavetas.'}</small></span></label>`).join('')}</fieldset>` : ''}
         ${telaFerragens(ferr, M)}
         ${M.alvo ? `<div class="onde-prende">${folhaMarcas(M.alvo, true)}</div>` : ''}
       </div>
@@ -3367,7 +3376,7 @@ function montarMontagem() {
         ${foraTxt.length ? `<h3 class="eyebrow">Fora do desenho</h3><ul class="prova fora">${li(foraTxt)}</ul>` : ''}
         <h3 class="eyebrow">Conferido pela página</h3><ul class="prova">${li(M.ok)}</ul>
         ${!temFuros(mod.pl) ? '<p class="nota">Sem o arquivo da máquina, a montagem usa só as medidas. Com ele, os furos também entram na conferência.</p>' : ''}
-        <p class="nota" id="notaLink">${M.grupo && !M.grupo.base ? 'O link para o montador abre o móvel sem os acabamentos.' : inteiro ? 'O link para o celular e a conferência das peças ficam em cada módulo.' : ''}</p>
+        <p class="nota" id="notaLink">${M.grupo && !M.grupo.base ? 'O link para o montador abre o móvel e o manual. Sem internet, abre só o móvel, sem os acabamentos.' : inteiro ? 'O link para o celular e a conferência das peças ficam em cada módulo.' : ''}</p>
       </div></div>
       <div class="rodape-lado">
         <div class="totais"><div><span>Peças</span><b>${mod.pecas.reduce((s, p) => s + p.qtdN, 0)}</b></div><div><span>Chapa</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * (p.comp || 0) * (p.larg || 0), 0) / 1e4) / 100)} m²</b></div><div><span>Fita</span><b>${fmt(Math.round(mod.pecas.reduce((s, p) => s + p.qtdN * fitaDe(p), 0) * 10) / 10)} m</b></div></div>
@@ -3383,7 +3392,7 @@ function montarMontagem() {
   tela.querySelectorAll('[data-mostra]').forEach(b => { b.onclick = () => { if (cena.modo !== 'tudo') modo('tudo'); marca(M.caixas[+b.dataset.mostra]); rolaFicha(); }; });
   tela.querySelectorAll('[data-so-modulo]').forEach(b => { b.onclick = () => vaiPara(b.dataset.soModulo); });
   tela.querySelectorAll('.etapas button').forEach(b => { b.onclick = () => { cena.etapa = +b.dataset.e; if (cena.sel && cena.etapa >= 0 && cena.sel.etapa > cena.etapa) cena.sel = null; if (cena.modo !== 'tudo') modo('tudo'); else des(); }; });
-  tela.querySelectorAll('[name=qualCorr]').forEach(r => { r.onchange = () => { const g = lerJ('corredicaV1', {}), k = mod.pecas[0].idPeca; if (r.value) g[k] = 1; else delete g[k]; gravar('corredicaV1', JSON.stringify(g)); montarMontagem(); }; });
+  tela.querySelectorAll('[name=qualCorr]').forEach(r => { r.onchange = () => { const g = lerJ('corredicaV1', {}), k = mod.pecas[0].idPeca; if (r.value) g[k] = 1; else delete g[k]; gravar('corredicaV1', JSON.stringify(g)); montarMontagem(); pedeSubir(); }; });
   let naFicha = null;
   const el = q => tela.querySelector(q), estreita = () => innerWidth <= 900, area3d = el('.desenho'), fi = el('.ficha'), corpo = el('.corpo'), rolo = el('.rolo'), visto = {};
   const lis = [...tela.querySelectorAll('.pecas li')], dets = [...tela.querySelectorAll('details[data-g]')], liDe = new Map(lis.map(x => [M.caixas[+x.dataset.c], x]));
@@ -3405,11 +3414,11 @@ function montarMontagem() {
   const opcoes = () => Object.assign({}, cena, { ocultas: new Set(M.caixas.filter(escondida)), letras: !!grupos && cena.letras && !cena.limpo, numeros: !cena.limpo && (grupos ? !cena.letras : cena.numeros), cotas: cena.cotas && !cena.limpo, furos: cena.furos && !cena.limpo, trilhos: cena.ferragens, raio: cena.raio && !cena.limpo }, etapas.length ? {} : { etapa: -1 });
   const ilustra = () => semProva && cena.ferragens && cena.modo !== 'gaveta';
   let altoNotas = 0; const notas3d = [...tela.querySelectorAll('.notas-3d')];
-  const des = outra => {
+  const des = (outra, fica) => {
     const c = cena.sel, w = area3d.clientWidth, h = area3d.clientHeight; if (!w || !h) return; // escondido: desenha quando aparecer
     if (!c && cena.raioQR) cena.raio = cena.raioQR = false; // fechou a peca do QR: o movel volta ao normal
     const tela3d = estreita() ? { w, h, esq: 6, dir: 6, cima: 54, baixo: etapas.length > 1 && cena.gaveta !== 2 ? 58 : jaMexeu ? 8 : 24 } : { w, h, esq: 84, dir: 14, cima: 58, baixo: (etapas.length > 1 ? 62 : 14) + (altoNotas ? altoNotas + 8 : 0), ficha: c ? 396 : 0 };
-    area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto, pl: mod.pl }));
+    area3d.innerHTML = desenhoMovel(M, Object.assign(opcoes(), { tela: tela3d, visto, fica, pl: mod.pl })); if (fica) { cena.mx = visto.mx; cena.my = visto.my; }
     tela.querySelectorAll('.etapas button').forEach(b => { const on = +b.dataset.e === cena.etapa; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
     if (naFicha !== c) {
       naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, partesConf.find(m => m.pecas.includes(c.p)) || mod, c.p);
@@ -3475,16 +3484,19 @@ function montarMontagem() {
   const aproxima = (f, x, y) => { // com o mouse, o ponto debaixo dele fica parado
     const z = cena.zoom; cena.zoom = Math.max(0.5, Math.min(6, z * f)); if (x !== undefined) { const q = 1 - z / cena.zoom; cena.mx += (x - visto.x) * visto.un * q; cena.my += (y - visto.y) * visto.un * q; } des();
   };
-  tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => aproxima(+b.dataset.z); });
+  const gira = (rx, ry) => { // de longe, em volta do movel; de perto, em volta da peca escolhida, que nao some da tela
+    const k = visto.peca ? Math.max(0, Math.min(1, (cena.zoom - 1) * 2)) : 0; cena.rx = Math.max(-89, Math.min(89, cena.rx + rx)); cena.ry += ry; des(false, k ? { ...visto.peca, k } : null);
+  };
+  tela.querySelectorAll('.zoom button').forEach(b => { b.onclick = () => { const p = visto.peca; aproxima(+b.dataset.z, p && p.x, p && p.y); }; });
   el('[data-foto]').onclick = () => fotoMovel(M, opcoes(), [...new Set(titulo.split(' · '))].join(' · '), medida + (ilustra() ? ' · corrediça ilustrativa' : ''));
   if (el('[data-cheia]')) el('[data-cheia]').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : area.requestFullscreen().catch(() => {}); };
   el('#imprimeMovel').onclick = imprimir;
   const palco = el('.cena');
   let g = null;
-  const dedos = new Map(), abertura = () => { const [p, q] = [...dedos.values()]; return Math.hypot(p.x - q.x, p.y - q.y); };
+  const dedos = new Map(), abertura = () => { const [p, q] = [...dedos.values()]; return Math.hypot(p.x - q.x, p.y - q.y); }, meioDedos = () => { const [p, q] = [...dedos.values()], r = area3d.getBoundingClientRect(); return [(p.x + q.x) / 2 - r.left, (p.y + q.y) / 2 - r.top]; };
   area3d.addEventListener('wheel', e => { e.preventDefault(); const r = area3d.getBoundingClientRect(); aproxima(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.003), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
   area3d.oncontextmenu = e => e.preventDefault();
-  area3d.onkeydown = e => { const d = { ArrowLeft: [0, -10], ArrowRight: [0, 10], ArrowUp: [10, 0], ArrowDown: [-10, 0] }[e.key]; if (!d) return; e.preventDefault(); cena.rx = Math.max(-89, Math.min(89, cena.rx + d[0])); cena.ry += d[1]; des(); };
+  area3d.onkeydown = e => { const d = { ArrowLeft: [0, -10], ArrowRight: [0, 10], ArrowUp: [10, 0], ArrowDown: [-10, 0] }[e.key]; if (!d) return; e.preventDefault(); gira(...d); };
   palco.onpointerdown = e => {
     if (!e.target.closest('.desenho')) return;
     const placa = e.target.closest('[data-vai]');
@@ -3497,11 +3509,11 @@ function montarMontagem() {
     if (!g || !d) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
     d.x = e.clientX; d.y = e.clientY; g.andou += Math.abs(dx) + Math.abs(dy);
-    if (dedos.size === 2) { if (g.abre) { cena.zoom = Math.max(0.5, Math.min(6, g.zoom * abertura() / g.abre)); cena.mx -= dx / 2 * visto.un; cena.my -= dy / 2 * visto.un; des(); } return; } // dois dedos: aproxima e anda
-    if (g.andou < 4 || dedos.size > 1) return;
+    if (dedos.size === 2) { if (g.abre) { cena.mx -= dx / 2 * visto.un; cena.my -= dy / 2 * visto.un; aproxima(g.zoom * abertura() / g.abre / cena.zoom, ...meioDedos()); } return; } // dois dedos: o ponto entre eles fica entre eles
+    if (g.andou < 4 || dedos.size > 1 || g.abre) return; // o dedo que sobra depois da pinca nao gira o movel
     jaMexeu = true;
     if (g.anda) { cena.mx -= dx * visto.un; cena.my -= dy * visto.un; } // botao direito ou Shift: anda com o movel
-    else { cena.ry += dx * 0.4; cena.rx = Math.max(-89, Math.min(89, cena.rx + dy * 0.4)); }
+    else { gira(dy * 0.4, dx * 0.4); return; }
     des();
   };
   palco.onpointerup = e => { dedos.delete(e.pointerId); if (g && g.andou < 4 && !g.anda && g.placa) { vaiPara(g.placa); return; } if (g && g.andou < 4 && !g.anda && g.ferr) { cena.sel = null; abreAba('ferragens'); des(); }
@@ -3554,7 +3566,7 @@ function montarMontagem() {
   if (inteiro && modQR === mod) { d.querySelector('.qr-movel').remove(); tela.querySelector('#copiarLink').hidden = true; qrPronto = Promise.resolve(); return; } // o QR leva um modulo por vez
   qrPronto = linkMovel(modQR, MQR).then(async link => {
     const qr = desenhoQR(link) || desenhoQR(await linkMovel(modQR, MQR, '')), b = tela.querySelector('#copiarLink');
-    d.querySelector('.qr-movel').innerHTML = qr ? `${qr}<div><b>VEJA NO CELULAR</b>Aponte a câmera: o móvel abre em 3D${M.grupo ? ', sem os acabamentos' : ''}. Depois, o QR de cada etiqueta mostra onde a peça vai.</div>` : 'Móvel grande demais para um QR Code. Use o botão "Copiar link" da página.';
+    d.querySelector('.qr-movel').innerHTML = qr ? `${qr}<div><b>VEJA NO CELULAR</b>Aponte a câmera: o móvel abre em 3D${codConf(modQR) ? ' e, com internet, este manual também' : M.grupo ? ', sem os acabamentos' : ''}. Depois, o QR de cada etiqueta mostra onde a peça vai.</div>` : 'Móvel grande demais para um QR Code. Use o botão "Copiar link" da página.';
     b.onclick = async () => {
       try { await navigator.clipboard.writeText(link); tela.querySelector('#copiou').textContent = 'Copiado. Cole no WhatsApp.'; }
       catch { prompt('Copie o link:', link); }
@@ -3662,7 +3674,7 @@ function deNumeros(s) {
 const BORDAS = ['bFrente', 'bTras', 'bEsq', 'bDir'];
 const CAMPOS_QR = ['desc', 'peca', 'acab', 'item', 'idPeca', 'qtdN', 'comp', 'larg', 'material'];
 function dadosMovel(mod, M) { // sem o nome da cliente
-  const { pl } = mod, x0 = mod.pecas[0], pecas = ordemCalco(mod.pecas), cod = pecas.map(p => pl.qr ? p.cod || 0 : (pl.casou && pl.casou.codDe.get(p)) || 0);
+  const { pl } = mod, x0 = mod.pecas[0], pecas = ordemCalco(mod.pecas), cod = pecas.map(p => soMovel(pl) ? p.cod || 0 : (pl.casou && pl.casou.codDe.get(p)) || 0);
   const furos = pecas.map(p => furosDe(pl, p).map(f => [...[f.c, f.l, f.d].map(v => Math.round(v * 100)), (f.verso ? 1 : 0) + (f.sobe ? 2 : 0)]).concat((p.topos || []).map(f => [f.a, f.d, f.prof, f.lado, 0].map((v, i) => i < 3 ? Math.round(v * 100) : v)), rasgosDe(pl, p).map(r => [...[r.c0, r.l0, r.c1, r.l1, r.prof].map(v => Math.round(v * 100)), (r.passa ? 1 : 0) + (r.sobe ? 2 : 0) + (r.led ? 4 : 0)])).concat(M.trilhoLat === p ? M.trilho.ms.map(v => [Math.round(v * 100), M.trilho.baixo1 ? 1 : 0, M.trilho.vaoCima ? 1 : 0, 0, 0, 0, 0]) : [])); // fileira de trilho, com a ordem das gavetas ja provada, tem 7 numeros; furo tem 4 numeros; furo de topo, 5; rasgo, 6
   if (M.tampona) for (const f of furos) f.sort((a, b) => a.length - b.length || a[0] - b[0] || a[1] - b[1]); // em ordem aperta melhor: com o tamponamento sao muitas pecas, e sem isso nao cabe no QR
   return [1, x0.projeto, x0.modulo, x0.idMod, temMaq(pl) ? 1 : 0, M.espV || 0, CAMPOS_QR.map(k => pecas.map(p => p[k])), temMaq(pl) ? cod : 0, furos.some(l => l.length) ? furos : 0, pecas.map((p, i) => { const b = BORDAS.reduce((s, k, i) => s + (p[k] ? 1 << i : 0), (furaVerso(pl, p) ? 16 : 0) + (M.tampona && p.esp ? Math.round(p.esp * 10) << 5 : 0)), c = M.exato && M.caixas.find(c => c.p === p); return c ? [b, c.b.map(v => Math.round(v * 10)), p.dob ? [p.dob[0] - M.giro & 3, p.dob[1]] : 0, Math.round(p.esp * 10), p.pux || 0] : b; })]; // no projeto do Promob vai tambem o lugar da peca
@@ -3680,16 +3692,31 @@ if (NUVEM && !/^[0-9a-f]{64}$/.test(mestre || '')) { mestre = hexa(crypto.getRan
 const salvos = new Map(); // IDs do movel -> { cod, dados }
 const idsDe = mod => mod.pecas.map(p => p.idPeca).sort().join();
 const codigosDasPecas = () => new Map(planilhas.flatMap(modulosDe).flatMap(m => { const s = salvos.get(idsDe(m)); return s ? m.pecas.map(p => [m.pl.id + '|' + p.idPeca, s.cod]) : []; }));
-async function subirMovel(mod, M) {
-  const ids = idsDe(mod), dados = JSON.stringify(dadosMovel(mod, M)), antes = salvos.get(ids);
+// O projeto inteiro sobe uma vez so, criptografado igual, e cada movel guarda o codigo dele: e o que o celular precisa para fazer as mesmas folhas do manual.
+// Vai sem o cliente, sem o nome dos arquivos e sem o nome da cliente dentro do nome do projeto.
+const semCliente = (txt, cli) => { const l = new Set(cli.split(/\s+/).map(sem).filter(x => x.length > 2)); return String(txt || '').split(/(\s+|[-_·/]+)/).filter(x => !l.has(sem(x))).join('').replace(/^[\s\-_·/]+|[\s\-_·/]+$/g, ''); };
+function dadosProjeto(pl) {
+  const cli = `${pl.cliente || ''} ${pl.pecas[0].cliente || ''}`, troca = lerJ('corredicaV1', {}), m = pl.casou && pl.maq;
+  return { v: 1, pecas: pl.pecas.map(({ cliente, corrTroca, ...p }) => ({ ...p, projeto: semCliente(p.projeto, cli), modulo: semCliente(p.modulo, cli) })), corr: pl.pecas.map(p => p.idPeca).filter(id => troca[id]),
+    maq: m ? { chapas: m.chapas.map(c => ({ ...c, arq: '' })), versos: m.versos.map(v => ({ ...v, arq: '' })) } : 0 };
+}
+async function subirProjeto(pl) { // responde o codigo; ele sai dos IDs, entao vale mesmo se o envio falhar agora
+  const ids = 'projeto|' + idsDe(pl), dados = JSON.stringify(dadosProjeto(pl)), antes = salvos.get(ids); if (antes && antes.dados === dados) return antes.cod;
+  try { return await enviar(ids, dados); } catch (e) { if (e.grande) return ''; if (!e.recusou) throw e; return e.cod; } // sem o projeto, o movel e a etiqueta continuam funcionando
+}
+async function subirMovel(mod, M, projeto) {
+  const ids = idsDe(mod), dados = JSON.stringify([...dadosMovel(mod, M), 0, projeto || 0]), antes = salvos.get(ids);
   if (antes && antes.dados === dados) return false;
+  await enviar(ids, dados); return !antes;
+}
+async function enviar(ids, dados) {
   const seg = hexa(await resumo(mestre + '|' + ids)), senha = hexa(await resumo('grava|' + seg)), id = (await resumo(senha)).slice(0, 10), chave = (await resumo('le|' + seg)).slice(0, 16);
   const iv = crypto.getRandomValues(new Uint8Array(12)), k = await crypto.subtle.importKey('raw', chave, 'AES-GCM', false, ['encrypt']);
-  const cifra = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, await aperta(dados)));
+  const cifra = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, await aperta(dados))), cod = paraNumeros(new Uint8Array([...id, ...chave]));
+  if (cifra.length > 65000) throw Object.assign(new Error('grande'), { grande: true });
   const r = await fetch('m/' + hexa(id), { method: 'PUT', headers: { 'X-Senha': senha }, body: new Blob([iv, cifra]), signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error('servidor ' + r.status);
-  salvos.set(ids, { cod: paraNumeros(new Uint8Array([...id, ...chave])), dados });
-  return !antes;
+  if (!r.ok) throw Object.assign(new Error('servidor ' + r.status), { recusou: true, cod });
+  salvos.set(ids, { cod, dados }); return cod;
 }
 let esperaSubir = 0, subindo = null;
 const mudaram = new Set(); // moveis em que entrou ou saiu peca: o codigo e outro, e a etiqueta ja impressa fica no antigo
@@ -3702,8 +3729,8 @@ async function subirTudo() { // false = nao salvou
   const mods = planilhas.filter(p => !p.qr).flatMap(modulosDe).map(m => [m, deduzir(m)]).filter(([m, M]) => M.caixas && m.pecas.some(p => /^\d+$/.test(p.idPeca)));
   if (!mods.length) { diz(''); return true; }
   try {
-    let novos = 0; const vistos = lerJ('moveisV1', []);
-    for (const [m, M] of mods) { if (!salvos.has(idsDe(m))) diz('Salvando online...'); if (await subirMovel(m, M)) novos++;
+    let novos = 0; const vistos = lerJ('moveisV1', []), inteiros = new Map();
+    for (const [m, M] of mods) { if (!salvos.has(idsDe(m))) diz('Salvando online...'); if (!inteiros.has(m.pl)) inteiros.set(m.pl, await subirProjeto(m.pl)); if (await subirMovel(m, M, inteiros.get(m.pl))) novos++;
       const ids = idsDe(m); if (vistos.includes(ids)) continue;
       const jaTinha = new Set(vistos.join().split(',')); if (m.pecas.some(p => /^\d+$/.test(p.idPeca) && jaTinha.has(p.idPeca))) mudaram.add(ids);
       vistos.unshift(ids); gravar('moveisV1', JSON.stringify(vistos.slice(0, 100))); }
@@ -3717,7 +3744,8 @@ async function subirTudo() { // false = nao salvou
   }
 }
 const espera = ms => new Promise(r => setTimeout(r, ms));
-async function baixarMovel(cod) { // null = nao existe
+const baixarMovel = cod => baixar(cod, movelDe);
+async function baixar(cod, abre) { // null = nao existe
   const u = deNumeros(cod);
   for (let vez = 0; ; vez++) {
     try {
@@ -3725,14 +3753,14 @@ async function baixarMovel(cod) { // null = nao existe
       if (r.status === 404) return null;
       if (!r.ok) throw new Error('servidor ' + r.status);
       const b = new Uint8Array(await r.arrayBuffer()), k = await crypto.subtle.importKey('raw', u.slice(10), 'AES-GCM', false, ['decrypt']);
-      return movelDe(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12))));
+      return abre(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12))));
     } catch (e) { if (vez === 2) throw e; await espera(1200 * (vez + 1)); }
   }
 }
 const lerMovel = numeros => movelDe(deNumeros(numeros));
 const lugarQR = (l, n) => l && Array.isArray(l[1]) && l[1].length === 6 && l[1].every(v => n(v) !== null) ? { pos: l[1].map(v => v / 10), giro: 0, esp: n(l[3]) / 10, pux: n(l[4]) || 0, ...(Array.isArray(l[2]) ? { dob: [l[2][0] & 3, n(l[2][1]) ?? -1] } : {}) } : {};
 async function movelDe(bytes) {
-  const [versao, projeto, modulo, idMod, maq, esp, cols, cod, furos, bordas, conf] = JSON.parse(new TextDecoder().decode(await descompactar(bytes, 2e6)));
+  const [versao, projeto, modulo, idMod, maq, esp, cols, cod, furos, bordas, conf, projInteiro] = JSON.parse(new TextDecoder().decode(await descompactar(bytes, 2e6)));
   if (versao !== 1 || !Array.isArray(cols) || cols.length !== CAMPOS_QR.length || !cols[0].length || cols[0].length > 2000) throw new Error('formato');
   const n = v => typeof v === 'number' && isFinite(v) ? v : null, lugares = (Array.isArray(bordas) ? bordas : []).map(b => Array.isArray(b) ? b : null), bits = (Array.isArray(bordas) ? bordas : []).map(b => Array.isArray(b) ? b[0] : b);
   const pecas = cols[0].map((_, i) => {
@@ -3740,7 +3768,53 @@ async function movelDe(bytes) {
     p.item = p.item || i + 1; p.qtdN = Math.min(500, Math.max(1, Math.round(p.qtdN || 1)));
     return Object.assign(p, { projeto: String(projeto), modulo: String(modulo), idMod: String(idMod), usiB: !!(bits[i] & 16), ...(bits[i] >> 5 > 0 ? { esp: (bits[i] >> 5) / 10 } : {}), cod: cod ? n(cod[i]) : 0, furos: furos ? furos[i].filter(f => f.length < 5).map(f => ({ c: +f[0] / 100, l: +f[1] / 100, d: +f[2] / 100, verso: !!(f[3] & 1), sobe: !!(f[3] & 2), semFace: f.length < 4 })) : [], rasgos: furos ? furos[i].filter(f => f.length === 6).map(f => ({ c0: +f[0] / 100, l0: +f[1] / 100, c1: +f[2] / 100, l1: +f[3] / 100, prof: +f[4] / 100, passa: !!(f[5] & 1), sobe: !!(f[5] & 2), ...(f[5] & 4 ? { led: true } : {}) })) : [] }, Object.fromEntries(BORDAS.map((k, j) => [k, !!(bits[i] >> j & 1)])), lugarQR(lugares[i], n), furos && furos[i].some(f => f.length === 7) ? { trilho: (l => ({ ms: l.map(f => +f[0] / 100).sort((x, y) => y - x), baixo1: !!+l[0][1], vaoCima: !!+l[0][2] }))(furos[i].filter(f => f.length === 7)) } : {}, furos && furos[i].some(f => f.length === 5) ? { topos: furos[i].filter(f => f.length === 5).map(f => ({ a: f[0] / 100, d: f[1] / 100, prof: f[2] / 100, lado: +f[3] })) } : {});
   });
-  return { nome: String(modulo || projeto || 'Móvel'), cliente: '', pecas, qr: { maq: !!maq, esp: n(esp) || 0, cod: /^\d{63}$/.test(conf) ? conf : undefined } };
+  return { nome: String(modulo || projeto || 'Móvel'), cliente: '', pecas, qr: { maq: !!maq, esp: n(esp) || 0, cod: /^\d{63}$/.test(conf) ? conf : undefined, ...(/^\d{63}$/.test(projInteiro) ? { onde: projInteiro } : {}) } };
+}
+const TEXTO_PROJETO = new Set(['projeto', 'modulo', 'peca', 'desc', 'acab', 'idPeca', 'idMod', 'material', 'qtd', 'id', 'kits', 'kitsGeral', 'ferr', 'lado', 'letra', 'corFita', 'cod']);
+const soDado = (v, k) => typeof v === 'number' ? (isFinite(v) ? v : null) : typeof v === 'boolean' || v === null ? v : typeof v === 'string' ? (TEXTO_PROJETO.has(k) ? v.slice(0, 400) : '') : Array.isArray(v) ? v.map(x => soDado(x, k)) : Object.fromEntries(Object.entries(v).map(([q, x]) => [q, soDado(x, q)])); // texto so onde a pagina espera texto: o que vem de fora nao e confiavel
+async function projetoDe(bytes) {
+  const d = JSON.parse(new TextDecoder().decode(await descompactar(bytes, 5e6))), l = x => Array.isArray(x), txt = ['projeto', 'modulo', 'desc', 'idPeca', 'idMod'];
+  if (d.v !== 1 || !l(d.pecas) || !d.pecas.length || d.pecas.length > 3000) throw new Error('formato');
+  const troca = new Set(l(d.corr) ? d.corr.map(String) : []), pecas = d.pecas.map(p => soDado(p, '')).map(p => { for (const k of [...txt, 'peca', 'acab', 'material']) p[k] = String(p[k] ?? ''); if (troca.has(p.idPeca)) p.corrTroca = true; return p; });
+  if (!pecas.every(p => p.qtdN >= 1 && p.qtdN <= 500 && typeof p.item === 'number' && ['comp', 'larg'].every(k => p[k] === null || typeof p[k] === 'number'))) throw new Error('formato');
+  const m = d.maq && l(d.maq.chapas) && l(d.maq.versos) ? { ...soDado({ chapas: d.maq.chapas, versos: d.maq.versos }, ''), nome: '', falhas: [], estranhos: [] } : null, pl = { id: 0, nome: pecas[0].modulo || pecas[0].projeto || 'Móvel', cliente: '', pecas, qr: { projeto: { maq: m }, cods: {} } };
+  return pl;
+}
+// Quem abriu pelo QR ve logo o movel que esta no QR; o projeto inteiro chega em seguida, no lugar dele, e com ele o manual
+const buscas = new Map(); // id do movel lido -> 'indo', 'rede' ou 'nada'
+const medidasDe = l => l.map(p => [p.idPeca, p.comp, p.larg, p.qtdN].join()).sort().join('|');
+const moduloDaPeca = (pl, id) => modulosDe(pl).find(m => m.pecas.some(p => p.idPeca === id));
+function movelNoQR(pl, id) { // o movel da folha: com o projeto inteiro, o do Promob e o da letra, com os acabamentos
+  const mod = moduloDaPeca(pl, id); if (!mod || !pl.qr || !pl.qr.projeto) return [mod, mod && deduzir(mod)];
+  const mods = modulosDe(pl), deds = mods.map(deduzir), g = conjuntosDe(mods, deds).find(([, M]) => M.grupo && !M.grupo.base && !M.grupo.solto && M.grupo.l[0].m.chave === mod.chave); return g || [mod, deduzir(mod)];
+}
+const vivo = pl => [...planilhas, ...doQR].find(p => p.id === pl.id && p.qr) || pl; // outra aba pode ter mandado uma copia nova enquanto a internet respondia
+async function buscaProjeto(pl, id = pl.pecas[0].idPeca, onde = '') {
+  pl = vivo(pl); const codDela = () => pl.qr.projeto ? pl.qr.cods[idsDe(moduloDaPeca(pl, id))] : pl.qr.cod, cod = codDela(), vez = {}, fim = r => { if (buscas.get(pl.id).vez === vez) buscas.set(pl.id, { r }); if (vista === 'manual' && planilhas.includes(pl)) atualizar(); return r; };
+  buscas.set(pl.id, { r: 'indo', vez });
+  try {
+    if (onde === 'nao') return fim('nada');
+    if (!onde && cod) { const m = await baixarMovel(cod); onde = m && m.qr.onde || ''; }
+    const novo = onde && await baixar(onde, projetoDe); if (buscas.get(pl.id).vez !== vez) return ''; // outra leitura chegou depois
+    if (!novo || !moduloDaPeca(novo, id)) return fim('nada');
+    pl = vivo(pl); if (!moduloDaPeca(pl, id)) return ''; const cods = { ...(pl.qr.cods || {}) }, cod1 = codDela(); if (cod1) cods[idsDe(moduloDaPeca(novo, id))] = cod1; // a etiqueta lida por ultimo, mesmo em outra aba
+    const igual = pl.qr.projeto && JSON.stringify([pl.pecas, pl.qr.projeto.maq]) === JSON.stringify([novo.pecas, novo.qr.projeto.maq]);
+    pl.qr = { ...novo.qr, cods, id }; if (igual) { fim('ok'); return 'ok'; }
+    const naTela = planilhas.includes(pl), sel = cena.sel && cena.sel.p.idPeca, meu = parseInt(cena.mod) === pl.id;
+    Object.assign(pl, { nome: novo.nome, pecas: novo.pecas }); vincular();
+    if (naTela && meu) { const [m, M] = movelNoQR(pl, id); cena.mod = m.chave; cena.sel = sel && M.caixas && M.caixas.find(c => c.p.idPeca === sel) || null; }
+    fim('ok'); if (naTela && vista !== 'manual') atualizar(); else salvarLogo();
+    return 'ok';
+  } catch { return fim('rede'); }
+}
+function semManualAqui() { // na aba Manual, enquanto o projeto inteiro nao chegou
+  const pl = planilhas.find(p => p.id === parseInt(cena.mod)) || planilhas[0]; if (!pl || !soMovel(pl)) return false;
+  if (!buscas.has(pl.id) || buscas.get(pl.id).r === 'ok') buscaProjeto(pl); // movel lido antes de o manual vir junto
+  const r = buscas.get(pl.id).r, area = $('montagem'); $('resumo').textContent = ''; $('btnImprimir').disabled = true;
+  area.innerHTML = r === 'indo' ? '<div class="sem-montagem"><h2>Buscando o manual…</h2><p>Chega em alguns segundos. O desenho do móvel já está em Móvel.</p></div>'
+    : `<div class="sem-montagem"><h2>${r === 'rede' ? 'Sem internet para buscar o manual' : 'O manual deste móvel não está online'}</h2><p>O passo a passo está na folha impressa. ${r === 'rede' ? 'O desenho do móvel continua funcionando aqui, sem internet.' : 'Para ele aparecer aqui, abra o projeto de novo no computador em que a folha foi impressa. Depois toque em Tentar de novo.'}</p><p style="margin-top:16px"><button class="btn btn-cobre">Tentar de novo</button></p></div>`;
+  if (r !== 'indo') area.querySelector('button').onclick = () => { buscaProjeto(pl); atualizar(); };
+  return true;
 }
 let leitura = 0;
 async function abrirLink() { // chegou pela camera do celular
@@ -3754,20 +3828,22 @@ async function abrirLink() { // chegou pela camera do celular
   $('erro').hidden = true;
   const mostra = (pl, id) => {
     if (!planilhas.includes(pl)) paraQR();
-    const mod = modulosDe(pl).find(m => m.pecas.some(p => p.idPeca === id)), M = deduzir(mod), c = M.caixas && M.caixas.find(c => c.p.idPeca === id);
+    if (pl.qr && pl.qr.projeto) { pl.qr.id = id; vincular(); }
+    const [mod, M] = movelNoQR(pl, id), c = M.caixas && M.caixas.find(c => c.p.idPeca === id);
     vista = 'montagem'; Object.assign(cena, { mod: mod.chave, modo: 'tudo', zoom: 1, ex: 0, sep: 0, ab: 0, frentes: true, sel: h[1] !== 'm' && c || null });
     if (cena.sel && c.gav !== undefined) cena.gav = c.gav;
     if (cena.sel && !cena.raio) cena.raio = cena.raioQR = true; // a peca da etiqueta aparece inteira, e as outras em raio-x
-    atualizar();
+    atualizar(); clearTimeout(esperaSalvar); esperaSalvar = 0; salvar(); // guarda ja: outra aba aberta nao pode gravar por cima da etiqueta que acabou de ser lida
     scrollTo(0, 0); // a tela do movel ocupa a janela inteira
     if (h[1] !== 'm' && M.caixas && !c) aviso('Esta peça ficou fora do desenho deste móvel.');
   };
-  const apontou = id => { const mod = planilhas.flatMap(modulosDe).find(m => m.chave === cena.mod); if (mod && ler('confAuto') === '1') apontouPeca(mod, id); };
+  const apontou = id => { const pl = planilhas.find(p => p.id === parseInt(cena.mod)), mod = pl && moduloDaPeca(pl, id); if (mod && ler('confAuto') === '1') apontouPeca(mod, id); };
   const troca = (novo, id) => { // guarda o movel no celular, no lugar do anterior
-    const ja = todos().find(p => p.qr && p.pecas.some(x => x.idPeca === novo.pecas[0].idPeca));
-    if (ja && !novo.qr.cod) novo.qr.cod = ja.qr.cod;
+    const ja = todos().find(p => p.qr && p.pecas.some(x => x.idPeca === novo.pecas[0].idPeca)), m = ja && ja.qr.projeto && moduloDaPeca(ja, id);
+    if (m && medidasDe(m.pecas) === medidasDe(novo.pecas)) { if (novo.qr.cod) ja.qr.cods[idsDe(m)] = novo.qr.cod; mostra(ja, id); return ja; } // o projeto inteiro ja esta neste celular
+    if (ja && !novo.qr.cod) novo.qr.cod = m ? ja.qr.cods[idsDe(m)] : ja.qr.cod;
     const pl = ja ? Object.assign(ja, novo) : Object.assign({ id: ++seqPlanilha }, novo); if (!ja) doQR.push(pl);
-    mostra(pl, id);
+    mostra(pl, id); return pl;
   };
   if (h[1] === 'e') {
     const cod = h[2].slice(0, 63), id = h[2].slice(63), aqui = todos().find(p => p.pecas.some(x => x.idPeca === id));
@@ -3775,8 +3851,8 @@ async function abrirLink() { // chegou pela camera do celular
       const m = modulosDe(aqui).find(m => m.pecas.some(p => p.idPeca === id)); aqui.lido = Object.assign({}, aqui.lido, { [idsDe(m)]: cod });
       mostra(aqui, id); apontou(id); return;
     }
-    const outro = aqui && aqui.qr.cod;
-    if (aqui) aqui.qr.cod = cod; // vale a conferencia da etiqueta que foi lida agora
+    const inteiro = aqui && aqui.qr.projeto, ids = inteiro && idsDe(moduloDaPeca(aqui, id)), poeCod = v => { if (inteiro) aqui.qr.cods[ids] = v; else aqui.qr.cod = v; }, outro = aqui && (inteiro ? aqui.qr.cods[ids] : aqui.qr.cod);
+    if (aqui) poeCod(cod); // vale a conferencia da etiqueta que foi lida agora
     const vez = ++leitura, diz = txt => { $('nuvem').textContent = txt; $('nuvem').hidden = !txt; };
     if (aqui) { mostra(aqui, id); apontou(id); } // ja mostra o que tem e confere se mudou
     else diz('Abrindo a peça...');
@@ -3786,10 +3862,11 @@ async function abrirLink() { // chegou pela camera do celular
       diz('');
       if (novo && novo.pecas.some(p => p.idPeca === id)) {
         novo.qr.cod = cod;
-        if (!aqui || JSON.stringify(aqui.pecas) !== JSON.stringify(novo.pecas)) troca(novo, id);
+        const mudou = !aqui || (inteiro ? medidasDe(moduloDaPeca(aqui, id).pecas) !== medidasDe(novo.pecas) : JSON.stringify(aqui.pecas) !== JSON.stringify(novo.pecas)), pl = mudou ? troca(novo, id) : aqui;
         if (!aqui) apontou(id);
+        buscaProjeto(pl, id, novo.qr.onde || 'nao');
       }
-      else if (aqui) { if (outro && outro !== cod) { aqui.qr.cod = outro; mostra(aqui, id); } }
+      else if (aqui) { if (outro && outro !== cod) { poeCod(outro); mostra(aqui, id); } }
       else aviso('Não achei esta peça online. Peça para imprimir a etiqueta de novo.');
     } catch { if (vez === leitura) { diz(''); if (!aqui) aviso('Não consegui abrir a peça. Confira a internet do celular e aponte de novo.'); } }
     return;
@@ -3802,7 +3879,8 @@ async function abrirLink() { // chegou pela camera do celular
   try {
     const novo = await lerMovel(h[2]), id = novo.pecas[0].idPeca, ja = todos().find(p => p.pecas.some(x => x.idPeca === id));
     if (ja && !ja.qr) { mostra(ja, id); return; } // aqui ja tem a lista completa
-    troca(novo, id);
+    const pl = troca(novo, id);
+    buscaProjeto(pl, id).then(r => { const diz = { ok: 'O manual deste móvel também está aqui: toque em Manual.', rede: 'Sem internet: o passo a passo está na folha impressa.', nada: 'O manual deste móvel ainda não está online: o passo a passo está na folha impressa.' }[r]; if (diz && planilhas.includes(pl) && vista === 'montagem') recado(diz, 'dica-manual'); });
   } catch { aviso('Não consegui abrir este QR Code. Tente apontar de novo ou atualize o navegador do celular.'); }
 }
 window.addEventListener('hashchange', abrirLink);
@@ -3813,7 +3891,7 @@ window.addEventListener('hashchange', abrirLink);
 const confs = new Map(); // codigo do movel -> { feitas, estado, indo, denovo, senha, chave }
 const semDisco = new Map(); // marcas a enviar quando o navegador nao guarda
 let telaConf = null;
-const codConf = mod => mod.pl.qr ? mod.pl.qr.cod : (mod.pl.lido || {})[idsDe(mod)] || (salvos.get(idsDe(mod)) || {}).cod;
+const codConf = mod => mod.pl.qr ? (mod.pl.qr.projeto ? mod.pl.qr.cods[idsDe(mod)] : mod.pl.qr.cod) : (mod.pl.lido || {})[idsDe(mod)] || (salvos.get(idsDe(mod)) || {}).cod;
 function confDe(cod) {
   if (!confs.has(cod)) {
     const u = deNumeros(cod), chave = hexa(u.slice(10));
@@ -3829,7 +3907,7 @@ const pendentes = cod => { // o que este aparelho marcou e ainda nao chegou ao s
 const guardaPend = (cod, m, v) => { const k = `conf|${cod}|${m}`; if (gravar(k, String(v))) semDisco.delete(k); else semDisco.set(k, String(v)); };
 const tiraPend = (cod, m, v) => { const k = `conf|${cod}|${m}`; if (semDisco.get(k) === String(v)) semDisco.delete(k); if (ler(k) === String(v)) try { localStorage.removeItem(k); } catch {} };
 const idConf = p => p.idPeca || 'item ' + p.item;
-const numDe = (pl, p) => { const cod = pl.qr ? p.cod : pl.casou && pl.casou.codDe.get(p); return cod ? String(cod) : temMaq(pl) ? '—' : String(p.item); };
+const numDe = (pl, p) => { const cod = soMovel(pl) ? p.cod : pl.casou && pl.casou.codDe.get(p); return cod ? String(cod) : temMaq(pl) ? '—' : String(p.item); };
 function pecasConf(mod) { // uma linha por ID, com a quantidade
   const g = new Map();
   for (const p of mod.pecas) { const id = idConf(p), q = Math.min(500, p.qtdN); if (g.has(id)) g.get(id).q += q; else g.set(id, { id, p, q, num: numDe(mod.pl, p) }); }
@@ -4528,7 +4606,11 @@ function entornoPromob(mod, K, alvo) { // o que esta em volta do movel no projet
     const faixa = d ? [eu[1], v.b[0]] : [v.b[1], eu[0]], meio = com.filter(p => { const b = R(p); return !mod.pecas.includes(p) && !v.m.pecas.includes(p) && b[0] > faixa[0] - 3 && b[1] < faixa[1] + 3 && junto(b, eu); }), resta = vao(v) - (meio.length ? Math.max(...meio.map(p => R(p)[1])) - Math.min(...meio.map(p => R(p)[0])) : 0);
     return [`${k}, o ${v.nome}${meio.length ? `, com a ${listaE(meio.map(p => p.item))} entre os dois` : resta > 1.5 ? `, com ${n(resta)} mm de vão` : ', encostado'}.`];
   });
-  return { alto: n(eu[2] - chao), longe: eu[4] - tudo[4], lados, topo: rod => n(Math.max(...rod.flatMap(x => x.m.pecas.map(p => p.pos[3]))) - chao), atras: c => R(c.p)[5] < eu[4] + 1 };
+  const rodape = rod => { // na ponta livre do rodape, quanto o movel passa dele ou falta
+    if (!rod.length) return ''; const b = lim(rod.flatMap(x => x.m.pecas.map(R))), caixa = lim(mod.pecas.filter(p => !p.dob).map(R)), s = [['esquerda', b[0] - caixa[0], 0], ['direita', caixa[1] - b[1], 1]].filter(([, d, i]) => Math.abs(d) > 2 && Math.abs(d) < 60 && !viz.some(v => i ? v.b[0] > caixa[1] - 30 && v.b[0] < caixa[1] + 60 && v.b[2] < eu[2] + 30 : v.b[1] < caixa[0] + 30 && v.b[1] > caixa[0] - 60 && v.b[2] < eu[2] + 30));
+    return s.map(([k, d]) => ` Na ${k}, ${d > 0 ? `a caixa passa ${n(d)} mm do rodapé` : `o rodapé passa ${n(-d)} mm da caixa`}.`).join('');
+  };
+  return { rodape, alto: n(eu[2] - chao), longe: eu[4] - tudo[4], lados, topo: rod => n(Math.max(...rod.flatMap(x => x.m.pecas.map(p => p.pos[3]))) - chao), atras: c => R(c.p)[5] < eu[4] + 1 };
 }
 function passosPromob(mod, K, alvo) {
   const { pl } = mod, r1 = v => String(Math.round(v)), { ligas, sobra, duplo } = K.ligasFeitas, passos = [], T = K.T, caixa = K.caixas.filter(c => c.gav === undefined && !c.folha), tipo = t => caixa.filter(c => tipoDe(c.p) === t && !c.fundo), aereo = alvo.grupo ? alvo.grupo.alto : /a[eé]reo|superior|\bAER/i.test(mod.nome);
@@ -4566,9 +4648,9 @@ function passosPromob(mod, K, alvo) {
   }
   const kg = Math.round([...postas].reduce((s, c) => s + c.p.comp * c.p.larg * (c.p.esp || T), 0) * 7.3e-7 / 5) * 5, rod = alvo.grupo && alvo.grupo.rodape || [], parede = kitProjeto(pl, /cantoneira/i)[0];
   const extrasCaixa = alvo.conj ? alvo.conj.caixas.filter(c => c.mod > 0) : [];
-  const ent = entornoPromob(mod, K, alvo), atras = extrasCaixa.filter(c => ent.atras(c));
+  const ent = entornoPromob(mod, K, alvo), passaRod = ent.rodape(rod), atras = extrasCaixa.filter(c => ent.atras(c));
   const cant = kitDe(pl, [...K.caixas, ...extrasCaixa], /cantoneira/i), bucha = kitDe(pl, [...K.caixas, ...extrasCaixa], /^bucha/i), pared = kitDe(pl, [...K.caixas, ...extrasCaixa], /parafuso.*parede/i), juntos = cant && bucha && pared && bucha.onde === cant.onde && pared.onde === cant.onde, un = (x, id) => x && { id, q: x.q, onde: x.onde, nome: x.nome, nota: id === 'can' && juntos ? `Com ${x.q} buchas 8 mm e ${x.q} parafusos de 60 mm.` : '', txt: id === 'can' && juntos ? `${x.q} cantoneiras, ${x.q} buchas 8 mm e ${x.q} parafusos 60 mm` : `${x.q} × ${x.nome[0].toLowerCase()}${x.nome.slice(1)}` };
-  passo('Coloque no lugar e nivele', [], [kg >= 40 && `Só a caixa pesa uns ${kg} kg. Levante em ${kg > 60 ? '3' : '2'} pessoas.`, rod.length ? `Vai em cima do rodapé ${listaE(rod.map(x => numerosDe(x.m.pecas)))}: monte e nivele o rodapé antes. A base fica a ${ent.alto} mm do piso.` : aereo ? `Marque a linha de nível na parede: no projeto, embaixo da caixa fica a ${ent.alto} mm do piso.` : ent.alto > 3 ? `Embaixo da caixa fica a ${ent.alto} mm do piso: precisa de uma base dessa altura.` : 'Nivele a partir do ponto mais alto do piso.', ...ent.lados, atras.length && `A ${numsDe(atras)} vai atrás: veja o último passo antes de fixar.`, ent.longe > 300 ? ent.lados.length && 'Prenda no móvel vizinho.' : `Prenda na parede${ent.lados.length ? ' e nos móveis vizinhos' : ''}.`, cant && `Cantoneira de parede: ${cant.onde}.`], { uso: [un(cant, 'can'), ...(juntos ? [] : [un(bucha, 'buc'), un(pared, 'ppa')])], sup: [ent.longe > 300 && '!No projeto este móvel não encosta em parede: confirme como ele é preso.', rod.length && Math.abs(ent.alto - ent.topo(rod)) > 1 && `!No projeto o rodapé tem ${ent.topo(rod)} mm e esta caixa está a ${ent.alto}. Confirme a altura para alinhar com os vizinhos.`, (t => t && `!O rodapé ${numerosDe(t.x.m.pecas)} está solto no projeto, mas mede o mesmo que este móvel${t.com.length ? ` junto com o ${t.com[0]} (${t.soma} = ${Math.round(t.L)} mm)` : ` (${Math.round(t.L)} mm)`}: confirme se é o dele.`)(alvo.grupo && alvo.grupo.talvez), ent.longe > 300 || cant ? '' : parede ? `!Cantoneiras de parede: o projeto lista ${parede[2]} para o ambiente inteiro e não diz quantas vão em cada móvel.` : '!A fixação na parede não aparece no projeto.'] });
+  passo('Coloque no lugar e nivele', [], [kg >= 40 && `Só a caixa pesa uns ${kg} kg. Levante em ${kg > 60 ? '3' : '2'} pessoas.`, rod.length ? `Vai em cima do rodapé ${listaE(rod.map(x => numerosDe(x.m.pecas)))}: monte e nivele o rodapé antes. A base fica a ${ent.alto} mm do piso.${passaRod}` : aereo ? `Marque a linha de nível na parede: no projeto, embaixo da caixa fica a ${ent.alto} mm do piso.` : ent.alto > 3 ? `Embaixo da caixa fica a ${ent.alto} mm do piso: precisa de uma base dessa altura.` : 'Nivele a partir do ponto mais alto do piso.', ...ent.lados, atras.length && `A ${numsDe(atras)} vai atrás: veja o último passo antes de fixar.`, ent.longe > 300 ? ent.lados.length && 'Prenda no móvel vizinho.' : `Prenda na parede${ent.lados.length ? ' e nos móveis vizinhos' : ''}.`, cant && `Cantoneira de parede: ${cant.onde}.`], { uso: [un(cant, 'can'), ...(juntos ? [] : [un(bucha, 'buc'), un(pared, 'ppa')])], sup: [ent.longe > 300 && '!No projeto este móvel não encosta em parede: confirme como ele é preso.', rod.length && Math.abs(ent.alto - ent.topo(rod)) > 1 && `!No projeto o rodapé tem ${ent.topo(rod)} mm e esta caixa está a ${ent.alto}. Confirme a altura para alinhar com os vizinhos.`, (t => t && `!O rodapé ${numerosDe(t.x.m.pecas)} está solto no projeto, mas mede o mesmo que este móvel${t.com.length ? ` junto com o ${t.com[0]} (${t.soma} = ${Math.round(t.L)} mm)` : ` (${Math.round(t.L)} mm)`}: confirme se é o dele.`)(alvo.grupo && alvo.grupo.talvez), ent.longe > 300 || cant ? '' : parede ? `!Cantoneiras de parede: o projeto lista ${parede[2]} para o ambiente inteiro e não diz quantas vão em cada móvel.` : '!A fixação na parede não aparece no projeto.'] });
   if (gavs.length) {
     const fr = gavs.map(g => g.find(c => c.frente)).filter(Boolean), lf = ligas.filter(l => fr.includes(l.b)), nf = soma(lf), folgas = fr.slice(1).map((c, i) => [fr[i], c, c.b[2] - fr[i].b[3]]).filter(x => x[2] > 0);
     passo(gavs.length > 1 ? 'Coloque as gavetas e as frentes' : 'Coloque a gaveta e a frente', gavs.flat(), ['Encaixe a gaveta nos trilhos e teste se corre.', fr.length && `Prenda a${fr.length > 1 ? 's frentes' : ' frente'} ${numsDe(fr)}${fr.length > 1 ? ', de baixo para cima' : ''}. ${fr.length > 1 ? 'A de baixo fica' : 'Ela fica'} a ${r1(fr[0].b[2])} mm da ponta de baixo da lateral, com ${r1(fr[0].b[0])} mm de folga de cada lado.`, ...folgas.map(([a, b, v]) => `Entre a ${a.num} e a ${b.num}: ${r1(v)} mm.`), nf ? `Parafuse por dentro da gaveta: ${listaE(fr.map(c => [soma(lf.filter(l => l.b === c)), c]).filter(v => v[0]).map(([n, c]) => `${n} na ${c.num}`))}.` : ''], { uso: [nf && { id: 'pfr', q: nf, onde: 'frente da gaveta, por dentro da contra frente', txt: `${nf} parafusos 4 × 25 mm` }], sup: [fr.length && !nf && '!O projeto não traz o furo que prende a frente nesta gaveta.'], des: { mostra: fr, antesTudo: true, ab: 38, soFrente: fr } });
@@ -4590,7 +4672,7 @@ function passosPromob(mod, K, alvo) {
       g.set(ch, (g.get(ch) || []).concat(c));
     }
     const mundo = { giro: 0, origem: [0, 0, 0], caixas: alvo.conj.caixas.map(c => ({ ...c, b: c.p.pos })) }, L = ligasPromob(mundo), le = L.ligas.filter(l => l.a.mod > 0 || l.b.mod > 0), presas = new Set(le.flatMap(l => [l.a.num, l.b.num])), soltas = extrasCaixa.filter(c => !presas.has(c.num)); sobra.push(...L.sobra.filter(([c]) => c.mod > 0));
-    passos.push({ tit: 'Ponha o acabamento', novas: extrasCaixa, antes: cx, mundo: alvo.conj, txt: [le.length && `Antes, na bancada: ${onde(le).join(' ').replace(/^P/, 'p')}`, ...[...g].map(([k, l]) => `${k.split('|')[0]}: ${listaE(l.sort((a, b) => a.num - b.num).map(c => `${c.num} (${fmt(c.p.comp)} × ${fmt(c.p.larg)})`))}${k.split('|')[1] ? ', ' + (l.length > 1 ? k.split('|')[1].replace('deitada', 'deitadas').replace('passa ', 'passam ').replace('começa ', 'começam ').replace('vai até', 'vão até').replace('rente ', 'rentes ').replace('encostada', 'encostadas') : k.split('|')[1]) : ''}.`), (l => l.length && `A ${numsDe(l)} passa${l.length > 1 ? 'm' : ''} da largura deste móvel e pega${l.length > 1 ? 'm' : ''} os vizinhos: prenda depois que eles estiverem no lugar.`)(extrasCaixa.filter(c => c.b[1] - c.b[0] > lim[1] - lim[0] + 40)), 'Confira o alinhamento e só depois prenda.'].filter(Boolean), ferr: [], uso: [paraf(soma(le), 'peças do acabamento, entre si')].filter(u => u.q), sup: [le.length ? `!O projeto não diz como este conjunto${soltas.length ? ` e a ${numsDe(soltas)}` : ''} se prende${soltas.length ? 'm' : ''} no móvel: cola ou parafuso.` : '!Cola ou parafuso: o projeto não diz como estas chapas são presas.', alvo.grupo.palpite.length && (l => `O projeto não diz de que móvel ${l.length > 1 ? 'são' : 'é a peça'} ${listaE(l)}. ${l.length > 1 ? 'Ficaram aqui porque encostam' : 'Ficou aqui porque encosta'} nele.`)(alvo.grupo.palpite.flatMap(x => x.m.pecas.map(p => p.item)).sort((a, b) => a - b))].filter(Boolean), ex: 0, destaque: true });
+    passos.push({ tit: 'Ponha o acabamento', novas: extrasCaixa, antes: cx, mundo: alvo.conj, txt: [le.length && `Antes, na bancada: ${onde(le).join(' ').replace(/^P/, 'p')}`, ...[...g].map(([k, l]) => `${k.split('|')[0]}: ${listaE(l.sort((a, b) => a.num - b.num).map(c => `${c.num} (${fmt(c.p.comp)} × ${fmt(c.p.larg)})`))}${k.split('|')[1] ? ', ' + (l.length > 1 ? k.split('|')[1].replace('deitada', 'deitadas').replace('passa ', 'passam ').replace('começa ', 'começam ').replace('vai até', 'vão até').replace('rente ', 'rentes ').replace('encostada', 'encostadas') : k.split('|')[1]) : ''}.`), (l => l.length && `A ${numsDe(l)} passa${l.length > 1 ? 'm' : ''} da largura deste móvel e pega${l.length > 1 ? 'm' : ''} os vizinhos: prenda depois que eles estiverem no lugar.`)(extrasCaixa.filter(c => c.b[1] - c.b[0] > lim[1] - lim[0] + 40)), (l => l.length ? `Veja se é recorte: no projeto, ${frasesJuntas(l, alvo.grupo.l).join('; ')}. Alinhe e só depois prenda.` : 'Confira o alinhamento e só depois prenda.')((alvo.grupo && alvo.grupo.juntas || []).filter(({ a, b, mm }) => mm > 2 && extrasCaixa.some(c => c.p === a.p || c.p === b.p)))].filter(Boolean), ferr: [], uso: [paraf(soma(le), 'peças do acabamento, entre si')].filter(u => u.q), sup: [le.length ? `!O projeto não diz como este conjunto${soltas.length ? ` e a ${numsDe(soltas)}` : ''} se prende${soltas.length ? 'm' : ''} no móvel: cola ou parafuso.` : '!Cola ou parafuso: o projeto não diz como estas chapas são presas.', alvo.grupo.palpite.length && (l => `O projeto não diz de que móvel ${l.length > 1 ? 'são' : 'é a peça'} ${listaE(l)}. ${l.length > 1 ? 'Ficaram aqui porque encostam' : 'Ficou aqui porque encosta'} nele.`)(alvo.grupo.palpite.flatMap(x => x.m.pecas.map(p => p.item)).sort((a, b) => a - b))].filter(Boolean), ex: 0, destaque: true });
   }
   const semPar = [...new Set(sobra.map(([c]) => c))].map(c => [c.num, sobra.filter(x => x[0] === c).length]);
   const conta = []; if (sobra.length) conta.push(`Furo sem par no projeto: ${[...new Set(sobra.map(([c]) => c))].map(c => `${sobra.filter(x => x[0] === c).length} na ${c.num}`).join(', ')}. ${sobra.length > 1 ? 'Confirme se levam' : 'Confirme se leva'} parafuso: não há peça na frente.`);
@@ -4644,6 +4726,21 @@ function folhaMarcas(K, tela) { // onde parafusar calco e trilho: as marcas do p
   const gav = lugarDasGavetas(K);
   return `<section class="porpeca marcas-p"><h3>Onde prender as ferragens</h3><p class="leg">Medidas em mm, de um furo ao outro, em número inteiro. O projeto manda a máquina deixar uma marca rasa (1 mm) em cada bolinha azul. Se a chapa veio sem as marcas, use estas medidas. Cada peça está vista pelo lado das marcas.</p><div>${donas.map(c => fig(c, donas.length > 2 ? 84 : 96)).join('')}</div></section>${gav}`;
 }
+// pecas de modulos diferentes que o projeto desenha no mesmo lugar, e quanto uma entra na outra
+const entraMm = (a, b) => { // duas chapas no mesmo plano: conta o quanto uma avanca sobre a outra, e nao a espessura
+  if (entra(a, b) <= 2) return 0; const e = [0, 2, 4].map(k => Math.min(a[k + 1], b[k + 1]) - Math.max(a[k], b[k])), f = finoDe(a), mesmo = f === finoDe(b) && e[f] > (Math.min(a[2 * f + 1] - a[2 * f], b[2 * f + 1] - b[2 * f])) / 2; return Math.round(Math.min(...(mesmo ? e.filter((_, k) => k !== f) : e)));
+};
+function juntasDe(l) { // l: os modulos do projeto. [{ a, b, mm }], com a peca que mais entra nas outras em "a"
+  const s = l.map(x => x.m.pecas.filter(p => p.pos).map(p => ({ p, x }))), r = [], vezes = new Map();
+  for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) for (const a of s[i]) for (const b of s[j]) { const mm = entraMm(a.p.pos, b.p.pos); if (mm) r.push({ a, b, mm }); }
+  for (const { a, b } of r) for (const { p } of [a, b]) vezes.set(p, (vezes.get(p) || 0) + 1);
+  return r.map(({ a, b, mm }) => vezes.get(a.p) >= vezes.get(b.p) ? { a, b, mm } : { a: b, b: a, mm });
+}
+function frasesJuntas(juntas, meus) { // "a 62 entra 25 mm na 67 (móvel B)"
+  const g = new Map(), de = x => meus.includes(x) || !x.letra ? '' : ` (móvel ${x.letra})`; for (const { a, b, mm } of juntas) { if (!g.has(a.p)) g.set(a.p, { a, por: new Map() }); const { por } = g.get(a.p); if (!por.has(mm)) por.set(mm, new Map()); const q = por.get(mm), k = de(b.x); q.set(k, (q.get(k) || []).concat(b.p.item)); }
+  return [...g.values()].map(({ a, por }) => `a ${a.p.item}${de(a.x)} entra ${[...por].sort((x, y) => y[0] - x[0]).map(([mm, q]) => `${mm} mm ${[...q].sort((x, y) => x[0].localeCompare(y[0])).map(([onde, n]) => `na ${listaE(n.sort((x, y) => x - y))}${onde}`).join(' e ')}`).join(', ')}`);
+}
+const avisoJuntas = (juntas, meus) => juntas.length ? `No projeto, estas peças ocupam o mesmo lugar: ${frasesJuntas(juntas, meus).join('; ')}. Confira no local, antes de prender, se é recorte.` : '';
 const ETAPAS = ['Rodapés', 'Balcões', 'Aéreos', 'Painéis e acabamentos'];
 function gruposPromob(l) { // junta os modulos pela letra do movel; o que nao tem letra vai para o movel em que mais encosta
   const nomeMovel = m => (/^M[ÓO]VEL ([A-Z]{1,2})\b/i.exec(m.nome) || [])[1], rodape = m => /rodap[eé]/i.test(m.nome), chao = x => Math.min(...x.m.pecas.filter(p => p.pos).map(p => p.pos[2])), por = new Map(), falta = [], bases = [];
@@ -4686,27 +4783,22 @@ function casa(l, K = 0, so) { // l: modulos com o lugar gravado; K: o lado que f
     M.caixas.forEach((c, q) => { const f = c.p.dob && (c.p.dob[0] - K & 3) * 1; caixas.push({ ...c, b: bs[q], e: vet(c.e), partes: c.partes && c.partes.map(volta), s: [(meio[0] - W / 2) * 0.6, so ? (meio[1] - H / 2) * 0.6 : 0, (meio[2] - P / 2) * 0.6], lim: 90, mod: i, etapa, letra, rot: [nome, c.rot].filter(Boolean).join(' · '), sai: vet([0, 0, 1]), prof: M.D, ...(c.porta ? { pino: PINO[f].slice(c.p.dob[1] * 2, c.p.dob[1] * 2 + 2) } : {}), ...(c.gav !== undefined ? { gav: `${i}.${c.gav}` } : {}) }); });
     fora.push(...M.fora);
   });
-  const juntas = []; for (let i = 0; i < caixas.length; i++) for (let j = i + 1; j < caixas.length; j++) if (caixas[i].mod !== caixas[j].mod && entra(caixas[i].b, caixas[j].b) > 2) juntas.push([caixas[i], caixas[j]]);
   const sup = [], altas = caixas.filter(c => c.p.dob && c.p.dob[1] > 1).length;
-  if (juntas.length) { // quem mais entra nas outras primeiro: "64 entra em 15, 18..."
-    const g = new Map(), vezes = new Map(); for (const c of juntas.flat()) vezes.set(c, (vezes.get(c) || 0) + 1);
-    for (const [a, b] of juntas) { const [x, y] = vezes.get(a) >= vezes.get(b) ? [a, b] : [b, a]; if (!g.has(x)) g.set(x, []); g.get(x).push(y.num); }
-    sup.push(`No projeto, estas peças ocupam o mesmo espaço; confira se é recorte no local: ${[...g].map(([x, l]) => `a ${x.num} com ${l.join(', ')}`).join('; ')}.`);
-  }
   if (altas) sup.push(`${altas} ${altas > 1 ? 'portas abre' : 'porta abre'}m para cima ou para baixo. No desenho elas ficam fechadas.`);
   return { W: dec(W), H: dec(H), D: 570, T: l[0].M.T, P: dec(P), caixas, trilhos, dobras, paredes, medidas, lugar: { giro: K, origem: o }, ok: [`${so ? 'As' : `Os ${l.length} módulos e`} peças${so ? '' : ' avulsas'} estão no lugar gravado no projeto do Promob.`], sup, fora, unidades: 1, conjunto: true, exato: true };
 }
 function ambiente(mods, deds) { // o projeto inteiro do Promob, cada modulo no seu lugar na casa, e depois um conjunto por letra
-  const saida = [], por = new Map(); mods.forEach((m, i) => { if (!m.pl.qr && deds[i].exato && deds[i].caixas.length) { if (!por.has(m.pl)) por.set(m.pl, []); por.get(m.pl).push({ m, M: deds[i] }); } });
+  const saida = [], por = new Map(); mods.forEach((m, i) => { if (!soMovel(m.pl) && deds[i].exato && deds[i].caixas.length) { if (!por.has(m.pl)) por.set(m.pl, []); por.get(m.pl).push({ m, M: deds[i] }); } });
   for (const [pl, l] of por) {
     if (l.length < 2) continue;
     const grupos = gruposPromob(l); if (grupos) for (const g of grupos) for (const x of g.l) x.letra = g.letra;
-    const tudo = casa(l), conjuntos = [];
+    const tudo = casa(l), conjuntos = [], juntas = juntasDe(l), geral = avisoJuntas(juntas, l); if (geral) tudo.sup.push(geral);
     if (grupos) {
       for (const g of grupos) {
         g.chave = g.l.length > 1 ? `${pl.id}|letra|${g.letra || g.nome}` : g.l[0].m.chave;
-        if (g.l.length < 2) { g.M = g.l[0].M; continue; }
-        g.M = casa(g.l, g.l[0].M.giro, true); g.M.grupo = g;
+        g.juntas = juntas.filter(({ a, b }) => g.l.includes(a.x) || g.l.includes(b.x)); const diz = avisoJuntas(g.juntas, g.l);
+        if (g.l.length < 2) { g.M = g.l[0].M; if (diz) g.M.sup.push(diz); continue; }
+        g.M = casa(g.l, g.l[0].M.giro, true); g.M.grupo = g; if (diz) g.M.sup.push(diz);
         if (g.palpite.length) g.M.sup.unshift(`O Promob não diz a letra destas peças; ficaram aqui porque encostam no móvel ${g.letra}: ${g.palpite.flatMap(x => x.m.pecas.map(p => p.item)).sort((a, b) => a - b).join(', ')}.`);
         conjuntos.push([{ chave: g.chave, pl, nome: g.nome, conjunto: g.l.map(x => x.m), pecas: g.l.flatMap(x => x.m.pecas) }, g.M]);
       }
