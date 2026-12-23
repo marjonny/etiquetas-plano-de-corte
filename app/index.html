@@ -762,7 +762,7 @@ function salvar() {
   telaOk = gravar(CHAVE, JSON.stringify({ ...base, planilhas: tudo(planilhas), maquinas: tudoM(maquinas), aGuardar: aGuardar.map(g => ({ pid: g.pid, p: g.p && tudo([g.p])[0], m: g.m && tudoM([g.m])[0] })) }));
   pronto.then(ok => {
     if (vez !== vezSalvar) return;
-    const n = aGuardar.length; aGuardar = aGuardar.filter(g => !(naLista.get(g.pid) || {}).salvo);
+    const n = aGuardar.length; aGuardar = aGuardar.filter(g => !jaSalvo(g));
     if (aGuardar.length !== n) { podeApagar = true; if (ok) $('avisoSalvar').hidden = true; salvar(); return; } // ja estao na lista: nao precisam mais ficar aqui
     // nao coube aqui, mas ja esta na lista: guarda so quais estao abertos
     if (!telaOk && ok) telaOk = gravar(CHAVE, JSON.stringify({ ...base, vez: Date.now(), daLista: abertos.map(g => [g.pid, g.p ? g.p.id : 0, g.m ? g.m.id : 0]), planilhas: tudo(planilhas.filter(p => p.qr)), maquinas: [] }));
@@ -862,6 +862,7 @@ async function fotinho(svg) { // o desenho pequeno vira imagem, para a lista abr
   } catch { return ''; }
 }
 const caraDe = ({ p, m }) => [p && p.pecas, p && p.nome, p && p.cliente, p && JSON.stringify(p.lido || 0), m && m.chapas];
+const jaSalvo = g => { const s = naLista.get(g.pid); return !!(s && s.salvo && s.cara && caraDe(g).every((v, i) => v === s.cara[i])); }; // salvo do jeito que esta agora: uma gravacao antiga pode terminar depois de a maquina chegar
 const fichaLeve = ({ pid, p, m }) => ({ pid, nome: p ? p.nome : m.nome, cliente: p ? p.cliente : '', moveis: p ? modulosDe(p).length : 0, modulos: true, pecas: p ? p.pecas.reduce((s, x) => s + x.qtdN, 0) : 0,
   maq: m ? m.nome : '', chapas: m ? m.chapas.length : 0, ids: p ? [...new Set(p.pecas.map(x => x.idPeca).filter(Boolean))] : [], mexido: Date.now(), foto: '' });
 async function fichaSalva(g) { // o que aparece na lista
