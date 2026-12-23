@@ -1345,8 +1345,8 @@ function mostrarMarcas() {
 }
 function acharNoutro(q) { // o movel que tem a peca: { mod, M, p }. No Promob, o movel da letra, com os acabamentos
   const mods = planilhas.flatMap(modulosDe), deds = mods.map(deduzir), bate = (m, p) => /^\d+$/.test(q) ? [numDe(m.pl, p), p.idPeca].includes(q) : sem([p.peca, p.desc].join(' ')).includes(q);
-  const letras = conjuntosDe(mods, deds).filter(([, M]) => M.grupo).map(([mod, M]) => ({ mod, M }));
-  const l = [...letras, ...mods.map((mod, k) => ({ mod, M: deds[k] }))].map(x => ({ ...x, p: x.mod.pecas.find(p => bate(x.mod, p)) })).filter(x => x.p);
+  const conj = conjuntosDe(mods, deds).map(([mod, M]) => ({ mod, M })), letras = conj.filter(x => x.M.grupo), inteiros = conj.filter(x => !x.M.grupo);
+  const l = [...letras, ...mods.map((mod, k) => ({ mod, M: deds[k] })), ...inteiros].map(x => ({ ...x, p: x.mod.pecas.find(p => bate(x.mod, p)) })).filter(x => x.p);
   return l.find(x => x.M.caixas && x.M.caixas.some(c => c.p === x.p)) || l.find(x => x.M.caixas) || l[0];
 }
 function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
@@ -3199,6 +3199,13 @@ function montarMontagem() {
   const cartoes = faixaLetras(mods, deds, mod) + faixaModulos(mods, deds, mod, soltos), lista0 = (soltos.length > 1 || soltos.length && mods.length > soltos.length ? `<label class="escolha"><span>Ir para</span><select aria-label="Escolher o módulo">${soltos.includes(i) ? '' : '<option value="" selected>Escolha</option>'}${soltos.map(k => [mods[k], k]).map(([m, k]) => `<option value="${k}"${k === i ? ' selected' : ''}>${esc([m.pl.cliente, m.nome, m.conjunto ? `${m.conjunto.length} módulos` : m.pecas[0].idMod && 'ID ' + m.pecas[0].idMod].filter(Boolean).join(' · '))}${deds[k].caixas ? '' : deds[k].avulsa ? ' (peça avulsa)' : ' (não montado)'}</option>`).join('')}</select></label>` : ''), escolha = cartoes || lista0 ? `<div class="topo-movel"><div class="faixa">${cartoes}</div>${lista0}</div>` : '';
   const ligaEscolha = () => { const f = tela.querySelector('.faixa'), a = f && f.querySelector('.ativo'); if (a) f.scrollLeft = a.offsetLeft - (f.clientWidth - a.offsetWidth) / 2; const s = tela.querySelector('.escolha select'); if (s) s.onchange = e => { if (e.target.value === '') return; cena.mod = mods[+e.target.value].chave; cena.sel = null; desenhaMovel(); }; tela.querySelectorAll('.faixa [data-vai]').forEach(b => { b.onclick = () => vaiPara(b.dataset.vai); }); };
   const vaiPara = chave => { Object.assign(cena, { mod: chave, sel: null, ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); desenhaMovel(); };
+  if (!M.caixas) partesDoMovel = []; // sem isto, o manual juntava as folhas do movel visto antes
+  if (M.avulsa) {
+    const k = deds.findIndex(d => d.caixas && d.caixas.some(c => c.p === x0));
+    tela.classList.add('nao-montou'); tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Peça avulsa</h2><p><b>${esc(x0.peca || x0.desc)}</b>, ${fmt(x0.comp)} × ${fmt(x0.larg)} mm. É uma peça só, não tem o que montar${vista === 'manual' ? ', por isso não tem manual' : ''}. A etiqueta dela sai normalmente.</p>${k < 0 ? '' : `<p><button class="btn-link" id="ondeVai">Ver onde ela vai, em ${esc(mods[k].nome)}</button></p>`}</div>`;
+    if (k >= 0) tela.querySelector('#ondeVai').onclick = () => { vista = 'montagem'; Object.assign(cena, { mod: mods[k].chave, modo: 'tudo', sel: deds[k].caixas.find(c => c.p === x0), ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); montar(); };
+    ligaEscolha(); return;
+  }
   if (!M.caixas) { tela.classList.add('nao-montou'); tela.innerHTML = `${escolha}<div class="sem-montagem"><h2>Não consegui montar este módulo</h2><p>${esc(M.motivo)}</p><p>As etiquetas e o mapa das chapas não mudam por causa disso.</p>${mod.pecas.every(p => /^Peça \d+$/.test(p.desc)) ? '' : `<div class="lado solto">${telaFerragens(ferragens(mod, M))}</div>`}</div>`; ligaEscolha(); return; }
 
   if (cena.sel) cena.sel = M.caixas.find(c => c.p === cena.sel.p && c.nome === cena.sel.nome) || null;
