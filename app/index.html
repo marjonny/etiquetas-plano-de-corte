@@ -85,7 +85,6 @@ button, input, select { font-family: inherit; }
 .chip .maq.falta { color: var(--cobre-texto); background: none; width: auto; height: auto; padding: 0 4px; font-size: 12px; }
 .chip .maq.falta:hover { background: none; color: var(--cobre2); text-decoration: underline; }
 .chip.solta { border-color: #e3b0ab; background: #fffafa; }
-.chip select { font-size: 13px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--cobre); background: #fff; }
 .avisos { display: grid; gap: 8px; margin-top: 12px; }
 .avisos:empty { display: none; }
 .aviso { font-size: 13px; line-height: 1.5; padding: 10px 14px; border-radius: 8px; background: #fff7e8; border: 1px solid #ecd3a4; color: #5c4210; }
@@ -319,14 +318,16 @@ button, input, select { font-family: inherit; }
 /* ---------- moldura: barra lateral, topo claro e a tela do movel. So na tela; a folha impressa nao passa por aqui ---------- */
 .ic { width: 20px; height: 20px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ic .cheio { fill: var(--cobre2); fill-opacity: .55; stroke: none; }
-#btnConfig .ic, #btnProjetos, #tituloVista { display: none; }
+#btnConfig .ic, #tituloVista, .n { display: none; }
 .lateral[hidden], .abas[hidden], .abas button[hidden] { display: none !important; }
 @media screen {
-  :root { --lat: 212px; --topo: 56px; } body.lat-fina { --lat: 64px; }
+  :root { --lat: 212px; --topo: 56px; } body.lat-fina { --lat: 76px; }
   .lateral { background: var(--grafite2); color: rgba(255,255,255,.72); z-index: 11; }
   .lateral a { color: inherit; text-decoration: none; } .lateral button { background: none; border: 0; color: inherit; cursor: pointer; font-weight: 600; font-size: 14px; }
   .abas button { display: flex; align-items: center; gap: 12px; }
-  .abas button:hover { color: #fff; } .abas button.ativa { color: #fff; background: #0e0f12; }
+  .abas button:not(:disabled):hover { color: #fff; } .abas button:disabled { opacity: .36; cursor: default; }
+  .abas .n { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); font: 500 10.5px/1 var(--mono); } .abas .ativa .n { background: var(--cobre2); border-color: var(--cobre2); color: var(--grafite2); }
+  .abas button.ativa { color: #fff; background: #0e0f12; }
   .com-projeto .topo { background: #fff; border-color: var(--linha); }
   .com-projeto .topo-in { max-width: none; height: var(--topo); padding: 0 16px; gap: 12px; }
   .com-projeto #resumo { color: var(--cinza); overflow: hidden; text-overflow: ellipsis; }
@@ -336,7 +337,7 @@ button, input, select { font-family: inherit; }
   /* a aba do movel ocupa a janela: a pagina nao rola, so a lista */
   .com-projeto[data-vista=montagem] { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
   [data-vista=montagem].com-projeto > .rodape { display: none; }
-  :is([data-vista=montagem], [data-vista=manual]).com-projeto #tituloVista { visibility: hidden; }
+  .com-projeto:not([data-vista=projetos]) #tituloVista { visibility: hidden; }
   [data-vista=montagem].com-projeto > .erro { margin: 8px 12px 0; max-width: none; flex: none; }
   [data-vista=montagem] #montagem { flex: 1; min-height: 0; padding: 0; overflow: hidden; background: var(--papel); }
   .movel { height: 100%; padding: 10px; font-size: 13px; line-height: 1.45; }
@@ -344,9 +345,14 @@ button, input, select { font-family: inherit; }
   .movel-in { height: 100%; display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 352px; column-gap: 10px; }
 
   /* projetos e avisos: um botao na faixa de cima, que abre por cima do desenho */
-  :is([data-vista=montagem], [data-vista=manual]) .barra { position: absolute; z-index: 12; top: 0; left: var(--lat); height: var(--topo); margin: 0; padding: 0 0 0 12px; max-width: none; display: flex; align-items: center; gap: 14px; }
+  :is([data-vista=montagem], [data-vista=manual]) .barra { position: fixed; z-index: 12; top: 0; left: var(--lat); height: var(--topo); margin: 0; padding: 0 0 0 12px; max-width: none; display: flex; align-items: center; gap: 14px; }
   :is([data-vista=montagem], [data-vista=manual]) .barra[hidden] { display: none; }
-  :is([data-vista=montagem], [data-vista=manual]) #btnProjetos { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; white-space: nowrap; }
+  .qual { position: fixed; z-index: 12; top: 0; left: calc(var(--lat) + 12px); height: var(--topo); display: flex; align-items: center; gap: 6px; } :is([data-vista=montagem], [data-vista=manual]) .qual { position: static; }
+  .qual button { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; white-space: nowrap; } .qual button[hidden] { display: none; } .qual .ic { width: 18px; height: 18px; }
+  #btnProjetos { max-width: min(400px, 32vw); } #nProjetos { min-width: 0; text-align: left; line-height: 1.2; } #nProjetos > * { display: block; overflow: hidden; text-overflow: ellipsis; } #nProjetos strong { font-size: 14px; font-weight: 700; } #nProjetos small { font-size: 11px; font-weight: 500; color: var(--cinza); } #nAvisos { flex: none; }
+  #btnTrocar { color: var(--cobre-texto); border-color: transparent; background: none; padding: 0 8px; } #btnTrocar:hover { border-color: var(--cobre); }
+  #btnProxima[hidden] { display: none; } #btnProxima .longo { white-space: pre; } .com-projeto #btnProxima { gap: 0; padding: 0 16px; } #btnProxima .seta { margin-left: 8px; }
+  #falta[hidden] { display: none; } #falta { max-width: 760px; width: 100%; margin: 0 auto; padding: 40px 24px 60px; } #falta .sem-montagem { line-height: 1.6; } #falta .btn { margin-top: 18px; } .com-projeto:not([data-vista=montagem]):has(> #falta:not([hidden])) { min-height: 100vh; display: flex; flex-direction: column; } .com-projeto:has(> #falta:not([hidden])) > .rodape { margin-top: auto; } [data-vista=montagem] #falta { overflow-y: auto; }
   #btnProjetos:hover, :is([data-vista=montagem], [data-vista=manual]) .aberta #btnProjetos { border-color: var(--cobre); }
   #nAvisos { word-spacing: 2px; background: #fbe9d3; color: var(--cobre-texto); border-radius: 999px; padding: 2px 9px; font-size: 12px; } #nAvisos[hidden] { display: none; } #nAvisos.grave { background: #b3261e; color: #fff; }
   :is([data-vista=montagem], [data-vista=manual]) #projetos { display: none; }
@@ -453,7 +459,6 @@ button, input, select { font-family: inherit; }
   .salvo time { flex: none; font-size: 13px; color: var(--cinza); } .salvo .selo { flex: none; font-size: 12px; font-weight: 700; color: #1f5c38; background: #e6f4ea; border-radius: 999px; padding: 3px 10px; }
   .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
   .guardados .nota { font-size: 13px; line-height: 1.55; color: var(--cinza); margin-top: 16px; }
-  .abertura.com-salvos { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; padding-top: 40px; } .com-salvos > .conversa, .abertura #btnNovo { display: none; }
   .salvo .dia { display: none; }
   .nao-montou { overflow-y: auto; } .nao-montou .topo-movel { border-bottom: 1px solid var(--linha); border-radius: 10px; margin-bottom: 10px; }
 }
@@ -462,27 +467,35 @@ button, input, select { font-family: inherit; }
   .com-projeto .topo .marca, :is([data-vista=montagem], [data-vista=manual]).com-projeto #btnImprimir { display: none; }
   .lateral { position: fixed; left: 0; top: 0; bottom: 0; width: var(--lat); display: flex; flex-direction: column; padding: 14px 10px; }
   .lat-cab { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 6px; min-height: 36px; margin-bottom: 18px; } .lat-marca img { height: 26px; display: block; } .lat-cab button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; } .lat-cab button:hover { color: #fff; background: #0e0f12; }
-  .abas { display: grid; gap: 4px; } .abas button { width: 100%; height: 42px; padding: 0 12px; border-radius: 6px; } .abas button.ativa { box-shadow: inset 3px 0 0 var(--cobre2); }
+  .abas { display: grid; gap: 4px; } .abas button { width: 100%; height: 42px; padding: 0 10px; gap: 10px; border-radius: 6px; white-space: nowrap; } .abas button.ativa { box-shadow: inset 3px 0 0 var(--cobre2); }
   .lat-site { margin-top: auto; font-size: 12px; padding: 8px; } .lat-site:hover { color: #fff; }
-  #abaProjetos { margin-top: 8px; position: relative; } #abaProjetos::before { content: ""; position: absolute; left: 6px; right: 6px; top: -7px; height: 1px; background: rgba(255,255,255,.14); }
-  .lat-fina .lat-cab { flex-direction: column; gap: 14px; padding: 0; } .lat-fina .lat-marca { width: 25px; overflow: hidden; } .lat-fina .lat-cab button svg { transform: scaleX(-1); } .lat-fina .lat-site { display: none; } .lat-fina .abas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lat-fina .abas button { justify-content: center; padding: 0; }
+  .lat-fina .lat-cab { flex-direction: column; gap: 14px; padding: 0; } .lat-fina .lat-marca { width: 25px; overflow: hidden; } .lat-fina .lat-cab button svg { transform: scaleX(-1); } .lat-fina .lat-site { display: none; } .lat-fina .abas .longo { display: none; } .lat-fina .abas button { position: relative; flex-direction: column; justify-content: center; gap: 4px; height: 58px; padding: 6px 0 0; font-size: 11px; } .lat-fina .abas .n { position: absolute; left: 3px; top: 4px; width: 15px; height: 15px; font-size: 9.5px; }
 }
 @media screen and (min-width: 901px) and (max-width: 1499px) { .liga button:not([data-cheia]) .ic { display: none; } .controles { gap: 6px 14px; } .controles input { width: 70px; } }
-@media screen and (min-width: 901px) and (max-width: 1180px) { .movel-in { grid-template-columns: minmax(0, 1fr) 312px; } .com-projeto[data-vista=montagem] #resumo, .escolha span, .linha-imp > label { font-size: 0; } .ajuda { display: none; } .ficha { margin-top: 62px; max-height: calc(100% - 72px); } .etapas button { padding: 0 8px; } .acoes .btn { font-size: 13px; } .acoes .seta { display: none; } }
+@media screen and (min-width: 901px) { [data-vista=montagem] > #desfazer { bottom: 78px; } }
+@media screen and (min-width: 901px) and (max-width: 1699px) { :is([data-vista=montagem], [data-vista=manual]) #resumo { display: none; } }
+@media screen and (min-width: 901px) and (max-width: 1499px) { #btnProjetos { max-width: 300px; } }
+@media screen and (min-width: 901px) and (max-width: 1299px) { .com-projeto #btnConfig { padding: 0 11px; } .com-projeto #btnConfig span, #btnTrocar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #btnProxima .longo:first-child { display: none; } #btnProjetos { max-width: 260px; } }
+@media screen and (min-width: 901px) and (max-width: 1180px) { .movel-in { grid-template-columns: minmax(0, 1fr) 312px; } .escolha span, .linha-imp > label { font-size: 0; } .ajuda { display: none; } .ficha { margin-top: 62px; max-height: calc(100% - 72px); } .etapas button { padding: 0 8px; } .acoes .btn { font-size: 13px; } .acoes .seta { display: none; } }
 @media screen and (max-width: 900px) { /* celular: desenho parado em cima, a lista e uma gaveta embaixo dele */
   .com-projeto .topo { background: var(--grafite2); } .com-projeto .topo-in { padding: 0 12px; } .com-projeto #tituloVista { display: none; } .com-projeto .topo .marca img { height: 24px; }
   .com-projeto #btnConfig { color: #fff; border-color: rgba(255,255,255,.4); padding: 0 11px; } #btnConfig .ic { display: block; } .com-projeto #btnConfig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lat-cab, .lat-site { display: none; } .abas { display: flex; } .abas button { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0 3px; font-size: 11px !important; white-space: nowrap; } .abas button.ativa { box-shadow: inset 0 -3px 0 var(--cobre2); } .abas .ic { width: 17px; height: 17px; }
-  .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; }
+  .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; } .abas button { position: relative; } .abas .n { position: absolute; left: calc(50% - 27px); top: 7px; width: 15px; height: 15px; font-size: 9.5px; }
   :is([data-vista=montagem], [data-vista=manual]).com-projeto #btnImprimir { display: none; }
-  :is([data-vista=montagem], [data-vista=manual]) .barra { left: 108px; } :is([data-vista=montagem], [data-vista=manual]) #btnProjetos { background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; max-width: calc(100vw - 180px); } #nAvisos { overflow: hidden; text-overflow: ellipsis; }
+  :is([data-vista=montagem], [data-vista=manual]) .barra { left: 0; } .qual button, #btnTrocar { height: 42px; background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; } #nProjetos small { color: var(--areia); }
+  .qual { left: 12px; } .com-projeto .topo-in { justify-content: flex-end; } .com-projeto:not([data-vista=projetos], .so-qr) .topo .marca { display: none; } #btnTrocar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #btnProjetos { max-width: calc(100vw - 236px); } :is([data-vista=etiquetas], [data-vista=mapas]) :is(#nAvisos, #btnProjetos .ic) { display: none; } body #desfazer { bottom: 74px; width: calc(100vw - 24px); justify-content: space-between; } :is([data-vista=montagem], [data-vista=manual]) #btnProjetos { max-width: calc(100vw - 134px); } .so-qr[data-vista] .barra { left: 96px; } .so-qr[data-vista] #btnProjetos { max-width: calc(100vw - 180px); }
+  .com-projeto #btnProxima { position: fixed; z-index: 6; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); height: 44px; padding: 0 14px; } .com-projeto:not([data-vista=montagem]) #btnProxima { box-shadow: 0 6px 20px rgba(22,24,29,.28); } #btnProxima .longo { display: inline; } [data-vista=montagem] #btnProxima .longo { display: none; }
+  .com-projeto[data-vista=montagem]:not(.so-qr) .acoes { padding-right: 112px; } .com-projeto:not(.so-qr) #copiarLink span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #falta { padding: 24px 12px 80px; }
+  #nAvisos { overflow: hidden; text-overflow: ellipsis; }
   [data-vista=montagem] .linha-imp { display: none; } [data-vista=montagem] .aberta .linha-imp { display: flex; position: fixed; top: calc(var(--topo) + 4px); left: 8px; right: 8px; background: #fff; border: 1px solid var(--linha); border-radius: 10px 10px 0 0; padding: 10px 14px; } [data-vista=montagem] .aberta .linha-imp #achar { width: 150px; font-size: 16px; }
   :is([data-vista=montagem], [data-vista=manual]) .aberta #projetos { position: fixed; top: calc(var(--topo) + 66px); left: 8px; right: 8px; width: auto; max-height: calc(100dvh - 140px); border-radius: 0 0 10px 10px; }
   .movel { padding: 0; } .movel-in { display: flex; flex-direction: column; padding-bottom: calc(65px + env(safe-area-inset-bottom)); }
   .topo-movel { border-width: 0 0 1px; border-radius: 0; flex: none; padding: 5px 6px; } .escolha { display: none; } .cartao { max-width: 210px; } .faixa { scrollbar-width: none; }
   .cena { flex: 1; min-height: 120px; border-width: 0; } .movel-in > .cena:first-child { border-radius: 0; }
-  .com-projeto .guardados { padding: 20px 12px 50px; } .abertura.com-salvos { grid-template-columns: minmax(0, 1fr); padding: 24px 12px 50px; gap: 28px; } .g-cab h2 { font-size: 22px; } .g-cab .btn { white-space: nowrap; }
-  .salvo { flex-wrap: wrap; padding-right: 0; position: relative; } .salvo .abre { flex: 1 1 100%; padding: 10px 12px; gap: 12px; } .salvo i { width: 58px; height: 52px; } .salvo time { display: none; } .salvo .dia { display: inline; } .com-salvos .salvo { flex-wrap: nowrap; } .com-salvos .salvo .abre { flex: 1 1 0; } .salvo .selo { position: absolute; right: 10px; top: 10px; } .salvo.aberto strong { padding-right: 70px; } .salvo small { white-space: normal !important; } .salvo .faz { width: 100%; border-top: 1px solid #f0e9dc; justify-content: flex-end; padding: 2px 6px; } .com-salvos .salvo .faz { width: auto; border: 0; } .salvo .faz button { height: 44px; }
+  .com-projeto .guardados { padding: 20px 12px 50px; } .g-cab h2 { font-size: 22px; } .g-cab .btn { white-space: nowrap; }
+  .salvo { flex-wrap: wrap; padding-right: 0; position: relative; } .salvo .abre { flex: 1 1 100%; padding: 10px 12px; gap: 12px; } .salvo i { width: 58px; height: 52px; } .salvo time { display: none; } .salvo .dia { display: inline; } .salvo .selo { position: absolute; right: 10px; top: 10px; } .salvo.aberto strong { padding-right: 70px; } .salvo small { white-space: normal !important; } .salvo .faz { width: 100%; border-top: 1px solid #f0e9dc; justify-content: flex-end; padding: 2px 6px; } .salvo .faz button { height: 44px; }
   .barra-manual, .movel:has(.topo-movel) ~ .barra-manual { position: static; padding: 10px 12px; margin-bottom: 12px; } .barra-manual .btn { height: 44px; width: 100%; justify-content: center; order: 1; } .barra-manual .dedos { display: inline; } [data-vista=manual] .folha { margin-bottom: 12px; } .barra-manual .aviso { flex-basis: 100%; }
   .por-cima { position: absolute; inset: 6px 6px auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
   .ferramentas, .vistas-tela { position: static; width: auto; flex: none; display: flex; padding: 2px; box-shadow: 0 2px 6px rgba(22,24,29,.08); } .modos { display: flex; border: 0; padding: 0; margin: 0; } .ferramentas button { width: 40px; min-height: 40px; } .ferramentas span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -498,7 +511,7 @@ button, input, select { font-family: inherit; }
   .acoes { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linha); } .acoes .btn { height: 44px; }
 }
 @media screen and (max-width: 900px) and (max-height: 500px) { /* celular deitado: desenho de um lado, lista do outro */
-  :root { --topo: 46px; } [data-vista=montagem].com-projeto > .lateral { position: absolute; top: 0; left: 296px; right: 70px; } .lateral .abas button { height: 45px; } .ajuda { display: none; } .rodape-lado > .acoes { margin: 0; } .movel-in { display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 42%; column-gap: 0; padding-bottom: 0; } .painel, [data-gaveta] .painel { grid-area: painel; height: auto !important; border-radius: 0; padding-bottom: 65px; } .alca { display: none; } .acoes { left: 58%; }
+  :root { --topo: 46px; } [data-vista=montagem].com-projeto > .lateral { position: absolute; top: 0; left: 296px; right: 70px; } .lateral .abas button { height: 45px; } .ajuda { display: none; } .rodape-lado > .acoes { margin: 0; } .movel-in { display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 42%; column-gap: 0; padding-bottom: 0; } .painel, [data-gaveta] .painel { grid-area: painel; height: auto !important; border-radius: 0; padding-bottom: 65px; } .alca { display: none; } .acoes { left: 58%; } .qual { max-width: 276px; } .com-projeto #btnProjetos { max-width: 226px; } #nAvisos { display: none; } #falta { padding-top: 20px; }
 }
 
 /* barra de impressao, busca e desfazer */
@@ -508,8 +521,6 @@ button, input, select { font-family: inherit; }
 .linha-imp label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .linha-imp .forte { font-weight: 600; color: var(--cobre-texto); }
 #usados { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #usados[hidden] { display: none; }
-.chip .imp { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer; } .chip .imp input { width: 18px; height: 18px; accent-color: var(--cobre); }
-.chip.fora-imp { opacity: .6; }
 .chip .tirar-maq { margin-left: -8px; background: none; }
 .achada { box-shadow: 0 0 0 1mm #2c7a4b; background: #eaf7ee !important; }
 #desfazer { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; background: var(--grafite2); color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; display: flex; gap: 14px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.3); max-width: 94vw; }
@@ -520,7 +531,6 @@ button, input, select { font-family: inherit; }
 @media (pointer: coarse) {
   .btn-link, .chip button, .movel button, .lado summary, .linha-imp input { min-height: 44px; }
   .chip button, .movel .olho, .vistas-tela button { min-width: 40px; }
-  .chip .imp { min-height: 44px; }
 }
 
 @media print {
@@ -553,6 +563,7 @@ button, input, select { font-family: inherit; }
     <strong id="tituloVista"></strong>
     <span id="resumo"></span>
     <button class="btn btn-contorno" id="btnConfig"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Configurações</span></button>
+    <button class="btn btn-claro" id="btnProxima" hidden></button>
     <button class="btn btn-cobre" id="btnImprimir" disabled>Imprimir<span class="longo" id="oQueImprime">etiquetas</span> <span class="seta">→</span></button>
   </div>
 </header>
@@ -561,11 +572,11 @@ button, input, select { font-family: inherit; }
   <div class="lat-cab"><a class="lat-marca" href="https://mobcortes.com.br/" target="_blank" rel="noopener"><img src="logos/mobcortes_branco.svg" alt="MOB CORTES"></a>
     <button id="btnLateral" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M15.5 9.5 13 12l2.5 2.5"/></svg></button></div>
   <div class="abas" id="abas" role="tablist" hidden>
-    <button id="abaEtiquetas" role="tab" title="Etiquetas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h9l8 6.5-8 6.5h-9z"/><circle cx="13" cy="12" r="1.4"/></svg><span>Etiquetas</span></button>
-    <button id="abaMapas" role="tab" title="Mapa das chapas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7"/></svg><span>Mapa das chapas</span></button>
-    <button id="abaMontagem" role="tab" title="Móvel montado"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v15H5zM12 3.5v15M7 18.5v2M17 18.5v2M10 10v2.5M14 10v2.5"/></svg><span>Móvel montado</span></button>
-    <button id="abaManual" role="tab" title="Manual"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.3c-2-1.4-4.9-1.8-8.5-1.8v13c3.6 0 6.5.4 8.5 1.8 2-1.4 4.9-1.8 8.5-1.8v-13c-3.6 0-6.5.4-8.5 1.8zM12 6.3v13M6.5 8.5c1.2.1 2.2.3 3 .6M6.5 12c1.2.1 2.2.3 3 .6M17.5 8.5c-1.2.1-2.2.3-3 .6M17.5 12c-1.2.1-2.2.3-3 .6"/></svg><span>Manual</span></button>
-    <button id="abaProjetos" role="tab" title="Projetos salvos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span>Projetos</span></button>
+    <button id="abaProjetos" role="tab" title="Projetos" aria-label="1. Projetos"><i class="n" aria-hidden="true">1</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span>Projetos</span></button>
+    <button id="abaMontagem" role="tab" title="Móvel montado" aria-label="2. Móvel montado"><i class="n" aria-hidden="true">2</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v15H5zM12 3.5v15M7 18.5v2M17 18.5v2M10 10v2.5M14 10v2.5"/></svg><span>Móvel<span class="longo"> montado</span></span></button>
+    <button id="abaMapas" role="tab" title="Mapa das chapas" aria-label="3. Mapa das chapas"><i class="n" aria-hidden="true">3</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7"/></svg><span>Mapa<span class="longo"> das chapas</span></span></button>
+    <button id="abaEtiquetas" role="tab" title="Etiquetas" aria-label="4. Etiquetas"><i class="n" aria-hidden="true">4</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h9l8 6.5-8 6.5h-9z"/><circle cx="13" cy="12" r="1.4"/></svg><span>Etiquetas</span></button>
+    <button id="abaManual" role="tab" title="Manual" aria-label="5. Manual"><i class="n" aria-hidden="true">5</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.3c-2-1.4-4.9-1.8-8.5-1.8v13c3.6 0 6.5.4 8.5 1.8 2-1.4 4.9-1.8 8.5-1.8v-13c-3.6 0-6.5.4-8.5 1.8zM12 6.3v13M6.5 8.5c1.2.1 2.2.3 3 .6M6.5 12c1.2.1 2.2.3 3 .6M17.5 8.5c-1.2.1-2.2.3-3 .6M17.5 12c-1.2.1-2.2.3-3 .6"/></svg><span>Manual</span></button>
   </div>
   <a class="lat-site" href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a>
 </aside>
@@ -588,7 +599,7 @@ button, input, select { font-family: inherit; }
     <div class="soltar" id="soltar">
       <div class="icone">⇪</div>
       <h2>Solte ou escolha os arquivos</h2>
-      <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar os dois juntos, de um ou mais projetos.</p>
+      <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
     <div class="privado">Seus arquivos não são enviados para a internet. Os projetos ficam salvos só neste navegador, até você excluir.</div>
@@ -598,14 +609,15 @@ button, input, select { font-family: inherit; }
 <section class="guardados" id="guardados" aria-label="Projetos salvos" hidden>
   <div class="g-cab"><div><div class="eyebrow">Salvos neste navegador</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
   <ul class="salvos" id="listaSalvos"></ul>
-  <p class="nota">Cada projeto anexado fica salvo sozinho, só neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
+  <button class="btn-link" id="verQR" hidden></button>
+  <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho, só neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
 </section>
 
 <section class="barra" id="barra" hidden>
-  <button id="btnProjetos" aria-expanded="false" aria-controls="projetos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span id="nProjetos">Projeto</span><b id="nAvisos" hidden></b></button>
+  <div class="qual"><button id="btnProjetos" aria-expanded="false" aria-controls="projetos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></svg><span id="nProjetos">Projeto</span><b id="nAvisos" hidden></b></button><button id="btnTrocar" title="Trocar de projeto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h15l-4-4M20 15.500H5l4 4"/></svg><span>Trocar projeto</span></button></div>
   <div id="projetos">
   <div class="barra-cab">
-    <div class="eyebrow">Aberto agora</div>
+    <div class="eyebrow">Projeto aberto</div>
     <button class="btn-link" id="btnArquivo">+ Adicionar arquivos</button>
     <button class="btn-link fecha" id="btnFechar">Fechar projeto</button>
     <button class="btn-link limpar" id="btnExcluir">Excluir</button>
@@ -663,6 +675,7 @@ button, input, select { font-family: inherit; }
 <div id="folhas"></div>
 <div id="mapas" hidden></div>
 <div id="montagem" hidden></div>
+<div id="falta" hidden></div>
 
 <div id="desfazer" role="status" hidden></div>
 <div id="nadaImprimir">Não há nada para imprimir nesta tela.</div>
@@ -675,6 +688,9 @@ let planilhas = [];   // [{id, nome, pecas}]
 let maquinas = [];    // [{id, nome, chapas, versos, falhas, escolha}]
 let seqPlanilha = 0;
 let vista = 'etiquetas';
+// Um projeto aberto por vez: "planilhas" e "maquinas" sao dele (ou os moveis lidos pelo QR Code). O resto espera aqui, fora da tela.
+let aGuardar = [];    // [{pid, p, m}] projetos que sairam da tela e ainda nao entraram na lista de salvos
+let doQR = [];        // moveis lidos pelo QR Code, enquanto um projeto esta aberto
 
 // ---------- armazenamento: nunca derruba a pagina ----------
 const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -745,19 +761,21 @@ let podeApagar = false, recebendo = false; // so fechar, excluir e o x esvaziam 
 let vezSalvar = 0, telaOk = true;
 function salvar() {
   const vez = ++vezSalvar;
-  if (!planilhas.length && !maquinas.length) { if (podeApagar) try { localStorage.removeItem(CHAVE); } catch {} podeApagar = false; return; }
-  const abertos = projetosAbertos(), pronto = guardaProjetos(abertos), base = { seq: seqPlanilha, vista, pular: $('pular').value, cena: Object.assign({}, cena, { sel: null }) };
+  if (!planilhas.length && !maquinas.length && !aGuardar.length && !doQR.length) { if (podeApagar) try { localStorage.removeItem(CHAVE); } catch {} podeApagar = false; return; }
   const tudo = l => l.map(({ id, pid, nome, cliente, pecas, qr, lido, lida }) => ({ id, pid, nome, cliente, pecas, qr, lido, lida }));
-  telaOk = gravar(CHAVE, JSON.stringify({ ...base, planilhas: tudo(planilhas),
-    maquinas: maquinas.map(({ id, pid, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, pid, nome, chapas, versos, falhas, estranhos, escolha })) }));
+  const tudoM = l => l.map(({ id, pid, nome, chapas, versos, falhas, estranhos, escolha }) => ({ id, pid, nome, chapas, versos, falhas, estranhos, escolha }));
+  const abertos = projetosAbertos(), pronto = guardaProjetos([...abertos, ...aGuardar]), base = { seq: seqPlanilha, vista, pular: $('pular').value, cena: Object.assign({}, cena, { sel: null }), doQR: tudo(doQR) };
+  telaOk = gravar(CHAVE, JSON.stringify({ ...base, planilhas: tudo(planilhas), maquinas: tudoM(maquinas), aGuardar: aGuardar.map(g => ({ pid: g.pid, p: g.p && tudo([g.p])[0], m: g.m && tudoM([g.m])[0] })) }));
   pronto.then(ok => {
     if (vez !== vezSalvar) return;
+    const n = aGuardar.length; aGuardar = aGuardar.filter(g => !jaSalvo(g));
+    if (aGuardar.length !== n) { podeApagar = true; if (ok) $('avisoSalvar').hidden = true; salvar(); return; } // ja estao na lista: nao precisam mais ficar aqui
     // nao coube aqui, mas ja esta na lista: guarda so quais estao abertos
     if (!telaOk && ok) telaOk = gravar(CHAVE, JSON.stringify({ ...base, vez: Date.now(), daLista: abertos.map(g => [g.pid, g.p ? g.p.id : 0, g.m ? g.m.id : 0]), planilhas: tudo(planilhas.filter(p => p.qr)), maquinas: [] }));
     const e = $('avisoSalvar'); e.hidden = ok && telaOk;
     if (!e.hidden) e.textContent = ok ? 'Este navegador não guarda o que está aberto (sem espaço ou janela anônima). Se atualizar a página, abra o projeto de novo em Projetos.'
       : faltaEspaco ? 'Faltou espaço neste navegador, e o projeto aberto ainda não ficou salvo em Projetos. Nada foi apagado. Para abrir espaço, exclua em Projetos um que você não usa mais.'
-      : telaOk ? 'Este navegador não deixou salvar na lista de Projetos (janela anônima ou bloqueio nas configurações). O que está aberto volta se você atualizar a página, mas se perde se fechar o projeto.'
+      : telaOk ? 'Este navegador não deixou salvar na lista de Projetos (janela anônima ou bloqueio nas configurações). Os projetos voltam se você atualizar a página, mas podem se perder quando fechar o navegador: guarde os arquivos originais.'
       : 'Não consegui guardar as últimas mudanças neste navegador (sem espaço ou navegação anônima). Se atualizar a página, elas se perdem.';
   });
 }
@@ -767,7 +785,8 @@ function confereGuardado(s) { // confere o formato antes de usar
   const bom = s && Array.isArray(s.planilhas) && s.planilhas.every(p => p && Array.isArray(p.pecas) && p.pecas.length && p.pecas.every(x => x && typeof x.desc === 'string' && x.qtdN > 0)) &&
     Array.isArray(s.maquinas || []) && (s.maquinas || []).every(m => m && Array.isArray(m.chapas) && Array.isArray(m.versos) && Array.isArray(m.falhas));
   if (!bom) throw new Error('formato');
-  return Object.assign(s, { maquinas: s.maquinas || [] });
+  const bons = l => Array.isArray(l) ? l : [], boaP = p => p && Array.isArray(p.pecas) && p.pecas.length, boaM = m => m && Array.isArray(m.chapas) && Array.isArray(m.versos);
+  return Object.assign(s, { maquinas: s.maquinas || [], doQR: bons(s.doQR).filter(boaP), aGuardar: bons(s.aGuardar).filter(g => g && g.pid && (boaP(g.p) || !g.p && boaM(g.m))) });
 }
 const abrirGuardado = bruto => confereGuardado(JSON.parse(bruto));
 async function completa(s) { // os que nao couberam vem da lista de salvos
@@ -780,12 +799,15 @@ async function restaurar() {
     const s = abrirGuardado(bruto); if (s.daLista) await completa(s);
     // guardado antes de existir a lista: ganha um codigo tirado do conteudo, para duas abas nao criarem dois
     for (const x of [...s.planilhas, ...s.maquinas]) if (!x.pid && !x.qr) x.pid = 'a' + marcaDe(JSON.stringify(x.pecas || x.chapas));
-    planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = s.seq || 0;
+    planilhas = s.planilhas; maquinas = s.maquinas; aGuardar = s.aGuardar; doQR = s.doQR; seqPlanilha = s.seq || 0;
     vista = s.vista || 'etiquetas'; Object.assign(cena, s.cena); $('pular').value = s.pular || 0;
+    vincular(); const fora = ficaUm(); // antes dava para deixar varios abertos: fica o do movel que estava na tela
+    if (vista === 'projetos' && projetosAbertos().length) vistaAntes = lugarDe(projetosAbertos()[0]);
     atualizar();
+    if (fora.length) recado(`Agora fica um projeto aberto por vez. ${fora.map(nomeGrupo).join(', ')} ${fora.length > 1 ? 'continuam' : 'continua'} em Projetos.`);
   } catch (e) { // ilegivel: guarda uma copia e comeca vazio, sem apagar nada
     gravar(CHAVE + '_copia', bruto);
-    planilhas = []; maquinas = []; vista = 'etiquetas'; atualizar();
+    planilhas = []; maquinas = []; aGuardar = []; doQR = []; vista = 'etiquetas'; atualizar();
     $('avisoSalvar').textContent = 'Não consegui abrir os projetos guardados. Anexe os arquivos de novo.'; $('avisoSalvar').hidden = false;
   }
 }
@@ -795,8 +817,9 @@ window.addEventListener('storage', async e => { // outra aba mudou os projetos: 
   clearTimeout(esperaSalvar); esperaSalvar = 0;
   const bruto = ler(CHAVE), retrato = (p, m) => JSON.stringify([p.map(x => [x.id, x.pid, x.nome, x.cliente, x.pecas, (x.qr || {}).cod, x.lido]), m.map(x => [x.id, x.escolha, x.chapas])]);
   try {
-    const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], seq: seqPlanilha };
+    const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], aGuardar: [], doQR: [], seq: seqPlanilha };
     if (s.daLista) { await completa(s); if (ler(CHAVE) !== bruto) return; }
+    aGuardar = s.aGuardar.filter(g => !salvosLista.some(x => x.pid === g.pid)); doQR = s.doQR;
     if (retrato(planilhas, maquinas) === retrato(s.planilhas, s.maquinas)) return;
     recebendo = true;
     planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = Math.max(seqPlanilha, s.seq || 0);
@@ -845,12 +868,16 @@ async function fotinho(svg) { // o desenho pequeno vira imagem, para a lista abr
   } catch { return ''; }
 }
 const caraDe = ({ p, m }) => [p && p.pecas, p && p.nome, p && p.cliente, p && JSON.stringify(p.lido || 0), m && m.chapas];
-async function fichaSalva({ pid, p, m }) { // o que aparece na lista
-  const mods = p ? modulosDe(p) : [], deds = mods.map(deduzir), cj = p ? conjuntosDe(mods, deds) : [], letras = cj.length && cj[0][1].grupos ? cj[0][1].grupos.filter(g => g.letra).length : 0;
+const jaSalvo = g => { const s = naLista.get(g.pid); return !!(s && s.salvo && s.cara && caraDe(g).every((v, i) => v === s.cara[i])); }; // salvo do jeito que esta agora: uma gravacao antiga pode terminar depois de a maquina chegar
+const fichaLeve = ({ pid, p, m }) => ({ pid, nome: p ? p.nome : m.nome, cliente: p ? p.cliente : '', moveis: p ? modulosDe(p).length : 0, modulos: true, pecas: p ? p.pecas.reduce((s, x) => s + x.qtdN, 0) : 0,
+  maq: m ? m.nome : '', chapas: m ? m.chapas.length : 0, ids: p ? [...new Set(p.pecas.map(x => x.idPeca).filter(Boolean))] : [], mexido: Date.now(), foto: '' });
+async function fichaSalva(g) { // o que aparece na lista
+  const { p } = g, mods = p ? modulosDe(p) : [], deds = mods.map(deduzir), cj = p ? conjuntosDe(mods, deds) : [], letras = cj.length && cj[0][1].grupos ? cj[0][1].grupos.filter(g => g.letra).length : 0;
   const k = deds.findIndex(d => d.caixas && !d.dupla), d = cj.length ? cj[0] : k < 0 ? null : [mods[k], deds[k]];
-  return { pid, nome: p ? p.nome : m.nome, cliente: p ? p.cliente : '', moveis: letras || deds.filter(d => !d.avulsa).length || mods.length, modulos: !letras, pecas: p ? p.pecas.reduce((s, x) => s + x.qtdN, 0) : 0,
-    maq: m ? m.nome : '', chapas: m ? m.chapas.length : 0, ids: p ? [...new Set(p.pecas.map(x => x.idPeca).filter(Boolean))] : [], mexido: Date.now(), foto: d ? await fotinho(miniatura(p, { chave: `${d[0].chave}|${d[1].caixas.length}`, M: d[1] })) : '' };
+  return { ...fichaLeve(g), moveis: letras || deds.filter(d => !d.avulsa).length || mods.length, modulos: !letras, foto: d ? await fotinho(miniatura(p, { chave: `${d[0].chave}|${d[1].caixas.length}`, M: d[1] })) : '' };
 }
+// a lista de Projetos: os salvos e, na frente, o que ainda nao coube no banco
+const aLista = () => [...projetosAbertos().concat(aGuardar).filter(g => !salvosLista.some(x => x.pid === g.pid)).map(fichaLeve), ...salvosLista];
 const dadosSalvos = ({ p, m }) => JSON.stringify({ planilhas: p ? [{ nome: p.nome, cliente: p.cliente, pecas: p.pecas, lido: p.lido, lida: p.lida }] : [], maquinas: m ? [{ nome: m.nome, chapas: m.chapas, versos: m.versos, falhas: m.falhas, estranhos: m.estranhos }] : [] });
 function guardaProjetos(abertos = projetosAbertos()) { // grava so o que mudou; responde se tudo que esta aberto esta salvo
   for (const g of abertos) {
@@ -877,43 +904,53 @@ function guardaProjetos(abertos = projetosAbertos()) { // grava so o que mudou; 
   return fila.then(() => abertos.every(g => (naLista.get(g.pid) || {}).salvo));
 }
 async function leSalvo(pid) { // { p, m } pronto para a tela, ou null
+  const g = aGuardar.find(g => g.pid === pid); if (g) return { p: g.p, m: g.m };
   const txt = await noBanco('readonly', (l, d) => d.get(pid)); if (!txt) return null;
   const s = abrirGuardado(txt), p = s.planilhas[0], m = s.maquinas[0];
   if (p) Object.assign(p, { id: ++seqPlanilha, pid });
   if (m) Object.assign(m, { id: ++seqPlanilha, pid, escolha: p && p.id });
   return { p, m };
 }
-function poeNaTela(d) { if (d.p) planilhas.push(d.p); if (d.m) maquinas.push(d.m); const g = { p: d.p || null, m: d.m || null }; naLista.set((d.p || d.m).pid, { cara: caraDe(g), salvo: true }); }
-const carregaLista = () => listaPronta = noBanco('readonly', l => l.getAll()).then(l => { salvosLista = l.sort((a, b) => b.mexido - a.mexido); }, () => {}).then(pintaSalvos);
-const podeTirar = async () => await guardaProjetos() || confirm('Não consegui salvar este projeto neste navegador. Se ele sair da tela agora, só volta anexando os arquivos de novo.\n\nTirar da tela mesmo assim?');
+function poeNaTela(d) { const pid = (d.p || d.m).pid, espera = aGuardar.some(g => g.pid === pid); aGuardar = aGuardar.filter(g => g.pid !== pid); if (d.p) planilhas.push(d.p); if (d.m) maquinas.push(d.m); const g = { p: d.p || null, m: d.m || null }; if (!espera) naLista.set(pid, { cara: caraDe(g), salvo: true }); }
+const carregaLista = () => listaPronta = noBanco('readonly', l => l.getAll()).then(l => { salvosLista = l.sort((a, b) => b.mexido - a.mexido); }, () => {}).then(() => { if (comecou && !planilhas.length && !maquinas.length && (vista === 'projetos') !== temLista()) atualizar(); else pintaSalvos(); });
+let comecou = false; // so depois de ler o que estava aberto da para saber que tela mostrar
+const nomeGrupo = g => g.p ? nomeSalvo(g.p) : g.m.nome;
+const lugarDe = g => !g.p ? 'mapas' : modulosDe(g.p).some(m => deduzir(m).caixas) ? 'montagem' : 'etiquetas'; // onde o projeto abre: no movel, para conferir se e ele mesmo
+const tiraDaTela = l => { for (const g of l) if (!aGuardar.some(x => x.pid === g.pid)) aGuardar.push(g); }; // sai da tela sem se perder: salvar() leva para a lista
+function ficaUm(fica) { // um projeto por vez: fica so este na tela (null = nenhum). Responde quais sairam
+  const l = projetosAbertos(), qr = planilhas.filter(p => p.qr), id = parseInt(cena.mod);
+  if (fica === undefined) { if (l.length + (qr.length ? 1 : 0) < 2) return []; fica = qr.some(p => p.id === id) ? null : l.find(g => g.p && g.p.id === id) || l.find(g => g.p) || l[0]; }
+  const fora = l.filter(g => !fica || g.pid !== fica.pid); tiraDaTela(fora);
+  if (fica) { doQR.push(...qr); planilhas = fica.p ? [fica.p] : []; maquinas = fica.m ? [fica.m] : []; } else { planilhas = qr; maquinas = []; podeApagar = true; }
+  vincular(); return fora;
+}
 function zeraTela() {
-  clearTimeout(esperaSalvar); marcadas.clear(); $('desfazer').hidden = true; $('pular').value = 0; $('erro').hidden = $('avisoSalvar').hidden = true;
+  clearTimeout(esperaSalvar); marcadas.clear(); $('achar').value = $('achou').textContent = ''; $('desfazer').hidden = true; $('pular').value = 0; $('erro').hidden = $('avisoSalvar').hidden = true;
   Object.assign(cena, { mod: '', rx: 18, ry: -32, ab: 0, ex: 0, sep: 0, modo: 'tudo', gav: 0, zoom: 1, sel: null }); ocultas.clear(); rolagens.clear();
 }
-async function fecharTudo() { // sai da tela e continua salvo
-  if (planilhas.some(p => p.qr) && !confirm('O móvel aberto pelo QR Code também sai da tela. Para ver de novo, aponte a câmera para a etiqueta.\n\nFechar?')) return;
-  if (!await podeTirar()) return;
-  const n = planilhas.filter(p => !p.qr).length + maquinas.filter(m => !m.plan).length;
+function fechar() { // sai da tela e continua salvo
+  const meu = proprio();
+  if (!meu && !confirm('O móvel aberto pelo QR Code também sai da tela. Para ver de novo, aponte a câmera para a etiqueta.\n\nFechar?')) return;
+  if (meu) ficaUm(null);
   zeraTela(); podeApagar = true; planilhas = []; maquinas = []; atualizar(); scrollTo(0, 0);
-  if (n && salvosLista.length) recado(n > 1 ? 'Projetos fechados. Eles continuam salvos na lista.' : 'Projeto fechado. Ele continua salvo na lista.');
+  if (meu) recado('Projeto fechado. Ele continua em Projetos.');
 }
-let vistaAntes = 'etiquetas';
-async function abrirSalvo(pid, junto) {
+let vistaAntes = 'montagem';
+async function abrirSalvo(pid) { // o que estava aberto sai da tela e continua salvo
   if (naTela(pid)) { vista = vistaAntes; atualizar(); return; }
-  if (!junto && !await podeTirar()) return;
   const d = await leSalvo(pid).catch(() => null);
   if (naTela(pid)) return; // dois cliques seguidos
   if (!d || !d.p && !d.m) { $('erro').textContent = 'Não consegui abrir este projeto salvo. Anexe os arquivos dele de novo.'; $('erro').hidden = false; carregaLista(); return; }
-  if (!junto) { zeraTela(); planilhas = planilhas.filter(p => p.qr); maquinas = []; }
-  if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
-  poeNaTela(d); vista = vistaAntes; cena.sel = null; if (d.p) cena.mod = ''; atualizar(); scrollTo(0, 0);
+  ficaUm(null); doQR.push(...planilhas); planilhas = [];
+  zeraTela(); poeNaTela(d); vista = lugarDe(d); atualizar(); scrollTo(0, 0);
 }
 const nomeSalvo = x => [x.cliente, x.nome].filter(Boolean).join(' · ');
 async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
-  const x = salvosLista.find(x => x.pid === pid) || projetosAbertos().map(g => ({ pid: g.pid, nome: (g.p || g.m).nome, cliente: g.p ? g.p.cliente : '' })).find(x => x.pid === pid);
+  const x = aLista().find(x => x.pid === pid);
   if (!x || !confirm(`Excluir o projeto "${nomeSalvo(x)}" deste navegador?\n\nNão dá para desfazer. O que já está salvo online para o QR Code das etiquetas não muda.`)) return;
   clearTimeout(esperaSalvar); esperaSalvar = 0; $('desfazer').hidden = true; $('erro').hidden = true;
-  if (naTela(pid)) {
+  const deFora = aGuardar.some(g => g.pid === pid); aGuardar = aGuardar.filter(g => g.pid !== pid);
+  if (naTela(pid) || deFora) {
     planilhas = planilhas.filter(p => p.pid !== pid); maquinas = maquinas.filter(m => m.pid !== pid); podeApagar = true;
     if (!planilhas.length && !maquinas.length) zeraTela();
     vincular(); salvar(); // primeiro sai da tela, aqui e nas outras abas; depois apaga
@@ -922,29 +959,31 @@ async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
   await fila; atualizar(); $('tituloSalvos').focus();
 }
 function recado(txt) { const b = $('desfazer'); b.innerHTML = `<span>${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 9000); }
-function pintaSalvos() { // com um projeto aberto e uma aba; sem nada aberto, a lista fica na abertura
-  const tem = planilhas.length + maquinas.length > 0, area = $('guardados'), casa = $('vazio'), ha = salvosLista.length > 0;
-  $('abaProjetos').hidden = !ha && !planilhas.some(p => !p.qr) && !maquinas.length;
-  if (tem && area.parentNode === casa) casa.after(area); else if (!tem && area.parentNode !== casa) casa.prepend(area);
-  area.hidden = tem ? vista !== 'projetos' : !ha; casa.classList.toggle('com-salvos', !tem && ha);
-  if (area.hidden) return;
+function pintaSalvos() {
+  const area = $('guardados'); area.hidden = vista !== 'projetos'; if (area.hidden) return;
+  $('verQR').hidden = !doQR.length; $('verQR').textContent = doQR.length > 1 ? `Ver os ${doQR.length} móveis abertos pelo QR Code` : 'Ver o móvel aberto pelo QR Code';
   const plural = (n, um, varios) => `${n} ${n > 1 ? varios : um}`, foco = area.contains(document.activeElement) && document.activeElement.dataset.faz && [document.activeElement.closest('li').dataset.pid, document.activeElement.dataset.faz];
-  $('listaSalvos').innerHTML = salvosLista.map(x => {
+  $('listaSalvos').innerHTML = aLista().map(x => {
     const on = naTela(x.pid), nome = esc(nomeSalvo(x)), d = new Date(x.mexido);
     const conta = x.pecas ? [x.modulos ? plural(x.moveis, 'módulo', 'módulos') : plural(x.moveis, 'móvel', 'móveis'), plural(x.pecas, 'peça', 'peças'), x.maq && 'com o arquivo da máquina'] : ['só o arquivo da máquina', plural(x.chapas, 'chapa', 'chapas')];
-    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}<div class="faz">${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : tem ? `<button data-faz="junto" title="Abrir sem fechar o que já está aberto" aria-label="Abrir junto ${nome}">Abrir junto</button>` : ''}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
+    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}<div class="faz">${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : ''}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
   }).join('') || '<li class="nota">Nenhum projeto salvo ainda.</li>';
   if (foco) { const b = area.querySelector(`[data-pid="${foco[0]}"] [data-faz=${foco[1]}]`); if (b) b.focus(); }
 }
 $('listaSalvos').onclick = e => {
   const b = e.target.closest('[data-faz]'), pid = b && b.closest('li').dataset.pid; if (!b) return;
   if (b.dataset.faz === 'exclui') excluirSalvo(pid);
-  else if (b.dataset.faz === 'fecha') { const p = planilhas.find(p => p.pid === pid), m = maquinas.find(m => m.pid === pid); tirarDaTela(p ? p.nome : m.nome, p, m); }
-  else abrirSalvo(pid, b.dataset.faz === 'junto');
+  else if (b.dataset.faz === 'fecha') fechar();
+  else abrirSalvo(pid);
 };
+$('verQR').onclick = () => { paraQR(); vista = 'montagem'; atualizar(); };
+function paraQR() { // os moveis do QR Code entram na tela; o projeto que estava aberto continua salvo
+  if (proprio()) { ficaUm(null); marcadas.clear(); }
+  planilhas.push(...doQR); doQR = []; cena.mod = '';
+}
 async function achaSalvo(pecas) { // projeto salvo e fechado com as mesmas pecas da lista que chegou
   const ids = new Set(pecas.map(p => p.idPeca).filter(Boolean)), n = pecas.reduce((s, x) => s + x.qtdN, 0), conteudo = JSON.stringify(pecas); let quase = null;
-  for (const x of salvosLista) {
+  for (const x of aLista()) {
     if (!x.pecas || naTela(x.pid)) continue;
     const mesma = ids.size && x.ids.length && x.ids.filter(i => ids.has(i)).length >= Math.min(x.ids.length, ids.size) / 2;
     if (!mesma && x.pecas !== n) continue;
@@ -956,7 +995,7 @@ async function achaSalvo(pecas) { // projeto salvo e fechado com as mesmas pecas
 }
 async function achaMaquina(m) { // o mesmo arquivo da maquina, num projeto salvo e fechado
   const conteudo = JSON.stringify([m.chapas, m.versos]);
-  for (const x of salvosLista) if (x.chapas === m.chapas.length && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.m && JSON.stringify([d.m.chapas, d.m.versos]) === conteudo) return d; }
+  for (const x of aLista()) if (x.chapas === m.chapas.length && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.m && JSON.stringify([d.m.chapas, d.m.versos]) === conteudo) return d; }
   return null;
 }
 
@@ -1021,41 +1060,38 @@ function vincular() {
     const ops = planilhas.filter(p => !p.maq && !p.qr).map(p => ({ p, c: casar(p, m) }));
     const boas = ops.filter(o => o.c.ok);
     if (boas.length === 1) liga(m, boas[0].p, boas[0].c);
-    else { m.candidatas = boas.map(o => o.p); m.melhor = ops.sort((a, b) => b.c.hits - a.c.hits)[0]; }
+    else m.candidatas = boas.map(o => o.p);
   }
 }
 
 // ---------- lista de projetos ----------
-async function tirarDaTela(nome, p, m, soMaquina) { // o projeto continua salvo; so a maquina tirada de um projeto sai dele
-  if (!(p && p.qr) && !soMaquina && !await podeTirar()) return;
-  planilhas = planilhas.filter(x => x !== p); maquinas = maquinas.filter(x => x !== m); podeApagar = true; atualizar();
-  const b = $('desfazer'); b.innerHTML = `<span>${esc(nome)} ${soMaquina ? 'saiu deste projeto.' : p && p.qr ? 'saiu da página.' : 'saiu da tela e continua salvo em Projetos.'}</span><button>Desfazer</button>`; b.hidden = false;
-  b.querySelector('button').onclick = () => { if (p && !planilhas.includes(p) && !(p.pid && naTela(p.pid))) planilhas.push(p); if (m && !maquinas.includes(m) && (soMaquina || !planilhas.some(x => x !== p && x.pid === m.pid))) maquinas.push(m); b.hidden = true; atualizar(); };
+function tirarDaTela(p, m) { // um movel do QR Code, ou so o arquivo da maquina do projeto aberto
+  planilhas = m ? planilhas : planilhas.filter(x => x !== p); maquinas = maquinas.filter(x => x !== m); podeApagar = true; atualizar();
+  const b = $('desfazer'); b.innerHTML = `<span>${esc(m ? m.nome : p.nome)} ${m ? 'saiu deste projeto.' : 'saiu da página.'}</span><button>Desfazer</button>`; b.hidden = false;
+  b.querySelector('button').onclick = () => { b.hidden = true; if (m) { if (!maquinas.length && planilhas.some(x => x.pid === p.pid)) maquinas.push(m); } else if (proprio()) doQR.push(p); else if (!planilhas.includes(p)) planilhas.push(p); atualizar(); };
   clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 15000);
 }
+const naoConfere = (m, p) => { const c = casar(p, m); return `${m.nome}: não confere com a planilha ${p.nome} (${c.hits} de ${c.total} peças com a mesma medida)${c.motivo ? ': ' + c.motivo : ''}.${p.maq ? '' : ' As etiquetas saem sem o número da máquina.'} Verifique se os dois arquivos são do mesmo projeto. Este ficou guardado à parte, em Projetos.`; };
 function renderPlanilhas() {
   const area = $('planilhas'), avisos = $('avisos');
   area.innerHTML = ''; avisos.innerHTML = '';
   const avisar = (txt, grave) => { const d = document.createElement('div'); d.className = 'aviso' + (grave ? ' grave' : ''); d.textContent = txt; avisos.appendChild(d); };
-  const tirar = tirarDaTela;
   for (const p of planilhas) if (p.qr) {
     const d = document.createElement('div'); d.className = 'chip';
     d.innerHTML = `<span class="arq">${esc(p.nome)}</span><b>${p.pecas.length} peças, pelo QR Code</b><button class="tirar" title="Tirar este móvel" aria-label="Tirar este móvel">×</button>`;
-    d.querySelector('.tirar').onclick = () => tirar(p.nome, p, null);
+    d.querySelector('.tirar').onclick = () => tirarDaTela(p);
     area.appendChild(d);
   } else {
     const n = p.pecas.reduce((s, x) => s + x.qtdN, 0);
     const d = document.createElement('div');
-    d.className = 'chip' + (p.naoImprime ? ' fora-imp' : '');
-    d.innerHTML = (planilhas.length > 1 ? `<label class="imp"><input type="checkbox" class="vai"${p.naoImprime ? '' : ' checked'}>Imprimir</label>` : '') + `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" class="nome-cli" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b>` +
-      (p.maq ? `<span class="maq" title="${esc(p.maq.nome)}">✓ Máquina: ${p.casou.total} peças</span><button class="tirar-maq" title="Tirar o arquivo da máquina deste projeto" aria-label="Tirar o arquivo da máquina deste projeto">×</button>` : '<button class="maq falta">+ Arquivo da máquina</button>') +
-      '<button class="tirar" title="Fechar este projeto (continua salvo)" aria-label="Fechar este projeto">×</button>';
+    d.className = 'chip';
+    d.innerHTML = `<span class="arq" title="${esc(p.nome)}">${esc(p.nome)}</span><label class="cli">Cliente: <input type="text" class="nome-cli" value="${esc(p.cliente)}" title="Nome que sai nas etiquetas desta planilha"></label><b>${n} etiq.</b>` +
+      (p.maq ? `<span class="maq" title="${esc(p.maq.nome)}">✓ Máquina: ${p.casou.total} peças</span><button class="tirar-maq" title="Tirar o arquivo da máquina deste projeto" aria-label="Tirar o arquivo da máquina deste projeto">×</button>` : '<button class="maq falta">+ Arquivo da máquina</button>');
     d.querySelector('.nome-cli').oninput = e => { p.cliente = e.target.value; salvarLogo(); clearTimeout(esperaMontar); esperaMontar = setTimeout(montarJa, 250); };
-    if (planilhas.length > 1) d.querySelector('.vai').onchange = e => { p.naoImprime = !e.target.checked; atualizar(); };
     if (!p.maq) d.querySelector('.falta').onclick = () => $('arquivo').click();
-    d.querySelector('.tirar').onclick = () => tirar(p.nome, p, p.maq);
-    if (p.maq) d.querySelector('.tirar-maq').onclick = () => tirar(p.maq.nome, null, p.maq, true);
+    if (p.maq) d.querySelector('.tirar-maq').onclick = () => tirarDaTela(p, p.maq);
     area.appendChild(d);
+    if (!modulosDe(p).some(m => deduzir(m).caixas)) avisar(`${p.nome}: não consegui montar nenhum móvel deste projeto. O motivo está em Móvel montado.`);
     if (p.lida) { avisar(`${p.nome}: ${p.lida[0]}`); if (p.lida[1]) avisar(`${p.nome}: ${p.lida[1]}`, true); }
     if (p.pecas.some(x => x.usiB === undefined)) avisar(`${p.nome}: foi guardado por uma versão antiga da página, que não lia o furo no verso. Anexe a planilha de novo para a etiqueta sair com FURAR VERSO onde precisa.`, true);
     const semMed = p.pecas.filter(x => x.comp === null || x.larg === null), grande = p.pecas.filter(x => Math.max(x.comp, x.larg) > 2800 || Math.min(x.comp, x.larg) > 1900);
@@ -1076,33 +1112,54 @@ function renderPlanilhas() {
     const d = document.createElement('div');
     d.className = 'chip solta';
     d.innerHTML = `<span class="arq" title="${esc(m.nome)}">${esc(m.nome)}</span><b>máquina</b>` +
-      (m.candidatas.length ? `<select><option value="">Juntar com…</option>${m.candidatas.map(p => `<option value="${p.id}">${esc(p.nome)} (${esc(p.cliente)})</option>`).join('')}</select>` : '<span>sem planilha</span>') +
-      '<button class="tirar" title="Tirar este arquivo" aria-label="Tirar este arquivo">×</button>';
-    if (m.candidatas.length) d.querySelector('select').onchange = e => { m.escolha = +e.target.value; atualizar(); };
-    d.querySelector('.tirar').onclick = () => tirar(m.nome, null, m);
+      '<span>sem planilha</span>';
     area.appendChild(d);
-    if (m.candidatas.length) avisar(`${m.nome}: serve em mais de uma planilha. Escolha com qual juntar. Até lá, as etiquetas saem sem o número da máquina.`, true);
-    else if (!m.melhor) avisar(`${m.nome}: este é só o arquivo da máquina, e sozinho ele só dá o mapa das chapas. Para sair a etiqueta e a montagem, adicione também o .json do projeto (o melhor, porque traz a altura das corrediças) ou a planilha (CSV).`, true);
-    else avisar(`${m.nome}: não confere com a planilha ${m.melhor.p.nome} (${m.melhor.c.hits} de ${m.melhor.c.total} peças com a mesma medida)${m.melhor.c.motivo ? ': ' + m.melhor.c.motivo : ''}. As etiquetas saem sem o número da máquina. Verifique se os dois arquivos são do mesmo projeto.`, true);
+    avisar(`${m.nome}: ${SO_MAQUINA}`, true);
   }
 }
+const SO_MAQUINA = 'este é só o arquivo da máquina, e sozinho ele só dá o mapa das chapas. Para sair a etiqueta e a montagem, adicione também o .json do projeto (o melhor, porque traz a altura das corrediças) ou a planilha (CSV).';
 // O titulo da pagina vira o nome do PDF salvo: diz o que esta sendo impresso
 function nomeArquivo(movel) {
   const semExt = m => m.nome.replace(/\.[^.]+$/, ''), de = planilhas.length ? [...new Set(planilhas.map(p => p.cliente || p.nome))] : maquinas.map(semExt);
   document.title = !de.length ? 'Etiquetas do Plano de Corte · MOB CORTES' : [{ etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Montagem', manual: 'Manual' }[vista], movel ? movel.pl.cliente || movel.pl.nome : de.join(', '), movel && movel.nome.replace(/^m[óo]vel (\w+) - .*/i, 'Móvel $1')].filter(Boolean).join(' - ');
 }
+// ---------- as etapas, na ordem do trabalho ----------
+const ETAPAS_TELA = [['projetos', 'abaProjetos', 'Projetos'], ['montagem', 'abaMontagem', 'Móvel montado'], ['mapas', 'abaMapas', 'Mapa das chapas'], ['etiquetas', 'abaEtiquetas', 'Etiquetas'], ['manual', 'abaManual', 'Manual']];
+const proprio = () => maquinas.length > 0 || planilhas.some(p => !p.qr); // projeto de verdade; pelo QR Code e so o movel
+const temLista = () => salvosLista.length + aGuardar.length + doQR.length > 0;
+function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
+  const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista();
+  if (!tem) vista = casa ? 'projetos' : 'etiquetas'; else if (soQR && vista !== 'projetos') vista = 'montagem';
+  $('vazio').hidden = casa; $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
+  document.body.classList.toggle('com-projeto', casa); document.body.classList.toggle('so-qr', soQR);
+  for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') { $(aba).hidden = soQR && v !== 'montagem'; $(aba).disabled = !tem; }
+  $('abaProjetos').hidden = $('btnTrocar').hidden = soQR && !temLista();
+  $('btnFechar').textContent = soQR ? 'Fechar' : 'Fechar projeto'; $('btnExcluir').hidden = $('dica').hidden = soQR;
+  if (!tem) abreProjetos(false); ajustaZoom();
+}
+function oQueFalta() { // o que esta etapa pede e o projeto aberto nao tem: [titulo, texto, botao]
+  const p = planilhas[0], nome = { montagem: 'o móvel montado', etiquetas: 'as etiquetas', manual: 'o manual' }[vista];
+  if (vista === 'projetos' || !proprio()) return null;
+  if (!p) return nome ? [`Falta a lista de peças para ${nome}`, SO_MAQUINA[0].toUpperCase() + SO_MAQUINA.slice(1), '+ Adicionar arquivos'] : null;
+  if (vista === 'mapas' && !maquinas.length) return /do Promob/.test((p.lida || [])[0]) ? ['Este projeto não tem o mapa das chapas', 'O pacote do Promob não traz o mapa das chapas. As etiquetas e o manual não mudam por causa disso: siga para a próxima etapa.']
+    : ['Falta o arquivo da máquina', 'O número da máquina e o mapa das chapas só vêm com o arquivo da máquina (.rar, .zip ou .nc), exportado da mesma versão do projeto. Sem ele, as etiquetas saem com o número do item da planilha.', '+ Arquivo da máquina'];
+  if (vista === 'manual' && !modulosDe(p).some(m => deduzir(m).caixas)) return ['Este projeto não tem manual', 'Não consegui montar nenhum móvel deste projeto, e o manual sai do móvel montado. O motivo está em Móvel montado. As etiquetas não mudam por causa disso.'];
+  return null;
+}
+function pintaEtapa() { // o nome do projeto no alto, o botao da proxima etapa e o que falta
+  const p = planilhas[0], m = maquinas[0], i = ETAPAS_TELA.findIndex(e => e[0] === vista), prox = proprio() && i > 0 && ETAPAS_TELA[i + 1], b = $('btnProxima'), f = oQueFalta(), area = $('falta');
+  const cli = p && !p.qr && p.cliente.trim(), nome = p ? p.nome : m ? m.nome : '';
+  $('nProjetos').innerHTML = !proprio() ? 'Projeto' : `<strong>${esc(cli || nome)}</strong>${cli ? `<small>${esc(nome)}</small>` : ''}`;
+  $('btnProjetos').title = proprio() ? `Projeto aberto: ${[cli, nome].filter(Boolean).join(' · ')}` : '';
+  b.hidden = !prox; if (prox) { b.innerHTML = `<span class="longo">Próximo:&nbsp;</span>${esc(prox[2]).replace(' ', '<span class="longo">&nbsp;') + (prox[2].includes(' ') ? '</span>' : '')} <span class="seta">→</span>`; b.setAttribute('aria-label', 'Próxima etapa: ' + prox[2]); b.dataset.vai = prox[0]; }
+  area.hidden = !f; area.innerHTML = f ? `<div class="sem-montagem"><h2>${esc(f[0])}</h2><p>${esc(f[1])}</p>${f[2] ? `<button class="btn btn-cobre">${esc(f[2])}</button>` : ''}</div>` : '';
+  if (f && f[2]) area.querySelector('button').onclick = () => $('arquivo').click();
+  return !!f;
+}
+const irPara = v => { vista = v; montar(); scrollTo(0, 0); };
 function atualizar() {
-  vincular();
-  renderPlanilhas();
-  const tem = planilhas.length + maquinas.length > 0;
-  $('vazio').hidden = tem; $('barra').hidden = !tem;
-  $('abas').hidden = $('lateral').hidden = !tem; document.body.classList.toggle('com-projeto', tem); if (!tem) abreProjetos(false); ajustaZoom();
-  const comLista = planilhas.some(p => !p.qr);
-  $('abaMontagem').hidden = !planilhas.length; $('abaEtiquetas').hidden = !comLista; $('dica').hidden = !comLista && !maquinas.length;
-  if (planilhas.length && !comLista && vista === 'etiquetas') vista = 'montagem'; $('abaMapas').hidden = !maquinas.length;
-  $('abaManual').hidden = !(comLista && planilhas.some(p => modulosDe(p).some(m => deduzir(m).caixas))); if (vista === 'manual' && $('abaManual').hidden) vista = 'montagem';
-  const q = planilhas.filter(p => !p.qr).length + maquinas.filter(m => !m.plan).length; $('btnFechar').textContent = q > 1 ? 'Fechar todos' : comLista || !planilhas.length ? 'Fechar projeto' : 'Fechar'; $('btnExcluir').hidden = q !== 1;
-  if (vista === 'projetos' && tem) { /* continua na lista */ } else if (!planilhas.length) vista = maquinas.length ? 'mapas' : 'etiquetas'; else if (!maquinas.length && vista === 'mapas') vista = 'etiquetas';
+  vincular(); ficaUm();
+  renderPlanilhas(); armaTela();
   nomeArquivo();
   montarJa();
 }
@@ -1251,20 +1308,21 @@ function desenharTela() {
   const area = $('folhas');
   area.innerHTML = '';
   montarMapas();
-  for (const [v, area, aba] of [['etiquetas', 'folhas', 'abaEtiquetas'], ['mapas', 'mapas', 'abaMapas'], ['montagem', 'montagem', 'abaMontagem'], ['manual', 'montagem', 'abaManual'], ['projetos', 'guardados', 'abaProjetos']]) {
-    if (v !== 'manual' && v !== 'projetos') $(area).hidden = vista !== v && !(v === 'montagem' && vista === 'manual'); $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v);
-  }
+  for (const [v, aba] of ETAPAS_TELA) { $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v); }
+  const semNada = pintaEtapa();
+  $('folhas').hidden = semNada || vista !== 'etiquetas'; $('mapas').hidden = semNada || vista !== 'mapas'; $('montagem').hidden = semNada || vista !== 'montagem' && vista !== 'manual';
   $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem', manual: 'manual', projetos: '' }[vista];
-  $('usados').hidden = vista !== 'etiquetas';
+  $('usados').hidden = semNada || vista !== 'etiquetas';
   nomeArquivo();
   const chegou = document.body.dataset.vista !== vista; document.body.dataset.vista = vista; $('tituloVista').textContent = { etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Móvel montado', manual: 'Manual', projetos: 'Projetos' }[vista]; if (chegou || vista !== 'montagem' && vista !== 'manual') abreProjetos(false);
   faltaJuntar = null; $('montagem').style.minHeight = '';
   pintaSalvos();
   if (vista === 'projetos') { $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
   vistaAntes = vista;
+  if (semNada) { $('montagem').innerHTML = ''; $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
   if (vista === 'montagem') { montarMontagem(); return; }
   if (vista === 'manual') { montarManual(chegou); return; }
-  const pecas = planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(pl => {
+  const pecas = planilhas.filter(pl => !pl.qr).flatMap(pl => {
     const c = pl.casou;
     let lista = pl.pecas;
     if (c && $('ordemCorte').checked) lista = [...lista].sort((a, b) => (c.ordem.get(a) ?? 1e9) - (c.ordem.get(b) ?? 1e9));
@@ -1273,7 +1331,7 @@ function desenharTela() {
       return Object.assign({}, p, { pl, chave: pl.id + '|' + pl.pecas.indexOf(p), cliente: pl.cliente, maq: cod, semMaq: !c, verso: furaVerso(pl, p) || (!!cod && pl.maq.versos.some(v => v.cod === cod)) });
     });
   });
-  const nChapas = maquinas.filter(m => !m.plan || !m.plan.naoImprime).reduce((s, m) => s + m.chapas.length, 0);
+  const nChapas = maquinas.reduce((s, m) => s + m.chapas.length, 0);
   if (vista === 'mapas') { $('resumo').textContent = `${nChapas} chapa${nChapas > 1 ? 's' : ''}`; $('btnImprimir').disabled = !nChapas; }
   if (!pecas.length) { if (vista !== 'mapas') { $('resumo').textContent = ''; $('btnImprimir').disabled = true; } return; }
 
@@ -1292,7 +1350,7 @@ function desenharTela() {
 
   const naNuvem = codigosDasPecas();
   // QR so nas pecas que estao no desenho do movel
-  const noDesenho = new Set($('comQR').checked ? planilhas.filter(pl => !pl.naoImprime && !pl.qr).flatMap(modulosDe).flatMap(m => (deduzir(m).caixas || []).map(c => c.p.idPeca)).filter(i => /^\d+$/.test(i)) : []);
+  const noDesenho = new Set($('comQR').checked ? planilhas.filter(pl => !pl.qr).flatMap(modulosDe).flatMap(m => (deduzir(m).caixas || []).map(c => c.p.idPeca)).filter(i => /^\d+$/.test(i)) : []);
   const posicoes = Array(pular).fill(null).concat(unidades);
   let folha = null, nFolhas = 0;
   posicoes.forEach((u, i) => {
@@ -1313,8 +1371,7 @@ function desenharTela() {
   });
   mostrarMarcas();
   if (vista === 'mapas') return;
-  const np = conta.size;
-  $('resumo').textContent = `${np} planilha${np > 1 ? 's' : ''} · ${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
+  $('resumo').textContent = `${total} etiqueta${total > 1 ? 's' : ''} em ${nFolhas} folha${nFolhas > 1 ? 's' : ''}`;
   $('btnImprimir').disabled = false;
 }
 
@@ -1378,7 +1435,7 @@ function desenhoChapa(ch, m) {
 function montarMapas() {
   const area = $('mapas'), logo = logoAtual();
   area.innerHTML = '';
-  for (const m of maquinas) if (!m.plan || !m.plan.naoImprime) m.chapas.forEach((ch, i) => {
+  for (const m of maquinas) m.chapas.forEach((ch, i) => {
     const pl = m.plan, boas = ch.pecas.filter(p => !p.sobra), x0 = pl && pl.pecas[0];
     const linhas = [...boas].sort((a, b) => a.cod - b.cod).map(p => {
       const x = pl ? pl.casou.porCod.get(p.cod) : null, v = m.versos.find(v => v.cod === p.cod);
@@ -3083,7 +3140,7 @@ function montarMontagem() {
       <label class="reg" title="Separar as peças">${inteiro ? 'Peças' : 'Separar peças'}<input type="range" data-k="ex" aria-label="Separar as peças" min="0" max="1" step="0.01" value="${cena.ex}"></label>
       <div class="liga">${botao('cotas', 'Medidas')}${grupos ? botao('letras', 'Letras') : botao('numeros', 'Números')}${temFuro ? botao('furos', 'Furos', 'Furos da corrediça, para fazer à mão') : ''}${temFerr ? botao('ferragens', 'Ferragens', 'Mostrar as corrediças') : ''}${abre ? botao('frentes', temPorta ? 'Portas' : 'Frentes', temPorta ? 'Mostrar as portas' : 'Mostrar as frentes') : ''}${botao('limpo', 'Apresentação', 'Só o móvel, sem números nem medidas')}${document.fullscreenEnabled ? `<button data-cheia title="Tela cheia" aria-label="Tela cheia">${ic('cheia')}</button>` : ''}</div>
     </div>
-    <div class="painel"><button class="alca" aria-label="Subir ou descer a lista"></button><div class="rolo"><div class="notas-3d" role="note" hidden></div><div class="ficha" hidden></div>
+    <div class="painel"><button class="alca" aria-label="Subir ou descer a lista"></button><div class="rolo"><div class="ficha" hidden></div><div class="notas-3d" role="note" hidden></div>
     <div class="lado">
       <div class="cab"><h2>${esc([...new Set(titulo.split(' · '))].join(' · '))}</h2>${M.grupo ? `<p class="oque">${esc(M.grupo.oque)}</p>` : ''}${M.unidades > 1 ? `<p>São ${M.unidades} iguais.</p>` : ''}${M.fora.length ? `<p><b>Desenho parcial:</b> ${M.fora.length} peça(s) ficaram de fora.</p>` : ''}${confirmar ? `<button class="pede" data-abre="conferencia">${ic('alerta')}${confirmar} ${confirmar > 1 ? 'pontos para confirmar' : 'ponto para confirmar'} no projeto</button>` : ''}${M.corr && M.corr.opcoes ? `<button class="pede" data-abre="ferragens">${ic('alerta')}Escolha a corrediça</button>` : ''}</div>
       <div class="abas-lado" role="tablist">${[['pecas', 'Peças'], ['ferragens', 'Ferragens'], ['conferencia', 'Conferência']].map(([k, n]) => `<button id="aba-${k}" role="tab" data-aba="${k}" aria-controls="painel-${k}">${n}</button>`).join('')}</div>
@@ -3483,10 +3540,12 @@ async function abrirLink() { // chegou pela camera do celular
   if (!h) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch {}
   const pede = h[1] === 'e' ? h[2].slice(63) : h[1] === 'p' ? h[2] : ''; // a peca pode ser de um projeto salvo e fechado aqui: abre ele, que tem a lista completa
-  if (pede && !planilhas.some(p => p.pecas.some(x => x.idPeca === pede))) { await listaPronta; const x = salvosLista.find(x => x.ids.includes(pede)), d = x && await leSalvo(x.pid).catch(() => null); if (d && d.p && !naTela(x.pid)) { poeNaTela(d); vincular(); } }
+  const todos = () => [...planilhas, ...doQR]; // os do QR Code continuam guardados mesmo com um projeto aberto
+  if (pede && !todos().some(p => p.pecas.some(x => x.idPeca === pede))) { await listaPronta; const x = aLista().find(x => x.ids.includes(pede)), d = x && await leSalvo(x.pid).catch(() => null); if (d && d.p && !naTela(x.pid)) { ficaUm(null); doQR.push(...planilhas); planilhas = []; zeraTela(); poeNaTela(d); vincular(); } }
   const aviso = txt => { $('erro').textContent = txt; $('erro').hidden = false; scrollTo(0, 0); };
   $('erro').hidden = true;
   const mostra = (pl, id) => {
+    if (!planilhas.includes(pl)) paraQR();
     const mod = modulosDe(pl).find(m => m.pecas.some(p => p.idPeca === id)), M = deduzir(mod), c = M.caixas && M.caixas.find(c => c.p.idPeca === id);
     vista = 'montagem'; Object.assign(cena, { mod: mod.chave, modo: 'tudo', zoom: 1, ex: 0, sep: 0, ab: 0, frentes: true, sel: h[1] !== 'm' && c || null });
     if (cena.sel && c.gav !== undefined) cena.gav = c.gav;
@@ -3497,13 +3556,13 @@ async function abrirLink() { // chegou pela camera do celular
   };
   const apontou = id => { const mod = planilhas.flatMap(modulosDe).find(m => m.chave === cena.mod); if (mod && ler('confAuto') === '1') apontouPeca(mod, id); };
   const troca = (novo, id) => { // guarda o movel no celular, no lugar do anterior
-    const ja = planilhas.find(p => p.qr && p.pecas.some(x => x.idPeca === novo.pecas[0].idPeca));
+    const ja = todos().find(p => p.qr && p.pecas.some(x => x.idPeca === novo.pecas[0].idPeca));
     if (ja && !novo.qr.cod) novo.qr.cod = ja.qr.cod;
-    if (ja) Object.assign(ja, novo); else planilhas.push(Object.assign({ id: ++seqPlanilha }, novo));
-    mostra(ja || planilhas[planilhas.length - 1], id);
+    const pl = ja ? Object.assign(ja, novo) : Object.assign({ id: ++seqPlanilha }, novo); if (!ja) doQR.push(pl);
+    mostra(pl, id);
   };
   if (h[1] === 'e') {
-    const cod = h[2].slice(0, 63), id = h[2].slice(63), aqui = planilhas.find(p => p.pecas.some(x => x.idPeca === id));
+    const cod = h[2].slice(0, 63), id = h[2].slice(63), aqui = todos().find(p => p.pecas.some(x => x.idPeca === id));
     if (aqui && !aqui.qr) { // aqui tem a lista completa; a conferencia e a da etiqueta, mesmo impressa em outro computador
       const m = modulosDe(aqui).find(m => m.pecas.some(p => p.idPeca === id)); aqui.lido = Object.assign({}, aqui.lido, { [idsDe(m)]: cod });
       mostra(aqui, id); apontou(id); return;
@@ -3528,12 +3587,12 @@ async function abrirLink() { // chegou pela camera do celular
     return;
   }
   if (h[1] === 'p') {
-    const pl = planilhas.find(p => p.pecas.some(x => x.idPeca === h[2]));
+    const pl = todos().find(p => p.pecas.some(x => x.idPeca === h[2]));
     if (pl) { mostra(pl, h[2]); apontou(h[2]); } else aviso('Esta etiqueta é antiga e não abre sozinha. Aponte a câmera primeiro para o QR Code grande da folha de montagem, uma vez só, ou imprima a etiqueta de novo.');
     return;
   }
   try {
-    const novo = await lerMovel(h[2]), id = novo.pecas[0].idPeca, ja = planilhas.find(p => p.pecas.some(x => x.idPeca === id));
+    const novo = await lerMovel(h[2]), id = novo.pecas[0].idPeca, ja = todos().find(p => p.pecas.some(x => x.idPeca === id));
     if (ja && !ja.qr) { mostra(ja, id); return; } // aqui ja tem a lista completa
     troca(novo, id);
   } catch { aviso('Não consegui abrir este QR Code. Tente apontar de novo ou atualize o navegador do celular.'); }
@@ -4581,10 +4640,12 @@ async function lerPlanilha(nome, dados) {
   return pecasDe(e);
 }
 
-async function carregar(files) {
+let filaAnexos = Promise.resolve();
+const carregar = files => filaAnexos = filaAnexos.then(() => anexar(files)).catch(e => { console.error(e); atualizar(); }); // um anexo de cada vez
+async function anexar(files) {
   $('erro').hidden = true; if (!$('desfazer').querySelector('button')) $('desfazer').hidden = true;
   await listaPronta;
-  const erros = [], soltos = [], reabertos = new Set(), novasMaq = []; let reabriu = 0;
+  const antes = projetosAbertos()[0] || null, erros = [], soltos = [], reabertos = new Set(), novasMaq = [], novasListas = [], juntou = []; let reabriu = 0;
   const reabre = d => { poeNaTela(d); reabriu++; reabertos.add((d.p || d.m).pid); return true; };
   const repetido = nome => { erros.push(`${nome}: este arquivo já está na página, não anexei de novo.`); return true; };
   const addPlanilha = async (nome, dados, pronta) => {
@@ -4599,13 +4660,13 @@ async function carregar(files) {
     const salvo = !velha && await achaSalvo(pecas); if (salvo && salvo.igual) return reabre(salvo.d);
     if (salvo) velha = salvo.d.p;
     const semFerr = l => JSON.stringify(l.map(({ ferr, kits, ...p }) => kits ? { ...p, kits: kits.map(k => k.slice(0, 3)) } : p));
-    if (velha && (velha.qr || semFerr(velha.pecas) === semFerr(pecas) || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está ${salvo ? 'salvo em Projetos' : 'na página'}.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas.`))) {
+    if (velha && (velha.qr || semFerr(velha.pecas) === semFerr(pecas) || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está ${salvo ? 'salvo em Projetos' : 'na página'}.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas, em projetos separados.`))) {
       if (salvo) { poeNaTela(salvo.d); reabertos.add(velha.pid); }
       if (velha.qr || velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
-      velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr;
+      velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr; novasListas.push(velha);
       return true;
     }
-    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas, lida });
+    planilhas.push({ id: ++seqPlanilha, nome: curto, cliente: pecas[0].cliente, pecas, lida }); novasListas.push(planilhas[planilhas.length - 1]);
     return true;
   };
   const addMaquina = async (nome, arqs) => {
@@ -4648,20 +4709,44 @@ async function carregar(files) {
     vincular();
     for (const m of novasMaq) if (!m.plan && !m.candidatas.length) {
       const troca = planilhas.find(p => p.maq && !p.qr && casar(p, m).ok); // o corte foi exportado de novo
-      if (troca) { if (confirm(`${m.nome} também confere com ${troca.nome}, que já tem o arquivo da máquina ${troca.maq.nome}.\n\nOK: trocar pelo arquivo novo.\nCancelar: ficar com os dois.`)) { maquinas = maquinas.filter(x => x !== troca.maq); m.escolha = troca.id; vincular(); } continue; }
-      const boas = []; for (const x of salvosLista) if (x.pecas && !x.maq && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.p && casar(d.p, m).ok) boas.push(d); }
+      if (troca) { if (confirm(`${m.nome} também confere com ${troca.nome}, que já tem o arquivo da máquina ${troca.maq.nome}.\n\nOK: trocar pelo arquivo novo.\nCancelar: guardar o novo à parte, em Projetos.`)) { maquinas = maquinas.filter(x => x !== troca.maq); m.escolha = troca.id; vincular(); } continue; }
+      const boas = []; for (const x of aLista()) if (x.pecas && !x.maq && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.p && casar(d.p, m).ok) boas.push(d); }
       if (boas.length === 1) { reabre(boas[0]); m.escolha = boas[0].p.id; vincular(); } // a lista deste corte estava salva e fechada
     }
   }
-  if (reabriu) recado(reabriu > 1 ? 'Estes projetos já estavam salvos: abri os que você tinha.' : 'Este projeto já estava salvo: abri o que você tinha.');
-  if (vista === 'projetos') vista = vistaAntes;
+  vincular();
+  for (const p of novasListas) if (!p.maq && planilhas.includes(p) && !maquinas.some(m => casar(p, m).ok)) { // o corte desta lista chegou antes dela e estava guardado a parte
+    const boas = []; for (const x of aLista()) if (!x.pecas && !naTela(x.pid)) { const d = await leSalvo(x.pid).catch(() => null); if (d && d.m && !d.p && casar(p, d.m).ok) boas.push(d); }
+    if (boas.length === 1) { poeNaTela(boas[0]); boas[0].m.escolha = p.id; vincular(); juntou.push(boas[0].m.nome); }
+    else if (boas.length) erros.push(`${p.nome}: ${boas.length} arquivos da máquina guardados servem nesta lista (${boas.map(d => d.m.nome).join(', ')}). Anexe de novo o arquivo certo.`);
+  }
+  // um projeto por vez: arquivos do mesmo trabalho ja se juntaram; de outro trabalho, o novo abre e o anterior continua salvo
+  vincular();
+  const grupos = projetosAbertos(), atual = antes && grupos.find(g => antes.p ? g.p === antes.p : g.m === antes.m), novos = grupos.filter(g => g !== atual), listas = novos.filter(g => g.p), maqs = novos.filter(g => !g.p), avisos = []; let saiu = null;
+  const escolher = listas.length > 1 || !listas.length && maqs.length > 1 && !(atual && atual.p);
+  const fica = escolher ? atual || null : listas[0] || (atual && atual.p ? atual : maqs[0] || atual || null), trocou = !!fica && fica !== atual;
+  for (const g of maqs) if (g !== fica && !escolher && fica && fica.p) {
+    const c = casar(fica.p, g.m); erros.push(c.ok ? `${g.m.nome}: ficou guardado à parte, em Projetos.` : naoConfere(g.m, fica.p));
+  } else if (escolher) { const boas = listas.filter(l => casar(l.p, g.m).ok); if (boas.length) erros.push(`${g.m.nome}: serve em mais de uma planilha (${boas.map(nomeGrupo).join(', ')}). Abra o projeto certo e anexe este arquivo de novo nele.`); }
+  if (escolher) avisos.push(`${novos.length} projetos salvos. Escolha qual abrir.`);
+  else if (reabriu) avisos.push('Este projeto já estava salvo: abri o que você tinha.');
+  if (juntou.length) avisos.push(`Juntei com ${juntou.join(', ')}, que estava guardado em Projetos.`);
+  if (trocou && atual && !reabriu && fica.p) avisos.push('Projeto novo aberto.');
+  if (trocou && atual) saiu = [(atual.p || !fica.p ? '' : `A lista não confere com ${atual.m.nome}, então são dois projetos. `) + nomeGrupo(atual), atual];
+  if (grupos.length) ficaUm(fica);
+  if (trocou) { const pular = $('pular').value; zeraTela(); if (!antes) $('pular').value = pular; }
+  if (escolher) vista = 'projetos'; else if (fica && (trocou || vista === 'projetos' || !antes.p && fica.p)) vista = lugarDe(fica);
   if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); // pede ao navegador para nao apagar sozinho quando faltar espaco
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
+  if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`${saiu[0]} continua ${(naLista.get(saiu[1].pid) || {}).salvo ? 'salvo ' : ''}em Projetos.`); }
+  if (avisos.length) recado(avisos.join(' '));
 }
 
 // ---------- eventos ----------
-$('btnFechar').onclick = fecharTudo;
+$('btnFechar').onclick = fechar;
+$('btnTrocar').onclick = () => irPara('projetos');
+$('btnProxima').onclick = () => irPara($('btnProxima').dataset.vai);
 $('btnExcluir').onclick = () => { const g = projetosAbertos(); if (g.length === 1) excluirSalvo(g[0].pid); };
 $('btnNovo').onclick = () => $('arquivo').click();
 window.addEventListener('pagehide', () => { if (esperaSalvar) { clearTimeout(esperaSalvar); esperaSalvar = 0; salvar(); } });
@@ -4708,19 +4793,15 @@ recolhe((ler('lateralV1') || (innerWidth < 1500 ? 'fina' : 'larga')) === 'fina')
 $('btnLateral').onclick = () => { const sim = !document.body.classList.contains('lat-fina'); gravar('lateralV1', sim ? 'fina' : 'larga'); recolhe(sim); };
 // na aba do movel, os projetos e os avisos ficam num botao que abre por cima, para nao empurrar o desenho
 function abreProjetos(sim) { $('barra').classList.toggle('aberta', sim); $('btnProjetos').setAttribute('aria-expanded', sim); }
-$('btnProjetos').onclick = () => abreProjetos(!$('barra').classList.contains('aberta'));
+$('btnProjetos').onclick = () => vista === 'etiquetas' || vista === 'mapas' ? scrollTo(0, 0) : abreProjetos( // nessas duas o quadro do projeto ja esta no comeco da pagina
+  !$('barra').classList.contains('aberta'));
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#barra, #desfazer')) abreProjetos(false); });
 const contaAvisos = () => {
   const graves = $('avisos').querySelectorAll('.grave').length + ($('nuvem').querySelector('button, b') ? 1 : 0), n = graves || $('avisos').children.length, b = $('nAvisos');
   b.hidden = !n; b.className = graves ? 'grave' : ''; b.textContent = graves ? `${n} ${n > 1 ? 'avisos importantes' : 'aviso importante'}` : `${n} aviso${n > 1 ? 's' : ''}`;
-  const q = planilhas.length + maquinas.filter(m => !m.plan).length; $('nProjetos').textContent = q > 1 ? `${q} projetos` : 'Projeto';
 };
 for (const id of ['avisos', 'nuvem']) new MutationObserver(contaAvisos).observe($(id), { childList: true, subtree: true });
-$('abaEtiquetas').onclick = () => { vista = 'etiquetas'; montar(); };
-$('abaMapas').onclick = () => { vista = 'mapas'; montar(); };
-$('abaMontagem').onclick = () => { vista = 'montagem'; montar(); };
-$('abaManual').onclick = () => { vista = 'manual'; montar(); };
-$('abaProjetos').onclick = () => { vista = 'projetos'; montar(); scrollTo(0, 0); };
+for (const [v, aba] of ETAPAS_TELA) $(aba).onclick = () => irPara(v);
 $('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
 $('btnImprimir').onclick = imprimir;
 const abreConfig = sim => {
@@ -4747,8 +4828,10 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
     } catch {}
   }
   renderLogos();
+  if (ler(AVISO_LISTA) || ler(CHAVE)) $('vazio').hidden = true; // ja tem projeto: nao pisca a tela de anexar
   carregaLista();
   await restaurar();
+  comecou = true; listaPronta.then(() => { if (!planilhas.length && !maquinas.length) atualizar(); });
   abrirLink();
 })();</script>
 </body>
