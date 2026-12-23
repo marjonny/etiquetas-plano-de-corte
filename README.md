@@ -40,9 +40,9 @@ Os rasgos e recortes do arquivo da máquina aparecem em azul no mapa das chapas 
 
 O modelo da corrediça oculta sai da tabela `OCULTAS` (`app/index.html`): só aparece quando a largura e o comprimento da gaveta batem com a ficha do fabricante. As dobradiças sugeridas são as da HD. A altura dos trilhos só sai na folha quando o projeto `.json` traz as marcas; sem ele, a folha diz o que falta, porque os furos da contra frente servem para dois passos diferentes.
 
-Fita de LED: rasgo de 14 × 7 mm de ponta a ponta (`ledsDe`). Com a usinagem de rebaixo no `.json` é certo; só pela medida, sai como provável. Os metros são a soma dos rasgos.
+No 3D, o botão "Ferragens" mostra as corrediças (`poeTrilhos`) abrindo com a gaveta e as dobradiças (`poeDobras`) com a porta. São só desenho: não entram na folha, na lista, na conferência nem no QR. Sem a altura provada, a corrediça sai como ilustrativa, sem furo e sem número. Com ela, aparecem também o vão entre as gavetas e o lugar dos furos. Os furos da peça escolhida (`furosDaPeca`) só aparecem quando o arquivo prova de que lado eles ficam. As medidas de um furo ao outro são as mesmas contas da folha (`medidasMarcas`, `inteiros`). No Promob, a página confere se a marca da gaveta e a do móvel estão na mesma altura e avisa quando não estão.
 
-No 3D, a corrediça abre junto com a gaveta e aparecem o vão entre as gavetas e o lugar dos furos. Só com altura provada no projeto; sem ela, a corrediça é ilustrativa e a página diz isso.
+Fita de LED: rasgo de 14 × 7 mm de ponta a ponta (`ledsDe`). Com a usinagem de rebaixo no `.json` é certo; só pela medida, sai como provável. Os metros são a soma dos rasgos.
 
 A mesma aba e a folha de montagem trazem as ferragens prováveis, as ferramentas e o que confirmar antes de separar, tirados dos furos e das medidas.
 
