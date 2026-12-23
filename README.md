@@ -7,6 +7,18 @@ Os arquivos são lidos no navegador. Com o QR Code ligado, as medidas, os furos 
 
 Endereço: https://etiquetas-corte.up.railway.app/ (o antigo, no GitHub Pages, redireciona para lá e leva os projetos guardados no navegador).
 
+## A ordem do trabalho
+
+Um projeto aberto por vez. O cliente e o nome do arquivo ficam sempre no alto, com o botão "Trocar projeto".
+
+1. **Projetos:** a lista dos salvos e o botão de anexar.
+2. **Móvel montado:** abrir ou anexar cai aqui, para conferir se é isso mesmo.
+3. **Mapa das chapas:** precisa do arquivo da máquina. Sem ele, a etapa diz o que falta.
+4. **Etiquetas**
+5. **Manual**
+
+Os números mostram a sequência, mas qualquer etapa abre a qualquer hora. Só com o arquivo da máquina, o projeto abre no mapa; se nada monta, abre nas etiquetas.
+
 ## Como está montado
 
 - `app/`: a página. `servidor.js`: serve a página e guarda os móveis (Node, sem dependências).
@@ -60,7 +72,7 @@ Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e 
 
 ## Uso do dia a dia
 
-- Clicar em etiquetas imprime só as marcadas; a caixa "Imprimir" escolhe quais projetos saem.
+- Clicar em etiquetas imprime só as marcadas. Sai sempre só o projeto aberto.
 - "Adesivos já usados na 1ª folha" aproveita folha começada.
 - Anexar a mesma lista exportada de novo troca a anterior e mantém o arquivo da máquina ligado.
 - O arquivo da máquina só é ligado se as medidas e os IDs dos furos do verso conferirem.
@@ -76,13 +88,15 @@ As folhas de montagem seguem a identidade de mobcortes.com.br: logo MOB CORTES e
 
 - Todo projeto anexado fica salvo sozinho no banco do navegador (IndexedDB `mobcortesProjetos`: `lista` tem a ficha, `dados` o conteúdo). Nada disso vai para o servidor.
 - A lista de peças (ou `.json`) e o arquivo da máquina ligado a ela são um projeto só. Anexar de novo o mesmo abre o que estava salvo; se a lista mudou, a página pergunta antes de trocar.
-- "Fechar projeto" e o x tiram da tela e o projeto continua salvo. Só "Excluir" apaga, com pergunta. O x ao lado de "Máquina" tira só o arquivo da máquina.
-- Fica um projeto aberto por vez. Abrir ou anexar outro tira o anterior da tela, e ele continua salvo. Vários de uma vez: a página salva todos e pede para escolher.
-- As etapas seguem a ordem do trabalho: Projetos, Móvel montado, Mapa das chapas, Etiquetas, Manual. Anexar abre no Móvel montado, para conferir se é ele mesmo.
+- "Fechar projeto" tira da tela e o projeto continua salvo. Só "Excluir" apaga, com pergunta. O x ao lado de "Máquina" tira só o arquivo da máquina.
+- Abrir um projeto fecha o que estava aberto, que continua salvo (`ficaUm`). Anexar arquivo de outro trabalho faz o mesmo; do mesmo trabalho, junta no que está aberto.
+- Vários projetos anexados de uma vez: todos ficam salvos e a página deixa escolher na lista.
+- Arquivo da máquina que não confere com o projeto aberto não é ligado a ele: a página avisa e guarda à parte.
+- Projeto que saiu da tela antes de caber na lista fica em `aGuardar`, dentro de `projetosV1`, até conseguir salvar.
 - Lista e arquivo da máquina se juntam em qualquer ordem, mesmo com um deles guardado em Projetos, desde que as medidas batam e só exista uma opção.
 - `projetosV1`, no localStorage, guarda o que está aberto na tela. Quando não cabe, guarda só quais são, e o conteúdo vem da lista.
 - Sem espaço ou com o banco bloqueado, a página avisa e nunca apaga um projeto por conta própria.
-- Móvel aberto pelo QR Code não entra na lista.
+- Móvel aberto pelo QR Code não entra na lista. Com um projeto aberto, ele aparece sozinho na tela, e a lista ganha um botão para voltar a ele (`doQR`).
 
 ## Conferência das peças
 
