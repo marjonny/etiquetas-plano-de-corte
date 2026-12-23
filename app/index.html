@@ -813,7 +813,7 @@ window.addEventListener('storage', async e => { // outra aba mudou os projetos: 
   try {
     const s = bruto ? abrirGuardado(bruto) : { planilhas: [], maquinas: [], aGuardar: [], doQR: [], seq: seqPlanilha };
     if (s.daLista) { await completa(s); if (ler(CHAVE) !== bruto) return; }
-    aGuardar = s.aGuardar.filter(g => !salvosLista.some(x => x.pid === g.pid)); doQR = s.doQR;
+    aGuardar = s.aGuardar; doQR = s.doQR; // mesmo que ja exista na lista: la pode estar uma versao mais antiga. salvar() confere e limpa
     if (retrato(planilhas, maquinas) === retrato(s.planilhas, s.maquinas)) return;
     recebendo = true;
     planilhas = s.planilhas; maquinas = s.maquinas; seqPlanilha = Math.max(seqPlanilha, s.seq || 0);
@@ -911,7 +911,7 @@ let lendo = false; // enquanto le os arquivos, um toque nas abas ou na lista nao
 let comecou = false; // so depois de ler o que estava aberto da para saber que tela mostrar
 const nomeGrupo = g => g.p ? nomeSalvo(g.p) : g.m.nome;
 const lugarDe = g => !g.p ? 'mapas' : modulosDe(g.p).some(m => deduzir(m).caixas) ? 'montagem' : 'etiquetas'; // onde o projeto abre: no movel, para conferir se e ele mesmo
-const tiraDaTela = l => { for (const g of l) if (!aGuardar.some(x => x.pid === g.pid)) aGuardar.push(g); }; // sai da tela sem se perder: salvar() leva para a lista
+const tiraDaTela = l => { for (const g of l) aGuardar = aGuardar.filter(x => x.pid !== g.pid).concat(g); }; // sai da tela sem se perder: salvar() leva para a lista
 function ficaUm(fica) { // um projeto por vez: fica so este na tela (null = nenhum). Responde quais sairam
   const l = projetosAbertos(), qr = planilhas.filter(p => p.qr), id = parseInt(cena.mod);
   if (fica === undefined) { if (l.length + (qr.length ? 1 : 0) < 2) return []; fica = qr.some(p => p.id === id) ? null : l.find(g => g.p && g.p.id === id) || l.find(g => g.p) || l[0]; }
@@ -4636,7 +4636,7 @@ async function anexar(files) {
   if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); // pede ao navegador para nao apagar sozinho quando faltar espaco
   if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; }
   atualizar();
-  if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`Projeto anterior ${(naLista.get(saiu.pid) || {}).salvo ? 'salvo' : 'continua'} em Projetos.`); }
+  if (saiu) { await guardaProjetos([...projetosAbertos(), ...aGuardar]); avisos.push(`Projeto anterior ${jaSalvo(saiu) ? 'salvo' : 'continua'} em Projetos.`); }
   if (avisos.length) recado(avisos.join(' '));
 }
 
