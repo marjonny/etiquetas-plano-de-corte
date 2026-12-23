@@ -1343,13 +1343,25 @@ function mostrarMarcas() {
   $('marcas').className = n ? 'forte' : ''; $('todas').hidden = !n;
   if (vista === 'etiquetas') $('oQueImprime').textContent = n ? `${n} marcada${n > 1 ? 's' : ''}` : 'etiquetas';
 }
+function acharNoutro(q) { // o movel que tem a peca: { mod, M, p }. No Promob, o movel da letra, com os acabamentos
+  const mods = planilhas.flatMap(modulosDe), deds = mods.map(deduzir), bate = (m, p) => /^\d+$/.test(q) ? [numDe(m.pl, p), p.idPeca].includes(q) : sem([p.peca, p.desc].join(' ')).includes(q);
+  const letras = conjuntosDe(mods, deds).filter(([, M]) => M.grupo).map(([mod, M]) => ({ mod, M }));
+  const l = [...letras, ...mods.map((mod, k) => ({ mod, M: deds[k] }))].map(x => ({ ...x, p: x.mod.pecas.find(p => bate(x.mod, p)) })).filter(x => x.p);
+  return l.find(x => x.M.caixas && x.M.caixas.some(c => c.p === x.p)) || l.find(x => x.M.caixas) || l[0];
+}
 function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
   document.querySelectorAll('.achada').forEach(e => e.classList.remove('achada'));
   const q = sem($('achar').value), area = $({ etiquetas: 'folhas', mapas: 'mapas', montagem: 'montagem' }[vista]);
   if (!q || !area) { $('achou').textContent = ''; return; }
   const l = [...area.querySelectorAll('[data-ids]')].filter(e => /^\d+$/.test(q) ? e.dataset.ids.split('|').includes(q) : sem(e.dataset.t).includes(q));
   l.forEach(e => e.classList.add('achada'));
-  $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : 'Não achei nesta aba.';
+  $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : vista === 'mapas' ? 'Não achei no mapa das chapas.' : 'Não achei neste projeto.';
+  if (!l.length && vista === 'montagem') { // a peca pode ser de outro movel: abre ele
+    const o = acharNoutro(q); if (!o) return;
+    if (rolar && o.mod.chave !== cena.mod) { Object.assign(cena, { mod: o.mod.chave, modo: 'tudo', sel: null, ex: 0, sep: 0, zoom: 1, mx: 0, my: 0 }); montar(); if (o.M.caixas) return achar(true); }
+    $('achou').textContent = `${o.p.peca || o.p.desc}: ${o.mod.chave !== cena.mod ? `está em ${o.mod.nome}.` : o.M.avulsa ? 'é uma peça avulsa.' : 'é deste móvel, mas ficou fora do desenho.'}`;
+    return;
+  }
   if (!rolar || !l.length) return;
   if (vista === 'montagem') document.querySelector('#aba-pecas')?.click();
   const d = l[0].closest('details'); if (d) d.open = true;
