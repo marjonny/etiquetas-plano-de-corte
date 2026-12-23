@@ -43,7 +43,7 @@ Solte o `.rar` inteiro que o Promob gera (pacote do Smart Cabinets). A página a
 - **Montagem:** cada peça tem o lugar gravado no projeto (`montado`, `ambiente`), então nada é deduzido. O campo `pos` da peça é a caixa dela na casa; `giro`, para que lado o módulo olha; `dob`, para que lado a porta olha e onde está a dobradiça (pelos furos de caneco).
 - **Letras (`gruposPromob`):** os módulos são juntados pela letra do móvel. Primeiro vale a letra que o Promob põe no nome do módulo ou da peça (`A_PNL`); sem letra, a peça vai para o móvel em que mais encosta (até 10 mm) e isso aparece como suposição. Os rodapés formam um grupo próprio, com o móvel que fica em cima de cada um. Projeto sem letras continua com a lista.
 - **Etapas:** rodapés, balcões, aéreos e acabamentos. É uma sugestão, a página diz isso.
-- **Ferragens:** no projeto inteiro, a lista do almoxarifado; em cada módulo, a conta pelos furos.
+- **Ferragens:** no projeto inteiro, a lista do almoxarifado (`Price.Smart`); em cada móvel, a ferragem pendurada nas peças dele na cena (`.ambient3d`, lida por `ferrDaCena`), com o mesmo código. Parafuso de caixa, cavilha e cantoneira contam pelo desenho deles, e só valem se a soma der igual ao almoxarifado. O parafuso de 16 mm vem das marcas da chapa, porque o projeto só dá o total. O tapa-furo fica só no total. Projeto salvo antes disso pede para anexar o `.rar` de novo.
 - **QR:** leva o lugar das peças, e o furo de topo vai com 5 números. Os QR antigos continuam abrindo.
 - **O que não traz:** mapa das chapas. Só o `..._CORTECLOUD.json`, sozinho, dá as etiquetas, sem ID, QR nem montagem.
 - **Não sei ler:** RAR antigo (versão 4), com senha, em volumes ou "sólido". A página avisa.

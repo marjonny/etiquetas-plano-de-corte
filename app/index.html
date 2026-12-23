@@ -208,6 +208,10 @@ button, input, select { font-family: inherit; }
 .lado .ferr li { display: flex; gap: 10px; align-items: baseline; padding: 7px 4px; border-bottom: 1px solid #eee6d8; font-weight: 600; }
 .lado .ferr b { min-width: 24px; font-size: 15px; color: var(--cobre-texto); }
 .lado .ferr small { display: block; font-size: 12px; font-weight: 400; color: var(--cinza); }
+.lado .ferr b { min-width: 32px; } .lado #ferragens h4 { font-size: 13px; margin: 14px 0 2px; } .lado .ferr li > span { flex: 1; min-width: 0; }
+.lado .ferr .de { float: right; margin-left: 8px; font-size: 11px; font-style: normal; font-weight: 600; line-height: 1.6; color: #2c7a4b; } .lado .ferr .de.conta { color: var(--cobre-texto); }
+.lado .ferr .vai { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; } .lado .ferr .vai button { min-height: 28px; padding: 2px 9px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; } .lado .ferr .vai button:hover { border-color: var(--cobre); }
+.lado .ferr .vai b { min-width: 0; margin-left: 6px; font-size: 12px; } @media (max-width: 900px) { .lado .ferr .vai button { min-height: 40px; min-width: 44px; font-size: 13px; } }
 .sem-montagem { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 30px; font-size: 14px; line-height: 1.6; }
 .sem-montagem h2 { font-size: 19px; margin-bottom: 8px; }
 #montagem .folha { display: none; }
@@ -235,6 +239,7 @@ button, input, select { font-family: inherit; }
 #montagem .compacta .m-rod { margin-top: 2mm; }
 #montagem .folha .notas { width: 72mm; flex: none; font-size: 7pt; line-height: 1.35; }
 #montagem .folha .ferr-folha { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 6mm; margin-top: 3mm; break-inside: avoid; font-size: 7pt; line-height: 1.35; }
+#montagem .folha .ferr-folha.toda { grid-template-columns: 2fr 0.8fr 0.9fr; }
 #montagem .folha .ferr-folha b { display: block; margin: 0 0 0.6mm; }
 #montagem .folha .notas b { display: block; margin: 0 0 0.6mm; }
 #montagem .folha .notas p { margin-bottom: 1.8mm; }
@@ -265,7 +270,7 @@ button, input, select { font-family: inherit; }
 .lt { display: inline-block; background: #16181d; color: #fff; border-radius: 1mm; min-width: 3.6mm; text-align: center; font-size: 7pt; line-height: 3.6mm; margin-right: 1.2mm; font-weight: 800; }
 .passo .pf.sg { background: none; border: 0.25mm dashed #b98a55; font-weight: 400; }
 .ferr-hd { display: flex; gap: 6mm; align-items: flex-start; } .ferr-hd > div:first-child { flex: none; width: 78mm; } .ferr-hd > div:last-child { flex: 1; min-width: 0; } .ferr-hd svg.mapa-hd { margin: 0 auto; } .ferr-hd .det { margin: 3mm 0 0; }
-.hd { display: grid; grid-template-columns: 4mm 22mm 1fr 12mm; gap: 1.5mm; border-top: 0.2mm solid #b9b2a4; padding: 1.5mm 0; break-inside: avoid; } .hd > .lt { align-self: start; margin: 0; } .hd > div { min-width: 0; } .hd h4 { font-size: 8.4pt; line-height: 1.2; } .hd p, .hd li { font-size: 7.2pt; line-height: 1.3; } .hd ul { list-style: none; margin: 0; padding: 0; } .hd .cod { font-weight: 800; color: #a3521a; font-size: 8.4pt; } .hd .qt { font-size: 13pt; text-align: right; line-height: 1; } .hd .qt small { display: block; font-size: 6.5pt; font-weight: 400; margin-top: 0.6mm; } .hd i { font-size: 6.4pt; color: #5f646d; white-space: nowrap; } .hd.opc .lt { background: #fff; color: #16181d; outline: 0.25mm solid #16181d; }
+.hd { display: grid; grid-template-columns: 4mm 22mm 1fr 12mm; gap: 1.5mm; border-top: 0.2mm solid #b9b2a4; padding: 1.5mm 0; break-inside: avoid; } .cheia .hd { padding: 0.5mm 0; } .cheia .hd > svg { height: 9.5mm; } .hd > .lt { align-self: start; margin: 0; } .hd > div { min-width: 0; } .hd h4 { font-size: 8.4pt; line-height: 1.2; } .hd p, .hd li { font-size: 7.2pt; line-height: 1.3; } .hd ul { list-style: none; margin: 0; padding: 0; } .hd .cod { font-weight: 800; color: #a3521a; font-size: 8.4pt; } .hd .qt { font-size: 13pt; text-align: right; line-height: 1; } .hd .qt small { display: block; font-size: 6.5pt; font-weight: 400; margin-top: 0.6mm; } .hd i { font-size: 6.4pt; color: #5f646d; white-space: nowrap; } .hd.opc .lt { background: #fff; color: #16181d; outline: 0.25mm solid #16181d; }
 .porpeca.marcas-p { margin: 0 0 6mm; border-top: 0; padding-top: 0; } #montagem .manual .marcas-p figure svg { margin: 0 auto; }
 .porpeca:not(.marcas-p) { margin-top: 4mm; border-top: 0.3mm solid var(--cobre); padding-top: 2mm; } .porpeca > div { display: flex; justify-content: space-around; gap: 4mm; } .porpeca figure { margin: 0; text-align: center; } .porpeca figcaption { font-size: 8.5pt; font-weight: 700; } .porpeca figcaption b { font-size: 12pt; margin-right: 1mm; } #montagem .manual .porpeca svg { margin: 0 auto; } .porpeca figure p { font-size: 7.5pt; max-width: 56mm; margin: 0.5mm auto 0; }
 .corr { display: flex; gap: 6mm; } .corr > div:first-child { flex: none; width: 98mm; } .corr > div { min-width: 0; } .corr h4 { font-size: 8.5pt; margin-bottom: 1mm; } .corr p { font-size: 7.8pt; line-height: 1.35; margin-top: 1.6mm; }
@@ -2495,7 +2500,7 @@ function ferragens(mod, M) {
   if (nLat && Number.isInteger(pares)) {
     const comp = [...new Set(latGav.map(p => p.comp).filter(c => c > 0))], fo = M.folgaGav, tele = fo >= 12 && fo <= 13.5, menor = 2 * (fo + M.T), oculta = !tele && menor >= 40 && menor <= 44.5, folga = fo === undefined ? '' : `${fmt(Math.round(fo * 100) / 100)} mm de cada lado`;
     const modelos = !oculta || !comp.length ? [] : corrOculta(menor, comp).map(o => { const n = comp.map(c => o.lat.get(Math.round(c))); return `${o.nome} de ${n.map(fmt).join(' ou ')} mm${o.cod ? ` (cód. ${n.map(x => o.cod[x]).join(' ou ')})` : ''}`; });
-    itens.push([pares, `${pares === 1 ? 'Par' : 'Pares'} de corrediça${tele ? ', provavelmente telescópica' : oculta ? `, provavelmente oculta${modelos.length ? `: ${modelos.join(' ou ')}` : ' (embaixo da gaveta)'}` : ''}`, `um por gaveta. Lateral da gaveta: ${comp.map(fmt).join(' ou ')} mm de comprimento${folga ? `, com folga de ${folga}` : ''}${modelos.length ? '. É o modelo que bate com essas medidas nas fichas que tenho' : ''}`]);
+    itens.push([pares, `${pares === 1 ? 'Par' : 'Pares'} de corrediça${tele ? ', provavelmente telescópica' : oculta ? `, provavelmente oculta${modelos.length ? `: ${modelos.join(' ou ')}` : ' (embaixo da gaveta)'}` : ''}`, `Um par por gaveta (um trilho de cada lado). Lateral da gaveta: ${comp.map(fmt).join(' ou ')} mm de comprimento${folga ? `, com folga de ${folga}` : ''}${modelos.length ? '. É o modelo que bate com essas medidas nas fichas que tenho' : ''}`]);
     confirme.push(oculta ? `Corrediça oculta: meça o vão pronto. No desenho ele é ${fmt(Math.round(menor * 10) / 10)} mm maior que a gaveta por dentro. A telescópica comum não cabe` : 'Tipo e comprimento da corrediça' + (fo < 12 ? `. A folga de ${folga} é menor que a usual da telescópica, cerca de 12,7 mm` : ''));
     if (nGancho) { itens.push([nGancho, 'Furos nos cantos das traseiras de gaveta', 'provavelmente do gancho de trás da corrediça oculta']); const hd = M.corr || (mod.conjunto || []).map(m => deduzir(m).corr).find(x => x && x.gancho); confirme.push(hd && hd.gancho ? `Furo do gancho da corrediça: a ficha da HD pede broca de ${hd.d3 ? 6 : 7} mm e o projeto fura com ${fmt(hd.gancho.d)}` : 'Furo do gancho da corrediça: as fichas pedem broca de 6 ou 7 mm'); }
   } else if (nLat) confirme.push('Quantidade de corrediças: o número de laterais de gaveta não fecha em pares');
@@ -2531,21 +2536,33 @@ function ferragens(mod, M) {
   if (led) confirme.push(`${led.certo ? 'Fita' : 'Se o rasgo é mesmo para a fita'} de LED: perfil, fonte e passagem do fio não estão no arquivo`);
   confirme.push('Pés ou rodapé e fixação na parede: não aparecem nos arquivos');
   const dob = (() => { const k = pecas.flatMap(p => p.kits || []).map(x => /_DOB_(RET|CUR)/i.exec(x[0])).find(Boolean); if (k) return /RET/i.test(k[1]) ? 'reta' : 'curva'; const c = confirme.map(x => /provavelmente (reta|curva)/.exec(x)).find(Boolean); return c ? c[1] : ''; })();
-  if (pecas.some(p => p.pos)) return { ...ferragensPromob(mod, itens, uso, confirme), dob, nPux };
+  if (pecas.some(p => p.pos)) return { ...ferragensPromob(mod, M, itens, uso, confirme), dob, nPux };
   const kits = new Map(); // ferragens que o proprio projeto .json lista: valem no lugar do palpite
-  for (const [cod, nome, q] of pecas.flatMap(p => p.kits || [])) { const k = cod.toUpperCase(), g = kits.get(k) || [0, k, nome]; g[0] += q; kits.set(k, g); }
+  for (const [cod, nome, q, id] of pecas.flatMap(p => p.kits || [])) { const k = cod.toUpperCase(), g = kits.get(k) || [0, k, nome, new Map()]; g[0] += q; g[2] = g[2] || nome; if (id) g[3].set(id, (g[3].get(id) || 0) + q); kits.set(k, g); }
   if (!kits.size) return { itens, uso, confirme, dob, nPux };
-  const lista = [...kits.values()].map(([q, k, nome]) => {
-    const par = /_PAR_(\d+)X(\d+)/.exec(k), cor = /_COR_.*_(\d{3})$/.exec(k);
-    if (/_COR_.*_PUS_/.test(k) && M.corr && M.corr.trocada) return [q, `Corrediça ${M.corr.nome} de ${M.corr.nom} mm`, `um por gaveta. HD cód. ${M.corr.cod}. Escolhida na tela: o projeto pedia a Push Open (${k})`];
-    return [q, par ? `Parafusos ${par[1]} × ${par[2]} mm` : `${nome || k}${cor ? `${/_HD_/.test(k) ? ' HD' : ''} de ${cor[1]} mm` : ''}`, `${cor ? 'um por gaveta. ' : ''}${par && (HD_CHATO[par[1]] || {})[par[2]] ? `HD cód. ${HD_CHATO[par[1]][par[2]]}. ` : cor && M.corr ? `HD cód. ${M.corr.cod}. ` : /_DOB_/.test(k) && HD_DOB[dob] ? `Na HD: cód. ${HD_DOB[dob][0]} com amortecedor ou ${HD_DOB[dob][1]} sem. ` : ''}Código no projeto: ${k}`];
+  const lista = [...kits.values()].map(([q, k, nome, em]) => {
+    const extra = { de: 'projeto', un: /_COR_/.test(k) ? q > 1 ? 'pares' : 'par' : '', onde: [...em].map(([id, n]) => ({ q: n, ids: [id] })) }, par = /_PAR_(\d+)X(\d+)/.exec(k), cor = /_COR_.*_(\d{3})$/.exec(k);
+    if (/_COR_.*_PUS_/.test(k) && M.corr && M.corr.trocada) return [q, `Corrediça ${M.corr.nome} de ${M.corr.nom} mm${LADOS}`, `Um par por gaveta. HD cód. ${M.corr.cod}. Escolhida na tela: o projeto pedia a Push Open (${k})`, extra];
+    return [q, par ? `Parafusos ${par[1]} × ${par[2]} mm` : `${nome || k}${cor ? `${/_HD_/.test(k) ? ' HD' : ''} de ${cor[1]} mm` : ''}${extra.un ? LADOS : ''}`, `${cor ? 'Um par por gaveta. ' : ''}${par && (HD_CHATO[par[1]] || {})[par[2]] ? `HD cód. ${HD_CHATO[par[1]][par[2]]}. ` : cor && M.corr ? `HD cód. ${M.corr.cod}. ` : /_DOB_/.test(k) && HD_DOB[dob] ? `Na HD: cód. ${HD_DOB[dob][0]} com amortecedor ou ${HD_DOB[dob][1]} sem. ` : ''}Código no projeto: ${k}`, extra];
   });
   if (pedePush(pecas) && M.folgaGav !== undefined && !(M.corr && M.corr.trocada)) { const f = OCULTAS.find(o => /^HD.*Push/.test(o.nome)), menor = 2 * (M.folgaGav + M.T); if (menor < f.de - 0.05 || menor > f.ate + 0.05) { const k = confirme.findIndex(x => /^Corrediça oculta/.test(x)); if (k >= 0) confirme.splice(k, 1); confirme.unshift(`ATENÇÃO: o projeto pede corrediça de toque (Push Open). A ficha dela pede vão ${fmt(f.de)} a ${fmt(f.ate)} mm maior que a gaveta por dentro, e aqui são ${fmt(Math.round(menor * 10) / 10)}, medida da Soft Closing 3D. Confirme o modelo antes de cortar as gavetas`); } }
   return { itens: [...lista, ...itens.filter(([, n]) => /^Parafusos para o fundo|ita de LED/.test(n))], uso, confirme: confirme.filter(x => !/^(Comprimento e tipo do parafuso|Modelo da dobradiça|Tipo e comprimento da corrediça)/.test(x)), projeto: true, dob, nPux };
 }
-const telaFerragens = F => `<section id="ferragens"><h3 class="eyebrow">${F.projeto ? 'Ferragens do projeto' : 'Ferragens prováveis'}</h3>${F.itens.length ? `<ul class="ferr">${F.itens.map(([q, n, m]) => `<li><b>${q}</b><span>${esc(n)}<small>${esc(m)}</small></span></li>`).join('')}</ul>` : '<p>Não deu para contar nenhuma com os arquivos anexados.</p>'}
+const GRUPOS_FERR = ['Abertura', 'Montagem', 'Parede e acabamento', 'Só no total do projeto'], grupoFerr = n => /bucha|parede|tapa-?\s?furo|\bLED\b/i.test(n) ? 2 : /paraf/i.test(n) ? 1 : /dobradi|corredi|trilho|pist[ãa]o|puxador|articulad|fecho/i.test(n) ? 0 : 1;
+function telaFerragens(F, M = {}) { // cada linha: quanto, o que e, de onde veio e onde vai
+  const cx = M.caixas || [], origem = (m, x) => x.de === 'projeto' || /^Código no projeto/.test(m) ? 'Projeto' : !F.projeto ? '' : /contorno/.test(m) ? 'Pelas medidas' : /rasgo de/.test(m) ? 'Projeto' : 'Pelos furos';
+  const vai = o => {
+    if (o.chave) return `<button data-vai-movel="${esc(o.chave)}" title="Abrir ${esc(o.nome)}">${esc(o.curto)}<b>${o.q}</b></button>`;
+    const l = cx.filter(c => o.ids.includes(c.p.idPeca)); if (!l.length) return '';
+    const g = l.length > 1 && l.every(c => c.gav !== undefined && c.gav === l[0].gav) && /gaveta (\d+)$/i.exec(l[0].rot || ''), n = l.length === 1 ? l[0].num : g ? `gaveta ${g[1]}` : numerosDe(l.map(c => ({ item: +c.num || c.num })));
+    return `<button data-mostra="${cx.indexOf(l[0])}" title="Mostrar ${esc(l.length === 1 ? `a peça ${n}` : n)} no desenho">${o.q} na ${esc(n)}</button>`;
+  };
+  const li = ([q, n, m, x = {}]) => { const de = origem(m, x), onde = (x.onde || []).map(vai).sort((a, b) => x.onde[0].chave ? 0 : +(/ na \D*(\d+)/.exec(a) || [])[1] - +(/ na \D*(\d+)/.exec(b) || [])[1]).join(''); return `<li><b>${q}${x.un ? `<small>${x.un}</small>` : ''}</b><span>${de ? `<i class="de${de === 'Projeto' ? '' : ' conta'}">${de}</i>` : ''}${esc(n)}<small>${esc(m)}</small>${onde ? `<span class="vai">${onde}</span>` : ''}</span></li>`; };
+  const g = GRUPOS_FERR.map((nome, k) => [nome, F.itens.filter(([, n, , x]) => (x && x.g !== undefined ? x.g : grupoFerr(n)) === k)]).filter(x => x[1].length), ondes = F.itens.flatMap(([, , , x]) => x && x.onde || []);
+  return `<section id="ferragens"><h3 class="eyebrow">${F.projeto ? 'Ferragens do projeto' : 'Ferragens prováveis'}</h3>${ondes.length ? `<p class="nota">Toque no ${ondes.some(o => o.chave) ? 'móvel para abrir' : 'lugar para ver a peça no desenho'}.</p>` : ''}${g.length ? g.map(([nome, l]) => `<h4>${nome}</h4><ul class="ferr">${l.map(li).join('')}</ul>`).join('') : '<p>Não deu para contar nenhuma com os arquivos anexados.</p>'}
   <h3 class="eyebrow">Ferramentas</h3><ul class="ferr">${F.uso.map(([n, m]) => `<li><span>${esc(n)}<small>${esc(m)}</small></span></li>`).join('')}</ul>
   <h3 class="eyebrow">Confirme antes de separar</h3><ul class="prova duvida">${F.confirme.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+}
 // ---------- manual: vista por dentro cotada, encaixes ampliados e passo a passo ----------
 // Os desenhos planos saem em mm de papel, para a letra ter sempre o mesmo tamanho.
 const r1 = v => fmt(Math.round(v * 10 + 0.01) / 10);
@@ -2719,7 +2736,7 @@ function passosDe(mod, M, F, todo = M) {
   const supoe = re => M.sup.filter(s => re.test(s));
   const passo = (tit, novas, txt, o = {}) => { const p = { tit, novas, antes: [...postas], txt: txt.filter(Boolean), ferr: (o.ferr || []).filter(Boolean), sup: o.sup || [], ...o.des }; passos.push(p); novas.forEach(c => postas.add(c)); return p; };
   const ondeFura = !M.corr ? 'A altura delas não está nos arquivos: marque pela ficha.' : M.corr.marcado ? 'Os furos estão na folha da corrediça.' : 'A distância da frente está na folha da corrediça. A altura não está nestes arquivos: ela vem no .json do projeto.';
-  const itemF = re => { const i = F.itens.find(([q, n]) => q && re.test(n)); return i && i[1]; }, dobr = itemF(/Dobradiça/), corr = itemF(/Corrediça|corrediça/), pares = `${gavs.length} ${/^Par/.test(corr || 'Par') ? (corr || (gavs.length > 1 ? 'pares de corrediça' : 'par de corrediça')).replace(/^P/, 'p') : '× ' + corr}`, nDob = portas.reduce((s, c) => s + canecosDe(pl, c).ys.length, 0);
+  const itemF = re => { const i = F.itens.find(([q, n]) => q && re.test(n)); return i && i[1]; }, dobr = itemF(/Dobradiça/), corr = itemF(/Corrediça|corrediça/), pares = `${gavs.length} ${/^Par/.test(corr || 'Par') ? (corr || (gavs.length > 1 ? 'pares de corrediça' : 'par de corrediça')).replace(/^P/, 'p') : `${gavs.length > 1 ? 'pares' : 'par'} de ${corr[0].toLowerCase()}${corr.slice(1)}`}`, nDob = portas.reduce((s, c) => s + canecosDe(pl, c).ys.length, 0);
 
   // portas do mesmo tamanho em outro modulo, com a dobradica em outra altura: nao podem ser trocadas
   const furosPorta = p => furosDe(pl, p).filter(f => f.d >= 34 && f.d <= 36).map(f => f.c).sort((a, b) => a - b), igualPorta = (a, b) => { const x = furosPorta(a), y = furosPorta(b), v = y.map(c => b.comp - c).sort((p, q) => p - q); return x.length === y.length && [y, v].some(l => x.every((c, i) => Math.abs(c - l[i]) < 2)); };
@@ -2862,6 +2879,8 @@ function icone(t, c = 0) { // desenho pequeno de cada ferragem, em mm
   if (t === 'dob') return papel(W, H, p('M1.5 2.5h6v8h-6z') + bola(3, 4, 0.6) + bola(3, 9, 0.6) + bola(6, 4, 0.6) + bola(6, 9, 0.6) + p('M4 5h9l2 .8v1.4l-2 .8H4z', '#c4c0b7') + p('M15.4 1h2.6v11h-2.6z') + bola(16.7, 2.2, 0.6) + bola(16.7, 10.8, 0.6) + bola(16.2, 6.5, 3.2, '#c4c0b7') + bola(16.2, 6.5, 2.2, aco));
   if (t === 'cor') return papel(W, H, p('M1 3.6h13v4H1z') + p('M1 7.6h20v2H1z', '#c4c0b7') + p('M20 5.4h1v2.2h-1z') + [2.6, 4, 6.8, 11.4].map(x => bola(x, 4.7, 0.4) + bola(x, 6.4, 0.4)).join(''));
   if (t === 'pux') return papel(W, H, p('M4 8.2v-3a1.2 1.2 0 0 1 1.2-1.2h11.6a1.2 1.2 0 0 1 1.2 1.2v3h-1.8v-2.4H5.8v2.4z', '#c4c0b7'));
+  if (t === 'can') return papel(W, H, p('M6 1h2v9.5h9v2H6z') + p('M8 5.2v5.3h5.3z', '#c4c0b7') + bola(7, 3.4, 0.5) + bola(15, 11.5, 0.5));
+  if (t === 'buc') return papel(W, H, p('M4 4.2h1.2v4.6H4z') + p('M5.2 4.8H16l2 1v1.4l-2 1H5.2z', '#f6f4ee') + p('M11 6.3h7v.4h-7z', '#4d4a45') + [7, 8.6, 10.2].map(x => p(`M${x} 4.1l.8.7h-.8zM${x} 8.9l.8-.7h-.8z`, '#f6f4ee')).join(''));
   if (t === 'tubo') return papel(W, H, p('M3 4.5h16a1 2 0 0 1 0 4H3a1 2 0 0 1 0-4z', '#c4c0b7') + `<ellipse cx="3" cy="6.5" rx="1" ry="2" fill="#fff" ${tr}/>`);
   if (t === 'sup') return papel(W, H, p('M8 2.5h6v5a3 3 0 0 1-6 0z') + p('M9.4 2.5h3.2v4.4a1.6 1.6 0 0 1-3.2 0z', '#fff') + bola(11, 9.3, 0.5));
   if (t === 'cen') return papel(W, H, p('M6 1.5h10v1.4H6z') + p('M10.4 2.9h1.2V6h-1.2z') + p('M9 6h4v4.5a2 2 0 0 1-4 0z') + p('M10 7h2v3.3a1 1 0 0 1-2 0z', '#fff'));
@@ -2971,7 +2990,7 @@ function folhaCorredica(M, linhas) { // corte de frente, vista de lado e a tabel
     <p><b>Traseira da gaveta:</b> a ficha pede furo de ${C.d3 ? 6 : 7} mm, a 7 mm da lateral e 11 mm acima da face de baixo do fundo.${C.gancho ? ` No projeto ele tem ${r1(C.gancho.d)} mm e está a ${r1(C.gancho.x)} mm da lateral. <b>Confira com o trilho na mão antes de alargar.</b>` : ''}</p>
     ${tr.length ? `<p class="sup">Suposição: a régua de trás com o centro a ${Math.round(C.f2)} mm da frente. É onde o trilho tem furo; o projeto não diz o lugar dele.</p>` : ''}</div></div>${furosPorPeca(M)}`;
 }
-const linhaHD = l => `<article class="hd${l.opc ? ' opc' : ''}"><b class="lt">${l.letra}</b>${icone(l.t, l.c)}<div><h4>${esc(l.nome)}</h4>${l.cod ? `<p class="cod">HD ${esc(String(l.cod))}</p>` : ''}<ul>${l.partes.map(p => `<li>${l.partes.length > 1 ? `<b>${p.q}</b> · ` : ''}${esc(p.onde)} <i>${p.tag}</i></li>`).join('')}</ul>${l.nota ? `<p>${esc(l.nota)}</p>` : ''}</div><b class="qt">${Number.isInteger(l.q) ? l.q : fmt(l.q)}${l.un ? `<small>${l.un}</small>` : ''}</b></article>`;
+const linhaHD = l => `<article class="hd${l.opc ? ' opc' : ''}"><b class="lt">${l.letra}</b>${icone(l.t, l.c)}<div><h4>${esc(l.nome)}</h4>${l.cod ? `<p class="cod">HD ${esc(String(l.cod))}</p>` : ''}${l.id === 'cor' && !l.nome.includes(LADOS) ? '<p>Cada par: um trilho de cada lado.</p>' : ''}<ul>${l.partes.map(p => `<li>${l.partes.length > 1 ? `<b>${p.q}</b> · ` : ''}${esc(p.onde)} <i>${p.tag}</i></li>`).join('')}</ul>${l.nota ? `<p>${esc(l.nota)}</p>` : ''}</div><b class="qt">${Number.isInteger(l.q) ? l.q : fmt(l.q)}${l.un ? `<small>${l.un}</small>` : ''}</b></article>`;
 function comprasInteiro(mod, M) { // soma dos modulos, mais o que so existe no movel inteiro
   const avisos = []; let tipoDob = '';
   const tot = [], mods = mod.conjunto.map(m => { const X = deduzir(m), F = ferragens(m, X), { passos, conta } = passosDe(m, X, F); tipoDob = tipoDob || F.dob; conta.forEach(c => avisos.push(`Módulo ${m.pecas[0].idMod}: ${c}`)); return { nome: m.pecas[0].idMod, l: ferragensHD(m, X, F, passos) }; }), chave = l => l.nome.replace(/ mm$/, '') + l.cod;
@@ -2980,7 +2999,7 @@ function comprasInteiro(mod, M) { // soma dos modulos, mais o que so existe no m
   const n = mods.length, mold = M.caixas.filter(c => c.mold), par = (c, q) => M.T < 17 && q && soma({ t: 'par', c, nome: `Parafuso 4 × ${c} mm, cabeça chata`, cod: HD_CHATO[4][c], partes: [{ tag: 'Sugestão' }] }, n, q);
   const { uniao, moldura: mo } = uniaoHD(mod, M); par(25, uniao); par(25, mo);
   tot.sort((a, b) => !!a.opc - !!b.opc);
-  return `<h3>Lista de compras</h3><p class="leg">Soma de todos os módulos. Códigos do catálogo da HD Ferragens. Compre uma sobra de parafusos.</p><table class="compras"><tr><th></th><th>Ferragem</th><th>HD</th>${mods.map(m => `<th>Mód. ${esc(m.nome)}</th>`).join('')}<th>União e moldura</th><th>Total</th></tr>${tot.map(l => `<tr${l.opc ? ' class="opc"' : ''}><td>${icone(l.t, l.c)}</td><td><b>${esc(l.nome)}</b><br><i>${[...l.tags].join(' · ')}</i></td><td>${esc(String(l.cod || '—'))}</td>${l.por.map(q => `<td>${q || ''}</td>`).join('')}<td><b>${l.t === 'tubo' ? Math.ceil(l.vaos / l.cabem) : l.por.reduce((a, b) => a + b, 0)}</b>${l.un ? `<br>${l.t === 'tubo' ? 'de 3 m' : l.un}` : ''}</td></tr>`).join('')}</table>
+  return `<h3>Lista de compras</h3><p class="leg">Soma de todos os módulos. Códigos do catálogo da HD Ferragens. Compre uma sobra de parafusos.</p><table class="compras"><tr><th></th><th>Ferragem</th><th>HD</th>${mods.map(m => `<th>Mód. ${esc(m.nome)}</th>`).join('')}<th>União e moldura</th><th>Total</th></tr>${tot.map(l => `<tr${l.opc ? ' class="opc"' : ''}><td>${icone(l.t, l.c)}</td><td><b>${esc(l.nome)}</b><br><i>${[...l.tags].join(' · ')}${l.id === 'cor' ? ' · cada par: um trilho de cada lado' : ''}</i></td><td>${esc(String(l.cod || '—'))}</td>${l.por.map(q => `<td>${q || ''}</td>`).join('')}<td><b>${l.t === 'tubo' ? Math.ceil(l.vaos / l.cabem) : l.por.reduce((a, b) => a + b, 0)}</b>${l.un ? `<br>${l.t === 'tubo' ? 'de 3 m' : l.un}` : ''}</td></tr>`).join('')}</table>
     ${M.T < 17 ? `<p class="leg"><b>União dos módulos:</b> 4 × 25, 6 em cada emenda, por dentro da lateral.${mold.length ? ' <b>Moldura:</b> 4 × 25, por dentro, 1 a cada 40 cm.' : ''} São sugestões.</p>` : ''}${tot.some(l => l.id === 'tip') ? `<p class="leg"><b>Portas sem puxador: escolha antes de comprar.</b> Ou puxador, com a dobradiça desta lista. Ou Tip-On, trocando todas as dobradiças pela de força inversa (HD ${(HD_DOB[tipoDob] || HD_DOB.reta)[2]}).</p>` : ''}${avisos.length ? `<p class="leg"><b>Confira:</b> ${avisos.map(esc).join(' ')}</p>` : ''}<p class="leg"><b>Fora do catálogo da HD:</b> cantoneira, bucha e parafuso para prender na parede.</p>`;
 }
 const temDentro = M => { const g = new Set(M.caixas.filter(c => c.gav !== undefined).map(c => c.gav)).size, d = M.caixas.some(c => tipoDe(c.p) === 'divisoria' && !c.fundo), p = M.caixas.filter(c => tipoDe(c.p) === 'prateleira').length, x = [g && `${g} ${g > 1 ? 'gavetas' : 'gaveta'}`, p && `${p} ${p > 1 ? 'prateleiras' : 'prateleira'}`, d && 'divisória'].filter(Boolean); return x.length ? ` · ${listaE(x)}` : ''; };
@@ -2998,7 +3017,7 @@ function paginasManual(mod, M, F, titulo) { // devolve o miolo de cada folha que
   if (inteiro) folhas.push(comprasInteiro(mod, M));
   else if (hd.length) {
     const det = alvo ? '' : detalheDobradica(M, pl, 78, hd.md);
-    folhas.push(`<h3>Ferragens: qual usar e onde</h3><p class="leg">Códigos do catálogo da HD Ferragens. <b>Projeto</b>: o arquivo pede. ${alvo ? '<b>Pelos furos</b>: contei no projeto. ' : ''}<b>Sugestão</b>: o arquivo não diz, e esta medida serve.${alvo ? ' A loja pode ter trocado alguma depois: confira com a lista dela.' : ' <b>Se quiser</b>: o arquivo não lista.'}</p><div class="ferr-hd"><div>${mapaFerragens(M, pl, hd, 78, det ? 158 : alvo ? 120 : 200)}<p class="leg">As letras mostram onde vai cada uma.${hd.some(l => l.id === 'fla' || l.fundo) ? ' Tracejado: o fundo, por trás.' : ''}</p>${det}</div><div>${hd.map(linhaHD).join('')}</div></div>`);
+    folhas.push(`<h3>Ferragens: qual usar e onde</h3><p class="leg">Códigos do catálogo da HD Ferragens. <b>Projeto</b>: o arquivo pede. ${alvo ? '<b>Pelos furos</b>: contei no projeto. ' : ''}<b>Sugestão</b>: o arquivo não diz, e esta medida serve.${alvo ? ' A loja pode ter trocado alguma depois: confira com a lista dela.' : ' <b>Se quiser</b>: o arquivo não lista.'}</p><div class="ferr-hd${alvo && hd.length > 6 ? ' cheia' : ''}"><div>${mapaFerragens(M, pl, hd, 78, det ? 158 : alvo ? 120 : 200)}<p class="leg">As letras mostram onde vai cada uma.${hd.some(l => l.id === 'fla' || l.fundo) ? ' Tracejado: o fundo, por trás.' : ''}</p>${det}</div><div>${hd.map(linhaHD).join('')}</div></div>`);
     if (alvo) { const f = folhaMarcas(M); if (f) folhas.push(f); }
     if (M.corr) folhas.push(folhaCorredica(M, hd));
   }
@@ -3151,7 +3170,7 @@ function montarMontagem() {
       </div>
       <div id="painel-ferragens" role="tabpanel" aria-labelledby="aba-ferragens">
         ${M.corr && M.corr.opcoes ? `<fieldset class="qual-corr"><legend>Qual corrediça vai usar?</legend>${M.corr.opcoes.map((n, k) => `<label><input type="radio" name="qualCorr" value="${k ? '' : 1}"${!k === M.corr.trocada ? ' checked' : ''}><span>${esc(n)}<small>${k ? 'É a que o projeto pede, mas a medida das gavetas não bate com ela.' : 'Bate com a medida das gavetas.'}</small></span></label>`).join('')}</fieldset>` : ''}
-        ${telaFerragens(ferr)}
+        ${telaFerragens(ferr, M)}
       </div>
       <div id="painel-conferencia" role="tabpanel" aria-labelledby="aba-conferencia">
         ${NUVEM && !inteiro ? '<div id="conferencia"></div>' : ''}
@@ -3171,6 +3190,8 @@ function montarMontagem() {
       </div>
     </div></div></div></div>`;
   ligaEscolha();
+  tela.querySelectorAll('[data-vai-movel]').forEach(b => { b.onclick = () => vaiPara(b.dataset.vaiMovel); });
+  tela.querySelectorAll('[data-mostra]').forEach(b => { b.onclick = () => { if (cena.modo !== 'tudo') modo('tudo'); marca(M.caixas[+b.dataset.mostra]); rolaFicha(); }; });
   tela.querySelectorAll('[data-so-modulo]').forEach(b => { b.onclick = () => vaiPara(b.dataset.soModulo); });
   tela.querySelectorAll('.etapas button').forEach(b => { b.onclick = () => { cena.etapa = +b.dataset.e; if (cena.sel && cena.etapa >= 0 && cena.sel.etapa > cena.etapa) cena.sel = null; if (cena.modo !== 'tudo') modo('tudo'); else des(); }; });
   tela.querySelectorAll('[name=qualCorr]').forEach(r => { r.onchange = () => { const g = lerJ('corredicaV1', {}), k = mod.pecas[0].idPeca; if (r.value) g[k] = 1; else delete g[k]; gravar('corredicaV1', JSON.stringify(g)); montarMontagem(); }; });
@@ -3333,7 +3354,7 @@ function montarMontagem() {
     <div class="vistas${temGav || inteiro ? ' quatro' : ''}${M.H > M.W * 1.6 ? ' alto' : ''}">${etapas.length > 2 ? v('Onde fica cada móvel', { cotas: true, letras: true, numeros: false }) + etapas.slice(0, 3).map((e, n) => v(`${n + 1}. ${ETAPAS[e]}`, { etapa: e, letras: true, numeros: false })).join('') : inteiro ? v('1. Montado', { cotas: true }) + (abre ? v(temPorta ? '2. Portas abertas' : '2. Gavetas abertas', { ab: 105 }) : v('2. Vista de trás', { ry: 148 })) + v(M.grupo && !M.grupo.base ? '3. Acabamentos separados' : '3. Módulos separados', { sep: 1 }) + v('4. Caixas por dentro, sem as frentes', { modo: 'caixa', sep: 0.35, ry: -12 }) : temGav ? v('1. Caixa separada', { ex: 1, modo: 'caixa' }) + v('2. Caixa, sem as frentes', { modo: 'caixa', cotas: true }) + v([...tiposGav.values()].every(l => l.length % gavetas.length === 0) ? `3. Gaveta separada (medidas iguais nas ${gavetas.length})` : `3. ${M.caixas.find(c => c.gav === 0).rot} separada`, { ex: 1, modo: 'gaveta' }) + v('4. Completo, gavetas abertas', { ab: 105 }) : v('Peças separadas', { ex: 1 }) + v('Montado', { cotas: true }) + (temPorta ? v('Portas abertas', { ab: 100 }) : v('Vista de trás', { ry: 148 }))}</div>
     <div class="m-corpo"><table><thead><tr><th>${grupos ? 'MÓVEL' : semMaq ? 'ITEM' : 'Nº'}</th><th>PEÇA${grupos ? 'S' : ''}</th><th>${grupos ? 'L × A × P (mm)' : 'C × L (mm)'}</th><th>${grupos ? '' : 'FITA'}</th></tr></thead><tbody>${grupos ? linhasLetra : M.grupo ? linhasGrupo : inteiro ? linhasInteiro : daCaixa.filter(c => !calcos.includes(c)).map(c => `<tr><td>${esc(c.num)}</td><td>${esc(c.nome)}</td><td>${fmt(c.p.comp)} × ${fmt(c.p.larg)}</td><td>${esc(fitaTxt(c.p))}</td></tr>`).join('')}${calcos.length && !inteiro ? `<tr><td>${calcos.length}×</td><td>${esc(calcos[0].p.desc)} (das gavetas)<br>${semMaq ? 'itens' : 'nº'} ${calcos.map(c => esc(c.num)).join(', ')}</td><td>${fmt(calcos[0].p.comp)} × ${fmt(calcos[0].p.larg)}</td><td>${esc(calcos[0].p.acab)}</td></tr>` : ''}${inteiro ? '' : linhasGav}</tbody></table>
     <div class="notas"><div class="qr-movel"></div>${bloco('Fita depois de colar', inteiro ? [] : linhasColagem(lista))}${bloco('SUPOSIÇÃO, CONFIRME NO PROJETO', M.sup)}${bloco('FORA DO DESENHO', foraTxt)}${bloco('SEM PASSO A PASSO', semManual && !M.dupla ? [semManual.replace(/^Sai sem o passo a passo: (.)/, (_, c) => c.toUpperCase())] : [])}${grupos ? bloco('PASSO A PASSO', ['Está na folha de cada móvel. Para sair junto, use o botão Imprimir da página.']) : ''}</div></div>
-    <div class="ferr-folha"><div>${bloco(ferr.projeto ? 'FERRAGENS DO PROJETO' : 'FERRAGENS PROVÁVEIS', ferr.itens.map(([q, n]) => [q, n].filter(x => x !== '').join(' ')))}</div><div>${bloco('FERRAMENTAS', [ferr.uso.map(([n]) => n).join(', ') + '.'])}</div><div>${bloco('CONFIRME ANTES DE SEPARAR', [ferr.confirme.join('. ') + '.'])}</div></div>
+    <div class="ferr-folha${ferr.completa ? ' toda' : ''}"><div>${bloco(ferr.projeto ? 'FERRAGENS DO PROJETO' : 'FERRAGENS PROVÁVEIS', ferr.itens.map(([q, n, , x = {}]) => [q, q && x.un ? x.un + ' de' : q && ferr.completa ? '×' : '', x.un ? n[0].toLowerCase() + n.slice(1) : n, x.det ? '· ' + x.det[0].toLowerCase() + x.det.slice(1) : '', q === '' && x.g === 3 ? '(só no total do projeto)' : x.curto || ''].filter(v => v !== '' && v !== undefined).join(' ')))}</div><div>${bloco('FERRAMENTAS', [ferr.uso.map(([n]) => n).join(', ') + '.'])}</div><div>${bloco('CONFIRME ANTES DE SEPARAR', [ferr.confirme.join('. ') + '.'])}</div></div>
     <div class="m-rod">${M.exato ? 'Peças no lugar gravado no projeto do Promob' : `Montagem deduzida das medidas${!temFuros(mod.pl) ? '' : ' e dos furos'}`}. Confira com o projeto antes de montar.</div>`;
   area.appendChild(d);
   for (const x of paginas) { const f = document.createElement('div'); f.className = 'folha mapa manual'; f.innerHTML = x; area.appendChild(f); }
@@ -4155,10 +4176,44 @@ async function lerPromob(dat, promob) {
     const preco = (await abrirZip(promob, /Price\.Smart$/i) || [])[0], x = preco && new DOMParser().parseFromString(new TextDecoder().decode(preco.dados), 'text/xml');
     if (x) for (const e of x.querySelectorAll('ITEM')) { const v = k => e.getAttribute(k) || '', q = parseFloat(v('QUANTITY').replace(',', '.')) * (parseFloat(v('REPETITION')) || 1); const setor = e.querySelector('SETOR'); if (setor && setor.getAttribute('REFERENCE') === 'ALMOXARIFADO' && q > 0 && v('DESCRIPTION')) kits.push([v('REFERENCE') || v('ID') || v('DESCRIPTION'), v('DESCRIPTION').replace(/\s*[-(]\s*kit 1 un\)?\s*$/i, ''), Math.round(q * 100) / 100]); }
   } catch {} // sem a lista de ferragens, o resto continua valendo
-  if (kits.length) pecas[0].kitsGeral = kits;
+  if (kits.length) {
+    pecas[0].kitsGeral = kits;
+    let cenas = []; try { cenas = (await abrirZip(promob, /\.ambient3d$/i) || []).map(a => new TextDecoder().decode(a.dados)); } catch {} // sem a cena, a ferragem de cada movel sai pelos furos
+    pecas[0].ferr = ferrDaCena(cenas, pecas, kits);
+  }
   const semLugar = pecas.filter(p => !p.pos).length, tortas = pecas.filter(p => p.torta).length, soma = f => pecas.reduce((s, p) => s + f(p).length * p.qtdN, 0);
   const falta = [semLugar && `${semLugar} peça(s) inclinada(s) ou sem posição no projeto ficam fora do desenho.`, tortas && `${tortas} peça(s) têm corte curvo ou em ângulo, e no desenho saem retas: ${pecas.filter(p => p.torta).slice(0, 5).map(p => p.peca).join(', ')}.`].filter(Boolean).join(' ');
   return { pecas, lida: [`projeto do Promob com ${pecas.reduce((s, p) => s + p.qtdN, 0)} peças em ${new Set(pecas.map(p => p.idMod + '|' + p.modulo)).size} módulos, ${soma(p => p.furos)} furos na face, ${soma(p => p.topos)} no topo e ${soma(p => p.rasgos)} rasgos. O número é o mesmo do romaneio. Este pacote não traz o mapa das chapas.`, ...(falta ? [falta] : [])] };
+}
+// Na cena do Promob a ferragem fica pendurada na peca dela, com o mesmo codigo do almoxarifado. O texto passa de 18 MB: e lido corrido, sem montar a arvore.
+// Parafuso de caixa, cavilha e cantoneira nao levam o codigo: contam pelo desenho deles, e so valem quando a soma da igual ao almoxarifado.
+const SEM_CODIGO = [[/^paraf_40/, /^aca_ope_par/], [/^cavilha/, /^aca_ope_cav/], [/^(kit_can|bucha|paraf_60)/, /^can_cap$/]];
+function ferrDaCena(cenas, pecas, kits) { // [[codigo, quantidade, IDs da peca (ou das pecas da gaveta)]]
+  const modDe = new Map(pecas.map(p => [p.idPeca, p.idMod])), codigos = new Set(kits.map(k => k[0])), conta = new Map(), fim = () => ({ id: '', uid: '', ref: '', pecas: [], ferr: [] });
+  const bota = (k, ids) => { const c = k + '|' + ids.join(); conta.set(c, (conta.get(c) || 0) + 1); };
+  for (const txt of cenas) {
+    const pilha = [fim()], re = /<INFORMACOES\b([^>]*)>|<\/INFORMACOES>|<ASSOCIATIONREGISTRY UNIQUEID="(\d+)"|<REFERENCE>([^<]*)</g;
+    for (let m; m = re.exec(txt);) {
+      const no = pilha[pilha.length - 1];
+      if (m[2] !== undefined) { if (!no.uid) no.uid = m[2]; continue; }
+      if (m[3] !== undefined) { if (!no.ref) no.ref = m[3]; continue; }
+      if (m[1] !== undefined) { if (!m[1].endsWith('/')) pilha.push({ ...fim(), id: (/\bID="([^"]*)"/.exec(m[1]) || [])[1] || '' }); continue; }
+      if (pilha.length < 2) continue;
+      pilha.pop(); const pai = pilha[pilha.length - 1];
+      if (codigos.has(no.ref)) no.ferr.push('=' + no.ref); else if (SEM_CODIGO.some(([, d]) => d.test(no.id))) no.ferr.push('~' + no.id);
+      if (modDe.has(no.uid)) no.pecas = [no.uid];
+      if (no.pecas.length && no.ferr.length) { const um = no.pecas.every(x => modDe.get(x) === modDe.get(no.pecas[0])); for (const k of no.ferr) bota(k, um ? no.pecas : []); no.ferr = []; } // a dona e a peca mais perto acima dela; na gaveta, a caixa toda
+      for (const x of no.pecas) pai.pecas.push(x); for (const x of no.ferr) pai.ferr.push(x);
+    }
+    for (const no of pilha) for (const k of no.ferr) bota(k, []);
+  }
+  const l = [...conta].map(([k, q]) => { const i = k.indexOf('|'), ids = k.slice(i + 1); return [k.slice(0, i), q, ids ? ids.split(',') : []]; });
+  return kits.flatMap(([cod, , q]) => {
+    const certas = l.filter(x => x[0] === '=' + cod); if (certas.length) return certas.map(x => [cod, x[1], x[2]]);
+    const regra = SEM_CODIGO.find(r => r[0].test(cod)), soma = new Map(); if (!regra) return [];
+    for (const [k, n, ids] of l) if (k[0] === '~' && regra[1].test(k.slice(1))) soma.set(ids.join(), (soma.get(ids.join()) || 0) + n);
+    return [...soma.values()].reduce((a, b) => a + b, 0) === q ? [...soma].map(([ids, n]) => [cod, n, ids ? ids.split(',') : []]) : [];
+  });
 }
 function lerCorteCloud(d) { // so a lista que vai para o Corte Cloud: sem ID e sem o lugar das pecas
   const n = x => { const y = parseFloat(x); return y > 0 ? Math.round(y * 100) / 100 : null; };
@@ -4317,7 +4372,8 @@ function passosPromob(mod, K, alvo) {
   const kg = Math.round([...postas].reduce((s, c) => s + c.p.comp * c.p.larg * (c.p.esp || T), 0) * 7.3e-7 / 5) * 5, rod = alvo.grupo && alvo.grupo.rodape || [], parede = kitProjeto(pl, /cantoneira/i)[0];
   const extrasCaixa = alvo.conj ? alvo.conj.caixas.filter(c => c.mod > 0) : [];
   const ent = entornoPromob(mod, K, alvo), atras = extrasCaixa.filter(c => ent.atras(c));
-  passo('Coloque no lugar e nivele', [], [kg >= 40 && `Só a caixa pesa uns ${kg} kg. Levante em ${kg > 60 ? '3' : '2'} pessoas.`, rod.length ? `Vai em cima do rodapé ${listaE(rod.map(x => numerosDe(x.m.pecas)))}: monte e nivele o rodapé antes. A base fica a ${ent.alto} mm do piso.` : aereo ? `Marque a linha de nível na parede: no projeto, embaixo da caixa fica a ${ent.alto} mm do piso.` : ent.alto > 3 ? `Embaixo da caixa fica a ${ent.alto} mm do piso: precisa de uma base dessa altura.` : 'Nivele a partir do ponto mais alto do piso.', ...ent.lados, atras.length && `A ${numsDe(atras)} vai atrás: veja o último passo antes de fixar.`, ent.longe > 300 ? ent.lados.length && 'Prenda no móvel vizinho.' : `Prenda na parede${ent.lados.length ? ' e nos móveis vizinhos' : ''}.`], { sup: [ent.longe > 300 && '!No projeto este móvel não encosta em parede: confirme como ele é preso.', rod.length && Math.abs(ent.alto - ent.topo(rod)) > 1 && `!No projeto o rodapé tem ${ent.topo(rod)} mm e esta caixa está a ${ent.alto}. Confirme a altura para alinhar com os vizinhos.`, (t => t && `!O rodapé ${numerosDe(t.x.m.pecas)} está solto no projeto, mas mede o mesmo que este móvel${t.com.length ? ` junto com o ${t.com[0]} (${t.soma} = ${Math.round(t.L)} mm)` : ` (${Math.round(t.L)} mm)`}: confirme se é o dele.`)(alvo.grupo && alvo.grupo.talvez), ent.longe > 300 ? '' : parede ? `!Cantoneiras de parede: o projeto lista ${parede[2]} para o ambiente inteiro e não diz quantas vão em cada móvel.` : '!A fixação na parede não aparece no projeto.'] });
+  const cant = kitDe(pl, [...K.caixas, ...extrasCaixa], /cantoneira/i), bucha = kitDe(pl, [...K.caixas, ...extrasCaixa], /^bucha/i), pared = kitDe(pl, [...K.caixas, ...extrasCaixa], /parafuso.*parede/i), juntos = cant && bucha && pared && bucha.onde === cant.onde && pared.onde === cant.onde, un = (x, id) => x && { id, q: x.q, onde: x.onde, nome: x.nome, nota: id === 'can' && juntos ? `Com ${x.q} buchas 8 mm e ${x.q} parafusos de 60 mm.` : '', txt: id === 'can' && juntos ? `${x.q} cantoneiras, ${x.q} buchas 8 mm e ${x.q} parafusos 60 mm` : `${x.q} × ${x.nome[0].toLowerCase()}${x.nome.slice(1)}` };
+  passo('Coloque no lugar e nivele', [], [kg >= 40 && `Só a caixa pesa uns ${kg} kg. Levante em ${kg > 60 ? '3' : '2'} pessoas.`, rod.length ? `Vai em cima do rodapé ${listaE(rod.map(x => numerosDe(x.m.pecas)))}: monte e nivele o rodapé antes. A base fica a ${ent.alto} mm do piso.` : aereo ? `Marque a linha de nível na parede: no projeto, embaixo da caixa fica a ${ent.alto} mm do piso.` : ent.alto > 3 ? `Embaixo da caixa fica a ${ent.alto} mm do piso: precisa de uma base dessa altura.` : 'Nivele a partir do ponto mais alto do piso.', ...ent.lados, atras.length && `A ${numsDe(atras)} vai atrás: veja o último passo antes de fixar.`, ent.longe > 300 ? ent.lados.length && 'Prenda no móvel vizinho.' : `Prenda na parede${ent.lados.length ? ' e nos móveis vizinhos' : ''}.`, cant && `Cantoneira de parede: ${cant.onde}.`], { uso: [un(cant, 'can'), ...(juntos ? [] : [un(bucha, 'buc'), un(pared, 'ppa')])], sup: [ent.longe > 300 && '!No projeto este móvel não encosta em parede: confirme como ele é preso.', rod.length && Math.abs(ent.alto - ent.topo(rod)) > 1 && `!No projeto o rodapé tem ${ent.topo(rod)} mm e esta caixa está a ${ent.alto}. Confirme a altura para alinhar com os vizinhos.`, (t => t && `!O rodapé ${numerosDe(t.x.m.pecas)} está solto no projeto, mas mede o mesmo que este móvel${t.com.length ? ` junto com o ${t.com[0]} (${t.soma} = ${Math.round(t.L)} mm)` : ` (${Math.round(t.L)} mm)`}: confirme se é o dele.`)(alvo.grupo && alvo.grupo.talvez), ent.longe > 300 || cant ? '' : parede ? `!Cantoneiras de parede: o projeto lista ${parede[2]} para o ambiente inteiro e não diz quantas vão em cada móvel.` : '!A fixação na parede não aparece no projeto.'] });
   if (gavs.length) {
     const fr = gavs.map(g => g.find(c => c.frente)).filter(Boolean), lf = ligas.filter(l => fr.includes(l.b)), nf = soma(lf), folgas = fr.slice(1).map((c, i) => [fr[i], c, c.b[2] - fr[i].b[3]]).filter(x => x[2] > 0);
     passo(gavs.length > 1 ? 'Coloque as gavetas e as frentes' : 'Coloque a gaveta e a frente', gavs.flat(), ['Encaixe a gaveta nos trilhos e teste se corre.', fr.length && `Prenda a${fr.length > 1 ? 's frentes' : ' frente'} ${numsDe(fr)}${fr.length > 1 ? ', de baixo para cima' : ''}. ${fr.length > 1 ? 'A de baixo fica' : 'Ela fica'} a ${r1(fr[0].b[2])} mm da ponta de baixo da lateral, com ${r1(fr[0].b[0])} mm de folga de cada lado.`, ...folgas.map(([a, b, v]) => `Entre a ${a.num} e a ${b.num}: ${r1(v)} mm.`), nf ? `Parafuse por dentro da gaveta: ${listaE(fr.map(c => [soma(lf.filter(l => l.b === c)), c]).filter(v => v[0]).map(([n, c]) => `${n} na ${c.num}`))}.` : ''], { uso: [nf && { id: 'pfr', q: nf, onde: 'frente da gaveta, por dentro da contra frente', txt: `${nf} parafusos 4 × 25 mm` }], sup: [fr.length && !nf && '!O projeto não traz o furo que prende a frente nesta gaveta.'], des: { mostra: fr, antesTudo: true, ab: 38, soFrente: fr } });
@@ -4341,22 +4397,27 @@ function passosPromob(mod, K, alvo) {
     const mundo = { giro: 0, origem: [0, 0, 0], caixas: alvo.conj.caixas.map(c => ({ ...c, b: c.p.pos })) }, L = ligasPromob(mundo), le = L.ligas.filter(l => l.a.mod > 0 || l.b.mod > 0), presas = new Set(le.flatMap(l => [l.a.num, l.b.num])), soltas = extrasCaixa.filter(c => !presas.has(c.num)); sobra.push(...L.sobra.filter(([c]) => c.mod > 0));
     passos.push({ tit: 'Ponha o acabamento', novas: extrasCaixa, antes: cx, mundo: alvo.conj, txt: [le.length && `Antes, na bancada: ${onde(le).join(' ').replace(/^P/, 'p')}`, ...[...g].map(([k, l]) => `${k.split('|')[0]}: ${listaE(l.sort((a, b) => a.num - b.num).map(c => `${c.num} (${fmt(c.p.comp)} × ${fmt(c.p.larg)})`))}${k.split('|')[1] ? ', ' + (l.length > 1 ? k.split('|')[1].replace('deitada', 'deitadas').replace('passa ', 'passam ').replace('começa ', 'começam ').replace('vai até', 'vão até').replace('rente ', 'rentes ').replace('encostada', 'encostadas') : k.split('|')[1]) : ''}.`), (l => l.length && `A ${numsDe(l)} passa${l.length > 1 ? 'm' : ''} da largura deste móvel e pega${l.length > 1 ? 'm' : ''} os vizinhos: prenda depois que eles estiverem no lugar.`)(extrasCaixa.filter(c => c.b[1] - c.b[0] > lim[1] - lim[0] + 40)), 'Confira o alinhamento e só depois prenda.'].filter(Boolean), ferr: [], uso: [paraf(soma(le), 'peças do acabamento, entre si')].filter(u => u.q), sup: [le.length ? `!O projeto não diz como este conjunto${soltas.length ? ` e a ${numsDe(soltas)}` : ''} se prende${soltas.length ? 'm' : ''} no móvel: cola ou parafuso.` : '!Cola ou parafuso: o projeto não diz como estas chapas são presas.', alvo.grupo.palpite.length && (l => `O projeto não diz de que móvel ${l.length > 1 ? 'são' : 'é a peça'} ${listaE(l)}. ${l.length > 1 ? 'Ficaram aqui porque encostam' : 'Ficou aqui porque encosta'} nele.`)(alvo.grupo.palpite.flatMap(x => x.m.pecas.map(p => p.item)).sort((a, b) => a - b))].filter(Boolean), ex: 0, destaque: true });
   }
-  const conta = []; if (sobra.length) conta.push(`Furo sem par no projeto: ${[...new Set(sobra.map(([c]) => c))].map(c => `${sobra.filter(x => x[0] === c).length} na ${c.num}`).join(', ')}. ${sobra.length > 1 ? 'Ficam' : 'Ele fica'} sem parafuso.`);
+  const semPar = [...new Set(sobra.map(([c]) => c))].map(c => [c.num, sobra.filter(x => x[0] === c).length]);
+  const conta = []; if (sobra.length) conta.push(`Furo sem par no projeto: ${[...new Set(sobra.map(([c]) => c))].map(c => `${sobra.filter(x => x[0] === c).length} na ${c.num}`).join(', ')}. ${sobra.length > 1 ? 'Confirme se levam' : 'Confirme se leva'} parafuso: não há peça na frente.`);
+  passos.semPar = { q: sobra.length, onde: listaE(semPar.map(([n, q]) => `${q} na ${n}`)) }; // o projeto conta parafuso ali, mas nao ha peca na frente do furo
   return { passos, conta };
 }
 const nGav = g => (/Gaveta (\d+)/.exec((g.find(c => c.rot) || {}).rot) || [])[1] || '1'; // o mesmo numero da primeira folha: a 1 e a de cima
 const numerosDe = l => { const n = l.map(p => p.item).sort((a, b) => a - b), seg = n.every((v, i) => !i || v === n[i - 1] + 1); return n.length > 2 && seg ? `${n[0]} a ${n[n.length - 1]}` : listaE(n); };
-const nomeKit = t => String(t).replace(/\s+-\s+(A.o Niquelado|Anodizado Cinza|Cinza Multimarca|Leve Multimarca|Multimarcas?)\b/gi, '').replace(/(\d)\s*mm/g, '$1 mm').trim();
+const nomeKit = t => limpaKit('', t).nome; // o mesmo nome da tela
+const kitDe = (pl, caixas, re) => { const kit = kitProjeto(pl, re)[0], ferr = (pl.pecas.find(p => p.ferr) || {}).ferr || [], l = kit ? caixas.map(c => ({ c, q: ferr.filter(x => x[0] === kit[0] && x[2][0] === c.p.idPeca).reduce((s, x) => s + x[1], 0) })).filter(x => x.q) : []; return l.length ? { nome: limpaKit(kit[0], kit[1]).nome, q: l.reduce((s, x) => s + x.q, 0), onde: listaE(l.map(x => `${x.q} na ${x.c.num}`)) } : null; }; // quantas deste movel, e em que peca
 function ferrPromob(mod, K, passos) { // uma linha por produto, na ordem em que aparece nos passos
   const { pl } = mod, codigo = re => pl.pecas.some(p => (p.kitsGeral || []).some(k => re.test(k[0]))), linhas = [], kit = re => (kitProjeto(pl, re)[0] || [])[1], comp = Math.max(0, ...K.caixas.filter(c => c.gav !== undefined && !c.frente).map(c => c.b[5] - c.b[4])), certo = dobradicasPromob(pl);
   const trilho = kitProjeto(pl, /trilho|corredi.a/i).map(k => [k, +(/(\d{3})\s*mm/.exec(k[1]) || [])[1]]).filter(([, n]) => n && !/parafuso/i.test(n)).map(([k, n]) => [k, n, Math.abs(n - comp)]).sort((a, b) => a[2] - b[2])[0], gavN = new Set(K.caixas.filter(c => c.gav !== undefined).map(c => c.gav)).size, fg = K.folgaGav, gavFundo = trilho && trilho[2] < 40;
-  const P = { par: { t: 'par', c: 40, nome: 'Parafuso 4 × 40 mm, cabeça chata', cod: 421, tag: 'Pelos furos', nota: codigo(/^paraf_40/) ? 'A quantidade vem dos furos. A lista do projeto pede o de 40 mm (paraf_40).' : 'A quantidade vem dos furos. O tamanho o projeto não diz: 4 × 40 é o usual em chapa de 15.' }, pfr: { t: 'par', c: 25, nome: 'Parafuso 4 × 25 mm, cabeça chata', cod: 418, tag: 'Pelos furos', nota: 'Atravessa a contra frente e entra 10 mm na frente, a fundura do furo.' },
-    ova: { t: 'ova', c: 16, nome: 'Parafuso 4 × 16 mm, cabeça oval', cod: 490, tag: 'Sugestão', nota: `Um em cada marca da chapa.${codigo(/^paraf_16/) ? ' A lista do projeto pede o de 16 mm (paraf_16).' : ''}` }, ptr: { t: 'par', c: 14, nome: 'Parafuso 3,5 × 14 mm, cabeça chata', cod: 408, tag: 'Sugestão', nota: `A cabeça tem de sumir no trilho, senão ele não corre.${codigo(/^paraf_16/) ? ' A lista do projeto pede o de 16 mm, que quase atravessa a chapa de 15.' : ''}`, trilho: true }, fla: { t: 'fla', c: 25, nome: 'Parafuso 3,5 × 25 mm, flangeado', cod: 483, tag: 'Sugestão', nota: 'A cabeça larga segura a chapa fina. Fure antes com broca de 2,5 mm.' },
+  const P = { par: { t: 'par', c: 40, nome: 'Parafuso 4 × 40 mm, cabeça chata', cod: 421, tag: 'Pelos furos', nota: codigo(/^paraf_40/) ? kitDe(pl, K.caixas, /parafuso.*caixa/i) ? 'O projeto pede o de 40 mm.' : 'A quantidade vem dos furos. A lista do projeto pede o de 40 mm (paraf_40).' : 'A quantidade vem dos furos. O tamanho o projeto não diz: 4 × 40 é o usual em chapa de 15.' }, pfr: { t: 'par', c: 25, nome: 'Parafuso 4 × 25 mm, cabeça chata', cod: 418, tag: 'Pelos furos', nota: 'Atravessa a contra frente e entra 10 mm na frente, a fundura do furo.' },
+    ova: { t: 'ova', c: 16, nome: 'Parafuso 4 × 16 mm, cabeça oval', cod: 490, tag: 'Sugestão', nota: `Um em cada marca da chapa.${codigo(/^paraf_16/) ? ' O projeto pede o de 16 mm.' : ''}` }, ptr: { t: 'par', c: 14, nome: 'Parafuso 3,5 × 14 mm, cabeça chata', cod: 408, tag: 'Sugestão', nota: `A cabeça tem de sumir no trilho, senão ele não corre.${codigo(/^paraf_16/) ? ' A lista do projeto pede o de 16 mm, que quase atravessa a chapa de 15.' : ''}`, trilho: true }, fla: { t: 'fla', c: 25, nome: 'Parafuso 3,5 × 25 mm, flangeado', cod: 483, tag: 'Sugestão', nota: 'A cabeça larga segura a chapa fina. Fure antes com broca de 2,5 mm.' },
     dob: { t: 'dob', nome: 'Dobradiça reta de 35 mm, com amortecedor', cod: 379, tag: certo ? 'Projeto' : 'Pelas medidas', nota: `${kit(/dobradi.a reta(?!.*165)/i) ? `O projeto pede ${/FGV/i.test(kit(/dobradi.a reta(?!.*165)/i)) ? 'a da FGV' : nomeKit(kit(/dobradi.a reta(?!.*165)/i))}; esta é a da HD do mesmo tipo.` : ''} Não misture as marcas: o calço muda.` }, dobc: { t: 'dob', nome: 'Dobradiça curva de 35 mm, com amortecedor', cod: 380, tag: certo ? 'Projeto' : 'Pelas medidas', nota: 'Só nas portas que fecham na divisória, onde ela divide o lugar com outra porta.' },
     cor: { t: 'cor', un: gavN > 1 ? 'pares' : 'par', nome: gavFundo ? nomeKit(trilho[0][1]) : 'Corrediça', tag: gavFundo ? 'Projeto' : 'Confirme', nota: `${gavFundo ? '' : 'Não achei na lista do projeto uma que feche com a gaveta. '}${fg === undefined ? 'Meça a folga antes de comprar.' : `A gaveta tem ${r1(fg)} mm de folga de cada lado${fg >= 12.5 && fg <= 13.6 ? ', certo para o trilho telescópico comum, que pede 12,7' : '. Confirme se o trilho aceita'}.`}` },
-    pis: { t: 'tubo', nome: kit(/pist.o/i) ? nomeKit(kit(/pist.o/i)) : 'Pistão', tag: 'Projeto' }, pux: { t: 'pux', nome: kitProjeto(pl, /puxador/i).length === 1 ? nomeKit(kit(/puxador/i)) : 'Puxador', tag: 'Projeto' } };
-  const ordem = ['par', 'pfr', 'dob', 'dobc', 'ova', 'cor', 'ptr', 'fla', 'pis', 'pux'];
-  passos.forEach((p, i) => { for (const u of p.uso) { let l = linhas.find(x => x.id === u.id); if (!l) linhas.push(l = { id: u.id, partes: [], ...P[u.id] }); l.partes.push({ q: u.q, onde: `Passo ${i + 1}: ${u.onde}`, tag: l.tag }); } });
+    pis: { t: 'tubo', nome: kit(/pist.o/i) ? nomeKit(kit(/pist.o/i)) : 'Pistão', tag: 'Projeto' }, pux: { t: 'pux', nome: kitProjeto(pl, /puxador/i).length === 1 ? nomeKit(kit(/puxador/i)) : 'Puxador', tag: 'Projeto' },
+    can: { t: 'can', tag: 'Projeto' }, buc: { t: 'buc', tag: 'Projeto' }, ppa: { t: 'par', c: 40, tag: 'Projeto' } };
+  const ordem = ['par', 'pfr', 'dob', 'dobc', 'ova', 'cor', 'ptr', 'fla', 'pis', 'pux', 'can', 'buc', 'ppa'];
+  passos.forEach((p, i) => { for (const u of p.uso) { let l = linhas.find(x => x.id === u.id); if (!l) linhas.push(l = { id: u.id, partes: [], ...(u.nome ? { nome: u.nome, nota: u.nota } : {}), ...P[u.id] }); l.partes.push({ q: u.q, onde: `Passo ${i + 1}: ${u.onde}`, tag: l.tag }); } });
+  const sp = passos.semPar, lp = linhas.find(l => l.id === 'par'); if (sp && sp.q && lp) lp.partes.push({ q: sp.q, onde: `Confirme: furo sem peça na frente, ${sp.onde}`, tag: 'Projeto' });
   linhas.sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id)).forEach((l, i) => { l.letra = String.fromCharCode(65 + i); l.q = l.partes.reduce((s, p) => s + p.q, 0); });
   for (const p of passos) { p.liga = new Map(); for (const u of p.uso) { const l = linhas.find(x => x.id === u.id), t = typeof u.txt === 'function' ? u.txt(u.q) : u.txt; if (l.tag === 'Sugestão') (p.sug = p.sug || []).push([t, l]); else { p.ferr.push(t); p.liga.set(t, l); } } }
   return linhas;
@@ -4472,21 +4533,66 @@ function faixaLetras(mods, deds, mod) { // no lugar da lista comprida: uma letra
     return `<nav class="letras" aria-label="Móveis do projeto"><div class="fila tudo"><span>${esc(m.pl.cliente || 'Projeto')}</span><div>${cartao({ chave: m.chave, nome: 'Projeto inteiro', medida: `${gs.filter(g => g.letra).length} móveis · ${nPecas(m)}`, dica: 'Projeto inteiro', foto, dentro: m === mod })}</div></div>${fila('Chão', gs.filter(g => g.base))}${fila('Balcões', gs.filter(g => g.letra && !g.alto))}${fila('Aéreos', gs.filter(g => g.alto))}${fila('Soltos', gs.filter(g => g.solto))}</nav>`;
   }).join('');
 }
-function ferragensPromob(mod, itens, uso, confirme) {
+const ANEXA = 'Este projeto foi aberto antes desta novidade. Anexe o .rar de novo para ver a ferragem certa de cada móvel', LADOS = ' (um trilho de cada lado)';
+const COMUNS = /(?<=\s)(Telescópic[oa]|Invers[oa]|Ret[oa]|Curv[oa]|Reforçad[oa]|Capa|Branc[oa]|Plástic[oa]|Madeira|Fixação)(?=\s|$)/g;
+function limpaKit(cod, texto) { // nome do almoxarifado em portugues simples: { nome, det, un }
+  const partes = String(texto).replace(/^kit\s+/i, '').split(/\s+-\s+/), marca = [], arruma = t => t.replace(/(\d)\s*mm\b/gi, '$1 mm').replace(/(\d)\s*n\b/gi, '$1 N').replace(/\s+graus\b/gi, '°').replace(/(\d+)x(\d+)$/i, '$1 × $2 mm');
+  let nome = arruma(partes.shift()), cor = '';
+  const tapa = /^cartela tapa furos?\s*(\d+ mm)?\s*(.*)$/i.exec(nome); if (tapa) { nome = ['Cartela de tapa-furo', tapa[1]].filter(Boolean).join(' '); cor = tapa[2] && 'cor ' + tapa[2]; }
+  nome = nome.replace(COMUNS, x => x.toLowerCase()).replace(/^trilho telescópico/i, 'Corrediça telescópica').replace(/^parafuso fixação de caixas/i, 'Parafuso para montar a caixa').replace(/^parafuso fixação de parede/i, 'Parafuso de parede').replace(/^parafuso dobradiças ou corrediças/i, 'Parafuso de dobradiça ou corrediça');
+  const tam = /^(?:paraf_(\d+)|bucha_(\d+)mm)/.exec(cod); if (tam && !/\d/.test(nome)) nome += `${tam[1] ? ',' : ''} ${tam[1] || tam[2]} mm`;
+  const det = partes.map(x => arruma(x).replace(/\b(FGV ?TN|FGV|Multimarcas?|Guararapes|Arauco|Duratex|Hardt|Hettich|H[aä]fele|Blum|HD)\b/gi, m => { marca.push(m); return ''; }).trim()).filter(Boolean).map(x => x.replace(/\bamortecida\b\s*/i, 'com amortecedor, ').replace(/,\s*$/, '').toLowerCase());
+  const txt = [cor, ...det].filter(Boolean).join(', '), livre = marca.some(m => /^multimarca/i.test(m)), m = marca.find(m => !/^multimarca/i.test(m)), par = /^Corrediça/.test(nome);
+  return { nome: nome + (par ? LADOS : ''), un: par ? 'par' : '', det: [txt && txt[0].toUpperCase() + txt.slice(1), m ? `marca ${m}` : livre ? 'multimarca' : ''].filter(Boolean).join(', ') };
+}
+const marcasDe = p => (p.furos || []).filter(f => f.d < 5 && f.prof < 3).length * p.qtdN; // marca rasa: onde entra o parafuso da dobradica e da corredica
+function semParPromob(mod, M) { // furos de parafuso que o projeto conta e que nao tem peca na frente
+  if (mod.tudo || !M || !M.exato) return null; const alvo = alvoPromob(mod, M); if (!alvo) return null;
+  const s = passosPromob(alvo.m, alvo.K, alvo).passos.semPar; return s && s.q ? s : null;
+}
+function listaPromob(mod, M) { // a ferragem deste movel, ou do projeto inteiro somada; vazio quando o arquivo nao diz a de cada movel
+  const { pl, pecas } = mod, ferr = (pl.pecas.find(p => p.ferr) || {}).ferr, kits = pl.pecas.flatMap(p => p.kitsGeral || []); if (!ferr || !ferr.length) return null;
+  const meus = new Set(pecas.map(p => p.idPeca)), soma = l => l.reduce((s, x) => s + x[1], 0), itens = [], sp = semParPromob(mod, M);
+  const donos = mod.tudo && (M.grupos ? M.grupos.map(g => ({ nome: g.nome, curto: g.letra || g.nome, chave: g.chave, ids: new Set(g.l.flatMap(x => x.m.pecas.map(p => p.idPeca))) })) : mod.conjunto.map(m => ({ nome: m.nome, curto: nomeCurto(m), chave: m.chave, ids: new Set(m.pecas.map(p => p.idPeca)) })));
+  for (const [cod, texto, total] of kits) {
+    let curto = ''; const { nome, det, un } = limpaKit(cod, texto), pelaMarca = /^paraf_16/.test(cod), tudo = pelaMarca ? pl.pecas.map(p => [cod, marcasDe(p), [p.idPeca]]).filter(x => x[1]) : ferr.filter(x => x[0] === cod), l = tudo.filter(x => meus.has(x[2][0])), n = soma(tudo), nota = [det];
+    const na = /^dobradi.a (reta|curva)(?! *\d)/i.exec(nome); if (na && /amortecedor/.test(det)) nota.push(`Na HD, a do mesmo tipo é a cód. ${HD_DOB[na[1].toLowerCase()][0]}`);
+    const poe = (q, g, de, onde) => itens.push([q, nome, nota.filter(Boolean).join('. ') + (nota.some(Boolean) ? '.' : ''), { g, de, un: un && (q > 1 ? 'pares' : 'par'), det, onde, curto }]);
+    if (mod.tudo) {
+      const onde = donos.map(d => ({ q: soma(tudo.filter(x => d.ids.has(x[2][0]))), chave: d.chave, nome: d.nome, curto: d.curto })).filter(o => o.q), nosMoveis = onde.reduce((s, o) => s + o.q, 0);
+      if (!n) nota.push('O projeto só dá o total, sem dizer quantas são de cada móvel');
+      else if (pelaMarca) nota.push(`Nas chapas contei ${n} marcas para ele${n < total ? `. Dos outros ${fmt(total - n)}, o projeto não diz o lugar` : n > total ? `, ${fmt(n - total)} a mais que na lista` : ''}`);
+      else if (n !== total) nota.push(`Não fecha: nos móveis achei ${n}, e a lista do projeto pede ${fmt(total)}`);
+      else if (nosMoveis < n) nota.push(`${n - nosMoveis} sem móvel certo no projeto`);
+      poe(total, grupoFerr(nome), 'projeto', onde);
+    } else if (!n) { nota.push(`${fmt(total)} no projeto inteiro`); poe('', 3, 'projeto', []); }
+    else if (l.length) {
+      if (pelaMarca) nota.push(`Um em cada marca da chapa. O projeto só dá o total, ${fmt(total)} no projeto inteiro, e não reparte por móvel`);
+      else if (n !== total) nota.push(`Confira: nos móveis achei ${n}, e a lista do projeto pede ${fmt(total)}`);
+      if (/^paraf_40/.test(cod) && sp) nota.push(`Confirme ${sp.q} deles: o furo não tem peça na frente (${sp.onde})`);
+      if (/^paraf_40/.test(cod)) { const fr = pecas.reduce((s, p) => s + (/^Frente da gaveta/.test(p.desc) ? p.furos.filter(f => f.d < 5 && f.prof > 2 && f.prof < p.esp - 0.6).length * p.qtdN : 0), 0); if (fr) curto = `(${fr} na frente das gavetas: use de 25 mm)`, nota.push(`${fr} deles prendem a frente das gavetas: ali use de 25 mm, porque o de 40 passa das duas chapas`); }
+      poe(soma(l), grupoFerr(nome), pelaMarca ? 'furos' : 'projeto', l.map(x => ({ q: x[1], ids: x[2] })));
+    }
+  }
+  return itens;
+}
+function ferragensPromob(mod, M, itens, uso, confirme) {
   const { pecas } = mod; const fino = pecas.some(p => tipoDe(p) === 'fundo' && p.esp < 10); uso = uso.filter(([n]) => !/^(Lápis e gabarito|Escareador|Broca de 2,5)/.test(n)); // o calco e a corredica ja vem marcados na chapa
   if (fino) uso.push(['Broca de 2,5 mm', 'furar o fundo antes do parafuso']);
   if (mod.tudo && pecas.some(p => (p.kitsGeral || []).some(k => /bucha_8/.test(k[0])))) uso.push(['Furadeira de impacto e broca de 8 mm', 'buchas na parede']);
-  const geral = mod.tudo && pecas.flatMap(p => p.kitsGeral || []);
+  const geral = mod.tudo && pecas.flatMap(p => p.kitsGeral || []), certa = listaPromob(mod, M), refaz = !mod.pl.qr && !mod.pl.pecas.some(p => p.ferr) && mod.pl.pecas.some(p => p.kitsGeral);
   const fundos = itens.filter(([, n]) => /^Parafusos para o fundo/.test(n) && pecas.some(p => tipoDe(p) === 'fundo' && p.esp < 10)), fica = confirme.filter(x => !/^(Comprimento e tipo do parafuso|Modelo da dobradiça|Tipo e comprimento da corrediça|Corrediça oculta|Quantidade de corrediças|Puxador|Pés ou rodapé)/.test(x));
-  if (geral && geral.length) return { itens: geral.map(([cod, nome, q]) => [q, nome, 'Código no projeto: ' + cod]), uso, confirme: ['Se a loja trocou alguma ferragem depois, a lista daqui não sabe: ela é a que saiu do Promob', ...fica], projeto: true };
+  if (geral && geral.length && !certa) return { itens: geral.map(([cod, nome, q]) => [q, nome, 'Código no projeto: ' + cod]), uso, confirme: ['Se a loja trocou alguma ferragem depois, a lista daqui não sabe: ela é a que saiu do Promob', ...(refaz ? [ANEXA] : []), ...fica], projeto: true };
   const l = [], conta = (de, serve) => pecas.reduce((s, p) => s + p.qtdN * (p[de] || []).filter(serve).length, 0), bota = (q, n, m) => { if (q) l.push([q, n, m]); }, lat = pecas.filter(p => /^Lateral.*gaveta/.test(p.desc)), porComp = new Map();
-  bota(conta('topos', f => f.d < 5) + conta('furos', f => f.d < 5 && f.prof > 2 && f.prof < 14), 'Parafusos para montar a caixa', 'um por furo guia no topo ou na face da peça');
-  bota(conta('topos', f => f.d >= 5) / 2, 'Cavilhas de madeira', 'uma para cada par de furos de topo');
-  bota(conta('furos', f => f.d >= 34 && f.d <= 36), 'Dobradiças de caneco de 35 mm', 'uma por furo de caneco. O tipo (reta, curva, 165°) está na lista do projeto inteiro');
+  const falta = re => !certa || !mod.pl.pecas.some(p => (p.kitsGeral || []).some(k => re.test(k[1]))); // pelos furos, so o que a lista do projeto nao traz
+  if (falta(/^parafuso.*caixa/i)) bota(conta('topos', f => f.d < 5) + conta('furos', f => f.d < 5 && f.prof > 2 && f.prof < 14), 'Parafusos para montar a caixa', 'um por furo guia no topo ou na face da peça');
+  if (falta(/^cavilha/i)) bota(conta('topos', f => f.d >= 5) / 2, 'Cavilhas de madeira', 'uma para cada par de furos de topo');
+  if (falta(/^dobradi.a/i)) bota(conta('furos', f => f.d >= 34 && f.d <= 36), 'Dobradiças de caneco de 35 mm', 'uma por furo de caneco. O tipo (reta, curva, 165°) está na lista do projeto inteiro');
   for (const p of lat) porComp.set(p.comp, (porComp.get(p.comp) || 0) + p.qtdN);
-  for (const [c, q] of porComp) bota(q / 2, `Par${q > 2 ? 'es' : ''} de corrediça de ${fmt(c)} mm`, 'um por gaveta, no comprimento da lateral');
-  (n => bota(n, n > 1 ? 'Puxadores' : 'Puxador', 'um por porta ou frente que tem puxador no projeto'))(pecas.reduce((s, p) => s + (p.pux || 0) * p.qtdN, 0));
-  return { itens: [...l, ...fundos], uso, confirme: [...(pecas.some(p => /utilit/.test(sem(p.desc))) ? ['A corrediça deste móvel está na lista do projeto inteiro'] : []), 'Marca, modelo e cor: veja a lista do projeto inteiro', ...fica], projeto: true };
+  if (falta(/trilho|corredi.a(?!s)/i)) for (const [c, q] of porComp) bota(q / 2, `Par${q > 2 ? 'es' : ''} de corrediça de ${fmt(c)} mm`, 'Um par por gaveta (um trilho de cada lado), no comprimento da lateral');
+  if (falta(/puxador/i)) (n => bota(n, n > 1 ? 'Puxadores' : 'Puxador', 'um por porta ou frente que tem puxador no projeto'))(pecas.reduce((s, p) => s + (p.pux || 0) * p.qtdN, 0));
+  if (certa) { if (!mod.tudo && certa.some(([q, n]) => q && /^Bucha/.test(n))) uso.push(['Furadeira de impacto e broca de 8 mm', 'buchas na parede']); return { itens: [...certa, ...l, ...fundos].map((x, i) => [x, x[3] ? x[3].g : grupoFerr(x[1]), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]), uso, confirme: [...(sp => sp ? [`${sp.q} ${sp.q > 1 ? 'parafusos' : 'parafuso'} de montar a caixa: o furo não tem peça na frente (${sp.onde})`] : [])(semParPromob(mod, M)), 'Se a loja trocou alguma ferragem depois, a lista daqui não sabe: ela é a que saiu do Promob', ...fica], projeto: true, completa: true }; }
+  return { itens: [...l, ...fundos], uso, confirme: [...(refaz ? [ANEXA] : []), ...(pecas.some(p => /utilit/.test(sem(p.desc))) ? ['A corrediça deste móvel está na lista do projeto inteiro'] : []), 'Marca, modelo e cor: veja a lista do projeto inteiro', ...fica], projeto: true };
 }
 
 // ---------- projeto do Upmobb (.json) ----------
@@ -4502,7 +4608,7 @@ function lerProjeto(txt) {
     const doMod = [], kits = [], semPuxador = new Set();
     const anda = (x, sp) => { for (const e of filhos(x)) {
       if (e.upmpiece) { doMod.push(e); if (sp) semPuxador.add(e); }
-      else if (/_KIT_/i.test(v(e.upmcode)) && v(e.upmdisable) !== '1') kits.push([v(e.upmcode), v(e.upmdescription), Math.max(1, Math.round(parseFloat(e.upmquantity)) || 1)]);
+      else if (/_KIT_/i.test(v(e.upmcode)) && v(e.upmdisable) !== '1') { const dela = x.upmpiece ? [x] : filhos(x).filter(o => o.upmpiece); kits.push([v(e.upmcode), v(e.upmdescription), Math.max(1, Math.round(parseFloat(e.upmquantity)) || 1), ...(x !== mod && dela.length === 1 ? [v(dela[0].upmpersistentid)] : [])]); }
       anda(e, sp || /sem puxador/i.test(v(e.upmdescription)));
     } };
     anda(mod);
@@ -4570,7 +4676,8 @@ async function anexar(files) {
     let velha = planilhas.find(p => { const l = p.pecas.map(x => x.idPeca).filter(Boolean); return l.length && ids.size && l.filter(x => ids.has(x)).length >= Math.min(l.length, ids.size) / 2; });
     const salvo = !velha && await achaSalvo(pecas); if (salvo && salvo.igual) return reabre(salvo.d);
     if (salvo) velha = salvo.d.p;
-    if (velha && (velha.qr || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está ${salvo ? 'salvo em Projetos' : 'na página'}.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas, em projetos separados.`))) {
+    const semFerr = l => JSON.stringify(l.map(({ ferr, kits, ...p }) => kits ? { ...p, kits: kits.map(k => k.slice(0, 3)) } : p));
+    if (velha && (velha.qr || semFerr(velha.pecas) === semFerr(pecas) || velha.pecas.some(x => x.usiB === undefined) || confirm(`${curto} tem as mesmas peças de ${velha.nome}, que já está ${salvo ? 'salvo em Projetos' : 'na página'}.\n\nOK: trocar pela lista nova.\nCancelar: ficar com as duas, em projetos separados.`))) {
       if (salvo) { poeNaTela(salvo.d); reabertos.add(velha.pid); }
       if (velha.qr || velha.cliente === velha.pecas[0].cliente) velha.cliente = pecas[0].cliente;
       velha.pecas = pecas; velha.nome = curto; velha.lida = lida; delete velha.qr; novasListas.push(velha);
