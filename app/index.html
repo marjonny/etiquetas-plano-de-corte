@@ -760,7 +760,7 @@ function salvar() {
   pronto.then(ok => {
     if (vez !== vezSalvar) return;
     const n = aGuardar.length; aGuardar = aGuardar.filter(g => !(naLista.get(g.pid) || {}).salvo);
-    if (aGuardar.length !== n) { podeApagar = true; salvar(); return; } // ja estao na lista: nao precisam mais ficar aqui
+    if (aGuardar.length !== n) { podeApagar = true; if (ok) $('avisoSalvar').hidden = true; salvar(); return; } // ja estao na lista: nao precisam mais ficar aqui
     // nao coube aqui, mas ja esta na lista: guarda so quais estao abertos
     if (!telaOk && ok) telaOk = gravar(CHAVE, JSON.stringify({ ...base, vez: Date.now(), daLista: abertos.map(g => [g.pid, g.p ? g.p.id : 0, g.m ? g.m.id : 0]), planilhas: tudo(planilhas.filter(p => p.qr)), maquinas: [] }));
     const e = $('avisoSalvar'); e.hidden = ok && telaOk;
