@@ -448,6 +448,7 @@ button, input, select { font-family: inherit; }
   .salvo i { flex: none; position: relative; width: 76px; height: 62px; display: grid; place-items: center; color: var(--cinza); } .salvo i img { width: 100%; height: 100%; object-fit: contain; display: block; position: absolute; inset: 0; } .salvo i .ic { width: 30px; height: 30px; }
   .salvo .q { min-width: 0; flex: 1; } .salvo .q > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .salvo strong { font-size: 16px; line-height: 1.3; } .salvo .arq { font-size: 13px; color: var(--cinza); line-height: 1.45; } .salvo small { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--cinza); }
   .salvo time { flex: none; font-size: 13px; color: var(--cinza); } .salvo .selo { flex: none; font-size: 12px; font-weight: 700; color: #1f5c38; background: #e6f4ea; border-radius: 999px; padding: 3px 10px; }
+  .salvo .selo.online { color: #5b4a1f; background: #f6ecd2; }
   .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz [data-faz=abrir] { border: 1px solid var(--linha); padding: 0 16px; } .salvo .faz [data-faz=abrir]:hover { border-color: var(--cobre); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
   .guardados .nota { font-size: 13px; line-height: 1.55; color: var(--cinza); margin-top: 16px; }
   .salvo .dia { display: none; }
@@ -653,8 +654,12 @@ button, input, select { font-family: inherit; }
 @media print { .inicio { display: none; } }
 .comeca-o { max-width: 210mm; margin: 0 auto 16px; background: #fff; border: 1.5px solid var(--cobre); border-radius: 12px; padding: 18px 20px; } .comeca-o h2 { font-size: 20px; margin: 0 0 8px; } .comeca-o ol { margin: 0 0 14px; padding-left: 20px; line-height: 1.6; } .comeca-o .btn { width: 100%; justify-content: center; } @media print { .comeca-o { display: none; } }
 @media (max-width: 700px) { .cartoes { grid-template-columns: 1fr 1fr !important; gap: 9px; } }
+.bt-p { border: 0; background: none; font: inherit; text-align: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0; } .orc .bt-p.num { text-align: right; white-space: normal; line-height: 1.25; } .orc .g4 .bt-p { display: block; font-size: 9pt; } .barra-orc .faltam { background: #fdecea; color: #b3261e; font-weight: 700; }
+.precos { list-style: none; margin: 12px 0 0; } .precos li { display: flex; align-items: flex-end; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0e9dc; } .precos li > div { flex: 1; min-width: 0; align-self: center; } .precos li.gr { padding: 16px 0 6px; font-weight: 700; color: var(--cobre); } .precos strong { display: block; font-size: 15px; line-height: 1.3; } .precos small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--cinza); } .precos label { flex: none; font-size: 11.5px; color: var(--cinza); } .precos input { display: block; width: 112px; height: 44px; margin-top: 3px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .precos input.q { width: 72px; } .precos input.ruim { border-color: #b3261e; background: #fdecea; } .orc .li.fp { cursor: pointer; } .ch-p { display: grid; grid-template-columns: minmax(0,1fr) 122px; gap: 10px; align-items: end; } .janela-o input.pi { width: 100%; height: 44px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .janela-o .ch-p select { height: 44px; } .janela-o .precos input.pi { width: 112px; } .janela-o input.pi.ruim { border-color: #b3261e; background: #fdecea; } .usa-p { margin-top: 6px; min-height: 34px; padding: 0 10px; border: 1px solid #bfe0cb; border-radius: 6px; background: #e6f4ea; color: #1f5c38; font-size: 13px; font-weight: 600; cursor: pointer; }
+.novo-p { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; padding: 14px; margin: 12px 0 16px; background: #faf6ee; border-radius: 10px; } .novo-p .largo, .novo-p .btn { grid-column: 1 / -1; justify-content: center; } @media (max-width: 700px) { .precos li.duas { flex-wrap: wrap; justify-content: flex-end; } .precos li.duas > div { flex: 1 1 100%; } .precos strong { font-size: 14.5px; } }
+@media print { .orc .bt-p { text-decoration: none; } }
 .cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; } .cartoes button { width: 100%; height: 100%; text-align: left; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px 12px; cursor: pointer; color: inherit; } .cartoes button:hover { border-color: var(--cobre); } .cartoes i { display: grid; place-items: center; height: 118px; margin-bottom: 8px; font-style: normal; font-size: 30px; font-weight: 800; color: #cdbfa6; } .cartoes img { width: 100%; height: 118px; object-fit: contain; } .cartoes strong { display: block; font-size: 14px; line-height: 1.25; } .cartoes small { display: block; font-size: 12px; color: var(--cinza); margin-top: 3px; } .cartoes b { display: block; margin-top: 5px; font-size: 15px; }
-.janela-o { width: min(560px, 100%); } .janela-o > img { display: block; max-width: 100%; height: 130px; object-fit: contain; margin: 10px auto; } .janela-o .campos { grid-template-columns: repeat(3, 1fr); } .janela-o .campos .largo { grid-column: 1 / -1; } .janela-o select { font: inherit; font-size: 14px; height: 40px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); padding: 0 8px; width: 100%; } .janela-o .conta-o { display: grid; gap: 4px; background: var(--grafite); color: #fff; border-radius: 8px; padding: 14px 16px; margin: 18px 0 12px; position: sticky; bottom: 0; z-index: 1; } .janela-o .conta-o b { font-size: 26px; letter-spacing: -.5px; } .janela-o .conta-o span { color: var(--areia); font-size: 13px; } .janela-o .acoes-o { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .janela-o .cartoes { grid-template-columns: 1fr 1fr; margin-top: 14px; } .janela-o .aviso { margin-top: 8px; }
+.janela-o { width: min(560px, 100%); } .janela-o > img { display: block; max-width: 100%; height: 130px; object-fit: contain; margin: 10px auto; } .janela-o .campos { grid-template-columns: repeat(3, 1fr); } .janela-o .campos .largo { grid-column: 1 / -1; } .janela-o select { font: inherit; font-size: 14px; height: 40px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); padding: 0 8px; width: 100%; } .janela-o .conta-o { display: grid; gap: 4px; background: var(--grafite); color: #fff; border-radius: 8px; padding: 14px 16px; margin: 18px 0 12px; position: sticky; bottom: -36px; z-index: 1; } .janela-o .conta-o b { font-size: 26px; letter-spacing: -.5px; } .janela-o .conta-o span { color: var(--areia); font-size: 13px; } .janela-o .acoes-o { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .janela-o .cartoes { grid-template-columns: 1fr 1fr; margin-top: 14px; } .janela-o .aviso { margin-top: 8px; }
 @media screen and (max-width: 900px) {
   .lista-orc { padding: 20px 12px 50px; } .barra-orc { position: static; padding: 10px 12px; margin-bottom: 12px; } .barra-orc .vals { margin-left: 0; width: 100%; } .barra-orc .btn, .barra-orc .seg button { height: 44px; } .barra-orc .vals input { height: 44px; font-size: 16px; }
   .lista-orc .salvo .vl { position: absolute; right: 12px; top: 12px; } .banco input[type=search] { width: 100%; }
@@ -664,7 +669,7 @@ button, input, select { font-family: inherit; }
   #orcamento:not(.medindo) .orc h2 { font-size: 22px; } #orcamento:not(.medindo) .orc .mo { grid-template-columns: 1fr; } #orcamento:not(.medindo) .orc .mo .fo { height: 170px; } #orcamento:not(.medindo) .orc .mo .li { font-size: 13px; grid-template-columns: minmax(0,1fr) 88px 84px; } #orcamento:not(.medindo) .orc .mo .li.lg { grid-template-columns: minmax(0,1fr) 84px; } #orcamento:not(.medindo) .orc .mo .fz { min-height: 44px; font-size: 13px; }
   #orcamento:not(.medindo) .orc :is(.corpo-o, .capa-o .fatos) input.ed { font-size: 16px; min-height: 40px; } #orcamento:not(.medindo) .orc .li small, #orcamento:not(.medindo) .orc .mo .ti small { font-size: 12px; }
   #orcamento:not(.medindo) .orc .gi { grid-template-columns: 1fr 1fr 1fr 24px; } #orcamento:not(.medindo) .orc .gi > :first-child { grid-column: 1 / -1; } #orcamento:not(.medindo) .orc .gi.th, #orcamento:not(.medindo) .orc .gi .un-o { display: none; } #orcamento:not(.medindo) .orc .tira { min-height: 40px; font-size: 20px; }
-  #orcamento:not(.medindo) .orc .g6 { grid-template-columns: minmax(0,1fr) 60px 90px; } #orcamento:not(.medindo) .orc .g6 > :is(:nth-child(2), :nth-child(4), :nth-child(6)) { display: none; } #orcamento:not(.medindo) .orc .g4 { grid-template-columns: minmax(0,1fr) 100px 52px; } #orcamento:not(.medindo) .orc .gv { grid-template-columns: minmax(0,1fr) 72px 100px; } #orcamento:not(.medindo) .orc .grandao { flex-direction: column; align-items: start; } #orcamento:not(.medindo) .orc .grandao div + div { text-align: left; } #orcamento:not(.medindo) .orc .cd { grid-template-columns: 1fr; }
+  #orcamento:not(.medindo) .orc .g6 { grid-template-columns: minmax(0,1fr) 44px 74px 98px; } #orcamento:not(.medindo) .orc .g6 > :is(:nth-child(2), :nth-child(6)) { display: none; } #orcamento:not(.medindo) .orc .g4 { grid-template-columns: minmax(0,1fr) 100px 52px; } #orcamento:not(.medindo) .orc .gv { grid-template-columns: minmax(0,1fr) 72px 100px; } #orcamento:not(.medindo) .orc .grandao { flex-direction: column; align-items: start; } #orcamento:not(.medindo) .orc .grandao div + div { text-align: left; } #orcamento:not(.medindo) .orc .cd { grid-template-columns: 1fr; }
 }
 @media print { .barra-orc, .lista-orc, .orc .tira, .orc .mais-i { display: none !important; } #orcamento { padding: 0; } .orc .fora { display: none; } .orc input::placeholder { color: transparent; } .orc .com-papel { display: none; } .orc .so-papel { display: inline; } }
 </style>
@@ -728,12 +733,12 @@ button, input, select { font-family: inherit; }
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Os orçamentos são salvos online e, por enquanto, quem abre a página vê todos. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
+    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Se você tocar em "Salvar online", o projeto vai criptografado, sem o campo Cliente, e quem abre a página passa a ver e abrir ele. Os orçamentos são salvos online e, por enquanto, quem abre a página vê todos. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
   </div>
 </section>
 
 <section class="guardados" id="guardados" aria-label="Projetos salvos" hidden>
-  <div class="g-cab"><div><div class="eyebrow">Salvos neste navegador</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
+  <div class="g-cab"><div><div class="eyebrow">Salvos</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
   <ul class="salvos" id="listaSalvos"></ul>
   <button class="btn-link" id="verQR" hidden></button>
   <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
@@ -960,7 +965,7 @@ window.addEventListener('storage', async e => { // outra aba mudou os projetos: 
 });
 
 // ---------- projetos salvos ----------
-// Cada projeto (a lista de pecas com o arquivo da maquina dela) e um registro no banco do proprio navegador (IndexedDB). Nada disto vai para o servidor.
+// Cada projeto (a lista de pecas com o arquivo da maquina dela) e um registro no banco do proprio navegador (IndexedDB). So vai para o servidor o que alguem mandou com "Salvar online", criptografado e sem o campo Cliente.
 // So o botao Excluir apaga. "lista" tem a ficha de cada um; "dados", o conteudo.
 const AVISO_LISTA = 'salvosV1'; // so avisa as outras abas que a lista mudou
 let salvosLista = [], listaPronta = Promise.resolve(), faltaEspaco = false, fila = Promise.resolve(), banco = null;
@@ -1024,7 +1029,7 @@ function guardaProjetos(abertos = projetosAbertos()) { // grava so o que mudou; 
           const r = {};
           lista.get(g.pid).onsuccess = e => {
             const velha = e.target.result; if (!velha && novo.existia) { r.sumiu = true; return; } // excluido em outra aba: nao volta
-            conteudo.get(g.pid).onsuccess = e => { if (!velha || e.target.result !== dados) { lista.put(ficha); conteudo.put(dados, g.pid); r.mudou = true; } for (const k of junto) { lista.delete(k); conteudo.delete(k); r.mudou = true; } };
+            conteudo.get(g.pid).onsuccess = e => { if (!velha || e.target.result !== dados) { if (velha && velha.nv) { Object.assign(ficha, { nv: velha.nv, meu: velha.meu, nomeOn: velha.nomeOn }); if (velha.mexeu || paraOnline(velha.nome, e.target.result) !== paraOnline(ficha.nome, dados)) ficha.mexeu = 1; } lista.put(ficha); conteudo.put(dados, g.pid); r.mudou = true; } for (const k of junto) { lista.delete(k); conteudo.delete(k); r.mudou = true; } };
           };
           return r;
         });
@@ -1034,6 +1039,50 @@ function guardaProjetos(abertos = projetosAbertos()) { // grava so o que mudou; 
     });
   }
   return fila.then(() => abertos.every(g => (naLista.get(g.pid) || {}).salvo));
+}
+// ---------- projetos online: os que alguem mandou com "Salvar online" aparecem em todos os aparelhos ----------
+// nv = versao do servidor que esta aqui; mexeu = mudou aqui depois; meu = nasceu neste aparelho (se sumir do servidor, continua aqui)
+function paraOnline(nome, txt) { // o campo Cliente e o codigo das etiquetas lidas nunca sobem
+  const s = JSON.parse(txt); for (const p of s.planilhas) { const c = p.cliente || (p.pecas[0] || {}).cliente || ''; p.cliente = ''; delete p.lido; p.nome = nome; for (const x of p.pecas) { if ('cliente' in x) x.cliente = ''; if (c && x.projeto) x.projeto = semCliente(x.projeto, c); } } if (!s.planilhas.length) for (const m of s.maquinas) m.nome = nome; return JSON.stringify(s);
+}
+let indoProj = null, projFalhou = false;
+const itemProj = async pid => hexa((await resumo(`cofre projeto|${cofre}|${pid}`)).slice(0, 10));
+const falaProj = async (item = '', o = {}) => fetch('j' + (item ? '/' + item : ''), { cache: 'no-store', signal: AbortSignal.timeout(60000), ...o, headers: { 'X-Senha': await senhaCofre(cofre), ...o.headers } });
+const mudaFicha = (pid, f) => noBanco('readwrite', (l, d) => { l.get(pid).onsuccess = e => { const x = e.target.result; if (x) { f(x); l.put(x); } }; }).then(() => { gravar(AVISO_LISTA, String(Date.now())); });
+async function baixaProj(item) {
+  const r = await falaProj(item); if (!r.ok) throw new Error('servidor ' + r.status);
+  const b = new Uint8Array(await r.arrayBuffer()), d = JSON.parse(new TextDecoder().decode(await descompactar(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, await chaveCofre('decrypt'), b.slice(12))), 6e7)));
+  const f = d.ficha || {}, n = (v, m = 1e6) => Number.isFinite(v) && v >= 0 && v <= m ? v : 0, t = (v, m = 120) => String(v == null ? '' : v).slice(0, m);
+  if (d.projetoMobcortes !== 1 || !/^[\w-]{1,60}$/.test(d.pid)) throw new Error('formato'); abrirGuardado(d.dados);
+  return { dados: d.dados, ficha: { pid: d.pid, nome: t(f.nome), cliente: '', moveis: n(f.moveis), modulos: !!f.modulos, pecas: n(f.pecas), maq: t(f.maq), chapas: n(f.chapas), ids: (Array.isArray(f.ids) ? f.ids : []).slice(0, 5000).map(v => t(v, 40)), mexido: n(f.mexido, 9e15) || Date.now(), foto: /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(f.foto) ? f.foto : '', nv: hexa(b.slice(0, 12)), nomeOn: t(f.nome) } };
+}
+const igualaProj = () => indoProj = indoProj || igualaProjJa().then(() => { projFalhou = false; }, e => { console.warn('projetos online', e.message); projFalhou = true; }).finally(() => { indoProj = null; });
+async function igualaProjJa() { // traz os que faltam e as versoes novas; nunca troca o que esta aberto nem o que mudou aqui
+  if (!NUVEM || !cofre) return; const r = await falaProj(); if (r.status === 404) return; if (!r.ok) throw new Error('servidor ' + r.status);
+  await listaPronta; const la = new Map(await r.json()), vistos = new Set(); let mudou = false;
+  const poe = async ({ ficha, dados }, velha) => { if (naTela(ficha.pid) || aGuardar.some(g => g.pid === ficha.pid)) return; if (velha && velha.meu) ficha.meu = 1; await noBanco('readwrite', (l, d) => { l.put(ficha); d.put(dados, ficha.pid); }); naLista.delete(ficha.pid); mudou = true; };
+  for (const x of [...salvosLista]) {
+    const item = await itemProj(x.pid), v = la.get(item); vistos.add(item); if (!x.nv || v === x.nv) continue;
+    if (!v) { if (x.meu || x.mexeu || naTela(x.pid)) await mudaFicha(x.pid, y => { delete y.nv; delete y.mexeu; }); else await noBanco('readwrite', (l, d) => { l.delete(x.pid); d.delete(x.pid); }); mudou = true; continue; }
+    if (!x.mexeu && !naTela(x.pid)) await poe(await baixaProj(item), x);
+  }
+  for (const item of la.keys()) if (!vistos.has(item)) try { const n = await baixaProj(item); if (!salvosLista.some(x => x.pid === n.ficha.pid)) await poe(n); } catch (e) { if (/^servidor/.test(e.message)) throw e; console.warn('projeto online', e.message); } // um estragado nao segura os outros
+  if (mudou) { gravar(AVISO_LISTA, String(Date.now())); await carregaLista(); }
+}
+async function sobeProj(pid) { // responde o recado para a tela
+  const x = salvosLista.find(x => x.pid === pid); if (!x) return '';
+  const nome = prompt(x.nv ? 'Enviar as mudanças deste projeto para todos os aparelhos.\n\nNome que aparece:' : `Quem abrir a página vai ver e abrir este projeto. O campo Cliente não vai junto.\n\nCom que nome ele aparece?`, x.nomeOn || x.nome); if (nome == null) return '';
+  const n = nome.trim().slice(0, 80) || x.nome;
+  try {
+    if (!cofre) await igualaCofre(); if (!cofre) return 'Não consegui salvar online agora. O projeto continua salvo aqui.';
+    await fila; const item = await itemProj(pid), la = new Map(await (await falaProj()).json()), v = la.get(item) || '';
+    if (v && v !== (x.nv || '') && !confirm('Outro aparelho já mudou este projeto online.\n\nOK = trocar pelo deste aparelho.\nCancelar = não enviar.')) return '';
+    const bruto = await noBanco('readonly', (l, d) => d.get(pid)); if (!bruto) return '';
+    const { cliente, nv, meu, mexeu, nomeOn, ...ficha } = x, iv = crypto.getRandomValues(new Uint8Array(12)), txt = JSON.stringify({ projetoMobcortes: 1, pid, ficha: { ...ficha, nome: n }, dados: paraOnline(n, bruto) });
+    const cifra = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await chaveCofre('encrypt'), await aperta(txt));
+    const r = await falaProj(item, { method: 'PUT', headers: { 'X-Base': v }, body: new Blob([iv, cifra]) }); if (!r.ok) throw new Error('servidor ' + r.status);
+    await mudaFicha(pid, y => { if (!y.nv) y.meu = 1; y.nv = hexa(iv); y.nomeOn = n; delete y.mexeu; }); await carregaLista(); return `"${n}" está online: aparece em todos os aparelhos.`;
+  } catch (e) { console.warn('projeto online', e.message); return 'Não consegui salvar online agora. O projeto continua salvo aqui.'; }
 }
 async function leSalvo(pid) { // { p, m } pronto para a tela, ou null
   const g = aGuardar.find(g => g.pid === pid); if (g) return { p: g.p, m: g.m };
@@ -1083,7 +1132,11 @@ const nomeSalvo = x => [x.cliente, x.nome].filter(Boolean).join(' · ');
 async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
   if (lendo) await filaAnexos;
   const x = aLista().find(x => x.pid === pid);
-  if (!x || !confirm(`Excluir o projeto "${nomeSalvo(x)}" deste navegador?\n\nNão dá para desfazer. O que já está salvo online para o QR Code das etiquetas não muda.`)) return;
+  if (!x || !confirm(`Excluir o projeto "${nomeSalvo(x)}" ${x.nv ? 'de TODOS os aparelhos? Ele está salvo online.' : 'deste navegador?'}\n\nNão dá para desfazer. O que já está salvo online para o QR Code das etiquetas não muda.`)) return;
+  if (x.nv) try { // primeiro no servidor: sem isso, ele voltaria sozinho
+    const r = await falaProj(await itemProj(pid), { method: 'DELETE', headers: { 'X-Base': x.nv } });
+    if (r.status === 409) { await igualaProj(); throw new Error('versao'); } if (!r.ok) throw new Error('servidor ' + r.status);
+  } catch (e) { $('erro').textContent = e.message === 'versao' ? `"${nomeSalvo(x)}" foi mudado em outro aparelho. Confira e tente excluir de novo.` : `Não consegui excluir "${nomeSalvo(x)}" do servidor. Confira a internet e tente de novo.`; $('erro').hidden = false; return; }
   clearTimeout(esperaSalvar); esperaSalvar = 0; $('desfazer').hidden = true; $('erro').hidden = true;
   const deFora = aGuardar.some(g => g.pid === pid); aGuardar = aGuardar.filter(g => g.pid !== pid);
   if (naTela(pid) || deFora) {
@@ -1102,7 +1155,7 @@ function pintaSalvos() {
   $('listaSalvos').innerHTML = aLista().map(x => {
     const on = naTela(x.pid), nome = esc(nomeSalvo(x)), d = new Date(x.mexido);
     const conta = x.pecas ? [x.modulos ? plural(x.moveis, 'módulo', 'módulos') : plural(x.moveis, 'móvel', 'móveis'), plural(x.pecas, 'peça', 'peças'), x.maq && 'com o arquivo da máquina'] : ['só o arquivo da máquina', plural(x.chapas, 'chapa', 'chapas')];
-    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}<div class="faz">${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : `<button data-faz="abrir" aria-label="Abrir ${nome}">Abrir</button>`}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
+    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}${x.nv ? `<b class="selo online">${x.mexeu ? 'Online, com mudanças aqui' : 'Online'}</b>` : ''}<div class="faz">${NUVEM && (!x.nv || x.mexeu) && salvosLista.includes(x) ? `<button data-faz="sobe" aria-label="${x.nv ? 'Enviar mudanças de' : 'Salvar online'} ${nome}">${x.nv ? 'Enviar mudanças' : 'Salvar online'}</button>` : ''}${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : `<button data-faz="abrir" aria-label="Abrir ${nome}">Abrir</button>`}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
   }).join('') || '<li class="nota">Nenhum projeto salvo ainda.</li>';
   if (foco) { const b = area.querySelector(`[data-pid="${foco[0]}"] [data-faz=${foco[1]}]`); if (b) b.focus(); }
 }
@@ -1110,6 +1163,7 @@ $('listaSalvos').onclick = e => {
   const b = e.target.closest('[data-faz]'), pid = b && b.closest('li').dataset.pid; if (!b) return;
   if (b.dataset.faz === 'exclui') excluirSalvo(pid);
   else if (b.dataset.faz === 'fecha') fechar();
+  else if (b.dataset.faz === 'sobe') { b.disabled = true; b.textContent = 'Enviando...'; sobeProj(pid).then(t => { pintaSalvos(); if (t) recado(t); }); }
   else abrirSalvo(pid);
 };
 $('verQR').onclick = () => { paraQR(); vista = 'montagem'; atualizar(); };
@@ -1268,16 +1322,17 @@ function nomeArquivo(movel) {
 const ETAPAS_TELA = [['projetos', 'abaProjetos', 'Projetos'], ['montagem', 'abaMontagem', 'Móvel montado'], ['mapas', 'abaMapas', 'Mapa das chapas'], ['etiquetas', 'abaEtiquetas', 'Etiquetas'], ['manual', 'abaManual', 'Manual']];
 const proprio = () => maquinas.length > 0 || planilhas.some(p => !p.qr); // projeto de verdade; pelo QR Code e so o movel
 const temLista = () => salvosLista.length + aGuardar.length + doQR.length > 0;
-const semNadaO = o => !o.nv && !o.mods.length && !o.cliente; // orcamento novo ainda em branco: nao vai para o servidor nem para a entrada
+const soOrcs = () => [...orcs.values()].filter(o => !o.tipo); // a tabela de precos mora no mesmo lugar, mas nao e orcamento
+const semNadaO = o => !o.tipo && !o.nv && !o.mods.length && !o.cliente; // orcamento novo ainda em branco: nao vai para o servidor nem para a entrada
 function pintaInicio(tem = planilhas.length + maquinas.length > 0) { // a entrada: o que fazer e o que ja existe
   $('inicio').hidden = tem || vista === 'orcamento'; if ($('inicio').hidden) return;
-  const l = [...orcs.values()].filter(o => !semNadaO(o)).sort((a, b) => (b.mexido || 0) - (a.mexido || 0)), n = bancoMods().length;
+  const l = soOrcs().filter(o => !semNadaO(o)).sort((a, b) => (b.mexido || 0) - (a.mexido || 0)), n = bancoMods().length;
   $('iniConta').textContent = l.length ? `${l.length} ${l.length > 1 ? 'salvos' : 'salvo'}${n ? ` e ${n} módulos prontos no banco` : ''}` : buscandoO ? 'Buscando os salvos...' : 'Os salvos e o banco de módulos prontos';
   $('iniOrcs').hidden = !l.length; const h = l.slice(0, 8).map(o => `<li><button type="button" data-orc="${esc(o.id)}">${o.foto ? `<img src="${o.foto}" alt="">` : '<i>Sem foto</i>'}<span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><small>${esc(o.ambiente)} · ${o.mods.length} ${o.mods.length === 1 ? 'módulo' : 'módulos'}</small></span></button></li>`).join('');
   if ($('iniLista').dataset.h !== String(h.length) + l.map(o => o.id + o.mexido)) { $('iniLista').innerHTML = h; $('iniLista').dataset.h = String(h.length) + l.map(o => o.id + o.mexido); }
 }
 function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
-  const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista() || orcs.size > 0 || vista === 'orcamento';
+  const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista() || soOrcs().length > 0 || vista === 'orcamento';
   if (!tem) { if (vista !== 'orcamento') vista = casa ? 'projetos' : 'etiquetas'; } else if (soQR && vista !== 'projetos' && vista !== 'manual') vista = 'montagem';
   $('vazio').hidden = tem || temLista() || vista === 'orcamento'; pintaInicio(tem); $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
   document.body.classList.toggle('com-projeto', casa); document.body.classList.toggle('so-qr', soQR);
@@ -5669,7 +5724,7 @@ const saemO = () => lerJ('cofreSaem', []), senhaCofre = async seg => hexa(await 
 const pedeCofre = (ms = 1500) => { clearTimeout(esperaCofre); if (NUVEM && cofre) esperaCofre = setTimeout(igualaCofre, ms); };
 const falaCofre = async (seg, item = '', o = {}) => fetch('o' + (item ? '/' + item : ''), { cache: 'no-store', signal: AbortSignal.timeout(60000), ...o, headers: { 'X-Senha': await senhaCofre(seg), ...o.headers } });
 const chaveCofre = async uso => crypto.subtle.importKey('raw', await resumo('cofre le|' + cofre), 'AES-GCM', false, [uso]);
-const soDados = o => { const { nv, sujo, mexido, ...d } = o; return JSON.stringify(d); };
+const soDados = o => { const { nv, sujo, mexido, ...d } = o; return JSON.stringify(d, (k, v) => k === 'novoP' ? undefined : v); };
 const guardaSo = o => comOrcs('readwrite', l => l.put(o)); // sem marcar como mexido
 async function baixaOrc(item) {
   const r = await falaCofre(cofre, item); if (!r.ok) throw new Error('servidor ' + r.status);
@@ -5706,6 +5761,7 @@ async function igualaCofreJa() {
     }
     if (v && v !== o.nv) { // mudou aqui e la
       const n = await baixaOrc(item);
+      if (o.tipo === 'precos') { for (const i of n.itens) cadastraP(o, i, i.qd); if (!await sobeOrc(o, item, v) || o.sujo) falta = true; continue; } // cada preco fica com o mais novo
       if (soDados(n) === soDados(o)) { o.nv = n.nv; delete o.sujo; await guardaSo(o); continue; }
       const h = t => t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'sem data';
       if (confirm(`O orçamento "${nomeO(o)}" está diferente em outro aparelho.\n\nOutro aparelho: ${h(n.mexido)} · custo ${rs(contasO(n).custo)}\nEste aparelho: ${h(o.mexido)} · custo ${rs(contasO(o).custo)}\n\nOK = ficar com o do outro aparelho\nCancelar = ficar com o deste`)) { orcs.set(n.id, n); await guardaSo(n); mudou = true; continue; }
@@ -5726,7 +5782,7 @@ const textoCofre = () => !cofre ? 'Salvos neste navegador' : cofreFalhou ? 'Sem 
 function trocaCofre(seg) { for (const o of orcs.values()) { delete o.nv; o.sujo = 1; } gravar('cofreSaem', '[]'); cofre = seg; return gravar('cofreV1', seg); }
 async function buscaAberto() { // ao entrar em Orcamento: traz o que esta salvo online
   if (!NUVEM || buscandoO) return; buscandoO = true; pintaInicio();
-  const certo = await igualaCofre(); buscandoO = false; pintaInicio();
+  const certo = await igualaCofre(); buscandoO = false; pintaInicio(); igualaProj();
   if (vista === 'orcamento' && !orcAberto && !$('orcamento').contains(document.activeElement)) pintaOrc();
   return certo;
 }
@@ -5746,15 +5802,15 @@ if (NUVEM) { addEventListener('hashchange', abreCofre); addEventListener('online
 function limpaOrc(d) { // o arquivo vem de fora: so passa o que a pagina conhece
   const erro = () => { throw amigavel('este arquivo de orçamento está incompleto ou danificado.'); };
   const tx = (v, n = 200) => v == null ? '' : String(v).slice(0, n), nu = (v, max = 1e7) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? v : null, id = v => /^[\w-]{1,60}$/.test(v) && !/^__/.test(v) ? v : erro(), ft = v => typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
-  if (!d || d.orcamentoMobcortes !== 1 || !Array.isArray(d.itens) || !Array.isArray(d.mods) || d.itens.length > 500 || d.mods.length > 300) erro();
+  if (!d || d.orcamentoMobcortes !== 1 || !Array.isArray(d.itens) || !Array.isArray(d.mods) || d.itens.length > (d.tipo === 'precos' ? 3000 : 500) || d.mods.length > 300) erro();
   const ei = v => v === 'L' || v === 'A' || v === 'F' ? v : null, cl = v => ['porta', 'gaveta', 'prat', 'dob'].includes(v) ? v : undefined, cont = x => Object.fromEntries(['porta', 'gaveta', 'prat'].filter(k => x && nu(x[k], 200) != null).map(k => [k, x[k]]));
-  const itens = d.itens.map(i => ({ id: id(i.id), g: tx(i.g, 60) || 'Outros', n: tx(i.n), un: tx(i.un, 20), q: nu(i.q), s: nu(i.s), r: nu(i.r), qm: nu(i.qm), p: nu(i.p), t: ['chapa', 'fita', 'corte', 'cola', 'pecas', 'larg', 'mod'].includes(i.t) ? i.t : 'geral', o: tx(i.o, 400), e: i.e === 'nao' || i.e === 'decidir' ? i.e : '', fita: tx(i.fita, 60), larga: tx(i.larga, 60) }));
+  const itens = d.itens.map(i => ({ id: id(i.id), g: tx(i.g, 60) || 'Outros', n: tx(i.n), un: tx(i.un, 20), q: nu(i.q), s: nu(i.s), r: nu(i.r), qm: nu(i.qm), p: nu(i.p), qd: nu(i.qd, 9e15) || undefined, t: ['chapa', 'fita', 'corte', 'cola', 'pecas', 'larg', 'mod'].includes(i.t) ? i.t : 'geral', o: tx(i.o, 400), e: i.e === 'nao' || i.e === 'decidir' ? i.e : '', fita: tx(i.fita, 60), larga: tx(i.larga, 60) }));
   const tem = new Set(itens.map(i => i.id)); if (tem.size !== itens.length) erro();
   const mods = d.mods.map(m => {
     const med = x => ({ L: nu(x.L, 20000) || 0, A: nu(x.A, 20000) || 0, F: nu(x.F, 20000) || 0 });
     return { s: tx(m.s, 6), n: tx(m.n, 80), ...med(m), T: m.T ? med(m.T) : undefined, v: nu(m.v, 200) ?? 1, nc: cont(m.nc), N: m.N ? cont(m.N) : undefined, foto: ft(m.foto), pc: (Array.isArray(m.pc) ? m.pc : erro()).slice(0, 2000).map(p => ({ n: tx(p.n, 80), q: nu(p.q, 5000) || 0, a: nu(p.a, 20000) || 0, b: nu(p.b, 20000) || 0, m: tem.has(p.m) ? p.m : erro(), f: tem.has(p.f) ? p.f : '', fa: nu(p.fa, 2) || 0, fb: nu(p.fb, 2) || 0, l: Array.isArray(p.l) ? [ei(p.l[0]), +p.l[1] || 0, ei(p.l[2]), +p.l[3] || 0] : [null, 0, null, 0], c: cl(p.c), e: p.e ? 1 : 0 })), fe: (Array.isArray(m.fe) ? m.fe : []).filter(f => tem.has(f.i)).map(f => ({ i: f.i, q: nu(f.q) || 0, c: cl(f.c) })) };
   });
-  const o = { orcamentoMobcortes: 1, id: id(d.id), cliente: tx(d.cliente, 60), ambiente: tx(d.ambiente, 60), data: /^\d{4}-\d\d-\d\d$/.test(d.data) ? d.data : hojeO(), foto: ft(d.foto), itens, mods, pct: Object.fromEntries(PCTS.map(([k]) => [k, nu(d.pct && d.pct[k], 1000)])), cond: Object.fromEntries(CONDS.map(([k]) => [k, tx(d.cond && d.cond[k])])), obs: tx(d.obs, 800), semValor: !!d.semValor };
+  const o = { orcamentoMobcortes: 1, id: id(d.id), tipo: d.tipo === 'precos' ? d.tipo : undefined, cliente: tx(d.cliente, 60), ambiente: tx(d.ambiente, 60), data: /^\d{4}-\d\d-\d\d$/.test(d.data) ? d.data : hojeO(), foto: ft(d.foto), itens, mods, pct: Object.fromEntries(PCTS.map(([k]) => [k, nu(d.pct && d.pct[k], 1000)])), cond: Object.fromEntries(CONDS.map(([k]) => [k, tx(d.cond && d.cond[k])])), obs: tx(d.obs, 800), semValor: !!d.semValor };
   for (const x of contasO(o).itens) if (x.i.t !== 'geral' && x.i.q && x.i.s == null && x.S > 0) x.i.s = x.S; // a quantidade conhecida vale para as medidas com que o arquivo chegou
   return o;
 }
@@ -5774,7 +5830,7 @@ async function recebeOrcs(files) { // tira do anexo os arquivos de orcamento; de
 }
 // ---------- documento ----------
 const campoO = (k, v, est = '', extra = '') => `<input class="ed" type="text" data-k="${esc(k)}" value="${esc(v ?? '')}" style="${est}" ${extra}>`;
-const numO = (k, v, rot, est = 'width:100%;text-align:right') => campoO(k, v, est, `inputmode="decimal" autocomplete="off" aria-label="${esc(rot)}"`);
+const numO = (k, v, rot, est = 'width:100%;text-align:right', mais = '') => campoO(k, v, est, `inputmode="decimal" autocomplete="off" aria-label="${esc(rot)}" ${mais}`);
 const fotoO = k => `<img data-foto="${k}" alt="">`, medO = m => { const T = m.T || m; return T.L || T.A || T.F ? [T.L, T.A, T.F].filter(Boolean).map(v => fmt(v)).join(' × ') + ' mm' : ''; };
 const contaNc = m => ['porta', 'gaveta', 'prat'].map(c => { const n = (m.N && m.N[c] != null ? m.N[c] : m.nc[c] || 0) * (m.v || 1), r = { porta: 'porta', gaveta: 'gaveta', prat: 'prateleira' }[c]; return n ? `${qtO(n)} ${r}${n > 1 ? 's' : ''}` : ''; }).filter(Boolean).join(', ');
 function capaO(o, c, cli) {
@@ -5799,7 +5855,7 @@ function cartaoO(o, c, k, cli) {
   const x = c.mods[k], m = x.m, soma = c.mods.reduce((s, y) => s + y.custo, 0), mats = [...new Set(x.l.filter(y => y.i.t === 'chapa' && !/ 6 mm/.test(y.i.n)).map(y => y.i.n))];
   const valor = cli ? (o.semValor ? '' : c.venda && soma ? rs(c.vendaMods[k]) : 'A definir') : rs(x.custo);
   return `<div class="mo" data-mod="${k}"><div class="fo">${m.foto ? fotoO(k) : `<b>${esc(m.s)}</b>`}</div><div><div class="ti"><i>${esc(m.s)}</i><div><strong>${esc(m.n)}${m.v > 1 ? ` (${m.v} iguais)` : ''}</strong><small>${[medO(m), contaNc(m)].filter(Boolean).join(' · ')}</small><button class="fz" data-ajusta="${k}">Ajustar</button></div><b>${valor}</b></div>
-  ${cli ? `<div class="li"><span>${mats.map(esc).join(', ')}</span></div>` : linhasMod(x).map(([n, q, v, f, html]) => `<div class="li ${html ? 'lg' : ''}"><span>${html ? n : esc(n)}</span>${html ? '' : `<span class="num">${q}</span>`}<span class="num ${f ? 'falta-p' : ''}">${f && !v ? 'falta preço' : rs(v) + (f ? ' +' : '')}</span></div>`).join('')}</div></div>`;
+  ${cli ? `<div class="li"><span>${mats.map(esc).join(', ')}</span></div>` : linhasMod(x).map(([n, q, v, f, html]) => `<div class="li ${html ? 'lg' : ''} ${f ? 'fp' : ''}"><span>${html ? n : esc(n)}</span>${html ? '' : `<span class="num">${q}</span>`}${f ? `<button class="num falta-p bt-p" data-falta="mod.${k}">${v ? rs(v) + ' + falta\u00a0preço' : 'falta preço'}</button>` : `<span class="num">${rs(v)}</span>`}</div>`).join('')}</div></div>`;
 }
 function blocosO(o, c, cli) { // [{ id, html }] na ordem do papel; a pagina quebra entre eles
   const b = [], por = (id, html) => b.push({ id, html }), linha = (cl, l, ex = '') => `<div class="li ${cl} ${ex}">${l.map((v, i) => `<span class="${i ? 'num' : ''}">${v}</span>`).join('')}</div>`;
@@ -5813,11 +5869,11 @@ function blocosO(o, c, cli) { // [{ id, html }] na ordem do papel; a pagina queb
     return b;
   }
   const tot = c.custo || 1;
-  por('grupos', `<div class="bl"><div class="olho-o">Resumo</div><h2>Quanto custa</h2>${linha('g4', ['Assunto', 'Custo', 'Parte'], 'th')}${gruposO(o).map(g => { const l = c.itens.filter(x => x.i.g === g), v = l.reduce((s, x) => s + x.custo, 0), f = l.filter(x => x.falta).length; return linha('g4', [esc(g) + (f ? `<small class="falta-p">falta o preço de ${f} ${f > 1 ? 'itens' : 'item'}</small>` : ''), rs(v), nBR(v / tot * 100, 0) + '%']); }).join('')}${linha('g4', [c.faltam ? 'Custo até agora' : 'Custo total', rs(c.custo), '100%'], 'tot')}</div>`);
+  por('grupos', `<div class="bl"><div class="olho-o">Resumo</div><h2>Quanto custa</h2>${linha('g4', ['Assunto', 'Custo', 'Parte'], 'th')}${gruposO(o).map(g => { const l = c.itens.filter(x => x.i.g === g), v = l.reduce((s, x) => s + x.custo, 0), f = l.filter(x => x.falta).length; return linha('g4', [esc(g) + (f ? `<button class="falta-p bt-p" data-falta="grupo.${esc(g)}">falta o preço de ${f} ${f > 1 ? 'itens' : 'item'}</button>` : ''), rs(v), nBR(v / tot * 100, 0) + '%']); }).join('')}${linha('g4', [c.faltam ? 'Custo até agora' : 'Custo total', rs(c.custo), '100%'], 'tot')}</div>`);
   const ch = c.itens.filter(x => x.i.t === 'chapa' && (x.S > 0 || x.q));
-  if (ch.length) por('chapas', `<div class="bl"><h3>Chapas, sempre inteiras</h3>${linha('g6', ['Material', 'Peças', 'Chapas', 'Preço', 'Total', 'Sobra'], 'th')}${ch.map(x => linha('g6', [esc(x.i.n), nBR(x.S, 1) + ' m²', qtO(x.q), x.i.p == null ? '<i class="falta-p">falta</i>' : rs(x.i.p), rs(x.custo), x.q ? nBR(Math.max(0, 1 - x.S / (x.q * CHAPA_M2)) * 100, 0) + '%' : ''], x.entra ? '' : 'fora')).join('')}${linha('g6', ['Total', '', qtO(ch.filter(x => x.entra).reduce((s, x) => s + (x.q || 0), 0)), '', rs(ch.reduce((s, x) => s + x.custo, 0)), ''], 'tot')}</div>`);
+  if (ch.length) por('chapas', `<div class="bl"><h3>Chapas, sempre inteiras</h3>${linha('g6', ['Material', 'Peças', 'Chapas', 'Preço', 'Total', 'Sobra'], 'th')}${ch.map(x => linha('g6', [esc(x.i.n), nBR(x.S, 1) + ' m²', qtO(x.q), numO(`item.${x.i.id}.p`, x.i.p == null ? '' : nBR(x.i.p), 'Preço de ' + x.i.n, 'width:100%;text-align:right', 'placeholder="falta"'), rs(x.custo), x.q ? nBR(Math.max(0, 1 - x.S / (x.q * CHAPA_M2)) * 100, 0) + '%' : ''], x.entra ? '' : 'fora')).join('')}${linha('g6', ['Total', '', qtO(ch.filter(x => x.entra).reduce((s, x) => s + (x.q || 0), 0)), '', rs(ch.reduce((s, x) => s + x.custo, 0)), ''], 'tot')}</div>`);
   const val = { imprevistos: c.imprev, ganho: c.ganho }, tx = k => c.venda == null ? '' : rs(c.venda * (o.pct[k] || 0) / 100);
-  por('venda', `<div class="bl"><h3>Preço de venda</h3>${PCTS.map(([k, n]) => `<div class="li gv"><span>${n}</span><span class="num">${numO('pct.' + k, o.pct[k] == null ? '' : qtO(o.pct[k]), n, 'width:15mm;text-align:right')} %</span><span class="num">${o.pct[k] == null ? '' : k in val ? rs(val[k]) : tx(k)}</span></div>`).join('')}<div class="grandao" style="margin-top:4mm"><div><span>Preço para o cliente</span><b>${c.venda == null ? c.taxa >= 1 ? 'Percentual alto demais' : 'Preencha o seu ganho' : rs(c.venda)}</b></div><div><span>${c.venda == null ? '' : `Seu ganho (${nBR(c.ganho / c.venda * 100, 0)}% da venda)`}</span><b>${c.venda == null ? '' : rs(c.ganho)}</b></div></div>${c.faltam ? `<p class="falta-p" style="margin-top:2mm">Ainda não feche: ${c.faltam > 1 ? `faltam ${c.faltam} preços` : 'falta 1 preço'} na lista do fim.</p>` : ''}</div>`);
+  por('venda', `<div class="bl"><h3>Preço de venda</h3>${PCTS.map(([k, n]) => `<div class="li gv"><span>${n}</span><span class="num">${numO('pct.' + k, o.pct[k] == null ? '' : qtO(o.pct[k]), n, 'width:15mm;text-align:right')} %</span><span class="num">${o.pct[k] == null ? '' : k in val ? rs(val[k]) : tx(k)}</span></div>`).join('')}<div class="grandao" style="margin-top:4mm"><div><span>Preço para o cliente</span><b>${c.venda == null ? c.taxa >= 1 ? 'Percentual alto demais' : 'Preencha o seu ganho' : rs(c.venda)}</b></div><div><span>${c.venda == null ? '' : `Seu ganho (${nBR(c.ganho / c.venda * 100, 0)}% da venda)`}</span><b>${c.venda == null ? '' : rs(c.ganho)}</b></div></div>${c.faltam ? `<p class="falta-p" style="margin-top:2mm">Ainda não feche: ${c.faltam > 1 ? `faltam ${c.faltam} preços` : 'falta 1 preço'}. <button class="bt-p falta-p" data-falta="tudo">Preencher agora</button></p>` : ''}</div>`);
   if (o.obs) por('obs', `<div class="bl"><p class="nota-o">${esc(o.obs)}</p></div>`);
   if (o.mods.length) o.mods.forEach((m, k) => por('m' + k, (k ? '' : '<div class="olho-o">Módulo por módulo</div><h2>Custo de cada módulo</h2>') + cartaoO(o, c, k, false)));
   por('soma', `<div class="bl">${linha('gv', ['Soma dos módulos', '', rs(c.custo - c.geral)], 'tot')}${linha('gv', ['Itens da obra inteira, fora dos módulos', '', rs(c.geral)])}${linha('gv', [c.faltam ? 'Custo até agora' : 'Custo total', '', rs(c.custo)], 'tot')}</div>`);
@@ -5829,7 +5885,7 @@ function docO(o) { const c = contasO(o), soma = c.mods.reduce((s, y) => s + y.cu
   if (c.venda && soma) { c.vendaMods = c.mods.map(x => cent(c.venda * x.custo / soma)); const d = cent(c.venda - c.vendaMods.reduce((s, v) => s + v, 0)), g = c.mods.reduce((a, x, k) => x.custo > c.mods[a].custo ? k : a, 0); c.vendaMods[g] = cent(c.vendaMods[g] + d); } return c; }
 function barraO(o, c) {
   return `<button class="btn btn-claro" data-faz="lista">← Orçamentos</button><div class="seg" role="group" aria-label="Qual folha"><button data-faz="custo" aria-pressed="${!orcCliente}">Meu custo</button><button data-faz="cliente" aria-pressed="${orcCliente}">Para o cliente</button></div><button class="btn ${o.mods.length ? 'btn-claro' : 'btn-cobre'}" data-faz="modulo">+ Módulo</button><button class="btn btn-claro" data-faz="foto">Foto da capa</button><button class="btn btn-claro" data-faz="copia">Salvar cópia</button>${orcCliente ? `<label><input type="checkbox" id="comValorMod" ${o.semValor ? '' : 'checked'}> Valor de cada módulo</label>` : ''}
-  <div class="vals"><div><span>Custo</span> <b>${rs(c.custo)}</b></div><label><span>Ganho em cima</span> <input type="text" inputmode="decimal" autocomplete="off" data-k="pct.ganho" value="${o.pct.ganho == null ? '' : qtO(o.pct.ganho)}"> %</label><div><span>Venda</span> <b>${c.venda == null ? 'preencha o ganho' : rs(c.venda)}</b></div>${c.faltam ? `<div class="falta-p">${c.faltam > 1 ? `Faltam ${c.faltam} preços` : 'Falta 1 preço'}</div>` : ''}</div><div class="guardou" role="status">${esc(orcAviso)}</div>`;
+  <div class="vals"><div><span>${c.faltam ? 'Custo parcial' : 'Custo'}</span> <b>${rs(c.custo)}</b></div><label><span>Ganho em cima</span> <input type="text" inputmode="decimal" autocomplete="off" data-k="pct.ganho" value="${o.pct.ganho == null ? '' : qtO(o.pct.ganho)}"> %</label><div><span>Venda</span> <b>${c.venda == null ? 'preencha o ganho' : rs(c.venda)}</b></div>${c.faltam ? `<button class="btn faltam" data-falta="tudo">${c.faltam > 1 ? `Faltam ${c.faltam} preços` : 'Falta 1 preço'} <span class="seta">→</span></button>` : ''}</div><div class="guardou" role="status">${esc(orcAviso)}</div>`;
 }
 const poeFotos = (area, o) => area.querySelectorAll('img[data-foto]').forEach(i => { const f = i.dataset.foto === 'capa' ? o.foto : (o.mods[i.dataset.foto] || {}).foto || ''; if (i.dataset.posta !== f.length + f.slice(-24)) { i.src = f; i.dataset.posta = f.length + f.slice(-24); } });
 function igualaO(velho, novo) { // deixa o velho igual ao novo, sem mexer no campo em que a pessoa escreve
@@ -5872,52 +5928,89 @@ function pintaOrc() {
 const ajeitaCapa = area => { const i = area.querySelector('[data-foto=capa]'); if (i) i.decode().then(() => i.closest('.foto-c').classList.toggle('cheia', i.naturalWidth / i.naturalHeight > 1.6), () => {}); };
 const passouO = () => [...document.querySelectorAll('#orcamento .corpo-o')].some(c => c.clientHeight && c.scrollHeight > c.clientHeight + 1 && c.childElementCount > 1 && innerWidth > 900);
 function refazO() { // desenha de novo e devolve o cursor ao mesmo campo
-  const a = document.activeElement, k = a && a.dataset && a.dataset.k, naBarra = a && a.closest && a.closest('.barra-orc'), y = scrollY; orcDesenhado = ''; pintaOrc(); scrollTo(0, y);
-  if (k) { const e = [...document.querySelectorAll('#orcamento [data-k]')].find(e => e.dataset.k === k && !!e.closest('.barra-orc') === !!naBarra); if (e) e.focus({ preventScroll: true }); }
+  const a = document.activeElement, k = a && a.dataset && a.dataset.k, naBarra = a && a.closest && a.closest('.barra-orc'), bl = k && a.closest('[data-b]')?.dataset.b, y = scrollY; orcDesenhado = ''; pintaOrc(); scrollTo(0, y);
+  if (k) { const e = [...document.querySelectorAll('#orcamento [data-k]')].find(e => e.dataset.k === k && !!e.closest('.barra-orc') === !!naBarra && e.closest('[data-b]')?.dataset.b === bl); if (e) e.focus({ preventScroll: true }); }
 }
 function mudaO(e) { // cada tecla: guarda o valor e refaz as contas
   const k = e.dataset.k, o = orcs.get(orcAberto); if (!k || !o) return;
   const p = k.split('.'), num = p[0] === 'pct' || p[2] === 'q' || p[2] === 'p', v = num ? lerNum(e.value) : e.value, ruim = Number.isNaN(v) || p[0] === 'pct' && v > 1000;
   e.classList.toggle('ruim', ruim); e.setAttribute('aria-invalid', ruim); if (ruim) return;
   if (p[0] === 'pct') o.pct[p[1]] = v; else if (p[0] === 'cond') o.cond[p[1]] = v.slice(0, 200);
-  else if (p[0] === 'item') { const i = o.itens.find(i => i.id === p[1]); if (p[2] === 'p') i.p = v; else if (p[2] === 'n') i.n = v.slice(0, 200); else if (i.t === 'geral') i.q = v; else i.qm = v; }
+  else if (p[0] === 'item') { const i = o.itens.find(i => i.id === p[1]); if (p[2] === 'p') { if (i.p !== v) { i.p = v; i.qd = v == null ? undefined : Date.now(); i.novoP = 1; } } else if (p[2] === 'n') i.n = v.slice(0, 200); else if (i.t === 'geral') i.q = v; else i.qm = v; }
   else o[k] = v.slice(0, 60);
   guardaOrc(o); pintaOrc();
 }
 // ---------- lista e banco de modulos ----------
-const bancoMods = () => [...orcs.values()].flatMap(o => { const c = contasO(o); return o.mods.map((m, k) => ({ o, m, custo: c.mods[k].custo, falta: c.mods[k].falta })); }).filter(x => x.m.pc.length && (x.m.L || x.m.A));
+const bancoMods = () => soOrcs().flatMap(o => { const c = contasO(o); return o.mods.map((m, k) => ({ o, m, custo: c.mods[k].custo, falta: c.mods[k].falta })); }).filter(x => x.m.pc.length && (x.m.L || x.m.A));
 const cartoesBanco = () => { const q = sem(buscaBanco), l = bancoMods(), a = l.filter(x => !q || sem([x.m.n, x.m.s, nomeO(x.o), medO(x.m)].join(' ')).includes(q)); return a.length ? `<ul class="cartoes">${a.map(x => `<li><button data-banco="${esc(x.o.id)}|${x.o.mods.indexOf(x.m)}"><i>${x.m.foto ? `<img src="${x.m.foto}" alt="" loading="lazy">` : esc(x.m.s)}</i><strong>${esc(x.m.n)}</strong><small>${medO(x.m)}</small><small>${esc(nomeO(x.o))} · ${esc(x.m.s)}</small><b>${rs(x.custo)}${x.falta ? ' <small class="falta-p">falta preço</small>' : ''}</b></button></li>`).join('')}</ul>` : `<p class="nota">${l.length ? 'Nenhum módulo com esse nome.' : 'O banco se enche sozinho com os módulos dos orçamentos salvos.'}</p>`; };
 function listaOrcs(area) {
-  const l = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
-  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
+  const l = soOrcs().sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
+  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="tabela">Tabela de preços</button><button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
   ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-exclui="${esc(o.id)}">Excluir</button></div></li>`; }).join('')}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.'}</div>`}
   <p class="nota">${cofre && cofreAberto ? 'Por enquanto, quem abre esta página vê e edita estes orçamentos.' : cofre ? 'Os orçamentos aparecem em todos os aparelhos em que você abriu o seu link particular. Não passe esse link para clientes: ele mostra os custos.' : 'Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo.' + (NUVEM ? '' : '')}</p>
   <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Escolha um módulo já feito, mude largura, altura ou fundo, e o custo se refaz.</p><div id="cartoesBanco">${cartoesBanco()}</div></div></div>`;
 }
+// ---------- tabela de precos: o ultimo preco digitado de cada material, para o proximo orcamento ja vir com ele ----------
+const TABELA = 'tabela-precos';
+const chaveP = i => { let n = (i.n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*mm\b/g, '$1mm'); if (i.t === 'chapa') n = n.replace(/\b(mdf|mdp|fundo|chapa|de|tx)\b/g, ' '); return n.replace(/[^a-z0-9.]+/g, ' ').trim() + '|' + sem(i.un); }; // "MDF branco 6 mm" e "Fundo branco 6 mm" sao a mesma chapa
+const cadastravel = i => !!i.n.trim() && i.p != null && sem(i.un) !== 'verba'; // verba muda em cada obra
+function cadastraP(tab, i, qd = Date.now()) { // guarda so se for mais novo
+  if (!cadastravel(i)) return false; const k = chaveP(i), ja = tab.itens.find(x => chaveP(x) === k); if (ja && ((ja.qd || 0) > (qd || 0) || ja.p === i.p && ja.qd === qd)) return false;
+  if (ja) { ja.p = i.p; ja.qd = qd; } else tab.itens.push({ id: 'p' + novoPid(), g: i.g, n: i.n, un: i.un, q: null, s: null, r: null, qm: null, p: i.p, qd, t: i.t, o: '', e: '', fita: '', larga: '' });
+  return true;
+}
+function naTabela(lista, qd) { // [itens] com preco digitado agora
+  let t = orcs.get(TABELA); if (!t) { t = limpaOrc({ orcamentoMobcortes: 1, tipo: 'precos', id: TABELA, itens: [], mods: [] }); }
+  if (!lista.map(i => cadastraP(t, i, qd)).some(Boolean)) return; orcs.set(TABELA, t); t.mexido = Date.now(); t.sujo = 1; guardaSo(t).then(() => pedeCofre(), () => {});
+}
+function precosSalvos(menos) { // chave -> item; vale o mais novo entre a tabela e os orcamentos
+  const m = new Map(); for (const o of [...soOrcs().filter(o => o !== menos), ...[orcs.get(TABELA)].filter(Boolean)]) for (const i of o.itens) if (cadastravel(i)) { const k = chaveP(i), ja = m.get(k); if (!ja || (i.qd || 0) >= (ja.qd || 0)) m.set(k, i); }
+  return m;
+}
+function poeSalvo(i, m) { const x = sem(i.un) !== 'verba' && m.get(chaveP(i)); if (x && (i.p == null || (x.qd || 0) > (i.qd || 0))) { i.p = x.p; i.qd = x.qd; return true; } return false; }
+const varios = u => ({ chapa: 'chapas', metro: 'metros', par: 'pares', conjunto: 'conjuntos', cartela: 'cartelas', peça: 'peças', diária: 'diárias', visita: 'visitas', viagem: 'viagens' })[u] || u;
+const linhaPreco = (o, x, salvos) => { const i = x.i, s = i.p == null && sem(i.un) !== 'verba' && salvos.get(chaveP(i)); return `<li class="${x.q == null || i.t === 'geral' ? 'duas' : ''}"><div><strong>${esc(i.n || 'Item sem nome')}</strong><small>${[x.q == null ? '' : `${qtO(x.q)} ${esc(x.q > 1 ? varios(i.un) : i.un)}`, esc(i.o)].filter(Boolean).join(' · ')}</small>${s ? `<button type="button" class="usa-p" data-usa="${esc(i.id)}">Usar ${rs(s.p)}, já cadastrado</button>` : ''}</div>${x.q == null || i.t === 'geral' ? `<label>Quantidade<input type="text" class="q" inputmode="decimal" autocomplete="off" data-k="item.${esc(i.id)}.q" value="${esc(x.q == null ? '' : qtO(x.q))}"></label>` : ''}<label>Preço por ${esc(i.un)}<input type="text" inputmode="decimal" autocomplete="off" data-k="item.${esc(i.id)}.p" value="${i.p == null ? '' : nBR(i.p)}" placeholder="R$"></label></li>`; };
+let janP = null; // janela de precos aberta: { titulo, ids }
+function janelaPrecos(o, titulo, quais) { // quais: funcao que escolhe os itens
+  const c = contasO(o), l = janP && janP.o === o && janP.ids && !quais ? janP.ids.map(id => c.itens.find(x => x.i.id === id)).filter(Boolean) : c.itens.filter(quais), salvos = precosSalvos(o), tem = l.filter(x => x.i.p == null && sem(x.i.un) !== 'verba' && salvos.has(chaveP(x.i))).length;
+  janO = null; janP = { o, titulo, ids: l.map(x => x.i.id) };
+  abreJan(`${cabJan('Preços de custo', titulo)}<p class="nota">O preço que você digita aqui já entra na conta e fica cadastrado para os próximos orçamentos.</p>${tem ? `<button class="btn btn-cobre" data-usa="*">${tem > 1 ? `Usar os ${tem} preços já cadastrados` : 'Usar o preço já cadastrado'}</button>` : ''}
+  <ul class="precos">${gruposO({ itens: l.map(x => x.i) }).map(g => `<li class="gr">${esc(g)}</li>${l.filter(x => x.i.g === g).map(x => linhaPreco(o, x, salvos)).join('')}`).join('')}</ul><div class="conta-o" role="status"></div><div class="acoes-o"><button class="btn btn-cobre" data-fecha>Pronto</button></div>`); contaPrecos();
+  const v = $('fundoOrc').querySelector('input[data-k$=".p"][value=""]'); if (v && innerWidth > 700) v.focus();
+}
+function contaPrecos() { const c = contasO(janP.o), e = $('fundoOrc').querySelector('.conta-o'); if (e) e.innerHTML = `<span>${c.faltam ? 'Custo parcial' : 'Custo total'}</span><b>${rs(c.custo)}</b><span>${c.faltam > 1 ? `Faltam ${c.faltam} preços neste orçamento.` : c.faltam ? 'Falta 1 preço neste orçamento.' : 'Nenhum preço faltando.'}</span>`; }
+let buscaPreco = '';
+const linhasTabela = () => { const q = sem(buscaPreco), l = [...precosSalvos()].filter(([, i]) => !q || sem(i.n + ' ' + i.g).includes(q)), gs = [...new Set(l.map(([, i]) => i.g))]; return l.length ? gs.map(g => `<li class="gr">${esc(g)}</li>` + l.filter(([, i]) => i.g === g).sort((a, b) => a[1].n.localeCompare(b[1].n, 'pt-BR')).map(([k, i]) => `<li><div><strong>${esc(i.n)}</strong><small>${i.qd ? 'Digitado em ' + new Date(i.qd).toLocaleDateString('pt-BR') : 'Dos orçamentos já feitos'}</small></div><label>Preço por ${esc(i.un)}<input type="text" inputmode="decimal" autocomplete="off" data-tab="${esc(k)}" value="${nBR(i.p)}"></label></li>`).join('')).join('') : `<li class="gr">${q ? 'Nenhum material com esse nome.' : 'Nenhum preço cadastrado ainda.'}</li>`; };
+function janelaTabela() {
+  janO = janP = null; buscaPreco = '';
+  abreJan(`${cabJan('Vale para os próximos orçamentos', 'Tabela de preços')}<p class="nota">Todo preço digitado num orçamento entra aqui sozinho. Mudar aqui não mexe nos orçamentos que já existem.</p>
+  <div class="novo-p"><label class="campo largo">Cadastrar material<input type="text" id="npN" placeholder="Ex.: MDF Jequitibá 15 mm" style="font-family:inherit"></label><label class="campo">Tipo<select id="npG"><option value="Chapas|chapa|chapa">Chapa</option><option value="Fita de borda|metro|fita">Fita, por metro</option><option value="Ferragens|un|mod">Ferragem, por unidade</option><option value="Ferragens|par|mod">Ferragem, por par</option><option value="Mão de obra e serviço|un|geral">Serviço</option></select></label><label class="campo">Preço<input type="text" inputmode="decimal" id="npP" autocomplete="off" placeholder="R$"></label><button class="btn btn-cobre" data-novop>Cadastrar</button></div>
+  <input type="search" id="buscaPreco" placeholder="Procurar material" aria-label="Procurar material"><ul class="precos" id="listaPrecos">${linhasTabela()}</ul>`);
+}
 const chaveI = i => sem(i.n) + '|' + sem(i.un);
 function trazModulo(m, de, para) { // copia o modulo com os itens (e os precos) que o outro orcamento ainda nao tem
   m = structuredClone(m); if (de === para) return { m, novos: [] };
-  const cd = contasO(de), novos = [], troca = new Map(), pega = id => {
+  const cd = contasO(de), novos = [], troca = new Map(), salvosP = precosSalvos(para), pega = id => {
     if (!id) return ''; if (troca.has(id)) return troca.get(id);
     const x = cd.itens.find(y => y.i.id === id); if (!x) return '';
     const ja = [...para.itens, ...novos].find(i => i.t === x.i.t && chaveI(i) === chaveI(x.i)); if (ja) { troca.set(id, ja.id); return ja.id; }
     let nid = id, n = 2; while ([...para.itens, ...novos].some(i => i.id === nid)) nid = `${id}-${n++}`; troca.set(id, nid);
-    const i = { ...x.i, id: nid, q: null, s: null, qm: null, r: x.S > 0 && x.q && x.i.t !== 'chapa' ? x.q / x.S : null, e: '' }; novos.push(i); i.fita = pega(x.i.fita); i.larga = pega(x.i.larga); return nid;
+    const i = { ...x.i, id: nid, novoP: undefined, q: null, s: null, qm: null, r: x.S > 0 && x.q && x.i.t !== 'chapa' ? x.q / x.S : null, e: '' }; poeSalvo(i, salvosP); novos.push(i); i.fita = pega(x.i.fita); i.larga = pega(x.i.larga); return nid;
   };
   m.pc.forEach(p => { p.m = pega(p.m); p.f = pega(p.f); }); m.fe = m.fe.map(f => ({ ...f, i: pega(f.i) }));
   for (const x of cd.itens) if (AUTOS.includes(x.i.t) && !(para.itens.some(i => i.t === x.i.t && !novos.includes(i)))) pega(x.i.id); // corte, colagem e furacao tambem vem, se ele ainda nao cobra
   return { m, novos };
 }
 function orcNovo() {
-  const base = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0))[0], ger = ['Embalagem e frete', 'Montagem na oficina', 'Instalação na casa', 'Outros gastos'].map((n, k) => ({ id: 'g' + k, g: 'Oficina e obra', n, un: 'verba', q: 1, p: null, t: 'geral', o: '' }));
+  const base = soOrcs().sort((a, b) => (b.mexido || 0) - (a.mexido || 0))[0], ger = ['Embalagem e frete', 'Montagem na oficina', 'Instalação na casa', 'Outros gastos'].map((n, k) => ({ id: 'g' + k, g: 'Oficina e obra', n, un: 'verba', q: 1, p: null, t: 'geral', o: '' }));
   const o = limpaOrc({ orcamentoMobcortes: 1, id: novoIdO(), cliente: '', ambiente: 'Cozinha', data: hojeO(), itens: ger, mods: [], pct: base ? base.pct : {}, cond: base ? base.cond : {} }); orcs.set(o.id, o); guardaOrc(o); return o;
 }
 // ---------- janela do modulo ----------
 let janO = null; // { o, k, m, novos } k = -1: modulo novo
-const fechaJan = () => { $('fundoOrc').hidden = true; janO = null; document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = false; }); };
+const fechaJan = () => { const p = janP; if (p && document.activeElement && $('fundoOrc').contains(document.activeElement)) document.activeElement.blur(); $('fundoOrc').hidden = true; janO = janP = null; if (p) setTimeout(() => { if (vista === 'orcamento' && orcs.has(orcAberto)) refazO(); }); document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = false; }); };
 function abreJan(html) { const j = $('fundoOrc'); j.firstElementChild.innerHTML = html; j.hidden = false; document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = true; }); j.firstElementChild.scrollTop = 0; const f = j.querySelector('[data-fecha]'); if (f) f.focus(); }
 const cabJan = (e, t) => `<div class="modal-cab"><div><div class="eyebrow">${e}</div><h2>${esc(t)}</h2></div><button data-fecha title="Fechar" aria-label="Fechar">×</button></div>`;
-function comModulo() { const { o, k, m, novos } = janO, mods = [...o.mods]; if (k < 0) mods.push(m); else mods[k] = m; const c = contasO({ ...o, itens: [...o.itens, ...novos], mods }); return { c, x: c.mods[k < 0 ? mods.length - 1 : k] }; }
+function comModulo() { const { o, k, m, novos, precos } = janO, mods = [...o.mods]; if (k < 0) mods.push(m); else mods[k] = m; const c = contasO({ ...o, itens: [...o.itens, ...novos].map(i => i.id in precos ? { ...i, p: precos[i.id] } : i), mods }); return { c, x: c.mods[k < 0 ? mods.length - 1 : k] }; }
 function avisosMod(m) {
   const T = m.T || m, l = [], ps = pecasOrc(m), largura = p => p.l[0] === 'L' ? p.a : p.l[2] === 'L' ? p.b : 0, lp = Math.max(0, ...ps.filter(p => p.c === 'porta' && p.q > 0).map(largura)), maior = ps.filter(p => p.q > 0 && (Math.max(p.a, p.b) > 2750 || Math.min(p.a, p.b) > 1840)), mudou = ['L', 'A', 'F'].filter(e => m[e] && Math.abs(T[e] / m[e] - 1) > .4);
   if (lp > 600) l.push(`As portas ficam com ${fmt(Math.round(lp))} mm de largura. Se for muito, aumente o número de portas.`);
@@ -5927,11 +6020,13 @@ function avisosMod(m) {
 }
 function pintaConta() { const { c, x } = comModulo(), antes = contasO(janO.o).custo; $('fundoOrc').querySelector('.conta-o').innerHTML = `<span>Custo deste módulo${x.falta ? ', faltando preço' : ''}</span><b>${rs(x.custo)}</b><span>Total do orçamento: de ${rs(antes)} para ${rs(c.custo)}, contando as chapas inteiras.</span>`; $('fundoOrc').querySelector('.av-o').innerHTML = avisosMod(janO.m).map(t => `<div class="aviso">${esc(t)}</div>`).join(''); }
 function janelaMod(o, k, m, novos = []) {
-  janO = { o, k, m, novos }; const T = m.T || m, itens = [...o.itens, ...novos], usa = [...new Set(m.pc.map(p => p.m))], chapas = itens.filter(i => i.t === 'chapa'), num = (r, d, v) => `<label class="campo">${r}<input type="text" inputmode="decimal" autocomplete="off" data-m="${d}" value="${esc(qtO(v).replace(/\./g, ''))}"></label>`;
+  const precos = janO && janO.m === m ? janO.precos : {}; janP = null; janO = { o, k, m, novos, precos }; const T = m.T || m, itens = [...o.itens, ...novos].map(i => i.id in precos ? { ...i, p: precos[i.id] } : i), salvos = precosSalvos(o),
+    preco = i => `<input type="text" class="pi" inputmode="decimal" autocomplete="off" data-pi="${esc(i.id)}" aria-label="Preço de ${esc(i.n)}" placeholder="R$" value="${i.p == null ? '' : nBR(i.p)}">`, faltam = comModulo().x.l.filter(x => x.i.t !== 'chapa' && (x.i.p == null || x.i.id in precos)), usa = [...new Set(m.pc.map(p => p.m))], chapas = itens.filter(i => i.t === 'chapa'), jaTem = new Set(chapas.map(chaveP)), outras = [...precosSalvos(o)].filter(([k, i]) => i.t === 'chapa' && !jaTem.has(k)), num = (r, d, v) => `<label class="campo">${r}<input type="text" inputmode="decimal" autocomplete="off" data-m="${d}" value="${esc(qtO(v).replace(/\./g, ''))}"></label>`;
   abreJan(`${cabJan(k < 0 ? 'Pôr no orçamento de ' + esc(o.cliente || 'sem nome') : 'Ajustar módulo', m.n)}${m.foto ? `<img src="${m.foto}" alt="">` : ''}
   <div class="campos"><label class="campo largo">Nome<input type="text" data-m="n" value="${esc(m.n)}" style="font-family:inherit"></label>${m.L ? num('Largura (mm)', 'T.L', T.L) : ''}${m.A ? num('Altura (mm)', 'T.A', T.A) : ''}${m.F ? num('Fundo (mm)', 'T.F', T.F) : ''}
   ${[['porta', 'Portas'], ['gaveta', 'Gavetas'], ['prat', 'Prateleiras']].filter(([c]) => m.nc[c]).map(([c, n]) => num(n, 'N.' + c, m.N && m.N[c] != null ? m.N[c] : m.nc[c])).join('')}${num('Módulos iguais', 'v', m.v || 1)}
-  ${usa.map(id => `<label class="campo largo">Chapa: ${esc((itens.find(i => i.id === id) || {}).n || '')}<select data-chapa="${esc(id)}">${chapas.map(i => `<option value="${esc(i.id)}" ${i.id === id ? 'selected' : ''}>${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>`).join('')}</select></label>`).join('')}</div>
+  ${usa.map(id => `<div class="largo ch-p"><label class="campo">Chapa: ${esc((itens.find(i => i.id === id) || {}).n || '')}<select data-chapa="${esc(id)}">${chapas.map(i => `<option value="${esc(i.id)}" ${i.id === id ? 'selected' : ''}>${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>`).join('')}${outras.length ? `<optgroup label="Da tabela de preços">${outras.map(([k, i]) => `<option value="tab|${esc(k)}">${esc(i.n)} · ${rs(i.p)}</option>`).join('')}</optgroup>` : ''}</select></label><label class="campo">Preço por chapa${preco(itens.find(i => i.id === id) || { id, n: '' })}</label></div>`).join('')}</div>
+  ${faltam.length ? `<h3>Falta o preço destes itens do módulo</h3><ul class="precos">${faltam.map(x => `<li><div><strong>${esc(x.i.n)}</strong><small>${nBR(x.uso, x.i.un === 'un' || x.i.un === 'par' || x.i.un === 'conjunto' || x.i.un === 'verba' ? 0 : 1)} ${esc(x.uso > 1 ? varios(x.i.un) : x.i.un)} neste módulo${salvos.has(chaveP(x.i)) && x.i.un !== 'verba' ? ` · último preço: ${rs(salvos.get(chaveP(x.i)).p)}` : ''}</small></div><label>Preço por ${esc(x.i.un)}${preco(x.i)}</label></li>`).join('')}</ul><p class="nota">O preço vale para o orçamento todo e fica cadastrado para os próximos.</p>` : ''}
   <div class="conta-o" role="status"></div><div class="av-o"></div><p class="nota">Largura, altura e fundo mudam as peças, a fita, o corte e as dobradiças. É conta para orçar, não lista de corte. O desenho continua o do módulo de origem.</p>
   <div class="acoes-o"><button class="btn btn-cobre" data-jan="ok">${k < 0 ? 'Pôr no orçamento' : 'Guardar'}</button>${k >= 0 ? '<button class="btn btn-claro" data-jan="dobra">Duplicar</button><button class="btn btn-claro" data-jan="foto">Trocar foto</button><button class="btn-link limpar" data-jan="tira">Tirar do orçamento</button>' : ''}</div>`); pintaConta();
 }
@@ -5940,19 +6035,28 @@ function usaBanco(chave) { // escolheu no banco: vai para o orcamento aberto, ou
   const [id, k] = chave.split('|'), de = orcs.get(id), m = de && de.mods[k]; if (!m) return;
   const para = orcs.get(orcAberto);
   if (para) { const r = trazModulo(m, de, para), usadas = new Set(para.mods.map(x => x.s)); for (let n = 0; usadas.has(r.m.s) && n < 200; n++) r.m.s = n < 26 ? String.fromCharCode(65 + n) : 'M' + n; janelaMod(para, -1, r.m, r.novos); return; }
-  const l = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
+  const l = soOrcs().sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
   abreJan(`${cabJan('Banco de módulos', m.n)}<p class="nota">Em qual orçamento?</p><div class="acoes-o"><button class="btn btn-cobre" data-para="novo|${esc(chave)}">+ Novo orçamento</button>${l.map(o => `<button class="btn btn-claro" data-para="${esc(o.id)}|${esc(chave)}">${esc(nomeO(o))}</button>`).join('')}</div>`);
 }
 $('fundoOrc').addEventListener('input', e => {
+  if (e.target.dataset.k && janP) { mudaO(e.target); contaPrecos(); return; }
+  if (e.target.id === 'buscaPreco') { buscaPreco = e.target.value; $('listaPrecos').innerHTML = linhasTabela(); return; }
+  if (e.target.dataset.tab || e.target.id === 'npP') { const v = lerNum(e.target.value), ruim = v == null && !!e.target.dataset.tab || Number.isNaN(v); e.target.style.borderColor = ruim ? '#b3261e' : ''; e.target.setAttribute('aria-invalid', ruim); return; }
+  if (e.target.dataset.pi && janO) { const v = lerNum(e.target.value), ruim = Number.isNaN(v); e.target.classList.toggle('ruim', ruim); e.target.setAttribute('aria-invalid', ruim); if (!ruim) { janO.precos[e.target.dataset.pi] = v; pintaConta(); } return; }
   const d = e.target.dataset.m; if (e.target.id === 'buscaJan') { buscaBanco = e.target.value; $('cartoesJan').innerHTML = cartoesBanco(); return; }
   if (!d || !janO) return; const { m } = janO; if (d === 'n') { m.n = e.target.value.slice(0, 80); return; }
   const v = lerNum(e.target.value), [a, b] = d.split('.'), inteiro = a !== 'T', ruim = v == null || Number.isNaN(v) || (inteiro ? v !== Math.round(v) || v > 200 || a === 'v' && v < 1 : v < 50 || v > 20000);
   e.target.style.borderColor = ruim ? '#b3261e' : ''; e.target.setAttribute('aria-invalid', ruim); if (ruim) return;
   if (a === 'v') m.v = v; else if (a === 'T') m.T = { ...(m.T || { L: m.L, A: m.A, F: m.F }), [b]: v }; else m.N = { ...m.N, [b]: v }; pintaConta();
 });
-$('fundoOrc').addEventListener('change', e => { const de = e.target.dataset.chapa; if (!de || !janO) return; const { o, k, m, novos } = janO, i = [...o.itens, ...novos].find(i => i.id === e.target.value); m.pc.forEach(p => { if (p.m === de) { p.m = i.id; if (p.f && i.fita) p.f = i.fita; } }); janelaMod(o, k, m, novos); });
+$('fundoOrc').addEventListener('focusout', e => { if (janP && e.target.dataset.k) { saiuDoPreco(e); const i = janP.o.itens.find(i => i.id === e.target.dataset.k.split('.')[1]); if (i && e.target.dataset.k.endsWith('.p') && !e.target.classList.contains('ruim')) e.target.value = i.p == null ? '' : nBR(i.p); } });
+$('fundoOrc').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !(e.target.dataset.k || e.target.dataset.tab || e.target.dataset.pi)) return; e.preventDefault(); const l = [...$('fundoOrc').querySelectorAll('input[data-k], input[data-tab], input[data-pi]')], n = l[l.indexOf(e.target) + 1]; if (n) { n.focus(); n.select(); } else e.target.blur(); });
+$('fundoOrc').addEventListener('change', e => { const k = e.target.dataset.tab, v = k && lerNum(e.target.value), i = k && precosSalvos().get(k); if (!i || v == null || Number.isNaN(v) || v === i.p) return; naTabela([{ ...i, p: v }]); e.target.value = nBR(v); recado(`${i.n}: ${rs(v)} vale para os próximos orçamentos.`); });
+$('fundoOrc').addEventListener('change', e => { const de = e.target.dataset.chapa; if (!de || !janO) return; const { o, k, m, novos } = janO, v = e.target.value; let i = [...o.itens, ...novos].find(i => i.id === v); if (!i && v.startsWith('tab|')) { const x = precosSalvos(o).get(v.slice(4)); if (!x) return; i = { ...x, id: 'n' + novoPid(), g: 'Chapas', q: null, s: null, r: null, qm: null, novoP: undefined, e: '', o: '', fita: '', larga: '' }; novos.push(i); } if (!i) return; m.pc.forEach(p => { if (p.m === de) { p.m = i.id; if (p.f && i.fita) p.f = i.fita; } }); janelaMod(o, k, m, novos); });
 $('fundoOrc').addEventListener('click', e => {
   if (e.target === $('fundoOrc') || e.target.closest('[data-fecha]')) { fechaJan(); return; }
+  const us = e.target.closest('[data-usa]'); if (us && janP) { const { o } = janP, m = precosSalvos(o); for (const id of us.dataset.usa === '*' ? janP.ids : [us.dataset.usa]) { const i = o.itens.find(i => i.id === id); if (i && i.p == null) poeSalvo(i, m); } guardaOrc(o); pintaOrc(); const y = $('fundoOrc').firstElementChild.scrollTop; janelaPrecos(o, janP.titulo); $('fundoOrc').firstElementChild.scrollTop = y; return; }
+  if (e.target.closest('[data-novop]')) { const n = $('npN').value.trim().slice(0, 200), p = lerNum($('npP').value), [g, un, t] = $('npG').value.split('|'); if (!n) { $('npN').focus(); return; } if (p == null || Number.isNaN(p)) { $('npP').focus(); return; } naTabela([{ g, un, t, n, p }]); $('npN').value = $('npP').value = ''; buscaPreco = $('buscaPreco').value = ''; $('listaPrecos').innerHTML = linhasTabela(); recado(`${n} cadastrado por ${rs(p)}.`); $('npN').focus(); return; }
   const bq = e.target.closest('[data-banco]'), pa = e.target.closest('[data-para]'), j = e.target.closest('[data-jan]');
   if (bq) { usaBanco(bq.dataset.banco); return; }
   if (pa) { const [id, ...r] = pa.dataset.para.split('|'); fechaJan(); orcAberto = id === 'novo' ? orcNovo().id : id; pintaOrc(); usaBanco(r.join('|')); return; }
@@ -5960,20 +6064,27 @@ $('fundoOrc').addEventListener('click', e => {
   if (faz === 'ok' && $('fundoOrc').querySelector('[aria-invalid=true]')) { $('fundoOrc').querySelector('[aria-invalid=true]').focus(); return; }
   if (faz === 'foto') { $('fotoOrc').dataset.para = k; $('fotoOrc').click(); return; }
   if (faz === 'tira' && !confirm(`Tirar "${m.n}" deste orçamento?`)) return;
+  if (faz !== 'tira') { const dig = [...o.itens, ...novos].filter(i => i.id in janO.precos && i.p !== janO.precos[i.id]); for (const i of dig) { i.p = janO.precos[i.id]; i.qd = i.p == null ? undefined : Date.now(); } if (dig.length) naTabela(dig.filter(i => i.p != null)); }
   if (faz === 'tira') o.mods.splice(k, 1); else if (faz === 'dobra') o.mods.splice(k + 1, 0, structuredClone(m)); else { o.itens.push(...novos); if (k < 0) o.mods.push(m); else o.mods[k] = m; }
   fechaJan(); guardaOrc(o); refazO(); if (faz === 'ok' && k < 0) document.querySelector(`[data-b="m${o.mods.length - 1}"]`)?.scrollIntoView({ block: 'center' });
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fundoOrc').hidden) fechaJan(); });
 $('orcamento').addEventListener('input', e => { if (e.target.id === 'buscaBanco') { buscaBanco = e.target.value; $('cartoesBanco').innerHTML = cartoesBanco(); } else mudaO(e.target); });
 $('orcamento').addEventListener('change', e => { const o = orcs.get(orcAberto); if (e.target.id === 'comValorMod') { o.semValor = !e.target.checked; guardaOrc(o); pintaOrc(); } });
-$('orcamento').addEventListener('focusout', e => { if (!e.target.dataset.k) return; setTimeout(() => { if (vista !== 'orcamento' || !orcs.has(orcAberto)) return; if (passouO()) refazO(); else pintaOrc(); }); }); // ao sair do campo, o numero fica no formato certo
+function saiuDoPreco(e) { // terminou de digitar: cadastra o preco; item novo com nome conhecido ja ganha o preco
+  const p = (e.target.dataset.k || '').split('.'), o = orcs.get(orcAberto), i = p[0] === 'item' && o && o.itens.find(i => i.id === p[1]); if (!i) return;
+  if (p[2] === 'p' && i.novoP) { delete i.novoP; naTabela([i], i.qd); } else if (p[2] === 'n' && i.p == null && poeSalvo(i, precosSalvos(o))) guardaOrc(o);
+}
+$('orcamento').addEventListener('focusout', e => { if (!e.target.dataset.k) return; saiuDoPreco(e); setTimeout(() => { if (vista !== 'orcamento' || !orcs.has(orcAberto)) return; if (passouO()) refazO(); else pintaOrc(); }); }); // ao sair do campo, o numero fica no formato certo
 $('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); const l = [...$('orcamento').querySelectorAll('.folha input.ed')], n = l[l.indexOf(e.target) + 1]; (n || e.target).focus(); if (n) n.select(); else e.target.blur(); } });
 $('orcamento').addEventListener('click', e => {
-  const b = e.target.closest('button'), d = b ? b.dataset : {}, o = orcs.get(orcAberto);
+  const fp = e.target.closest('.li.fp'), b = e.target.closest('button') || fp && fp.querySelector('[data-falta]'), d = b ? b.dataset : {}, o = orcs.get(orcAberto);
   if (d.abre) { orcAberto = d.abre; orcCliente = false; orcAviso = ''; pintaOrc(); scrollTo(0, 0); }
-  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Os ${x.mods.length} módulos dele saem do banco${cofre ? ', em todos os seus aparelhos' : ''}. Não dá para desfazer.`)) return; comOrcs('readwrite', l => l.delete(x.id)).then(async () => { orcs.delete(x.id); atualizar(); if (cofre && x.nv) { gravar('cofreSaem', JSON.stringify([...saemO(), { item: await itemCofre(x.id), nv: x.nv }])); pedeCofre(0); } }, () => alert('Não consegui excluir. Tente de novo.')); }
+  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Os ${x.mods.length} módulos dele saem do banco${cofre ? ', em todos os seus aparelhos' : ''}. Não dá para desfazer.`)) return; for (const i of x.itens) if (cadastravel(i)) naTabela([i], i.qd || 1); comOrcs('readwrite', l => l.delete(x.id)).then(async () => { orcs.delete(x.id); atualizar(); if (cofre && x.nv) { gravar('cofreSaem', JSON.stringify([...saemO(), { item: await itemCofre(x.id), nv: x.nv }])); pedeCofre(0); } }, () => alert('Não consegui excluir. Tente de novo.')); }
   else if (d.banco) usaBanco(d.banco);
   else if (d.faz === 'abrir') $('arquivoOrc').click();
+  else if (d.faz === 'tabela') janelaTabela();
+  else if (d.falta && o) { const [t, ...r] = d.falta.split('.'), v = r.join('.'), c = contasO(o), dele = t === 'mod' ? new Set(c.mods[v].l.map(x => x.i.id)) : null; janP = null; janelaPrecos(o, t === 'mod' ? o.mods[v].n : t === 'grupo' ? v : 'Preços que faltam', x => dele ? dele.has(x.i.id) : x.falta && (t !== 'grupo' || x.i.g === v)); }
   else if (d.faz === 'link') { const l = SITE + '#o=' + cofre, diz = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copiar meu link'; }, 2500); }; navigator.clipboard.writeText(l).then(() => diz('Link copiado'), () => prompt('Copie o seu link particular:', l)); }
   else if (d.faz === 'novo') { orcAberto = orcNovo().id; orcCliente = false; pintaOrc(); scrollTo(0, 0); }
   else if (!o) return;
@@ -6014,7 +6125,7 @@ $('fotoOrc').onchange = async e => {
   carregaLista();
   try { await Promise.all(['400', '700'].map(p => document.fonts.load(p + ' 12px "MC Sans"')).concat(document.fonts.load('600 12px "MC Mono"'))); } catch {} // as folhas sao medidas com a letra ja pronta
   await Promise.all([restaurar(), carregaOrcs()]);
-  if (orcs.size && !planilhas.length && !maquinas.length) armaTela();
+  if (soOrcs().length && !planilhas.length && !maquinas.length) armaTela();
   comecou = true; listaPronta.then(() => { if (!planilhas.length && !maquinas.length) atualizar(); });
   abrirLink(); abreCofre().then(foi => { if (foi) return; if (veioQR || planilhas.length || maquinas.length) pedeCofre(0); else buscaAberto(); }); // quem veio pelo QR da etiqueta nao baixa orcamento nenhum
 })();</script>

@@ -128,6 +128,10 @@ As folhas de montagem seguem a identidade de mobcortes.com.br: logo MOB CORTES e
 - Sem espaço ou com o banco bloqueado, a página avisa e nunca apaga um projeto por conta própria.
 - Móvel aberto pelo QR Code não entra na lista. Com um projeto aberto, ele aparece sozinho na tela, e a lista ganha um botão para voltar a ele (`doQR`).
 
+## Projetos salvos online
+
+No cartão do projeto, "Salvar online" deixa o projeto na página para todos os aparelhos: quem abre já encontra o móvel montado, o mapa, as etiquetas e o manual, sem anexar nada. O nome que aparece é digitado na hora; o campo Cliente não sobe. Vão criptografados com o mesmo segredo do cofre, em `/dados/j-<código>` (gaveta `j`; os orçamentos ficam na `o`). Mudança feita num aparelho só sobe com "Enviar mudanças", e um projeto aberto nunca é trocado por baixo. Quem chega pelo QR não baixa nada disso.
+
 ## Orçamento
 
 Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento em folhas A4: capa com foto, resumo do custo, preço de venda, custo de cada módulo e lista de itens. Os campos amarelos são editados na própria folha e viram texto na impressão. "Para o cliente" troca para uma folha sem nenhum custo.
@@ -139,6 +143,8 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - **Venda:** (custo + imprevistos) + ganho em cima, dividido pelo que sobra depois de imposto, comissões e cartão, que são sobre a venda.
 - **Medida nova (`pecasOrc`):** cada peça diz quanto acompanha a largura, a altura e o fundo do módulo. Mudou a medida, refaz área, fita, corte e dobradiças. A quantidade do arquivo vale na medida de origem; fora dela arredonda para cima, com chapa inteira e 80% de aproveitamento. Quantidade digitada vale mais; apagar volta à conta.
 - **Orçamento novo:** começa com 4 itens gerais e um guia que leva ao banco de módulos.
+- **Preços que faltam:** o botão "Faltam N preços" da barra abre a lista com um campo para cada item. Cada linha "falta preço" abre os do módulo. Na janela "Ajustar" do módulo, o preço fica ao lado da chapa. Enquanto falta preço, a barra diz "Custo parcial".
+- **Tabela de preços:** preço digitado em qualquer orçamento fica cadastrado (registro `tabela-precos`, no mesmo cofre) e o próximo orçamento com aquele material já vem preenchido. Mudar a tabela não mexe em orçamento já feito. "Verba" não é cadastrada. Dois aparelhos mudando ao mesmo tempo: vale o preço mais novo de cada item.
 - **Banco de módulos:** os módulos de todos os orçamentos salvos. Ao pôr num orçamento, leva junto os itens e preços que faltam.
 
 ## Conferência das peças
