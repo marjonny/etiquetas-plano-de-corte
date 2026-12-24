@@ -235,7 +235,13 @@ A quantidade sai de uma regra que se muda no botão "Parafusos e furos", na barr
 
 ## Ler o projeto por PDF ou foto
 
-"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no servidor (`/dados/l-<código>`, criptografada com a senha do cofre; o PDF e a foto nunca vão para o disco). Depois que o arquivo sobe, dá para fechar tudo: o resultado aparece em qualquer aparelho que entrar com a senha, e some de todos quando vira orçamento ou é jogado fora. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
+"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no servidor (`/dados/l-<código>`, criptografada com a senha do cofre; o PDF e a foto do projeto não vão para o disco). Depois que o arquivo sobe, dá para fechar tudo: o resultado aparece em qualquer aparelho que entrar com a senha, e some de todos quando vira orçamento ou é jogado fora. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
+
+Imagem ao lado: a página tira do PDF as imagens de cada folha (no próprio aparelho) e põe a do móvel ao lado do desenho do orçamento, na conferência e na ficha do módulo. Dá para trocar a imagem ou a folha. Folha só de linha fica sem imagem. Não aparece na folha do cliente.
+
+Botão "Isto está errado": a pessoa anexa a foto do certo e, se quiser, uma frase. O `/ler` recebe `so` (só aquele móvel) e relê com custo baixo; a tela mostra o certo, o antes e o agora, e só troca depois do "Agora está certo". Os outros módulos e os preços não mudam, e dá para desfazer. A releitura conta no teto de dólares do dia, não no número de leituras. A foto, a frase, a resposta e o que a pessoa achou ficam em `/dados/e-<código>`, criptografados e sem prazo, para corrigir a causa do erro.
+
+Porta de correr é do móvel, não do vão: na leitura, a folha cobre os vãos seguintes que não têm folha (`vj`).
 
 ## Do orçamento ao manual
 

@@ -63,17 +63,31 @@ Regras aprendidas com erros de leitura e com móveis já montados. Use as que se
 ${REGRAS}
 
 Antes de responder, confira cada móvel: os vãos mais as chapas em pé dão a largura; rodapé, corpo, maleiro e testeira dão a altura; toda peça e toda ferragem citada nas dúvidas também está no móvel.`;
-async function leProjeto(arquivos, aviso = () => {}) { // aviso(n): quantos moveis ja saiu escrevendo
-  // [{ tipo, dados: Buffer }] -> { ok, projeto, custo, ... } ou { ok: false, motivo }
+// "Isto está errado" (dono, 24/12/2026): a pessoa mostra a foto do certo e so aquele movel e lido de novo.
+const FORMATO_UM = obj({
+  leitura: op(['errada', 'certa'], 'errada: alguma medida, contagem ou divisão da leitura de antes não bate com a foto ou com a frase da pessoa. certa: a leitura de antes já dizia o que a foto mostra, e o erro é do desenho que a página montou.'),
+  mudou: lista({ type: 'string' }, 'O que mudou em relação à leitura de antes, uma frase curta cada, com o número de antes e o de agora. Se a leitura estava certa, o que o desenho deve mostrar.'),
+  movel: FORMATO.properties.moveis.items,
+});
+const pedeUm = so => `Corrija um móvel só. As imagens mostram como ele é de verdade.
+
+O que foi lido antes:
+<leitura_de_antes>
+${JSON.stringify(so.movel)}
+</leitura_de_antes>
+${so.desenho ? `\nComo a página desenhou:\n<desenho>\n${so.desenho}\n</desenho>\n` : ''}${so.diz ? `\nO que a pessoa diz que está errado:\n<pessoa>\n${so.diz}\n</pessoa>\n` : ''}
+Compare a imagem com a leitura de antes e devolva o móvel inteiro, já certo. O que a imagem não mostra continua como estava antes. Se a imagem mostra outros móveis, use só este. Não mude medida cotada sem ver outra cota ou sem a pessoa dizer. Em "duvidas", tire as que a imagem responde.`;
+async function leProjeto(arquivos, aviso = () => {}, so = null) { // aviso(n): quantos moveis ja saiu escrevendo. so: { movel, desenho, diz } para corrigir um movel
+  // [{ tipo, dados: Buffer }] -> { ok, projeto, custo, ... } ou { ok: false, motivo }. Com so: { ok, um: { leitura, mudou, movel }, custo }
   const cliente = new Anthropic({ maxRetries: 2 }), partes = arquivos.map(a => a.tipo === 'text/plain' ? { type: 'document', source: { type: 'text', media_type: 'text/plain', data: a.dados.toString('utf8') } } : { type: a.tipo === 'application/pdf' ? 'document' : 'image', source: { type: 'base64', media_type: a.tipo, data: a.dados.toString('base64') } });
   let gasto = 0;
   for (let vez = 0; vez < 2; vez++) {
     let n = 0, fim = ''; aviso(0);
-    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'high', format: { type: 'json_schema', schema: FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: 'Liste os móveis de marcenaria deste projeto.' }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
+    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: so ? pedeUm(so) : 'Liste os móveis de marcenaria deste projeto.' }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
     gasto += (r.usage.input_tokens * PRECO.entrada + r.usage.output_tokens * PRECO.saida) / 1e6; const uso = { entrada: r.usage.input_tokens, saida: r.usage.output_tokens, custo: Math.round(gasto * 100) / 100 };
     if (r.stop_reason === 'schema_enforcement_failed') continue; // a documentacao manda jogar fora e pedir de novo
     if (r.stop_reason !== 'end_turn') return { ok: false, motivo: r.stop_reason === 'max_tokens' ? 'grande' : 'recusou', ...uso };
-    const t = r.content.filter(b => b.type === 'text').pop(); try { return { ok: true, projeto: JSON.parse(t.text), ...uso }; } catch { return { ok: false, motivo: 'formato', ...uso }; }
+    const t = r.content.filter(b => b.type === 'text').pop(); try { return { ok: true, [so ? 'um' : 'projeto']: JSON.parse(t.text), ...uso }; } catch { return { ok: false, motivo: 'formato', ...uso }; }
   }
   return { ok: false, motivo: 'formato', custo: Math.round(gasto * 100) / 100 };
 }
