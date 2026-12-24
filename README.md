@@ -30,9 +30,9 @@ Cada móvel tem uma letra e cada peça um número dentro dela: A1, A2, B1 (`sigl
 
 ## Como está montado
 
-- `app/`: a página. `servidor.js`: serve a página e guarda os móveis (Node, sem dependências).
+- `app/`: a página. `servidor.js`: serve a página e guarda os móveis e os orçamentos (Node, sem dependências).
 - `index.html` da raiz: só o redirecionamento do GitHub Pages.
-- Railway: projeto `etiquetas-corte`, disco em `/dados`, variável `PASTA_DADOS=/dados`. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
+- Railway: projeto `etiquetas-corte`, disco em `/dados`, variáveis `PASTA_DADOS=/dados` e `COFRE` (resumo da senha do cofre dos orçamentos; sem ela o cofre fica desligado), e `COFRE_ABERTO` enquanto não houver senha. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
 
 Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
 O número da máquina vem do "item" da planilha por uma de duas regras: item mais um valor fixo, ou o número do lote colado na frente da posição (10 a 19 e depois 110, 111…). A página descobre a regra pelas medidas e pelo ID dos programas do verso, e só aceita se todas as peças baterem. Se alguma medida não bater, ela avisa e não imprime o número.
@@ -132,10 +132,13 @@ As folhas de montagem seguem a identidade de mobcortes.com.br: logo MOB CORTES e
 
 Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento em folhas A4: capa com foto, resumo do custo, preço de venda, custo de cada módulo e lista de itens. Os campos amarelos são editados na própria folha e viram texto na impressão. "Para o cliente" troca para uma folha sem nenhum custo.
 
-- **Onde fica:** só no navegador (banco `mobcortesOrcamentos`), nada vai para o servidor. "Salvar cópia" baixa o arquivo; "Abrir arquivo" (ou soltar na página) traz de volta e pergunta antes de trocar um já salvo.
+- **Onde fica:** no navegador (banco `mobcortesOrcamentos`). Sem o link particular, nada vai para o servidor. "Salvar cópia" baixa o arquivo; "Abrir arquivo" (ou soltar na página) traz de volta e pergunta antes de trocar um já salvo.
+- **Cofre (link particular `#o=`):** aberto uma vez em cada aparelho do dono, faz os mesmos orçamentos aparecerem em todos. Vão criptografados (AES-GCM de 256 bits) para `/dados/o-<código>`; a chave de leitura e o segredo do link nunca saem do navegador. O servidor só atende quem tem a senha do cofre, para ler e para gravar. Antes da primeira mudança do dia, e ao excluir, ele guarda uma cópia do que havia (`.AAAA-MM-DD`, até 15, e `.excluido`). Mudou em dois aparelhos ao mesmo tempo: a página pergunta qual fica. Sem internet, guarda aqui e envia depois. Quem tem o link vê os custos.
+- **Aberto por enquanto:** com a variável `COFRE_ABERTO` (o segredo do cofre), a página entrega o cofre a qualquer visitante, em `/o/aberto`: todos veem, criam, editam e excluem. Para fechar: tirar a variável e trocar o segredo (e `COFRE`), porque o antigo já ficou público. `#orcamento` no endereço abre direto a aba. A tela de entrada (`pintaInicio`) mostra os orçamentos salvos, sem custo; quem chega pelo QR da etiqueta não baixa nenhum.
 - **Custo (`contasO`):** quantidade × preço de cada item, repartido entre os módulos pelo que cada um usa. A soma dos módulos com os itens gerais fecha com o total, no centavo. Item sem preço aparece como falta e o papel sai marcado como rascunho.
 - **Venda:** (custo + imprevistos) + ganho em cima, dividido pelo que sobra depois de imposto, comissões e cartão, que são sobre a venda.
 - **Medida nova (`pecasOrc`):** cada peça diz quanto acompanha a largura, a altura e o fundo do módulo. Mudou a medida, refaz área, fita, corte e dobradiças. A quantidade do arquivo vale na medida de origem; fora dela arredonda para cima, com chapa inteira e 80% de aproveitamento. Quantidade digitada vale mais; apagar volta à conta.
+- **Orçamento novo:** começa com 4 itens gerais e um guia que leva ao banco de módulos.
 - **Banco de módulos:** os módulos de todos os orçamentos salvos. Ao pôr num orçamento, leva junto os itens e preços que faltam.
 
 ## Conferência das peças

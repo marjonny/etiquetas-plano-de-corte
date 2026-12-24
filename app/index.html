@@ -645,6 +645,14 @@ button, input, select { font-family: inherit; }
 .lista-orc { max-width: 1080px; margin: 0 auto; padding: 26px 24px 60px; } .lista-orc .g-cab { flex-wrap: wrap; } .lista-orc .faz-o { display: flex; gap: 8px; flex-wrap: wrap; } .lista-orc .sem { background: #fff; border: 1px dashed #cdbfa6; border-radius: 10px; padding: 26px; line-height: 1.55; color: #4a4e57; }
 .lista-orc .salvo .vl { flex: none; text-align: right; font-size: 12px; color: var(--cinza); } .lista-orc .salvo .vl b { display: block; font-size: 16px; color: var(--grafite); }
 .lista-orc .nota { font-size: 13.5px; line-height: 1.5; color: var(--cinza); margin: 14px 0 0; } .banco { margin-top: 38px; } .banco input[type=search], .janela-o input[type=search] { font: inherit; font-size: 15px; height: 42px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; width: 260px; max-width: 100%; }
+.inicio { max-width: 1240px; margin: 0 auto; padding: 40px 24px 8px; } .inicio[hidden] { display: none; } .inicio h1 { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin: 0 0 20px; } .inicio h2 { font-size: 22px; font-weight: 800; letter-spacing: -.4px; margin: 34px 0 14px; } .com-projeto .inicio { max-width: 1080px; }
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .opcoes button { display: flex; gap: 14px; align-items: flex-start; text-align: left; font: inherit; color: inherit; background: #fff; border: 1.5px solid var(--linha); border-radius: 12px; padding: 20px 18px; cursor: pointer; } .opcoes button:hover { border-color: var(--cobre); } .opcoes .ic { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 10px; background: var(--grafite); color: var(--cobre); } .opcoes span span { display: block; font-size: 14px; line-height: 1.45; color: #4a4e57; } .opcoes b { display: block; font-size: 18px; letter-spacing: -.2px; margin-bottom: 3px; }
+#iniLista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; } #iniLista button { width: 100%; height: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--linha); border-radius: 12px; cursor: pointer; } #iniLista button:hover { border-color: var(--cobre); } #iniLista i { display: grid; place-items: center; height: 140px; background: #ece7dd; color: var(--cinza); font-style: normal; font-size: 13px; } #iniLista img { width: 100%; height: 140px; object-fit: cover; display: block; } #iniLista .q { display: block; padding: 12px 14px 14px; } #iniLista strong { display: block; font-size: 17px; } #iniLista small { font-size: 13px; color: #4a4e57; }
+.abertura h2 { font-size: 32px; font-weight: 800; letter-spacing: -.8px; line-height: 1.12; margin: 14px 0 14px; } .abertura .soltar h2 { font-size: 20px; letter-spacing: -.2px; margin: 0; } .com-projeto .inicio + .abertura { max-width: 1080px; }
+@media (max-width: 700px) { .inicio { padding: 24px 12px 0; } .inicio h1 { font-size: 27px; margin-bottom: 14px; } .opcoes { grid-template-columns: 1fr; gap: 10px; } .opcoes button { padding: 14px; } #iniLista { grid-template-columns: 1fr 1fr; gap: 10px; } #iniLista i, #iniLista img { height: 96px; } .inicio h2 { margin-top: 26px; } .abertura h2 { font-size: 24px; } }
+@media print { .inicio { display: none; } }
+.comeca-o { max-width: 210mm; margin: 0 auto 16px; background: #fff; border: 1.5px solid var(--cobre); border-radius: 12px; padding: 18px 20px; } .comeca-o h2 { font-size: 20px; margin: 0 0 8px; } .comeca-o ol { margin: 0 0 14px; padding-left: 20px; line-height: 1.6; } .comeca-o .btn { width: 100%; justify-content: center; } @media print { .comeca-o { display: none; } }
+@media (max-width: 700px) { .cartoes { grid-template-columns: 1fr 1fr !important; gap: 9px; } }
 .cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; } .cartoes button { width: 100%; height: 100%; text-align: left; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px 12px; cursor: pointer; color: inherit; } .cartoes button:hover { border-color: var(--cobre); } .cartoes i { display: grid; place-items: center; height: 118px; margin-bottom: 8px; font-style: normal; font-size: 30px; font-weight: 800; color: #cdbfa6; } .cartoes img { width: 100%; height: 118px; object-fit: contain; } .cartoes strong { display: block; font-size: 14px; line-height: 1.25; } .cartoes small { display: block; font-size: 12px; color: var(--cinza); margin-top: 3px; } .cartoes b { display: block; margin-top: 5px; font-size: 15px; }
 .janela-o { width: min(560px, 100%); } .janela-o > img { display: block; max-width: 100%; height: 130px; object-fit: contain; margin: 10px auto; } .janela-o .campos { grid-template-columns: repeat(3, 1fr); } .janela-o .campos .largo { grid-column: 1 / -1; } .janela-o select { font: inherit; font-size: 14px; height: 40px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); padding: 0 8px; width: 100%; } .janela-o .conta-o { display: grid; gap: 4px; background: var(--grafite); color: #fff; border-radius: 8px; padding: 14px 16px; margin: 18px 0 12px; position: sticky; bottom: 0; z-index: 1; } .janela-o .conta-o b { font-size: 26px; letter-spacing: -.5px; } .janela-o .conta-o span { color: var(--areia); font-size: 13px; } .janela-o .acoes-o { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .janela-o .cartoes { grid-template-columns: 1fr 1fr; margin-top: 14px; } .janela-o .aviso { margin-top: 8px; }
 @media screen and (max-width: 900px) {
@@ -692,10 +700,20 @@ button, input, select { font-family: inherit; }
 <div id="avisoSalvar" class="erro" role="alert" hidden></div>
 <div id="desfazer" role="status" hidden></div>
 
+<section class="inicio" id="inicio">
+  <h1>O que você quer fazer?</h1>
+  <div class="opcoes">
+    <button type="button" id="soOrcamento"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500zM9 8.500h6M9 12.500h6"/></svg><span><b>Ver orçamentos</b><span id="iniConta">Os salvos e o banco de módulos prontos</span></span></button>
+    <button type="button" id="iniNovo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>Fazer um orçamento</b><span>Escolha módulos prontos, mude as medidas e ponha o seu ganho</span></span></button>
+    <button type="button" id="iniProjeto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500v-13h6l2 2.500h9v10.500z"/></svg><span><b>Anexar um projeto</b><span>Etiquetas, mapa das chapas, móvel em 3D e manual</span></span></button>
+  </div>
+  <div id="iniOrcs" hidden><h2>Orçamentos salvos</h2><ul id="iniLista"></ul></div>
+</section>
+
 <section class="abertura" id="vazio">
   <div class="conversa">
-    <div class="eyebrow">Ferramenta gratuita · Etiquetas de peças</div>
-    <h1>Importe o plano de corte e imprima as etiquetas</h1>
+    <div class="eyebrow">Anexar um projeto</div>
+    <h2>Importe o plano de corte e imprima as etiquetas</h2>
     <p class="sub">Cada peça sai com cliente, módulo, medidas e o desenho da fita de borda, pronta para colar na folha A4 de 10 adesivos.</p>
     <ol class="passos">
       <li><span class="n">01</span><div><b>Arquivos</b>Envie a planilha CSV e, se tiver, o arquivo da máquina.</div></li>
@@ -710,8 +728,7 @@ button, input, select { font-family: inherit; }
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <p style="text-align:center;margin:14px 0 0"><button type="button" class="btn-link" id="soOrcamento">Só quero fazer um orçamento</button></p>
-    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
+    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Os orçamentos são salvos online e, por enquanto, quem abre a página vê todos. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
   </div>
 </section>
 
@@ -1079,7 +1096,7 @@ async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
 }
 function recado(txt, cls = '') { const b = $('desfazer'); b.innerHTML = `<span class="${cls}">${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 9000); }
 function pintaSalvos() {
-  const area = $('guardados'); area.hidden = vista !== 'projetos'; if (area.hidden) return;
+  const area = $('guardados'); area.hidden = vista !== 'projetos' || !temLista() && !planilhas.length && !maquinas.length; if (area.hidden) return;
   $('verQR').hidden = !doQR.length; $('verQR').textContent = doQR.length > 1 ? `Ver os ${doQR.length} móveis abertos pelo QR Code` : 'Ver o móvel aberto pelo QR Code';
   const plural = (n, um, varios) => `${n} ${n > 1 ? varios : um}`, foco = area.contains(document.activeElement) && document.activeElement.dataset.faz && [document.activeElement.closest('li').dataset.pid, document.activeElement.dataset.faz];
   $('listaSalvos').innerHTML = aLista().map(x => {
@@ -1251,10 +1268,18 @@ function nomeArquivo(movel) {
 const ETAPAS_TELA = [['projetos', 'abaProjetos', 'Projetos'], ['montagem', 'abaMontagem', 'Móvel montado'], ['mapas', 'abaMapas', 'Mapa das chapas'], ['etiquetas', 'abaEtiquetas', 'Etiquetas'], ['manual', 'abaManual', 'Manual']];
 const proprio = () => maquinas.length > 0 || planilhas.some(p => !p.qr); // projeto de verdade; pelo QR Code e so o movel
 const temLista = () => salvosLista.length + aGuardar.length + doQR.length > 0;
+const semNadaO = o => !o.nv && !o.mods.length && !o.cliente; // orcamento novo ainda em branco: nao vai para o servidor nem para a entrada
+function pintaInicio(tem = planilhas.length + maquinas.length > 0) { // a entrada: o que fazer e o que ja existe
+  $('inicio').hidden = tem || vista === 'orcamento'; if ($('inicio').hidden) return;
+  const l = [...orcs.values()].filter(o => !semNadaO(o)).sort((a, b) => (b.mexido || 0) - (a.mexido || 0)), n = bancoMods().length;
+  $('iniConta').textContent = l.length ? `${l.length} ${l.length > 1 ? 'salvos' : 'salvo'}${n ? ` e ${n} módulos prontos no banco` : ''}` : buscandoO ? 'Buscando os salvos...' : 'Os salvos e o banco de módulos prontos';
+  $('iniOrcs').hidden = !l.length; const h = l.slice(0, 8).map(o => `<li><button type="button" data-orc="${esc(o.id)}">${o.foto ? `<img src="${o.foto}" alt="">` : '<i>Sem foto</i>'}<span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><small>${esc(o.ambiente)} · ${o.mods.length} ${o.mods.length === 1 ? 'módulo' : 'módulos'}</small></span></button></li>`).join('');
+  if ($('iniLista').dataset.h !== String(h.length) + l.map(o => o.id + o.mexido)) { $('iniLista').innerHTML = h; $('iniLista').dataset.h = String(h.length) + l.map(o => o.id + o.mexido); }
+}
 function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
   const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista() || orcs.size > 0 || vista === 'orcamento';
   if (!tem) { if (vista !== 'orcamento') vista = casa ? 'projetos' : 'etiquetas'; } else if (soQR && vista !== 'projetos' && vista !== 'manual') vista = 'montagem';
-  $('vazio').hidden = casa; $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
+  $('vazio').hidden = tem || temLista() || vista === 'orcamento'; pintaInicio(tem); $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
   document.body.classList.toggle('com-projeto', casa); document.body.classList.toggle('so-qr', soQR);
   for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') { $(aba).hidden = soQR && v !== 'montagem' && v !== 'manual'; $(aba).disabled = !tem; }
   $('abaOrcamento').hidden = soQR; $('abaProjetos').hidden = $('btnTrocar').hidden = soQR && !temLista();
@@ -1280,7 +1305,7 @@ function pintaEtapa() { // o nome do projeto no alto, o botao da proxima etapa e
   if (f && f[2]) area.querySelector('button').onclick = () => $('arquivo').click();
   return !!f;
 }
-const irPara = v => { if ($('desfazer').querySelector('.dica-manual')) $('desfazer').hidden = true; vista = v; if (!lendo) montar(); scrollTo(0, 0); };
+const irPara = v => { if ($('desfazer').querySelector('.dica-manual')) $('desfazer').hidden = true; vista = v; if (!planilhas.length && !maquinas.length) atualizar(); else if (!lendo) montar(); scrollTo(0, 0); };
 function atualizar() {
   if (lendo) return; // o anexo desenha tudo quando terminar
   vincular(); ficaUm();
@@ -5539,8 +5564,9 @@ const contaAvisos = () => {
 };
 for (const id of ['avisos', 'nuvem']) new MutationObserver(contaAvisos).observe($(id), { childList: true, subtree: true });
 for (const [v, aba] of ETAPAS_TELA) $(aba).onclick = () => irPara(v);
-const irOrcamento = () => { vista = 'orcamento'; if (planilhas.length || maquinas.length) irPara('orcamento'); else { atualizar(); scrollTo(0, 0); } };
-$('abaOrcamento').onclick = irOrcamento; $('soOrcamento').onclick = irOrcamento;
+const irOrcamento = () => { vista = 'orcamento'; buscaAberto(); if (planilhas.length || maquinas.length) irPara('orcamento'); else { atualizar(); scrollTo(0, 0); } };
+$('abaOrcamento').onclick = irOrcamento; $('soOrcamento').onclick = irOrcamento; $('iniNovo').onclick = () => { orcAberto = orcNovo().id; orcCliente = false; irOrcamento(); }; $('iniProjeto').onclick = () => $('arquivo').click();
+$('iniLista').onclick = e => { const b = e.target.closest('[data-orc]'); if (b && orcs.has(b.dataset.orc)) { orcAberto = b.dataset.orc; orcCliente = false; irOrcamento(); } };
 $('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
 $('btnImprimir').onclick = imprimir;
 const abreConfig = sim => {
@@ -5553,7 +5579,7 @@ $('fecharConfig').onclick = () => abreConfig(false);
 $('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) abreConfig(false); };
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('fundoConfig').hidden) abreConfig(false); else if ($('barra').classList.contains('aberta')) { abreProjetos(false); $('btnProjetos').focus(); } });
 // ---------- orcamento ----------
-// Cada orcamento e um documento com itens (preco), modulos (lista de pecas) e percentuais. Fica so neste navegador; nada vai para o servidor.
+// Cada orcamento e um documento com itens (preco), modulos (lista de pecas) e percentuais. Fica neste navegador; com o link particular do dono, vai tambem para o servidor, criptografado.
 // O custo de cada item e dividido entre os modulos pelo que cada um usa, entao a soma dos modulos com os itens gerais fecha com o total.
 // A peca acompanha a medida do modulo: l = [eixo de a, quanto acompanha, eixo de b, quanto acompanha]. E conta de orcamento, nao plano de corte.
 const orcs = new Map(), CHAPA_M2 = 2.75 * 1.84, APROVEITA = .8, AUTOS = ['corte', 'cola', 'pecas', 'larg'];
@@ -5628,13 +5654,95 @@ function abreOrcs() {
 const comOrcs = async (modo, f) => { const b = await abreOrcs(); return new Promise((ok, nao) => { const t = b.transaction('lista', modo), r = f(t.objectStore('lista')); t.oncomplete = () => ok(r && r.result); t.onabort = () => nao(t.error || new Error('parou')); }); };
 let salvaDepois = 0;
 function guardaOrc(o, ja) { // grava pouco depois de parar de digitar
-  o.mexido = Date.now(); avisaOrc('Salvando...'); clearTimeout(salvaDepois);
-  const vai = () => { salvaDepois = 0; return comOrcs('readwrite', l => l.put(o)).then(() => { avisaOrc('Salvo neste navegador.'); return true; }, () => { avisaOrc('Não consegui salvar neste navegador. Use "Salvar cópia" para não perder.', true); return false; }); };
+  o.mexido = Date.now(); o.sujo = 1; avisaOrc('Salvando...'); clearTimeout(salvaDepois);
+  const vai = () => { salvaDepois = 0; return comOrcs('readwrite', l => l.put(o)).then(() => { avisaOrc(cofre ? 'Salvo aqui. Enviando...' : 'Salvo neste navegador.'); pedeCofre(); return true; }, () => { avisaOrc('Não consegui salvar neste navegador. Use "Salvar cópia" para não perder.', true); return false; }); };
   if (ja) return vai(); salvaDepois = setTimeout(vai, 400);
 }
 addEventListener('pagehide', () => { if (salvaDepois && orcs.has(orcAberto)) guardaOrc(orcs.get(orcAberto), true); });
 function avisaOrc(t, grave) { orcAviso = t; const e = document.querySelector('.guardou'); if (e) { e.textContent = t; e.classList.toggle('grave', !!grave); } }
-const carregaOrcs = () => comOrcs('readonly', l => l.getAll()).then(l => { for (const d of l || []) try { const o = limpaOrc(d); o.mexido = d.mexido; orcs.set(o.id, o); } catch {} }, () => {});
+const carregaOrcs = () => comOrcs('readonly', l => l.getAll()).then(l => { for (const d of l || []) try { const o = limpaOrc(d); o.mexido = d.mexido; if (d.nv) o.nv = d.nv; if (d.sujo) o.sujo = 1; orcs.set(o.id, o); } catch {} }, () => {});
+// ---------- cofre: os mesmos orcamentos em todos os aparelhos do dono ----------
+// O link particular (#o=segredo) e aberto uma vez em cada aparelho. Do segredo saem a senha do servidor, o codigo de cada orcamento e a chave de leitura; o segredo e a chave nunca saem daqui.
+// nv = versao do servidor que este navegador ja tem; sujo = mudou aqui e ainda nao subiu.
+let cofre = /^[0-9a-f]{64}$/.test(ler('cofreV1') || '') ? ler('cofreV1') : '', esperaCofre = 0, indoCofre = null, cofreAberto = ler('cofreAberto') === '1', buscandoO = false, cofreFalhou = false;
+const saemO = () => lerJ('cofreSaem', []), senhaCofre = async seg => hexa(await resumo('cofre grava|' + seg)), itemCofre = async id => hexa((await resumo(`cofre item|${cofre}|${id}`)).slice(0, 10));
+const pedeCofre = (ms = 1500) => { clearTimeout(esperaCofre); if (NUVEM && cofre) esperaCofre = setTimeout(igualaCofre, ms); };
+const falaCofre = async (seg, item = '', o = {}) => fetch('o' + (item ? '/' + item : ''), { cache: 'no-store', signal: AbortSignal.timeout(60000), ...o, headers: { 'X-Senha': await senhaCofre(seg), ...o.headers } });
+const chaveCofre = async uso => crypto.subtle.importKey('raw', await resumo('cofre le|' + cofre), 'AES-GCM', false, [uso]);
+const soDados = o => { const { nv, sujo, mexido, ...d } = o; return JSON.stringify(d); };
+const guardaSo = o => comOrcs('readwrite', l => l.put(o)); // sem marcar como mexido
+async function baixaOrc(item) {
+  const r = await falaCofre(cofre, item); if (!r.ok) throw new Error('servidor ' + r.status);
+  const b = new Uint8Array(await r.arrayBuffer()), d = JSON.parse(new TextDecoder().decode(await descompactar(new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, await chaveCofre('decrypt'), b.slice(12))), 6e7)));
+  const o = limpaOrc(d); o.mexido = d.mexido; o.nv = hexa(b.slice(0, 12)); return o;
+}
+async function sobeOrc(o, item, base) { // false = outro aparelho gravou antes
+  const quando = o.mexido, iv = crypto.getRandomValues(new Uint8Array(12)), txt = JSON.stringify({ ...JSON.parse(soDados(o)), mexido: quando });
+  const cifra = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await chaveCofre('encrypt'), await aperta(txt));
+  const r = await falaCofre(cofre, item, { method: 'PUT', headers: { 'X-Base': base }, body: new Blob([iv, cifra]) });
+  if (r.status === 409) return false; if (!r.ok) throw new Error('servidor ' + r.status);
+  o.nv = hexa(iv); if (o.mexido === quando) delete o.sujo;
+  if (orcs.get(o.id) === o) await guardaSo(o); return true;
+}
+const igualaCofre = () => indoCofre = (indoCofre || Promise.resolve()).then(igualaCofreJa).catch(e => { console.warn('cofre', e.message); cofreFalhou = true; return false; }).then(certo => { mostraCofre(); return certo; }); // um de cada vez
+async function igualaCofreJa() {
+  if (!NUVEM) return false;
+  if (!cofre || cofreAberto) { const r = await fetch('o/aberto', { cache: 'no-store', signal: AbortSignal.timeout(15000) }), s = r.status === 200 ? (await r.json()).s : ''; if (/^[0-9a-f]{64}$/.test(s)) { cofreAberto = true; gravar('cofreAberto', '1'); if (s !== cofre) trocaCofre(s); } }
+  if (!cofre) { cofreFalhou = false; return true; }
+  const r = await falaCofre(cofre); if (!r.ok) throw new Error('servidor ' + r.status);
+  const la = new Map(await r.json()); let mudou = false, falta = false;
+  for (const x of saemO()) { // excluidos aqui; se outro aparelho mexeu depois, o orcamento volta
+    if (la.has(x.item)) { const d = await falaCofre(cofre, x.item, { method: 'DELETE', headers: { 'X-Base': x.nv } }); if (d.ok) la.delete(x.item); else if (d.status !== 409) throw new Error('servidor ' + d.status); }
+    gravar('cofreSaem', JSON.stringify(saemO().filter(y => y.item !== x.item)));
+  }
+  const vistos = new Set();
+  for (const o of [...orcs.values()]) {
+    const item = await itemCofre(o.id), v = la.get(item) || ''; vistos.add(item); if (semNadaO(o)) continue;
+    if (orcs.get(o.id) !== o) { falta = true; continue; }
+    if (o.nv && !o.sujo) {
+      if (v === o.nv) continue;
+      if (!v) { orcs.delete(o.id); await comOrcs('readwrite', l => l.delete(o.id)); mudou = true; continue; } // excluido em outro aparelho
+      const n = await baixaOrc(item); if (o.sujo || orcs.get(o.id) !== o) { falta = true; continue; } orcs.set(n.id, n); await guardaSo(n); mudou = true; continue;
+    }
+    if (v && v !== o.nv) { // mudou aqui e la
+      const n = await baixaOrc(item);
+      if (soDados(n) === soDados(o)) { o.nv = n.nv; delete o.sujo; await guardaSo(o); continue; }
+      const h = t => t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'sem data';
+      if (confirm(`O orçamento "${nomeO(o)}" está diferente em outro aparelho.\n\nOutro aparelho: ${h(n.mexido)} · custo ${rs(contasO(n).custo)}\nEste aparelho: ${h(o.mexido)} · custo ${rs(contasO(o).custo)}\n\nOK = ficar com o do outro aparelho\nCancelar = ficar com o deste`)) { orcs.set(n.id, n); await guardaSo(n); mudou = true; continue; }
+    }
+    if (!await sobeOrc(o, item, v) || o.sujo) falta = true;
+  }
+  for (const item of la.keys()) if (!vistos.has(item)) { const n = await baixaOrc(item); if (orcs.has(n.id)) { falta = true; continue; } orcs.set(n.id, n); await guardaSo(n); mudou = true; }
+  cofreFalhou = false; if (falta) pedeCofre();
+  if (mudou && comecou) { orcDesenhado = ''; if (vista === 'orcamento' && !orcs.has(orcAberto)) orcAberto = null; if ($('fundoOrc').hidden && !$('orcamento').contains(document.activeElement)) atualizar(); }
+  return !falta;
+}
+function mostraCofre() {
+  if (!cofre) return; const pend = [...orcs.values()].some(o => (o.sujo || !o.nv) && !semNadaO(o));
+  if (cofreFalhou) avisaOrc('Salvo aqui. Ainda não consegui enviar: tento de novo sozinho.', true); else if (!pend && orcAberto) avisaOrc(orcs.has(orcAberto) && semNadaO(orcs.get(orcAberto)) ? 'Em branco: salva online quando você puser um módulo ou o nome.' : 'Salvo online.');
+  const e = $('cofreDiz'); if (e) e.textContent = textoCofre();
+}
+const textoCofre = () => !cofre ? 'Salvos neste navegador' : cofreFalhou ? 'Sem conexão com o servidor: mostrando o que está neste aparelho' : cofreAberto ? 'Salvos online' : 'Salvos online, só para você';
+function trocaCofre(seg) { for (const o of orcs.values()) { delete o.nv; o.sujo = 1; } gravar('cofreSaem', '[]'); cofre = seg; return gravar('cofreV1', seg); }
+async function buscaAberto() { // ao entrar em Orcamento: traz o que esta salvo online
+  if (!NUVEM || buscandoO) return; buscandoO = true; pintaInicio();
+  const certo = await igualaCofre(); buscandoO = false; pintaInicio();
+  if (vista === 'orcamento' && !orcAberto && !$('orcamento').contains(document.activeElement)) pintaOrc();
+  return certo;
+}
+async function abreCofre() { // chegou pelo link particular
+  if (location.hash === '#orcamento') { irOrcamento(); return true; } // link direto para a aba
+  const h = /^#o=([0-9a-f]{64})$/.exec(location.hash); if (!h || !NUVEM) return false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  irOrcamento(); const e = $('erro'); e.hidden = true;
+  try {
+    if (h[1] !== cofre) { const r = await falaCofre(h[1]); if (r.status === 403) { e.textContent = 'Este link particular não vale mais. Peça o link atual.'; e.hidden = false; return true; } if (!r.ok) throw 0; // so troca o que ja existe depois que o servidor aceita
+      cofreAberto = false; gravar('cofreAberto', '0'); if (!trocaCofre(h[1])) { e.textContent = 'Este navegador não deixa guardar o seu link. Nele, abra sempre pelo link particular.'; e.hidden = false; } }
+    if (!await igualaCofre()) throw 0; atualizar();
+  } catch { e.textContent = 'Não consegui buscar os orçamentos agora. Confira a internet e abra o link de novo.'; e.hidden = false; }
+  return true;
+}
+if (NUVEM) { addEventListener('hashchange', abreCofre); addEventListener('online', () => pedeCofre(0)); document.addEventListener('visibilitychange', () => { if (!document.hidden) pedeCofre(300); }); setInterval(() => { if (!document.hidden && (cofreFalhou || vista === 'orcamento')) pedeCofre(0); }, 60000); }
 function limpaOrc(d) { // o arquivo vem de fora: so passa o que a pagina conhece
   const erro = () => { throw amigavel('este arquivo de orçamento está incompleto ou danificado.'); };
   const tx = (v, n = 200) => v == null ? '' : String(v).slice(0, n), nu = (v, max = 1e7) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? v : null, id = v => /^[\w-]{1,60}$/.test(v) && !/^__/.test(v) ? v : erro(), ft = v => typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
@@ -5658,7 +5766,7 @@ async function recebeOrcs(files) { // tira do anexo os arquivos de orcamento; de
     let d = null; if (/\.json$/i.test(f.name) && f.size < 3e7) try { const t = await f.text(); if (t.slice(0, 200).includes('"orcamentoMobcortes"')) d = JSON.parse(t); } catch { d = {}; }
     if (!d) { resto.push(f); continue; }
     try {
-      const o = limpaOrc(d); if (orcs.has(o.id) && !confirm(`O orçamento "${nomeO(orcs.get(o.id))}" já está salvo aqui, com os valores que você digitou. Trocar pelo do arquivo?`)) { orcAberto = o.id; } else { orcs.set(o.id, o); orcAberto = o.id; await guardaOrc(o, true); }
+      const o = limpaOrc(d); if (orcs.has(o.id) && !confirm(`O orçamento "${nomeO(orcs.get(o.id))}" já está salvo aqui, com os valores que você digitou. Trocar pelo do arquivo?`)) { orcAberto = o.id; } else { const ja = orcs.get(o.id); if (ja && ja.nv) o.nv = ja.nv; orcs.set(o.id, o); orcAberto = o.id; await guardaOrc(o, true); }
       $('erro').hidden = true; orcDesenhado = ''; vista = 'orcamento'; if (!resto.length) atualizar();
     } catch (e) { $('erro').textContent = `${f.name}: ${e.amigavel ? e.message : 'não consegui abrir este orçamento.'}`; $('erro').hidden = false; }
   }
@@ -5720,7 +5828,7 @@ function blocosO(o, c, cli) { // [{ id, html }] na ordem do papel; a pagina queb
 function docO(o) { const c = contasO(o), soma = c.mods.reduce((s, y) => s + y.custo, 0); // no papel do cliente, a soma dos modulos e o valor total
   if (c.venda && soma) { c.vendaMods = c.mods.map(x => cent(c.venda * x.custo / soma)); const d = cent(c.venda - c.vendaMods.reduce((s, v) => s + v, 0)), g = c.mods.reduce((a, x, k) => x.custo > c.mods[a].custo ? k : a, 0); c.vendaMods[g] = cent(c.vendaMods[g] + d); } return c; }
 function barraO(o, c) {
-  return `<button class="btn btn-claro" data-faz="lista">← Orçamentos</button><div class="seg" role="group" aria-label="Qual folha"><button data-faz="custo" aria-pressed="${!orcCliente}">Meu custo</button><button data-faz="cliente" aria-pressed="${orcCliente}">Para o cliente</button></div><button class="btn btn-claro" data-faz="modulo">+ Módulo</button><button class="btn btn-claro" data-faz="foto">Foto da capa</button><button class="btn btn-claro" data-faz="copia">Salvar cópia</button>${orcCliente ? `<label><input type="checkbox" id="comValorMod" ${o.semValor ? '' : 'checked'}> Valor de cada módulo</label>` : ''}
+  return `<button class="btn btn-claro" data-faz="lista">← Orçamentos</button><div class="seg" role="group" aria-label="Qual folha"><button data-faz="custo" aria-pressed="${!orcCliente}">Meu custo</button><button data-faz="cliente" aria-pressed="${orcCliente}">Para o cliente</button></div><button class="btn ${o.mods.length ? 'btn-claro' : 'btn-cobre'}" data-faz="modulo">+ Módulo</button><button class="btn btn-claro" data-faz="foto">Foto da capa</button><button class="btn btn-claro" data-faz="copia">Salvar cópia</button>${orcCliente ? `<label><input type="checkbox" id="comValorMod" ${o.semValor ? '' : 'checked'}> Valor de cada módulo</label>` : ''}
   <div class="vals"><div><span>Custo</span> <b>${rs(c.custo)}</b></div><label><span>Ganho em cima</span> <input type="text" inputmode="decimal" autocomplete="off" data-k="pct.ganho" value="${o.pct.ganho == null ? '' : qtO(o.pct.ganho)}"> %</label><div><span>Venda</span> <b>${c.venda == null ? 'preencha o ganho' : rs(c.venda)}</b></div>${c.faltam ? `<div class="falta-p">${c.faltam > 1 ? `Faltam ${c.faltam} preços` : 'Falta 1 preço'}</div>` : ''}</div><div class="guardou" role="status">${esc(orcAviso)}</div>`;
 }
 const poeFotos = (area, o) => area.querySelectorAll('img[data-foto]').forEach(i => { const f = i.dataset.foto === 'capa' ? o.foto : (o.mods[i.dataset.foto] || {}).foto || ''; if (i.dataset.posta !== f.length + f.slice(-24)) { i.src = f; i.dataset.posta = f.length + f.slice(-24); } });
@@ -5749,7 +5857,8 @@ function pintaOrc() {
     const f = [...area.querySelectorAll('.folha.orc:not(.capa-o)')]; f.forEach((e, n) => { e.querySelector('.cab-o span').textContent = nomeO(o); igualaO(e.querySelector('.pe-o'), deHtml(peO(o, c, n + 2, f.length + 1)).firstChild); });
     poeFotos(area, o); ajeitaCapa(area); return;
   }
-  area.innerHTML = `<div class="barra-orc">${barraO(o, c)}</div><div class="folha orc capa-o ${orcCliente ? 'cli' : ''}">${capaO(o, c, orcCliente)}</div>`; area.classList.add('medindo');
+  const nb = o.mods.length || orcCliente ? 0 : bancoMods().length;
+  area.innerHTML = `<div class="barra-orc">${barraO(o, c)}</div>${o.mods.length || orcCliente ? '' : `<div class="comeca-o"><h2>Comece por aqui</h2><ol><li>Ponha os módulos${nb ? `: já existem ${nb} prontos` : ''}.</li><li>Mude a medida de cada um, se precisar. O custo se refaz sozinho.</li><li>Digite o seu ganho em cima e o nome do cliente.</li></ol><button class="btn btn-cobre" data-faz="modulo">+ Pôr um módulo pronto</button></div>`}<div class="folha orc capa-o ${orcCliente ? 'cli' : ''}">${capaO(o, c, orcCliente)}</div>`; area.classList.add('medindo');
   let corpo = null; const nova = () => { const f = document.createElement('div'); f.className = 'folha orc' + (orcCliente ? ' cli' : ''); f.style.zoom = 1; f.innerHTML = `${cabecaO(o)}<div class="corpo-o"></div>`; area.append(f); corpo = f.querySelector('.corpo-o'); };
   nova();
   for (const b of bl) {
@@ -5780,9 +5889,9 @@ const bancoMods = () => [...orcs.values()].flatMap(o => { const c = contasO(o); 
 const cartoesBanco = () => { const q = sem(buscaBanco), l = bancoMods(), a = l.filter(x => !q || sem([x.m.n, x.m.s, nomeO(x.o), medO(x.m)].join(' ')).includes(q)); return a.length ? `<ul class="cartoes">${a.map(x => `<li><button data-banco="${esc(x.o.id)}|${x.o.mods.indexOf(x.m)}"><i>${x.m.foto ? `<img src="${x.m.foto}" alt="" loading="lazy">` : esc(x.m.s)}</i><strong>${esc(x.m.n)}</strong><small>${medO(x.m)}</small><small>${esc(nomeO(x.o))} · ${esc(x.m.s)}</small><b>${rs(x.custo)}${x.falta ? ' <small class="falta-p">falta preço</small>' : ''}</b></button></li>`).join('')}</ul>` : `<p class="nota">${l.length ? 'Nenhum módulo com esse nome.' : 'O banco se enche sozinho com os módulos dos orçamentos salvos.'}</p>`; };
 function listaOrcs(area) {
   const l = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
-  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow">Salvos neste navegador</div><h2>Orçamentos</h2></div><div class="faz-o"><button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
-  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-exclui="${esc(o.id)}">Excluir</button></div></li>`; }).join('')}</ul>` : '<div class="sem">Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.</div>'}
-  <p class="nota">Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo ou abrir em outro aparelho.</p>
+  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
+  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-exclui="${esc(o.id)}">Excluir</button></div></li>`; }).join('')}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.'}</div>`}
+  <p class="nota">${cofre && cofreAberto ? 'Por enquanto, quem abre esta página vê e edita estes orçamentos.' : cofre ? 'Os orçamentos aparecem em todos os aparelhos em que você abriu o seu link particular. Não passe esse link para clientes: ele mostra os custos.' : 'Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo.' + (NUVEM ? '' : '')}</p>
   <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Escolha um módulo já feito, mude largura, altura ou fundo, e o custo se refaz.</p><div id="cartoesBanco">${cartoesBanco()}</div></div></div>`;
 }
 const chaveI = i => sem(i.n) + '|' + sem(i.un);
@@ -5800,7 +5909,7 @@ function trazModulo(m, de, para) { // copia o modulo com os itens (e os precos) 
   return { m, novos };
 }
 function orcNovo() {
-  const base = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0))[0], ger = base ? base.itens.filter(i => i.t === 'geral' && i.g !== 'Ferragens').map(i => ({ ...i, q: i.un === 'verba' || i.q === 1 ? 1 : null, qm: null, p: null, e: '' })) : ['Embalagem e frete', 'Montagem na oficina', 'Instalação na casa', 'Outros gastos'].map((n, k) => ({ id: 'g' + k, g: 'Oficina e obra', n, un: 'verba', q: 1, p: null, t: 'geral', o: '' }));
+  const base = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0))[0], ger = ['Embalagem e frete', 'Montagem na oficina', 'Instalação na casa', 'Outros gastos'].map((n, k) => ({ id: 'g' + k, g: 'Oficina e obra', n, un: 'verba', q: 1, p: null, t: 'geral', o: '' }));
   const o = limpaOrc({ orcamentoMobcortes: 1, id: novoIdO(), cliente: '', ambiente: 'Cozinha', data: hojeO(), itens: ger, mods: [], pct: base ? base.pct : {}, cond: base ? base.cond : {} }); orcs.set(o.id, o); guardaOrc(o); return o;
 }
 // ---------- janela do modulo ----------
@@ -5862,16 +5971,17 @@ $('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.tar
 $('orcamento').addEventListener('click', e => {
   const b = e.target.closest('button'), d = b ? b.dataset : {}, o = orcs.get(orcAberto);
   if (d.abre) { orcAberto = d.abre; orcCliente = false; orcAviso = ''; pintaOrc(); scrollTo(0, 0); }
-  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Os ${x.mods.length} módulos dele saem do banco. Não dá para desfazer.`)) return; comOrcs('readwrite', l => l.delete(x.id)).then(() => { orcs.delete(x.id); atualizar(); }, () => alert('Não consegui excluir. Tente de novo.')); }
+  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Os ${x.mods.length} módulos dele saem do banco${cofre ? ', em todos os seus aparelhos' : ''}. Não dá para desfazer.`)) return; comOrcs('readwrite', l => l.delete(x.id)).then(async () => { orcs.delete(x.id); atualizar(); if (cofre && x.nv) { gravar('cofreSaem', JSON.stringify([...saemO(), { item: await itemCofre(x.id), nv: x.nv }])); pedeCofre(0); } }, () => alert('Não consegui excluir. Tente de novo.')); }
   else if (d.banco) usaBanco(d.banco);
   else if (d.faz === 'abrir') $('arquivoOrc').click();
-  else if (d.faz === 'novo') { orcAberto = orcNovo().id; orcCliente = false; pintaOrc(); scrollTo(0, 0); $('orcamento').querySelector('[data-k=cliente]').focus(); }
+  else if (d.faz === 'link') { const l = SITE + '#o=' + cofre, diz = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copiar meu link'; }, 2500); }; navigator.clipboard.writeText(l).then(() => diz('Link copiado'), () => prompt('Copie o seu link particular:', l)); }
+  else if (d.faz === 'novo') { orcAberto = orcNovo().id; orcCliente = false; pintaOrc(); scrollTo(0, 0); }
   else if (!o) return;
   else if (d.faz === 'lista') { orcAberto = null; pintaOrc(); scrollTo(0, 0); }
   else if (d.faz === 'custo' || d.faz === 'cliente') { orcCliente = d.faz === 'cliente'; pintaOrc(); }
   else if (d.faz === 'modulo') escolheMod();
   else if (d.faz === 'foto') { $('fotoOrc').dataset.para = 'capa'; $('fotoOrc').click(); }
-  else if (d.faz === 'copia') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' })); a.download = `Orcamento ${nomeO(o).replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]/g, '')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  else if (d.faz === 'copia') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([soDados(o)], { type: 'application/json' })); a.download = `Orcamento ${nomeO(o).replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]/g, '')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
   else if (d.tira) { const i = o.itens.find(i => i.id === d.tira); i.e = i.e ? '' : 'nao'; guardaOrc(o); refazO(); }
   else if (d.mais) { const id = 'n' + novoPid(); o.itens.push({ id, g: d.mais, n: '', un: 'un', q: 1, s: null, r: null, qm: null, p: null, t: 'geral', o: '', e: '', fita: '', larga: '' }); guardaOrc(o); refazO(); [...document.querySelectorAll('#orcamento [data-k]')].find(x => x.dataset.k === `item.${id}.n`)?.focus(); }
   else { const m = e.target.closest('[data-mod]'); if (m && !e.target.closest('input')) janelaMod(o, +m.dataset.mod, structuredClone(o.mods[m.dataset.mod])); }
@@ -5899,13 +6009,14 @@ $('fotoOrc').onchange = async e => {
     } catch {}
   }
   renderLogos();
+  const veioQR = /^#[mpe]=/.test(location.hash); if (ler(CHAVE) || veioQR || /^#o/.test(location.hash)) $('inicio').hidden = true;
   if (ler(AVISO_LISTA) || ler(CHAVE)) $('vazio').hidden = true; // ja tem projeto: nao pisca a tela de anexar
   carregaLista();
   try { await Promise.all(['400', '700'].map(p => document.fonts.load(p + ' 12px "MC Sans"')).concat(document.fonts.load('600 12px "MC Mono"'))); } catch {} // as folhas sao medidas com a letra ja pronta
   await Promise.all([restaurar(), carregaOrcs()]);
   if (orcs.size && !planilhas.length && !maquinas.length) armaTela();
   comecou = true; listaPronta.then(() => { if (!planilhas.length && !maquinas.length) atualizar(); });
-  abrirLink();
+  abrirLink(); abreCofre().then(foi => { if (foi) return; if (veioQR || planilhas.length || maquinas.length) pedeCofre(0); else buscaAberto(); }); // quem veio pelo QR da etiqueta nao baixa orcamento nenhum
 })();</script>
 </body>
 </html>

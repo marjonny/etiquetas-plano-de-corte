@@ -22,10 +22,10 @@ const ipDe = req => req.headers['x-real-ip'] || req.socket.remoteAddress;
 const SEG = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY', 'Strict-Transport-Security': 'max-age=31536000' };
 const fim = (res, cod, corpo = '', cab = {}) => { res.writeHead(cod, { ...SEG, 'Cache-Control': 'no-store', ...cab }); res.end(corpo); };
 
-const recebe = (req, res, pronto) => { // junta o corpo do pedido, ate o limite
-  if (+req.headers['content-length'] > LIMITE) return fim(res, 413, '', { Connection: 'close' });
+const recebe = (req, res, pronto, limite = LIMITE) => { // junta o corpo do pedido, ate o limite
+  if (+req.headers['content-length'] > limite) return fim(res, 413, '', { Connection: 'close' });
   const partes = []; let tam = 0;
-  req.on('data', c => { tam += c.length; if (tam > LIMITE) { if (!res.headersSent) fim(res, 413, '', { Connection: 'close' }); req.destroy(); } else partes.push(c); });
+  req.on('data', c => { tam += c.length; if (tam > limite) { if (!res.headersSent) fim(res, 413, '', { Connection: 'close' }); req.destroy(); } else partes.push(c); });
   req.on('end', () => { if (!res.headersSent) pronto(Buffer.concat(partes)); });
 };
 const grava = (arq, corpo) => { // 0 = gravou; senao, o codigo do erro
@@ -64,9 +64,49 @@ function conferencia(req, res, cod) {
   });
 }
 
+// ---------- cofre dos orcamentos ----------
+// Um cofre so, o do dono: COFRE e o resumo da senha dele. Sem a senha certa nao grava, nao le e nem ve o que existe.
+// Os orcamentos chegam criptografados; a chave de leitura fica no link particular e nunca vem para ca. Arquivo o-<codigo>.
+// A versao de cada um sao os 12 primeiros bytes, sorteados a cada gravacao: quem mexeu em cima de uma versao velha recebe 409.
+const COFRE = /^[0-9a-f]{64}$/.test(process.env.COFRE || '') ? process.env.COFRE : '', GRANDE = 8 * 1024 * 1024, MAX_ORC = 500, orcs = new Map();
+if (COFRE) for (const f of fs.readdirSync(DADOS)) if (/^o-[0-9a-f]{20}$/.test(f)) { const d = fs.openSync(path.join(DADOS, f)), b = Buffer.alloc(12); fs.readSync(d, b, 0, 12, 0); fs.closeSync(d); orcs.set(f.slice(2), b.toString('hex')); }
+// COFRE_ABERTO = o segredo do cofre. Com ele, qualquer visitante ve e edita os orcamentos (decisao do dono, 23/12/2026, ate existir senha). Para fechar: tirar a variavel e trocar o segredo.
+const ABERTO = COFRE && /^[0-9a-f]{64}$/.test(process.env.COFRE_ABERTO || '') ? process.env.COFRE_ABERTO : '', COPIAS = 15;
+function copiaDoDia(item) { // guarda como o orcamento estava antes da primeira mudanca do dia: com a pagina aberta, alguem pode apagar ou estragar
+  const arq = path.join(DADOS, 'o-' + item), dia = arq + '.' + new Date().toISOString().slice(0, 10);
+  if (!fs.existsSync(arq) || fs.existsSync(dia)) return;
+  fs.copyFileSync(arq, dia); usado += fs.statSync(dia).size;
+  const l = fs.readdirSync(DADOS).filter(f => f.startsWith('o-' + item + '.2')).sort();
+  for (const f of l.slice(0, -COPIAS)) { const v = path.join(DADOS, f); usado -= fs.statSync(v).size; fs.unlinkSync(v); }
+}
+function cofre(req, res, item) {
+  const senha = String(req.headers['x-senha'] || '');
+  if (!COFRE || !/^[0-9a-f]{64}$/.test(senha) || createHash('sha256').update(senha).digest('hex') !== COFRE) return fim(res, passou('o ' + ipDe(req)) ? 429 : 403);
+  if (!item) return req.method === 'GET' ? fim(res, 200, JSON.stringify([...orcs]), { 'Content-Type': 'application/json' }) : fim(res, 405);
+  const arq = path.join(DADOS, 'o-' + item), velha = () => (orcs.get(item) || '') !== String(req.headers['x-base'] || '');
+  if (req.method === 'GET') return fs.readFile(arq, (e, d) => e ? fim(res, e.code === 'ENOENT' ? 404 : 500) : fim(res, 200, d, { 'Content-Type': 'application/octet-stream' }));
+  if (req.method === 'DELETE') {
+    if (!orcs.has(item)) return fim(res, 204);
+    if (velha()) return fim(res, 409);
+    try { copiaDoDia(item); fs.renameSync(arq, arq + '.excluido'); orcs.delete(item); return fim(res, 204); } catch (e) { console.error('cofre', e.code); return fim(res, 500); }
+  }
+  if (req.method !== 'PUT') return fim(res, 405);
+  recebe(req, res, corpo => {
+    if (corpo.length < 29) return fim(res, 400);
+    if (velha()) return fim(res, 409);
+    if (!orcs.has(item) && orcs.size >= MAX_ORC) return fim(res, 507);
+    try { copiaDoDia(item); } catch (e) { console.error('copia', e.code); return fim(res, 500); }
+    const e = grava(arq, corpo); if (!e) orcs.set(item, corpo.subarray(0, 12).toString('hex'));
+    fim(res, e || 204);
+  }, GRANDE);
+}
+
 const servidor = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/saude') return fim(res, 200, 'ok');
+  if (url === '/o/aberto') return ABERTO ? fim(res, 200, JSON.stringify({ s: ABERTO }), { 'Content-Type': 'application/json' }) : fim(res, 204);
+  const orc = /^\/o(?:\/([0-9a-f]{20}))?$/.exec(url);
+  if (orc) return cofre(req, res, orc[1]);
   const conf = /^\/m\/([0-9a-f]{20})\/c$/.exec(url);
   if (conf) return conferencia(req, res, conf[1]);
   const m = /^\/m\/([0-9a-f]{20})$/.exec(url);
@@ -92,6 +132,6 @@ const servidor = http.createServer((req, res) => {
   const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   fim(res, 200, req.method === 'HEAD' ? '' : gz ? a.gz : a.corpo, gz ? { ...cab, 'Content-Encoding': 'gzip' } : cab);
 });
-servidor.requestTimeout = 20000;
+servidor.requestTimeout = 60000;
 servidor.listen(process.env.PORT || 8080, () => console.log('no ar;', arquivos.size, 'arquivos;', usado, 'bytes guardados'));
 process.on('SIGTERM', () => servidor.close(() => process.exit(0)));
