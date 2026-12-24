@@ -221,10 +221,17 @@ function leitura(req, res, id) {
   }, MAX_LER);
 }
 
+// ---------- fila para o Claude do computador ----------
+// So existe com a senha da pagina ligada: no computador do dono (sem SENHA_HASH) um pedido ficaria parado, porque a tarefa olha a fila do site.
+const confereDono = req => { const s = String(req.headers['x-senha'] || ''); return /^[0-9a-f]{64}$/.test(s) && createHash('sha256').update(s).digest('hex') === COFRE; };
+const fila = PORTA && HASH0 && ABERTO ? require('./fila').monta({ DADOS, grava, fim, recebe, passou, ipDe, dono: confereDono, solta: a => { const n = fs.statSync(a).size; fs.unlinkSync(a); usado -= n; } }) : null;
+
 const servidor = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/saude') return fim(res, 200, 'ok');
   if (url === '/entrar' || url === '/sair' || url === '/senha') return entrada(req, res, url);
+  const pc = /^\/(pc|fila)(?:\/([0-9a-f]{20}))?$/.exec(url);
+  if (pc) return !fila ? fim(res, 404) : pc[1] === 'pc' ? fila.computador(req, res, pc[2]) : entrou(req) ? fila.site(req, res, pc[2]) : fim(res, 401);
   if (/^\/(?:o|j|ler)(?:\/|$)/.test(url) && !entrou(req)) return fim(res, 401); // orcamentos, projetos salvos e leitura: so com a senha
   if (url === '/o/aberto') return ABERTO ? fim(res, 200, JSON.stringify({ s: ABERTO }), { 'Content-Type': 'application/json' }) : fim(res, 204);
   const ler = /^\/ler(?:\/([0-9a-f]{20}|todas|memoria))?$/.exec(url);
