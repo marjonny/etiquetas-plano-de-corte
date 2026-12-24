@@ -191,7 +191,7 @@ No orçamento, "Ver tudo em 3D" abre a ficha: o desenho na cor da chapa, com vis
 
 ## Plano de corte simulado
 
-No orçamento, "Plano de corte" encaixa as peças em chapas de 2750 × 1840 mm (11 mm de borda e 12 mm entre as peças, medidos num mapa real da máquina) e mostra cada chapa com a sobra. É simulação para orçar: o corte de verdade sai do programa da máquina.
+No orçamento, "Plano de corte" encaixa as peças em chapas de 2750 × 1840 mm (10 mm de borda e 12 mm entre as peças, medidos em projetos reais: uma régua de 2730 mm cabe inteira) e mostra cada chapa com a sobra. É simulação para orçar: o corte de verdade sai do programa da máquina.
 
 - Chapa com veio não vira a peça. A página adivinha pelo nome e a caixinha "Tem veio" corrige.
 - A quantidade do orçamento só muda se a pessoa tocar em "Usar N chapas".
@@ -240,6 +240,16 @@ A quantidade sai de uma regra que se muda no botão "Parafusos e furos", na barr
 Imagem ao lado: a página tira do PDF as imagens de cada folha (no próprio aparelho) e põe a do móvel ao lado do desenho do orçamento, na conferência e na ficha do módulo. Dá para trocar a imagem ou a folha. Folha só de linha fica sem imagem. Não aparece na folha do cliente.
 
 Botão "Isto está errado": a pessoa anexa a foto do certo e, se quiser, uma frase. O `/ler` recebe `so` (só aquele móvel) e relê com custo baixo; a tela mostra o certo, o antes e o agora, e só troca depois do "Agora está certo". Os outros módulos e os preços não mudam, e dá para desfazer. A releitura conta no teto de dólares do dia, não no número de leituras. A foto, a frase, a resposta e o que a pessoa achou ficam em `/dados/e-<código>`, criptografados e sem prazo, para corrigir a causa do erro.
+
+Botão "A leitura toda está errada" (no topo da lista lida, e "Ler o projeto de novo" no menu Mais do orçamento): a pessoa marca o que saiu errado, explica e manda o projeto inteiro de novo. O `/ler` recebe `tudo` (a leitura de antes, em resumo, e o que ela disse). A de antes fica escondida (`trocada`) e volta com "Voltar para a leitura de antes" (`POST /ler/<código>` com `v: "volta"`). Se a leitura nova falhar, a de antes continua valendo. A partir de um orçamento pronto, os módulos só são trocados na confirmação: ficam o cliente, o ganho, as verbas e os preços, e dá para desfazer. Conta como uma leitura do dia. Teste: `teste_releitura.py`.
+
+Memória da IA (botão na aba Orçamento): cada correção confirmada com "Agora está certo", ou com a troca pela leitura nova, vira uma linha em `/dados/m-erros` (criptografada, até 200), e a pessoa também pode escrever uma regra. Essas linhas vão junto em toda leitura (`falaMem` em `leitor.js`, até 14 mil letras, primeiro o que ela ensinou), como dado de outros projetos: vale o jeito de olhar, nunca a medida. `GET /ler/memoria` lista, `POST` com `poe` ou `tira` muda. Na primeira vez, aprende com os erros já corrigidos em `/dados/e-*`. As regras fixas continuam em `conhecimento.json`.
+
+Os arquivos dos erros (`/dados/e-*`) têm teto de 60 MB (`MAX_ERROS`): passou, saem as fotos e o PDF dos mais antigos e fica o resumo.
+
+Ir e voltar entre a leitura nova e a de antes guarda os ajustes de cada uma. Queda de internet não perde a leitura: "Tentar de novo" busca a mesma, sem pagar. Trocar os módulos de um orçamento deixa o de antes em Arquivados.
+
+Armário alto com duas fileiras de portas: o maleiro tem portas e prateleiras próprias (`mp` e `mt` no vão que o começa).
 
 Porta de correr é do móvel, não do vão: na leitura, a folha cobre os vãos seguintes que não têm folha (`vj`).
 

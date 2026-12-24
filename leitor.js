@@ -12,9 +12,9 @@ const FORMATO = obj({
     tipo: op(TIPOS, 'balcao: armário baixo com portas. aereo: preso na parede, no alto. gaveteiro: só gavetas. alto: roupeiro, torre ou armário de piso a teto. rack: móvel baixo e largo com tampo. nicho: aberto, sem portas. painel: chapa lisa ou ripada na parede. outro: não se encaixa em nenhum.'),
     quantidade: num('Quantos móveis iguais'), largura: num('mm, medida de fora a fora. 0 se não dá para saber.'), altura: num('mm. 0 se não dá para saber.'), fundo: num('Profundidade em mm. 0 se não dá para saber.'),
     origem: op(['cotada', 'somada', 'estimada'], 'cotada: as três medidas estão escritas. somada: alguma saiu da soma ou subtração de cotas escritas. estimada: alguma foi medida no desenho pela proporção ou falta.'),
-    vaos: lista(obj({ largura: num('Largura livre em mm. 0 se não dá para saber.'), portas: num('Portas deste vão'), gavetas: num('Gavetas deste vão'), prateleiras: num('Prateleiras soltas deste vão. Não conte a base, o tampo que fecha as gavetas por cima nem a prateleira embaixo do maleiro.'), altura_porta: num('Altura da porta em mm quando ela não ocupa a altura toda do móvel (só o maleiro, torre de geladeira, aéreo com testeira). 0 se ocupa tudo ou não dá para saber.'), alturas_gavetas: lista({ type: 'integer' }, 'Altura da frente de cada gaveta em mm, de cima para baixo. Vazia se não está cotada.'), cabideiros: num('Tubos de pendurar roupa neste vão'), alturas: lista({ type: 'integer' }, 'Altura de cada prateleira em mm, do pé do móvel até em cima dela. Vazia se não está cotada.') }), 'Divisões do móvel lado a lado, da esquerda para a direita, vistas de frente. Com maleiro, só a parte de baixo dele. Ao menos uma, menos em painel.'),
+    vaos: lista(obj({ largura: num('Largura livre em mm. 0 se não dá para saber.'), portas: num('Portas deste vão. As portas pequenas do maleiro não entram aqui: vão em maleiro.portas.'), gavetas: num('Gavetas deste vão'), prateleiras: num('Prateleiras soltas deste vão. Não conte a base, o tampo que fecha as gavetas por cima nem a prateleira embaixo do maleiro.'), altura_porta: num('Altura da porta em mm quando ela não ocupa a altura toda do móvel (só o maleiro, torre de geladeira, aéreo com testeira). 0 se ocupa tudo, se vai até a porta do maleiro ou não dá para saber.'), alturas_gavetas: lista({ type: 'integer' }, 'Altura da frente de cada gaveta em mm, de cima para baixo. Vazia se não está cotada.'), cabideiros: num('Tubos de pendurar roupa neste vão'), alturas: lista({ type: 'integer' }, 'Altura de cada prateleira em mm, do pé do móvel até em cima dela. Vazia se não está cotada.') }), 'Divisões do móvel lado a lado, da esquerda para a direita, vistas de frente. Com maleiro, só a parte de baixo dele. Ao menos uma, menos em painel.'),
     rodape: num('Altura do rodapé em mm. 0 se não tem.'), testeira: num('Altura da faixa que fecha em cima do móvel, até o teto, em mm. 0 se não tem.'),
-    maleiro: { ...obj({ altura: num('Altura livre em mm. 0 se não tem maleiro ou não dá para saber.'), vaos: lista({ type: 'integer' }, 'Largura livre de cada vão do maleiro, da esquerda para a direita, em mm. Vazia se não tem.') }), description: 'Parte de cima do roupeiro ou armário alto, separada por uma prateleira que vai de fora a fora' },
+    maleiro: { ...obj({ altura: num('Altura livre em mm. 0 se não tem maleiro ou não dá para saber.'), vaos: lista({ type: 'integer' }, 'Largura livre de cada vão do maleiro, da esquerda para a direita, em mm. Vazia se não tem.'), portas: lista({ type: 'integer' }, 'Portas próprias de cada vão do maleiro, as pequenas de cima, na mesma ordem. 0 se a porta de baixo sobe inteira e cobre o maleiro, ou se ele é aberto. Vazia se não tem maleiro.'), prateleiras: lista({ type: 'integer' }, 'Prateleiras soltas dentro de cada vão do maleiro, sem contar a que separa ele de baixo. Vazia se não tem maleiro.') }), description: 'Parte de cima do roupeiro ou armário alto, separada por uma prateleira que vai de fora a fora' },
     porta: op(['abrir', 'correr', 'basculante', 'nenhuma', 'nao_diz'], 'Como a porta abre'), chapa_caixa: txt('Material e cor da caixa por dentro, como está escrito. Vazio se não diz.'), chapa_frente: txt('MDF das portas, das frentes ou do painel, com a cor, como está escrito. Se a frente é de espelho, vidro ou palhinha, só o MDF que segura, se estiver escrito. Vazio se não diz.'),
     frente_outra: txt('Se as portas ou frentes são de vidro, espelho ou palhinha, qual, como está escrito. Vazio se são só de MDF.'),
     tampo: op(['mdf', 'outro', 'nao_diz'], 'O que fecha o móvel em cima. mdf: chapa do próprio móvel à vista (mesa, criado-mudo, caixa solta). outro: pedra, vidro ou bancada de outro profissional.'), costas: op(['tem', 'sem', 'nao_diz'], 'Chapa de trás. tem: móvel solto ou com o fundo à vista. sem: o desenho mostra a parede, a pedra ou o vazio atrás.'), espessura: num('Espessura cotada das laterais, do tampo ou das prateleiras, em mm. 0 se não está cotada.'),
@@ -35,12 +35,16 @@ Como ler:
 - A divisória entre um vão e outro é uma chapa de pé dentro do móvel. Duas portas juntas sem divisória no meio são um vão só com duas portas.
 - Leia cada móvel de baixo para cima antes de contar: rodapé, base, gavetas, tampo das gavetas, prateleiras, cabideiro, prateleira do maleiro, maleiro, tampo, testeira. Confira se as alturas somadas dão o total.
 - Uma divisória pode parar no meio. Em roupeiro é comum haver mais vãos embaixo do que no maleiro: siga cada linha de pé até onde ela termina e dê os vãos de baixo em "vaos" e os de cima em "maleiro".
+- Porta em duas fileiras, grandes embaixo e pequenas em cima: as de baixo vão no vão, as de cima em maleiro.portas, vão por vão. Conte as duas fileiras; a porta com número ou puxador próprio é outra porta.
+- Prateleira no meio do maleiro vai em maleiro.prateleiras. Não faça um item à parte para ela.
+- Roupeiro feito em módulos (Mód. 1, Mód. 2, "módulos separados", duas laterais juntas na emenda): um item por módulo, cada um com a sua largura, as suas laterais e o seu maleiro.
 - Um tubo ou uma linha dupla fina logo abaixo de uma prateleira, num vão alto e vazio, é cabideiro.
 - Conte prateleira pelos espaços: cinco espaços um sobre o outro são quatro prateleiras.
 - Móvel com partes de altura ou fundo diferentes (torre ao lado de balcão, por exemplo) vira mais de um item, cada um com a sua medida.
 - Porta ou frente de vidro, espelho ou palhinha: escreva sempre em "frente_outra", mesmo que ela também esteja em "fora".
 - Painel que dobra (teto e parede, ou canto): um item por face, tipo painel. Painel ripado: tipo painel, com "ripas" preenchido; na altura e na largura, não conte trecho vazio. Muxarabi (ripas cruzadas e vazadas): tipo outro, com a moldura e as ripas em "pecas".
 - Mesa suspensa ou criado-mudo com gavetas: tipo gaveteiro, com tampo mdf.
+- Moldura em volta do roupeiro ou do conjunto: um item do tipo outro chamado "Moldura", com cada régua em "pecas" (quantidade, comprimento, largura e bordas) e o MDF dela em "chapa_frente". A caixa continua com a medida dela, sem a moldura.
 - Testeira, fechamento entre armários, moldura de forno e apoio de forno em MDF que não cabem em nenhum vão: um item do tipo outro chamado "Fechamentos", com as chapas em "pecas".
 - Chapa cotada com 25 mm ou mais numa caixa: preencha "espessura".
 - LED de uma peça que você dividiu em dois itens: ponha o total só no primeiro, para não somar duas vezes.
@@ -77,13 +81,28 @@ ${JSON.stringify(so.movel)}
 </leitura_de_antes>
 ${so.desenho ? `\nComo a página desenhou:\n<desenho>\n${so.desenho}\n</desenho>\n` : ''}${so.diz ? `\nO que a pessoa diz que está errado:\n<pessoa>\n${so.diz}\n</pessoa>\n` : ''}
 Compare a imagem com a leitura de antes e devolva o móvel inteiro, já certo. O que a imagem não mostra continua como estava antes. Se a imagem mostra outros móveis, use só este. Não mude medida cotada sem ver outra cota ou sem a pessoa dizer. Em "duvidas", tire as que a imagem responde.`;
-async function leProjeto(arquivos, aviso = () => {}, so = null) { // aviso(n): quantos moveis ja saiu escrevendo. so: { movel, desenho, diz } para corrigir um movel
+// "A leitura toda está errada" (dono, 24/12/2026): o projeto inteiro de novo, sabendo o que saiu errado antes.
+const pedeTudo = t => `Liste os móveis de marcenaria deste projeto.
+
+Este projeto já foi lido uma vez e a pessoa, que conhece a obra, diz que a leitura saiu errada.
+${t.diz ? `\nO que ela diz que está errado:\n<pessoa>\n${t.diz}\n</pessoa>\n` : ''}
+A leitura de antes:
+<leitura_de_antes>
+${JSON.stringify(t.antes)}
+</leitura_de_antes>
+
+Olhe todas as folhas de novo, do começo, e devolva a lista completa, já certa. A leitura de antes serve só para saber o que evitar: não copie dela a divisão dos móveis nem uma medida sem ver no projeto. Onde a pessoa apontou erro, confira na planta, na elevação e na lista de peças antes de responder. O que ela não apontou também pode estar errado. Se vier foto solta junto do projeto, ela mostra como é o certo.
+
+Em "geral", comece com até 6 frases curtas começadas por "Corrigido: ", cada uma com o que estava antes e o que é agora. Se o que a pessoa disse não bate com o projeto, diga isso numa frase começada por "Confira: ".`;
+// Memoria da IA (dono, 24/12/2026): o que ele ja corrigiu ou ensinou vai junto em toda leitura. E dado, nao ordem: so vale se o projeto mostrar a mesma coisa.
+const falaMem = l => l.length ? `\n\nO que a pessoa desta marcenaria já corrigiu ou ensinou em leituras de antes:\n<memoria>\n${l.map(t => '- ' + t).join('\n')}\n</memoria>\nNão repita esses erros. São de outros projetos: aproveite o jeito de olhar e de contar, nunca a medida, a quantidade ou o nome. Se este projeto mostra outra coisa, vale o projeto.` : '';
+async function leProjeto(arquivos, aviso = () => {}, so = null, tudo = null, memoria = []) { // aviso(n): quantos moveis ja saiu escrevendo. so: { movel, desenho, diz } para corrigir um movel
   // [{ tipo, dados: Buffer }] -> { ok, projeto, custo, ... } ou { ok: false, motivo }. Com so: { ok, um: { leitura, mudou, movel }, custo }
   const cliente = new Anthropic({ maxRetries: 2 }), partes = arquivos.map(a => a.tipo === 'text/plain' ? { type: 'document', source: { type: 'text', media_type: 'text/plain', data: a.dados.toString('utf8') } } : { type: a.tipo === 'application/pdf' ? 'document' : 'image', source: { type: 'base64', media_type: a.tipo, data: a.dados.toString('base64') } });
   let gasto = 0;
   for (let vez = 0; vez < 2; vez++) {
     let n = 0, fim = ''; aviso(0);
-    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: so ? pedeUm(so) : 'Liste os móveis de marcenaria deste projeto.' }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
+    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: (so ? pedeUm(so) : tudo ? pedeTudo(tudo) : 'Liste os móveis de marcenaria deste projeto.') + falaMem(memoria) }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
     gasto += (r.usage.input_tokens * PRECO.entrada + r.usage.output_tokens * PRECO.saida) / 1e6; const uso = { entrada: r.usage.input_tokens, saida: r.usage.output_tokens, custo: Math.round(gasto * 100) / 100 };
     if (r.stop_reason === 'schema_enforcement_failed') continue; // a documentacao manda jogar fora e pedir de novo
     if (r.stop_reason !== 'end_turn') return { ok: false, motivo: r.stop_reason === 'max_tokens' ? 'grande' : 'recusou', ...uso };
@@ -91,4 +110,4 @@ async function leProjeto(arquivos, aviso = () => {}, so = null) { // aviso(n): q
   }
   return { ok: false, motivo: 'formato', custo: Math.round(gasto * 100) / 100 };
 }
-module.exports = { leProjeto, TIPOS, SISTEMA, FORMATO };
+module.exports = { leProjeto, TIPOS, SISTEMA, FORMATO, FIXAS: FICHAS.filter(f => f.ler).map(f => [f.secao, f.regra]) };

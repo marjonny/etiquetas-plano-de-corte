@@ -140,7 +140,7 @@ function cofre(req, res, gav, item) {
 }
 
 // ---------- leitura do projeto do arquiteto (PDF, foto, planilha desconhecida) ----------
-// So atende quem tem o segredo do cofre. O arquivo fica na memoria enquanto e lido e nunca vai para o disco.
+// So atende quem tem o segredo do cofre. O arquivo fica na memoria enquanto e lido. So vai para o disco, criptografado, quando a pessoa diz que a leitura esta errada (e-*).
 // O resultado fica 7 dias em /dados/l-<codigo>, criptografado com a senha do cofre, que so chega com o pedido: a leitura paga nao se perde e aparece em qualquer aparelho do dono (24/12/2026).
 // Cada leitura gasta credito do dono: ha limite de leituras e de dolares por dia (LEITURAS_DIA, DOLAR_DIA), guardado em /dados/leituras.json, e limite na conta da Anthropic.
 let leitor = null; try { leitor = require('./leitor'); } catch (e) { console.error('leitura desligada:', e.code); } // sem a biblioteca, so a leitura para; etiquetas e orcamentos continuam
@@ -156,6 +156,29 @@ function abreL(chave) { // depois de reiniciar: traz as guardadas. A que estava 
   for (const f of fs.readdirSync(DADOS)) { const id = (/^l-([0-9a-f]{20})$/.exec(f) || [])[1]; if (!id || leituras.has(id)) continue;
     try { const b = fs.readFileSync(arqL(id)), d = createDecipheriv('aes-256-gcm', chave, b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); const l = JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8')); if (!l.fim) { l.fim = Date.now(); l.r = { ok: false, motivo: 'sumiu' }; } leituras.set(id, l); } catch (e) { console.error('leitura guardada', e.code || e.name); } }
 }
+// Memoria da IA: /dados/m-erros, criptografada. Entra quando a pessoa diz "Agora está certo", ou quando ela ensina. t: texto; e: codigo do erro que ensinou
+let memoria = null;
+const abreE = (f, chave) => { const b = fs.readFileSync(path.join(DADOS, f)), d = createDecipheriv('aes-256-gcm', chave, b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); return JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8')); };
+function licaoDe(x) { // de um erro corrigido, a licao em uma linha
+  const p = x.r && x.r.projeto, mudou = x.tudo ? (p && p.geral || []).filter(t => /^corrigido:/i.test(t)).map(t => String(t).replace(/^corrigido:\s*/i, '')) : x.r && x.r.um && x.r.um.mudou || [], diz = String((x.tudo || x.so || {}).diz || '').replace(/\s+/g, ' ').trim(); if (!diz && !mudou.length) return '';
+  return `${x.tudo ? 'Projeto inteiro' : { alto: 'Armário alto ou roupeiro', balcao: 'Balcão', aereo: 'Aéreo', gaveteiro: 'Gaveteiro', rack: 'Rack', nicho: 'Nicho', painel: 'Painel' }[x.so.movel.tipo] || 'Móvel'}. ${diz ? `A pessoa disse: "${diz.slice(0, 300)}". ` : ''}${mudou.length ? 'O que estava errado: ' + mudou.slice(0, 5).map(t => String(t).slice(0, 160)).join(' ') : ''}`.trim().slice(0, 900);
+}
+function abreM(chave) {
+  if (memoria) return memoria; let l;
+  if (fs.existsSync(path.join(DADOS, 'm-erros'))) try { l = abreE('m-erros', chave); } catch (e) { console.error('memoria', e.code || e.name); return []; } // nao abriu: nunca gravar por cima
+  else { l = []; for (const f of fs.readdirSync(DADOS)) if (/^e-[0-9a-f]{20}$/.test(f)) try { const x = abreE(f, chave), t = x.v === 'certo' && licaoDe(x); if (t) l.push({ id: f.slice(2), e: 1, dia: x.ini, t }); } catch (e) { console.error('memoria', e.code || e.name); } l.sort((a, b) => b.dia - a.dia); } // a primeira vez aprende com o que ja foi corrigido
+  return memoria = l;
+}
+const guardaM = chave => { memoria = memoria.slice(0, 200); guardaL('erros', memoria, chave, 'm-'); };
+function vaiM(chave) { // o que cabe no pedido: o que ela ensinou primeiro, depois o mais novo
+  let n = 0; const l = abreM(chave); return [...l.filter(x => !x.e), ...l.filter(x => x.e)].slice(0, 60).filter(x => (n += x.t.length) < 14000).map(x => x.t);
+}
+const MAX_E = +process.env.MAX_ERROS || 60e6, RESERVA = 100 * 1024 * 1024; // os arquivos dos erros nunca tomam o lugar dos orcamentos
+function guardaE(id, x, chave) { // passou do teto: saem as fotos e o PDF dos mais antigos; o que a pessoa disse e o que mudou ficam
+  if (x.fotos.length && usado > TOTAL - RESERVA) x = { ...x, fotos: [], tipos: [] }; guardaL(id, x, chave, 'e-'); if (!x.fotos.length) return;
+  try { const l = fs.readdirSync(DADOS).filter(f => /^e-[0-9a-f]{20}$/.test(f)).map(f => { const s = fs.statSync(path.join(DADOS, f)); return { f, n: s.size, t: s.mtimeMs }; }).sort((a, b) => a.t - b.t); let soma = l.reduce((s, x) => s + x.n, 0);
+    for (const v of l) { if (soma <= MAX_E) break; if (v.f === 'e-' + id || v.n < 1e5) continue; const d = abreE(v.f, chave); guardaL(v.f.slice(2), { ...d, fotos: [], tipos: [] }, chave, 'e-'); soma -= v.n; } } catch (e) { console.error('limpar erros', e.code || e.name); }
+}
 function limpaL() { // passou de 7 dias
   for (const [k, l] of leituras) if (l.fim && Date.now() - l.ini > SEMANA) leituras.delete(k);
   for (const f of fs.readdirSync(DADOS)) if (/^l-[0-9a-f]{20}$/.test(f) && !leituras.has(f.slice(2))) try { const a = path.join(DADOS, f), s = fs.statSync(a); if (abriuL || Date.now() - s.mtimeMs > SEMANA) { fs.unlinkSync(a); usado -= s.size; } } catch (e) { console.error('limpar leitura', e.code); }
@@ -167,24 +190,33 @@ function leitura(req, res, id) {
   const json = { 'Content-Type': 'application/json' }, senha = String(req.headers['x-senha'] || '');
   if (!LER) return fim(res, 404); if (!/^[0-9a-f]{64}$/.test(senha) || createHash('sha256').update(senha).digest('hex') !== COFRE) return fim(res, passou('o ' + ipDe(req)) ? 429 : 403);
   const chave = chaveL(senha); abreL(chave);
-  if (id === 'todas') return req.method === 'GET' ? fim(res, 200, JSON.stringify([...leituras].filter(([, l]) => !l.so && Date.now() - l.ini < SEMANA).sort((a, b) => b[1].ini - a[1].ini).map(([k, l]) => ({ id: k, ini: l.ini, fim: l.fim, nome: l.nome, para: l.para, usada: !!l.usada, ok: !!(l.r && l.r.ok), motivo: l.r && l.r.motivo, n: l.r && l.r.ok ? l.r.projeto.moveis.length : 0 }))), json) : fim(res, 405);
+  if (id === 'todas') return req.method === 'GET' ? fim(res, 200, JSON.stringify([...leituras].filter(([, l]) => !l.so && !l.trocada && Date.now() - l.ini < SEMANA).sort((a, b) => b[1].ini - a[1].ini).map(([k, l]) => ({ id: k, ini: l.ini, fim: l.fim, nome: l.nome, para: l.para, troca: l.troca, velha: l.velha, tudo: l.tudo, antes: l.antes, usada: !!l.usada, ok: !!(l.r && l.r.ok), motivo: l.r && l.r.motivo, n: l.r && l.r.ok ? l.r.projeto.moveis.length : 0 }))), json) : fim(res, 405);
+  if (id === 'memoria') {
+    if (req.method === 'GET') return fim(res, 200, JSON.stringify({ l: abreM(chave), fixas: leitor.FIXAS }), json); if (req.method !== 'POST') return fim(res, 405);
+    return recebe(req, res, corpo => { let j; try { j = JSON.parse(corpo.toString('utf8')); } catch {} abreM(chave); if (!j || !memoria) return fim(res, j ? 500 : 400); const t = String(j.poe || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+      if (t.length > 4) { if (!memoria.some(x => x.t === t)) memoria.unshift({ id: randomBytes(10).toString('hex'), dia: Date.now(), t }); } else if (/^[0-9a-f]{20}$/.test(j.tira)) memoria = memoria.filter(x => x.id !== j.tira); else return fim(res, 400); guardaM(chave); fim(res, 200, JSON.stringify({ l: memoria }), json); }, 4000);
+  }
   if (req.method === 'DELETE' && id) { // virou orcamento ou foi jogada fora: fica so a marca, para os outros aparelhos saberem
     const l = leituras.get(id); if (!l) return fim(res, 204); if (!l.fim) return fim(res, 409); Object.assign(l, { usada: 1, nome: '', para: '', r: { ok: false, motivo: 'usada' } }); guardaL(id, l, chave); return fim(res, 204);
   }
   if (req.method === 'GET') { if (!id) return fim(res, 200, JSON.stringify({ restam: restam() }), json); const l = leituras.get(id); return l ? fim(res, 200, JSON.stringify(l.fim ? l.r : { lendo: Math.round((Date.now() - l.ini) / 1000), folhas: l.folhas, moveis: l.moveis }), json) : fim(res, 404); }
   if (req.method === 'POST' && id) return recebe(req, res, corpo => { // o que a pessoa achou do conserto
-    let v; try { v = JSON.parse(corpo.toString('utf8')).v; } catch {} if (!['certo', 'errado', 'deixou', 'montagem'].includes(v)) return fim(res, 400);
-    try { const b = fs.readFileSync(path.join(DADOS, 'e-' + id)), d = createDecipheriv('aes-256-gcm', chave, b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); const x = JSON.parse(Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8')); x.v = v; guardaL(id, x, chave, 'e-'); fim(res, 204); } catch (e) { fim(res, e.code === 'ENOENT' ? 404 : 500); }
+    let v; try { v = JSON.parse(corpo.toString('utf8')).v; } catch {} if (v === 'volta') { const l = leituras.get(id), n = l && l.trocada && leituras.get(l.trocada); if (!l || !l.trocada) return fim(res, 404); if (n && !n.usada) { n.trocada = id; guardaL(l.trocada, n, chave); } delete l.trocada; guardaL(id, l, chave); return fim(res, 204); } // a leitura de antes volta a valer, em todos os aparelhos
+    if (!['certo', 'errado', 'deixou', 'montagem'].includes(v)) return fim(res, 400);
+    try { const x = abreE('e-' + id, chave); x.v = v; abreM(chave); guardaL(id, x, chave, 'e-'); if (memoria) { const t = v === 'certo' && licaoDe(x), n = memoria.length; memoria = memoria.filter(m => m.id !== id); if (t) memoria.unshift({ id, e: 1, dia: Date.now(), t }); if (t || memoria.length !== n) guardaM(chave); } fim(res, 204); } catch (e) { fim(res, e.code === 'ENOENT' ? 404 : 500); }
   }, 1000);
   if (req.method !== 'POST') return fim(res, 405);
   if (!restam()) return fim(res, 429); const andando = [...leituras.values()].filter(l => !l.fim).length + recebendo; if (andando >= 2 || andando && (lidas.dia === hojeL() ? lidas.us : 0) + 1.5 * andando >= DOLAR_DIA) return fim(res, 503); // perto do teto do dia, uma de cada vez
   recebendo++; let solta = () => { solta = () => {}; recebendo--; }; res.on('close', () => solta()); // conta tambem o que ainda esta subindo
   recebe(req, res, corpo => {
-    let arqs, nome = '', para = '', so = null; try { arqs = JSON.parse(corpo.toString('utf8')); if (arqs && Array.isArray(arqs.a)) { nome = String(arqs.nome || '').slice(0, 200); para = String(arqs.para || '').slice(0, 40); if (arqs.so) { const s = arqs.so, m = s.movel; if (!m || typeof m !== 'object' || Array.isArray(m) || JSON.stringify(m).length > 2e4) return fim(res, 415); so = { movel: m, desenho: String(s.desenho || '').slice(0, 4000), diz: String(s.diz || '').slice(0, 600) }; } arqs = arqs.a; } if (!Array.isArray(arqs) || arqs.length > 10 || arqs.some(b => typeof b !== 'string')) return fim(res, 415); arqs = arqs.map(b => { const dados = Buffer.from(b, 'base64'); return { dados, tipo: tipoDe(dados) }; }); } catch { return fim(res, 400); }
+    let arqs, nome = '', para = '', so = null, tudo = null; try { arqs = JSON.parse(corpo.toString('utf8')); if (arqs && Array.isArray(arqs.a)) { nome = String(arqs.nome || '').slice(0, 200); para = String(arqs.para || '').slice(0, 40); if (arqs.so) { const s = arqs.so, m = s.movel; if (!m || typeof m !== 'object' || Array.isArray(m) || JSON.stringify(m).length > 2e4) return fim(res, 415); so = { movel: m, desenho: String(s.desenho || '').slice(0, 4000), diz: String(s.diz || '').slice(0, 600) }; }
+      else if (arqs.tudo) { const s = arqs.tudo; if (!Array.isArray(s.antes) || s.antes.length > 300 || JSON.stringify(s.antes).length > 2e5) return fim(res, 415); tudo = { antes: s.antes, diz: String(s.diz || '').slice(0, 1500), velha: /^[0-9a-f]{20}$/.test(s.velha) ? s.velha : '', troca: s.troca ? 1 : undefined }; } arqs = arqs.a; } if (!Array.isArray(arqs) || arqs.length > 10 || arqs.some(b => typeof b !== 'string')) return fim(res, 415); arqs = arqs.map(b => { const dados = Buffer.from(b, 'base64'); return { dados, tipo: tipoDe(dados) }; }); } catch { return fim(res, 400); }
     if (!arqs.length || arqs.length > (so ? 4 : 10) || arqs.some(a => !a.tipo || a.dados.length < 20 || a.tipo === 'text/plain' && a.dados.length > 1e6)) return fim(res, 415);
     if (!restam()) return fim(res, 429); if (lidas.dia !== hojeL()) lidas = { dia: hojeL(), n: 0, us: 0 }; if (!so) lidas.n++; anotaL(); // a releitura de um movel conta so no teto de dolares
-    const cod = randomBytes(10).toString('hex'), l = { ini: Date.now(), fim: 0, r: null, nome, para, so: so ? 1 : undefined, folhas: arqs.reduce((s, a) => s + folhasDe(a), 0), moveis: 0 }; leituras.set(cod, l); guardaL(cod, l, chave);
-    leitor.leProjeto(arqs, n => { l.moveis = n; }, so).catch(e => { console.error('leitura', e.status || '', e.name); return { ok: false, motivo: e.status === 401 || e.status === 403 ? 'chave' : e.status === 400 && /credit|spend/i.test(e.message) ? 'credito' : e.status === 400 || e.status === 413 ? 'arquivo' : 'fora' }; }).then(r => { l.r = r; l.fim = Date.now(); guardaL(cod, l, chave); if (so) guardaL(cod, { ini: l.ini, so, fotos: arqs.map(a => a.dados.toString('base64')), r }, chave, 'e-'); lidas.us = Math.round(((lidas.us || 0) + (r.custo || 0)) * 100) / 100; anotaL(); console.log(so ? 'releitura' : 'leitura', r.ok ? 'ok' : r.motivo, 'US$', r.custo || 0, Math.round((l.fim - l.ini) / 1000) + 's'); });
+    const cod = randomBytes(10).toString('hex'), l = { ini: Date.now(), fim: 0, r: null, nome, para, so: so ? 1 : undefined, ...(tudo ? { tudo: 1, troca: tudo.troca, velha: tudo.velha, antes: tudo.antes.length } : {}), folhas: arqs.reduce((s, a) => s + folhasDe(a), 0), moveis: 0 }; leituras.set(cod, l); guardaL(cod, l, chave);
+    leitor.leProjeto(arqs, n => { l.moveis = n; }, so, tudo, vaiM(chave)).catch(e => { console.error('leitura', e.status || '', e.name); return { ok: false, motivo: e.status === 401 || e.status === 403 ? 'chave' : e.status === 400 && /credit|spend/i.test(e.message) ? 'credito' : e.status === 400 || e.status === 413 ? 'arquivo' : 'fora' }; }).then(r => { l.r = r; l.fim = Date.now(); guardaL(cod, l, chave); if (so) guardaE(cod, { ini: l.ini, so, fotos: arqs.map(a => a.dados.toString('base64')), r }, chave);
+      if (tudo) { const v = leituras.get(tudo.velha), certa = r.ok && r.projeto.moveis.length; if (certa && v && !v.usada) { v.trocada = cod; guardaL(tudo.velha, v, chave); } const cabe = arqs.reduce((s, a) => s + a.dados.length, 0) < 12e6; guardaE(cod, { ini: l.ini, tudo: { antes: tudo.antes, diz: tudo.diz }, tipos: arqs.map(a => a.tipo), fotos: cabe ? arqs.map(a => a.dados.toString('base64')) : [], r }, chave); } // a de antes sai da lista, mas da para voltar
+      lidas.us = Math.round(((lidas.us || 0) + (r.custo || 0)) * 100) / 100; anotaL(); console.log(so ? 'releitura' : 'leitura', r.ok ? 'ok' : r.motivo, 'US$', r.custo || 0, Math.round((l.fim - l.ini) / 1000) + 's'); });
     fim(res, 202, JSON.stringify({ id: cod }), json);
   }, MAX_LER);
 }
@@ -195,7 +227,7 @@ const servidor = http.createServer((req, res) => {
   if (url === '/entrar' || url === '/sair' || url === '/senha') return entrada(req, res, url);
   if (/^\/(?:o|j|ler)(?:\/|$)/.test(url) && !entrou(req)) return fim(res, 401); // orcamentos, projetos salvos e leitura: so com a senha
   if (url === '/o/aberto') return ABERTO ? fim(res, 200, JSON.stringify({ s: ABERTO }), { 'Content-Type': 'application/json' }) : fim(res, 204);
-  const ler = /^\/ler(?:\/([0-9a-f]{20}|todas))?$/.exec(url);
+  const ler = /^\/ler(?:\/([0-9a-f]{20}|todas|memoria))?$/.exec(url);
   if (ler) return leitura(req, res, ler[1]);
   const orc = /^\/([oj])(?:\/([0-9a-f]{20}))?$/.exec(url);
   if (orc) return cofre(req, res, orc[1], orc[2]);
