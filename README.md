@@ -145,7 +145,7 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - **Orçamento novo:** começa com 4 itens gerais e um guia que leva ao banco de módulos.
 - **Preços que faltam:** o botão "Faltam N preços" da barra abre a lista com um campo para cada item. Cada linha "falta preço" abre os do módulo. Na janela "Ajustar" do módulo, o preço fica ao lado da chapa. Enquanto falta preço, a barra diz "Custo parcial".
 - **Tabela de preços:** preço digitado em qualquer orçamento fica cadastrado (registro `tabela-precos`, no mesmo cofre) e o próximo orçamento com aquele material já vem preenchido. Mudar a tabela não mexe em orçamento já feito. "Verba" não é cadastrada. Dois aparelhos mudando ao mesmo tempo: vale o preço mais novo de cada item.
-- **Banco de módulos:** os módulos de todos os orçamentos salvos. Ao pôr num orçamento, leva junto os itens e preços que faltam.
+- **Banco de módulos:** os módulos que você salvou. Ao pôr num orçamento, leva junto os itens e preços que faltam.
 
 ## Conferência das peças
 
@@ -167,4 +167,14 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 ## Banco de módulos
 
 "Salvar no banco", em cada módulo do orçamento, guarda o módulo para os próximos. Módulo igual é salvo uma vez só; parecido entra como variação, com a diferença escrita. A ficha mostra o módulo em 3D: girar, abrir, separar as peças e tocar numa peça para ver o nome e a medida. Quando o desenho é uma sugestão, a pessoa responde "Aderir o módulo" ou "Módulo diferente". Arquivar tira da lista e dá para voltar.
+
+## Ficha do módulo
+
+No orçamento, "Ver tudo em 3D" abre a ficha: o desenho na cor da chapa, com vistas prontas e medidas, tudo o que o módulo pega (chapas, fita por cor, ferragens, fixação, corte) e a lista de peças ligada ao desenho.
+
+- **Igual ao projeto**: "Ligar ao projeto" escolhe o projeto do mesmo cliente. A página compara peça por peça (medida com folga de 1 mm, quantidade, espessura e cor da chapa) e, por móvel, dobradiças, corrediças, puxadores e pistões. A fita não entra. O que não bate é escrito na ficha.
+- **Conferido**: guarda o dia. Se o módulo mudar depois, o selo avisa. A resposta "Aderir" também volta a ser perguntada.
+- **Fixação** é estimada: a compra da obra dividida entre os módulos.
+- **Sobra**: o custo cobra chapa inteira. A ficha e a janela "Ajustar" dizem quanto do custo é chapa que sobra.
+- "Ajustar" também troca, soma e tira ferragens, e avisa corrediça que não cabe no fundo e chapa de outra espessura.
 
