@@ -253,6 +253,8 @@ Armário alto com duas fileiras de portas: o maleiro tem portas e prateleiras pr
 
 Porta de correr é do móvel, não do vão: na leitura, a folha cobre os vãos seguintes que não têm folha (`vj`).
 
+Moldura em volta do roupeiro: quando as réguas fecham com um único conjunto de módulos, o projeto gerado encosta os módulos e desenha a moldura em volta (`molduraEmVolta`), e a etiqueta e o manual dizem o lado de cada régua. Se a conta não fecha, ela fica separada, com o motivo na tela.
+
 ## "Achei um erro"
 
 Botão no alto da página, só para quem entrou com a senha: a pessoa conta o erro, anexa foto, print ou PDF e, se quiser, manda junto o orçamento ou a leitura aberta. O pedido vai para uma fila no servidor (`fila.js`, `/dados/f-<código>`, criptografado). O Claude Code do computador do dono olha a fila por `/pc`, corrige numa cópia, testa e responde; a janela mostra "Recebido", "Corrigindo", "Precisa de você", "Pronto, falta publicar" e "No site". Publicar é sempre com o ok dele.
