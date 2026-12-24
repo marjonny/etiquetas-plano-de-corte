@@ -601,6 +601,64 @@ button, input, select { font-family: inherit; }
 #montagem .manual .hd .cod { font-family: var(--num); font-weight: 600; color: var(--acento-txt); letter-spacing: -0.03em; }
 #montagem .manual .hd .qt { font-family: var(--num); font-weight: 600; letter-spacing: -0.04em; }
 #montagem .manual .hd .qt small { font-family: "MC Sans", Arial, sans-serif; letter-spacing: 0; }
+/* ---------- orcamento ---------- */
+#orcamento[hidden] { display: none; }
+[data-vista=orcamento] .barra, [data-vista=orcamento] .guardados { display: none; }
+.orc { --tinta: #16181d; --tinta2: #4a5058; --acento: #c87e24; --acento-txt: #8f5510; --fio: #e4ddd0; --num: "MC Mono", Consolas, monospace; font-family: "MC Sans", Arial, Helvetica, sans-serif !important; font-size: 9pt; line-height: 1.35; letter-spacing: -.01em; color: var(--tinta); }
+.orc input, .orc select { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; border-radius: .8mm; padding: 0 .8mm; min-width: 0; }
+.orc .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.orc .cab-o { position: absolute; left: 15mm; right: 15mm; top: 10mm; height: 12mm; display: flex; justify-content: space-between; align-items: center; border-bottom: .4mm solid var(--acento); padding-bottom: 2mm; }
+.orc .cab-o img { width: 31mm; height: 10mm; object-fit: cover; } .orc .cab-o span, .orc .pe-o { font: 600 7.5pt var(--num); color: var(--tinta2); letter-spacing: -.02em; }
+.orc .pe-o { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; display: flex; justify-content: space-between; border-top: .2mm solid var(--fio); padding-top: 2mm; }
+.orc .corpo-o { position: absolute; left: 15mm; right: 15mm; top: 27mm; height: 251mm; overflow: hidden; }
+.orc .olho-o { display: flex; align-items: center; gap: 3mm; font-size: 7.5pt; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--acento-txt); } .orc .olho-o::before { content: ""; width: 8mm; height: .4mm; background: var(--acento); }
+.orc h2 { font-size: 20pt; line-height: 1.12; letter-spacing: -.03em; margin: 1.5mm 0 4mm; } .orc h3 { font-size: 11.5pt; letter-spacing: -.02em; margin: 0 0 1.5mm; }
+.orc .bl { padding-bottom: 6mm; }
+.orc .li { display: grid; gap: 0 2.5mm; align-items: baseline; border-bottom: .2mm solid var(--fio); padding: 1.15mm 0; } .orc .li.th { font-size: 7.5pt; font-weight: 700; color: var(--tinta2); border-bottom: .3mm solid var(--tinta); } .orc .li.tot { font-weight: 700; border-bottom: 0; border-top: .3mm solid var(--tinta); margin-top: -.2mm; }
+.orc .li small { display: block; font-size: 7.5pt; line-height: 1.25; color: var(--tinta2); }
+.orc .g4 { grid-template-columns: minmax(0,1fr) 34mm 20mm; } .orc .g6 { grid-template-columns: minmax(0,1fr) 20mm 16mm 24mm 27mm 17mm; } .orc .gi { grid-template-columns: minmax(0,1fr) 15mm 18mm 24mm 25mm 5mm; } .orc .gv { grid-template-columns: minmax(0,1fr) 24mm 34mm; }
+.orc .falta-p { color: #b3261e; font-weight: 700; } .orc .fora > * { color: #8a8f98; }
+.orc .nota-o { font-size: 8.5pt; color: var(--tinta2); background: #fdf4e7; border-left: .7mm solid var(--acento); padding: 2.5mm 3.5mm; border-radius: 0 1mm 1mm 0; }
+.orc .grandao { background: var(--tinta); color: #fff; border-radius: 2mm; padding: 6mm 7mm; display: flex; justify-content: space-between; align-items: end; gap: 6mm; } .orc .grandao span { display: block; color: #e2cca8; font-size: 9pt; } .orc .grandao b { font-size: 27pt; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap; } .orc .grandao div + div { text-align: right; } .orc .grandao div + div b { font-size: 15pt; }
+/* capa */
+.orc.capa-o { background: #16181d; color: #fff; } .capa-o .topo-c { position: absolute; left: 15mm; right: 15mm; top: 12mm; display: flex; justify-content: space-between; align-items: center; } .capa-o .topo-c img { width: 47mm; height: 15mm; object-fit: cover; } .capa-o .topo-c span { font: 600 9pt var(--num); color: #e2cca8; }
+.capa-o .foto-c { position: absolute; left: 0; right: 0; top: 37mm; height: 140mm; background: #fff; display: grid; place-items: center; } .capa-o .foto-c img { width: 100%; height: 100%; object-fit: contain; display: block; } .capa-o .foto-c.cheia img { object-fit: cover; } .capa-o .foto-c p { color: var(--tinta2); }
+.capa-o .tx-c { position: absolute; left: 15mm; right: 15mm; top: 188mm; } .capa-o .olho-o { color: #e2a55c; } .capa-o h1 { font-size: 36pt; line-height: 1.1; letter-spacing: -.035em; margin: 3mm 0 0; display: flex; flex-wrap: wrap; gap: 0 3mm; } .capa-o h1 input { font-weight: 700; max-width: 100%; padding: 0 1mm; } @supports (field-sizing: content) { .capa-o h1 input { field-sizing: content; width: auto !important; min-width: 12mm; } }
+.capa-o .fatos { position: absolute; left: 15mm; right: 15mm; bottom: 14mm; display: grid; grid-template-columns: 1fr 1fr 1fr 1.7fr; gap: 5mm; border-top: .2mm solid rgba(255,255,255,.25); padding-top: 5mm; } .capa-o .fatos b { display: block; font-size: 19pt; line-height: 1.15; letter-spacing: -.03em; color: #e2cca8; white-space: nowrap; } .capa-o .fatos span { font-size: 8.5pt; color: rgba(255,255,255,.75); }
+/* modulo */
+.orc.cli .mo { grid-template-columns: 44mm minmax(0,1fr); padding: 2.5mm 0 3mm; } .orc.cli .mo .fo { height: 32mm; } .orc.cli .mo .li { display: block; border: 0; font-size: 9pt; }
+.orc .mo { display: grid; grid-template-columns: 50mm minmax(0,1fr); gap: 6mm; border-top: .3mm solid var(--tinta); padding: 3mm 0 5.5mm; } .orc .mo .fo { height: 47mm; display: grid; place-items: center; background: #faf8f4; border-radius: 1.5mm; overflow: hidden; } .orc .mo .fo { position: relative; } .orc .mo .fo img { position: absolute; inset: 1.5mm; width: calc(100% - 3mm); height: calc(100% - 3mm); object-fit: contain; mix-blend-mode: multiply; } .orc .mo .fo b { font-size: 26pt; color: #cdbfa6; }
+.orc .mo .ti { display: flex; align-items: flex-start; gap: 3mm; margin-bottom: 1.5mm; } .orc .mo .ti i { font-style: normal; font-weight: 700; font-size: 11pt; background: var(--tinta); color: #fff; border-radius: 1mm; min-width: 8mm; height: 8mm; padding: 0 1.5mm; display: grid; place-items: center; flex: none; } .orc .mo .ti div { flex: 1; min-width: 0; } .orc .mo .ti strong { display: block; font-size: 11pt; line-height: 1.2; } .orc .mo .ti small { font: 600 8pt var(--num); color: var(--tinta2); letter-spacing: -.03em; } .orc .mo .ti > b { font-size: 13pt; letter-spacing: -.02em; white-space: nowrap; }
+.orc .mo .li { grid-template-columns: minmax(0,1fr) 32mm 24mm; padding: .65mm 0; font-size: 8.5pt; } .orc .mo .li:last-child { border-bottom: 0; } .orc .mo .li.lg { grid-template-columns: minmax(0,1fr) 24mm; } .orc .mo .fz { display: none; } .orc .so-papel { display: none; }
+.orc .cd { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; } .orc .cd label { display: block; border-bottom: .2mm solid var(--fio); padding: 2mm 0; font-size: 8pt; color: var(--tinta2); } .orc .cd input { display: block; width: 100%; font-size: 10.5pt; font-weight: 700; color: var(--tinta); }
+.orc .ass { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; padding-top: 16mm; } .orc .ass div { border-top: .25mm solid var(--tinta); padding-top: 2mm; font-size: 8.5pt; }
+@media screen {
+  .orc .ed { background: #fff6cf; box-shadow: inset 0 0 0 1px #ecd9a0; } .orc .ed:hover { box-shadow: inset 0 0 0 1px var(--acento); } .orc .ed:focus { background: #fff; outline: 2px solid var(--acento) !important; outline-offset: 0; } .orc .ed.ruim { background: #fdecea; box-shadow: inset 0 0 0 1px #b3261e; }
+  .capa-o .ed { background: rgba(226,204,168,.12); box-shadow: inset 0 0 0 1px rgba(226,204,168,.35); } .capa-o .ed:focus { background: #000; }
+  .orc .mo { cursor: pointer; } .orc .mo:hover .ti strong { color: var(--acento-txt); } .orc .mo .fz { display: inline-block; font: 600 8pt "MC Sans", Arial, sans-serif; color: var(--acento-txt); background: none; border: 0; padding: 0; margin-left: 2mm; cursor: pointer; text-decoration: underline; }
+  .orc .tira { border: 0; background: none; color: #b3261e; cursor: pointer; font-size: 11pt; line-height: 1; padding: 0; } .orc .mais-i { border: 0; background: none; color: var(--acento-txt); font: 700 8.5pt "MC Sans", Arial, sans-serif; cursor: pointer; padding: 1.5mm 0; }
+}
+#abaOrcamento span { letter-spacing: -.02em; }
+.barra-orc { position: sticky; top: var(--topo, 68px); z-index: 6; background: #fbf9f5; border-bottom: 1px solid var(--linha); padding: 10px 16px; margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; }
+.barra-orc .btn { height: 38px; padding: 0 14px; font-size: 13px; } .barra-orc .seg { display: flex; border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; background: #fff; } .barra-orc .seg button { height: 36px; padding: 0 13px; border: 0; background: none; font-size: 13px; font-weight: 600; cursor: pointer; } .barra-orc .seg button[aria-pressed=true] { background: var(--grafite); color: #fff; }
+.barra-orc .vals { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-left: auto; } .barra-orc .vals span { color: var(--cinza); } .barra-orc .vals b { font-size: 16px; color: var(--grafite); white-space: nowrap; } .barra-orc .vals input { width: 62px; height: 34px; text-align: right; font: 700 15px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; padding: 0 8px; } .barra-orc .vals input.ruim { border-color: #b3261e; background: #fdecea; } .barra-orc .falta-p { color: #b3261e; font-weight: 600; } .barra-orc .guardou { color: var(--cinza); font-size: 12px; } .barra-orc .guardou.grave { color: #b3261e; font-weight: 600; }
+.lista-orc { max-width: 1080px; margin: 0 auto; padding: 26px 24px 60px; } .lista-orc .g-cab { flex-wrap: wrap; } .lista-orc .faz-o { display: flex; gap: 8px; flex-wrap: wrap; } .lista-orc .sem { background: #fff; border: 1px dashed #cdbfa6; border-radius: 10px; padding: 26px; line-height: 1.55; color: #4a4e57; }
+.lista-orc .salvo .vl { flex: none; text-align: right; font-size: 12px; color: var(--cinza); } .lista-orc .salvo .vl b { display: block; font-size: 16px; color: var(--grafite); }
+.lista-orc .nota { font-size: 13.5px; line-height: 1.5; color: var(--cinza); margin: 14px 0 0; } .banco { margin-top: 38px; } .banco input[type=search], .janela-o input[type=search] { font: inherit; font-size: 15px; height: 42px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; width: 260px; max-width: 100%; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; } .cartoes button { width: 100%; height: 100%; text-align: left; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px 12px; cursor: pointer; color: inherit; } .cartoes button:hover { border-color: var(--cobre); } .cartoes i { display: grid; place-items: center; height: 118px; margin-bottom: 8px; font-style: normal; font-size: 30px; font-weight: 800; color: #cdbfa6; } .cartoes img { width: 100%; height: 118px; object-fit: contain; } .cartoes strong { display: block; font-size: 14px; line-height: 1.25; } .cartoes small { display: block; font-size: 12px; color: var(--cinza); margin-top: 3px; } .cartoes b { display: block; margin-top: 5px; font-size: 15px; }
+.janela-o { width: min(560px, 100%); } .janela-o > img { display: block; max-width: 100%; height: 130px; object-fit: contain; margin: 10px auto; } .janela-o .campos { grid-template-columns: repeat(3, 1fr); } .janela-o .campos .largo { grid-column: 1 / -1; } .janela-o select { font: inherit; font-size: 14px; height: 40px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); padding: 0 8px; width: 100%; } .janela-o .conta-o { display: grid; gap: 4px; background: var(--grafite); color: #fff; border-radius: 8px; padding: 14px 16px; margin: 18px 0 12px; position: sticky; bottom: 0; z-index: 1; } .janela-o .conta-o b { font-size: 26px; letter-spacing: -.5px; } .janela-o .conta-o span { color: var(--areia); font-size: 13px; } .janela-o .acoes-o { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .janela-o .cartoes { grid-template-columns: 1fr 1fr; margin-top: 14px; } .janela-o .aviso { margin-top: 8px; }
+@media screen and (max-width: 900px) {
+  .lista-orc { padding: 20px 12px 50px; } .barra-orc { position: static; padding: 10px 12px; margin-bottom: 12px; } .barra-orc .vals { margin-left: 0; width: 100%; } .barra-orc .btn, .barra-orc .seg button { height: 44px; } .barra-orc .vals input { height: 44px; font-size: 16px; }
+  .lista-orc .salvo .vl { position: absolute; right: 12px; top: 12px; } .banco input[type=search] { width: 100%; }
+  /* no celular a folha vira uma tela comum; na impressora continua A4 */
+  #orcamento:not(.medindo) .orc { zoom: 1; width: auto; height: auto; margin: 0 0 12px; padding: 16px 14px; overflow: visible; font-size: 14px; } #orcamento:not(.medindo) .orc :is(.corpo-o, .cab-o, .pe-o, .topo-c, .foto-c, .tx-c, .fatos) { position: static; height: auto; } #orcamento:not(.medindo) .orc :is(.cab-o, .pe-o) { display: none; }
+  #orcamento:not(.medindo) .orc.capa-o .foto-c { position: relative; top: 0; left: 0; right: 0; margin: 14px -14px; height: 66vw; overflow: hidden; } #orcamento:not(.medindo) .orc.capa-o .foto-c img { position: absolute; inset: 0; } #orcamento:not(.medindo) .capa-o h1 input.ed { font-size: 26px; } #orcamento:not(.medindo) .orc .grandao b { font-size: 25px; white-space: normal; } #orcamento:not(.medindo) .orc .mais-i { min-height: 44px; font-size: 14px; } #orcamento:not(.medindo) .capa-o h1 { font-size: 28px; } #orcamento:not(.medindo) .capa-o .fatos { grid-template-columns: 1fr 1fr; margin-top: 18px; }
+  #orcamento:not(.medindo) .orc h2 { font-size: 22px; } #orcamento:not(.medindo) .orc .mo { grid-template-columns: 1fr; } #orcamento:not(.medindo) .orc .mo .fo { height: 170px; } #orcamento:not(.medindo) .orc .mo .li { font-size: 13px; grid-template-columns: minmax(0,1fr) 88px 84px; } #orcamento:not(.medindo) .orc .mo .li.lg { grid-template-columns: minmax(0,1fr) 84px; } #orcamento:not(.medindo) .orc .mo .fz { min-height: 44px; font-size: 13px; }
+  #orcamento:not(.medindo) .orc :is(.corpo-o, .capa-o .fatos) input.ed { font-size: 16px; min-height: 40px; } #orcamento:not(.medindo) .orc .li small, #orcamento:not(.medindo) .orc .mo .ti small { font-size: 12px; }
+  #orcamento:not(.medindo) .orc .gi { grid-template-columns: 1fr 1fr 1fr 24px; } #orcamento:not(.medindo) .orc .gi > :first-child { grid-column: 1 / -1; } #orcamento:not(.medindo) .orc .gi.th, #orcamento:not(.medindo) .orc .gi .un-o { display: none; } #orcamento:not(.medindo) .orc .tira { min-height: 40px; font-size: 20px; }
+  #orcamento:not(.medindo) .orc .g6 { grid-template-columns: minmax(0,1fr) 60px 90px; } #orcamento:not(.medindo) .orc .g6 > :is(:nth-child(2), :nth-child(4), :nth-child(6)) { display: none; } #orcamento:not(.medindo) .orc .g4 { grid-template-columns: minmax(0,1fr) 100px 52px; } #orcamento:not(.medindo) .orc .gv { grid-template-columns: minmax(0,1fr) 72px 100px; } #orcamento:not(.medindo) .orc .grandao { flex-direction: column; align-items: start; } #orcamento:not(.medindo) .orc .grandao div + div { text-align: left; } #orcamento:not(.medindo) .orc .cd { grid-template-columns: 1fr; }
+}
+@media print { .barra-orc, .lista-orc, .orc .tira, .orc .mais-i { display: none !important; } #orcamento { padding: 0; } .orc .fora { display: none; } .orc input::placeholder { color: transparent; } .orc .com-papel { display: none; } .orc .so-papel { display: inline; } }
 </style>
 </head>
 <body>
@@ -625,6 +683,7 @@ button, input, select { font-family: inherit; }
     <button id="abaMapas" role="tab" title="Mapa das chapas" aria-label="3. Mapa das chapas"><i class="n" aria-hidden="true">3</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M12.5 3.5v10M4.5 13.5h15M12.5 8h7M9 13.5v7"/></svg><span>Mapa<span class="longo"> das chapas</span></span></button>
     <button id="abaEtiquetas" role="tab" title="Etiquetas" aria-label="4. Etiquetas"><i class="n" aria-hidden="true">4</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h9l8 6.5-8 6.5h-9z"/><circle cx="13" cy="12" r="1.4"/></svg><span>Etiquetas</span></button>
     <button id="abaManual" role="tab" title="Manual" aria-label="5. Manual"><i class="n" aria-hidden="true">5</i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.3c-2-1.4-4.9-1.8-8.5-1.8v13c3.6 0 6.5.4 8.5 1.8 2-1.4 4.9-1.8 8.5-1.8v-13c-3.6 0-6.5.4-8.5 1.8zM12 6.3v13M6.5 8.5c1.2.1 2.2.3 3 .6M6.5 12c1.2.1 2.2.3 3 .6M17.5 8.5c-1.2.1-2.2.3-3 .6M17.5 12c-1.2.1-2.2.3-3 .6"/></svg><span>Manual</span></button>
+    <button id="abaOrcamento" role="tab" title="Orçamento" aria-label="Orçamento"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v17l-2.300-1.500-2.300 1.500-2.400-1.500-2.400 1.500-2.300-1.500L5 20.500zM8.500 8h7M8.500 11.500h7M8.500 15h4"/></svg><span>Orçamento</span></button>
   </div>
   <a class="lat-site" href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a>
 </aside>
@@ -651,6 +710,7 @@ button, input, select { font-family: inherit; }
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
+    <p style="text-align:center;margin:14px 0 0"><button type="button" class="btn-link" id="soOrcamento">Só quero fazer um orçamento</button></p>
     <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
   </div>
 </section>
@@ -725,6 +785,9 @@ button, input, select { font-family: inherit; }
 <div id="mapas" hidden></div>
 <div id="montagem" hidden></div>
 <div id="falta" hidden></div>
+<div id="orcamento" hidden></div>
+<div class="fundo-modal" id="fundoOrc" hidden><div class="modal janela-o" role="dialog" aria-modal="true" aria-label="Módulo"></div></div>
+<input type="file" id="arquivoOrc" accept=".json" hidden><input type="file" id="fotoOrc" accept="image/*" hidden>
 
 <div id="nadaImprimir">Não há nada para imprimir nesta tela.</div>
 <footer class="rodape"><div><span>MOB CORTES · Corte e fitagem de chapas MDF · Parauapebas-PA</span><a href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a></div></footer>
@@ -1189,12 +1252,12 @@ const ETAPAS_TELA = [['projetos', 'abaProjetos', 'Projetos'], ['montagem', 'abaM
 const proprio = () => maquinas.length > 0 || planilhas.some(p => !p.qr); // projeto de verdade; pelo QR Code e so o movel
 const temLista = () => salvosLista.length + aGuardar.length + doQR.length > 0;
 function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
-  const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista();
-  if (!tem) vista = casa ? 'projetos' : 'etiquetas'; else if (soQR && vista !== 'projetos' && vista !== 'manual') vista = 'montagem';
+  const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista() || orcs.size > 0 || vista === 'orcamento';
+  if (!tem) { if (vista !== 'orcamento') vista = casa ? 'projetos' : 'etiquetas'; } else if (soQR && vista !== 'projetos' && vista !== 'manual') vista = 'montagem';
   $('vazio').hidden = casa; $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
   document.body.classList.toggle('com-projeto', casa); document.body.classList.toggle('so-qr', soQR);
   for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') { $(aba).hidden = soQR && v !== 'montagem' && v !== 'manual'; $(aba).disabled = !tem; }
-  $('abaProjetos').hidden = $('btnTrocar').hidden = soQR && !temLista();
+  $('abaOrcamento').hidden = soQR; $('abaProjetos').hidden = $('btnTrocar').hidden = soQR && !temLista();
   $('btnFechar').textContent = soQR ? 'Fechar' : 'Fechar projeto'; $('btnExcluir').hidden = $('dica').hidden = soQR;
   if (!tem) abreProjetos(false); ajustaZoom();
 }
@@ -1383,15 +1446,17 @@ function desenharTela() {
   area.innerHTML = '';
   montarMapas();
   for (const [v, aba] of ETAPAS_TELA) { $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v); }
+  $('abaOrcamento').className = vista === 'orcamento' ? 'ativa' : ''; $('abaOrcamento').setAttribute('aria-selected', vista === 'orcamento'); $('orcamento').hidden = vista !== 'orcamento';
   const semNada = pintaEtapa();
   $('folhas').hidden = semNada || vista !== 'etiquetas'; $('mapas').hidden = semNada || vista !== 'mapas'; $('montagem').hidden = semNada || vista !== 'montagem' && vista !== 'manual';
-  $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem', manual: 'manual', projetos: '' }[vista];
+  $('oQueImprime').textContent = { etiquetas: 'etiquetas', mapas: 'mapa', montagem: 'montagem', manual: 'manual', projetos: '', orcamento: 'orçamento' }[vista];
   $('usados').hidden = semNada || vista !== 'etiquetas';
   nomeArquivo();
-  const chegou = document.body.dataset.vista !== vista; document.body.dataset.vista = vista; $('tituloVista').textContent = { etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Móvel montado', manual: 'Manual', projetos: 'Projetos' }[vista]; if (chegou || vista !== 'montagem' && vista !== 'manual') abreProjetos(false);
+  const chegou = document.body.dataset.vista !== vista; document.body.dataset.vista = vista; $('tituloVista').textContent = { etiquetas: 'Etiquetas', mapas: 'Mapa das chapas', montagem: 'Móvel montado', manual: 'Manual', projetos: 'Projetos', orcamento: 'Orçamento' }[vista]; if (chegou || vista !== 'montagem' && vista !== 'manual') abreProjetos(false);
   faltaJuntar = null; $('montagem').style.minHeight = '';
   pintaSalvos();
   if (vista === 'projetos') { $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
+  if (vista === 'orcamento') { pintaOrc(); return; }
   vistaAntes = vista;
   if (semNada) { $('montagem').innerHTML = ''; $('resumo').textContent = ''; $('btnImprimir').disabled = true; return; }
   if (vista === 'montagem') { montarMontagem(); return; }
@@ -1465,7 +1530,7 @@ window.addEventListener('beforeprint', () => {
     });
     area.replaceChildren(...folhas); mexeu = true;
   }
-  document.body.classList.toggle('nada', !document.querySelector({ etiquetas: '#folhas', mapas: '#mapas', montagem: '#montagem', manual: '#montagem' }[vista] + ' .folha'));
+  document.body.classList.toggle('nada', !document.querySelector({ etiquetas: '#folhas', mapas: '#mapas', montagem: '#montagem', manual: '#montagem', orcamento: '#orcamento' }[vista] + ' .folha'));
 });
 window.addEventListener('afterprint', () => { if (mexeu) { mexeu = false; montar(); } });
 async function imprimir() {
@@ -5429,10 +5494,11 @@ let esperaAchar = 0;
 $('achar').oninput = () => { clearTimeout(esperaAchar); esperaAchar = setTimeout(() => achar(true), 350); };
 $('btnArquivo').onclick = () => $('arquivo').click();
 $('soltar').onclick = () => $('arquivo').click();
-$('arquivo').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) carregar(f); };
+const anexa = async f => { const r = await recebeOrcs(f); if (r.length) carregar(r); }; // o arquivo de orcamento vai para a aba dele
+$('arquivo').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) anexa(f); };
 ['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('soltar').classList.add('arrastando'); }));
 ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('soltar').classList.remove('arrastando'); }));
-document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if (f.length) carregar(f); });
+document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if (f.length) anexa(f); });
 $('arquivoLogo').onchange = e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const fr = new FileReader();
@@ -5473,6 +5539,8 @@ const contaAvisos = () => {
 };
 for (const id of ['avisos', 'nuvem']) new MutationObserver(contaAvisos).observe($(id), { childList: true, subtree: true });
 for (const [v, aba] of ETAPAS_TELA) $(aba).onclick = () => irPara(v);
+const irOrcamento = () => { vista = 'orcamento'; if (planilhas.length || maquinas.length) irPara('orcamento'); else { atualizar(); scrollTo(0, 0); } };
+$('abaOrcamento').onclick = irOrcamento; $('soOrcamento').onclick = irOrcamento;
 $('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
 $('btnImprimir').onclick = imprimir;
 const abreConfig = sim => {
@@ -5484,6 +5552,338 @@ $('btnConfig').onclick = () => abreConfig(true);
 $('fecharConfig').onclick = () => abreConfig(false);
 $('fundoConfig').onclick = e => { if (e.target === $('fundoConfig')) abreConfig(false); };
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('fundoConfig').hidden) abreConfig(false); else if ($('barra').classList.contains('aberta')) { abreProjetos(false); $('btnProjetos').focus(); } });
+// ---------- orcamento ----------
+// Cada orcamento e um documento com itens (preco), modulos (lista de pecas) e percentuais. Fica so neste navegador; nada vai para o servidor.
+// O custo de cada item e dividido entre os modulos pelo que cada um usa, entao a soma dos modulos com os itens gerais fecha com o total.
+// A peca acompanha a medida do modulo: l = [eixo de a, quanto acompanha, eixo de b, quanto acompanha]. E conta de orcamento, nao plano de corte.
+const orcs = new Map(), CHAPA_M2 = 2.75 * 1.84, APROVEITA = .8, AUTOS = ['corte', 'cola', 'pecas', 'larg'];
+let orcAberto = null, orcCliente = false, orcDesenhado = '', bancoOrc = null, buscaBanco = '', orcAviso = '';
+const PCTS = [['imprevistos', 'Imprevistos, sobre o custo'], ['ganho', 'Seu ganho em cima do custo'], ['imposto', 'Imposto, sobre a venda'], ['comissao', 'Comissões, sobre a venda'], ['cartao', 'Taxa de cartão, sobre a venda']];
+const CONDS = [['pagamento', 'Forma de pagamento'], ['prazo', 'Prazo de entrega'], ['garantia', 'Garantia'], ['validade', 'Validade da proposta']];
+const nBR = (v, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }), rs = v => 'R$ ' + nBR(v), qtO = v => v == null ? '' : v.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+const cent = v => Math.round((v + 1e-9) * 100) / 100;
+function lerNum(t) { // '' = vazio; NaN = nao e numero
+  t = String(t).replace(/R\$|%|\s/g, ''); if (!t) return null;
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  return /^\d+(\.\d*)?$|^\.\d+$/.test(t) ? +t : NaN;
+}
+const vezesDe = (m, c) => c && m.nc[c] && m.N && m.N[c] != null ? m.N[c] / m.nc[c] : 1;
+function pecasOrc(m) { // as pecas do modulo na medida e na quantidade de agora
+  const T = m.T || m, segue = (v, e, k) => e ? Math.max(20, v + (T[e] - m[e]) * k) : v;
+  return m.pc.map(p => {
+    const r = vezesDe(m, p.c), corta = p.c === 'porta' ? 'L' : p.c === 'gaveta' ? 'A' : '', d = (v, e) => r > 0 && r !== 1 && e === corta ? v / r : v;
+    return { ...p, a: d(segue(p.a, p.l[0], p.l[1]), p.l[0]), b: d(segue(p.b, p.l[2], p.l[3]), p.l[2]), q: p.q * r * (m.v || 1) };
+  });
+}
+const alturaPorta = l => Math.max(0, ...l.filter(p => p.c === 'porta').map(p => p.l[0] === 'A' ? p.a : p.l[2] === 'A' ? p.b : Math.max(p.a, p.b))), dobras = h => h <= 950 ? 2 : h <= 1600 ? 3 : h <= 2000 ? 4 : 5;
+function usoDe(m, itens) { // quanto o modulo gasta de cada item
+  const u = new Map(), soma = (k, v) => { if (k && v) u.set(k, (u.get(k) || 0) + v); }, pecas = pecasOrc(m), por = new Map(itens.map(i => [i.id, i]));
+  let corte = 0, fita = 0, n = 0;
+  for (const p of pecas) {
+    const a = p.a / 1000, b = p.b / 1000, x = Math.max(a, b), ch = por.get(p.m); n += p.q;
+    soma(p.m, p.q * (a * b + (p.e ? x * .06 : 0))); // p.e = frente de 3 cm, com uma tira colada
+    corte += p.q * 2 * (a + b) + (p.e ? p.q * 2 * (x + .06) : 0);
+    const f = p.f ? p.q * ((p.fa || 0) * a + (p.fb || 0) * b) : 0; fita += f; soma(p.e && ch && ch.larga ? ch.larga : p.f, f);
+  }
+  const h0 = dobras(alturaPorta(m.pc)), h1 = dobras(alturaPorta(pecas)), cada = m.nc.porta ? m.fe.reduce((s, f) => s + (f.c === 'dob' ? f.q : 0), 0) / m.nc.porta : 0;
+  const rd = !cada || h1 === h0 ? 1 : (h1 > h0 ? Math.max(cada, h1) : Math.min(cada, h1)) / cada; // a porta mudou de faixa de altura: vale a quantidade da faixa nova
+  for (const f of m.fe) soma(f.i, f.q * (f.c === 'dob' ? vezesDe(m, 'porta') * rd : vezesDe(m, f.c)) * (m.v || 1));
+  for (const i of itens) if (AUTOS.includes(i.t)) soma(i.id, { corte, cola: fita, pecas: n, larg: (m.T || m).L / 1000 * (m.v || 1) }[i.t]);
+  return u;
+}
+function quantO(i, S) { // quantidade a comprar. Com as medidas de origem, vale a quantidade conhecida; mudou o modulo, acompanha e arredonda para cima
+  if (i.qm != null) return i.qm;
+  if (i.t === 'geral') return i.q;
+  if (!(S > 1e-9)) return 0;
+  const cima = v => Math.ceil(v - 1e-6);
+  if (i.t === 'chapa') {
+    if (!i.q || !i.s) return cima(S / (CHAPA_M2 * APROVEITA));
+    if (Math.abs(S - i.s) < 1e-6) return i.q;
+    if (S < i.s) return Math.min(i.q, Math.max(1, cima(S / (CHAPA_M2 * Math.min(APROVEITA, i.s / (i.q * CHAPA_M2))))));
+    return i.q + Math.max(0, cima((S - Math.max(i.s, i.q * CHAPA_M2 * APROVEITA)) / (CHAPA_M2 * APROVEITA)));
+  }
+  if (i.q && i.s) return Math.abs(S - i.s) < 1e-6 ? i.q : i.un === 'm²' ? Math.ceil(i.q * S / i.s * 10 - 1e-6) / 10 : cima(i.q * S / i.s);
+  return i.un === 'm²' ? Math.ceil(S * (i.r || 1) * 10 - 1e-6) / 10 : cima(S * (i.r || (i.un === 'metro' ? 1.1 : 1)));
+}
+function contasO(o) {
+  const usos = o.mods.map(m => usoDe(m, o.itens)), itens = o.itens.map(i => {
+    const S = i.t === 'geral' ? 0 : usos.reduce((s, u) => s + (u.get(i.id) || 0), 0), q = quantO(i, S), entra = !i.e;
+    return { i, S, q, entra, custo: entra && q && i.p ? cent(q * i.p) : 0, falta: entra && (i.t === 'geral' || S > 0 || i.qm != null) && (i.p == null || q == null) };
+  });
+  const custo = cent(itens.reduce((s, x) => s + x.custo, 0));
+  const mods = o.mods.map((m, k) => { const l = itens.filter(x => x.entra && usos[k].get(x.i.id)).map(x => ({ ...x, uso: usos[k].get(x.i.id), parte: x.custo * usos[k].get(x.i.id) / x.S })); return { m, l, custo: cent(l.reduce((s, x) => s + x.parte, 0)), falta: l.some(x => x.falta) }; });
+  const geral = cent(itens.filter(x => !(x.S > 0)).reduce((s, x) => s + x.custo, 0)), resto = cent(custo - geral - mods.reduce((s, x) => s + x.custo, 0));
+  if (resto && mods.length) { const g = mods.reduce((a, b) => b.custo > a.custo ? b : a); g.custo = cent(g.custo + resto); } // o centavo do arredondamento vai para o maior
+  const p = k => (o.pct[k] || 0) / 100, imprev = cent(custo * p('imprevistos')), base = custo + imprev, ganho = cent(base * p('ganho')), taxa = p('imposto') + p('comissao') + p('cartao');
+  const venda = o.pct.ganho == null || taxa >= 1 || !custo ? null : cent((base + ganho) / (1 - taxa));
+  return { itens, mods, custo, geral, imprev, ganho, taxas: venda == null ? null : cent(venda - base - ganho), venda, taxa, faltam: itens.filter(x => x.falta).length, decidir: itens.filter(x => x.i.e === 'decidir').length };
+}
+// ---------- guardar ----------
+function abreOrcs() {
+  return bancoOrc = bancoOrc || new Promise((ok, nao) => {
+    const r = indexedDB.open('mobcortesOrcamentos', 1); r.onupgradeneeded = () => r.result.createObjectStore('lista', { keyPath: 'id' });
+    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); bancoOrc = null; }; ok(r.result); }; r.onerror = () => nao(r.error);
+  }).catch(e => { bancoOrc = null; throw e; });
+}
+const comOrcs = async (modo, f) => { const b = await abreOrcs(); return new Promise((ok, nao) => { const t = b.transaction('lista', modo), r = f(t.objectStore('lista')); t.oncomplete = () => ok(r && r.result); t.onabort = () => nao(t.error || new Error('parou')); }); };
+let salvaDepois = 0;
+function guardaOrc(o, ja) { // grava pouco depois de parar de digitar
+  o.mexido = Date.now(); avisaOrc('Salvando...'); clearTimeout(salvaDepois);
+  const vai = () => { salvaDepois = 0; return comOrcs('readwrite', l => l.put(o)).then(() => { avisaOrc('Salvo neste navegador.'); return true; }, () => { avisaOrc('Não consegui salvar neste navegador. Use "Salvar cópia" para não perder.', true); return false; }); };
+  if (ja) return vai(); salvaDepois = setTimeout(vai, 400);
+}
+addEventListener('pagehide', () => { if (salvaDepois && orcs.has(orcAberto)) guardaOrc(orcs.get(orcAberto), true); });
+function avisaOrc(t, grave) { orcAviso = t; const e = document.querySelector('.guardou'); if (e) { e.textContent = t; e.classList.toggle('grave', !!grave); } }
+const carregaOrcs = () => comOrcs('readonly', l => l.getAll()).then(l => { for (const d of l || []) try { const o = limpaOrc(d); o.mexido = d.mexido; orcs.set(o.id, o); } catch {} }, () => {});
+function limpaOrc(d) { // o arquivo vem de fora: so passa o que a pagina conhece
+  const erro = () => { throw amigavel('este arquivo de orçamento está incompleto ou danificado.'); };
+  const tx = (v, n = 200) => v == null ? '' : String(v).slice(0, n), nu = (v, max = 1e7) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? v : null, id = v => /^[\w-]{1,60}$/.test(v) && !/^__/.test(v) ? v : erro(), ft = v => typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
+  if (!d || d.orcamentoMobcortes !== 1 || !Array.isArray(d.itens) || !Array.isArray(d.mods) || d.itens.length > 500 || d.mods.length > 300) erro();
+  const ei = v => v === 'L' || v === 'A' || v === 'F' ? v : null, cl = v => ['porta', 'gaveta', 'prat', 'dob'].includes(v) ? v : undefined, cont = x => Object.fromEntries(['porta', 'gaveta', 'prat'].filter(k => x && nu(x[k], 200) != null).map(k => [k, x[k]]));
+  const itens = d.itens.map(i => ({ id: id(i.id), g: tx(i.g, 60) || 'Outros', n: tx(i.n), un: tx(i.un, 20), q: nu(i.q), s: nu(i.s), r: nu(i.r), qm: nu(i.qm), p: nu(i.p), t: ['chapa', 'fita', 'corte', 'cola', 'pecas', 'larg', 'mod'].includes(i.t) ? i.t : 'geral', o: tx(i.o, 400), e: i.e === 'nao' || i.e === 'decidir' ? i.e : '', fita: tx(i.fita, 60), larga: tx(i.larga, 60) }));
+  const tem = new Set(itens.map(i => i.id)); if (tem.size !== itens.length) erro();
+  const mods = d.mods.map(m => {
+    const med = x => ({ L: nu(x.L, 20000) || 0, A: nu(x.A, 20000) || 0, F: nu(x.F, 20000) || 0 });
+    return { s: tx(m.s, 6), n: tx(m.n, 80), ...med(m), T: m.T ? med(m.T) : undefined, v: nu(m.v, 200) ?? 1, nc: cont(m.nc), N: m.N ? cont(m.N) : undefined, foto: ft(m.foto), pc: (Array.isArray(m.pc) ? m.pc : erro()).slice(0, 2000).map(p => ({ n: tx(p.n, 80), q: nu(p.q, 5000) || 0, a: nu(p.a, 20000) || 0, b: nu(p.b, 20000) || 0, m: tem.has(p.m) ? p.m : erro(), f: tem.has(p.f) ? p.f : '', fa: nu(p.fa, 2) || 0, fb: nu(p.fb, 2) || 0, l: Array.isArray(p.l) ? [ei(p.l[0]), +p.l[1] || 0, ei(p.l[2]), +p.l[3] || 0] : [null, 0, null, 0], c: cl(p.c), e: p.e ? 1 : 0 })), fe: (Array.isArray(m.fe) ? m.fe : []).filter(f => tem.has(f.i)).map(f => ({ i: f.i, q: nu(f.q) || 0, c: cl(f.c) })) };
+  });
+  const o = { orcamentoMobcortes: 1, id: id(d.id), cliente: tx(d.cliente, 60), ambiente: tx(d.ambiente, 60), data: /^\d{4}-\d\d-\d\d$/.test(d.data) ? d.data : hojeO(), foto: ft(d.foto), itens, mods, pct: Object.fromEntries(PCTS.map(([k]) => [k, nu(d.pct && d.pct[k], 1000)])), cond: Object.fromEntries(CONDS.map(([k]) => [k, tx(d.cond && d.cond[k])])), obs: tx(d.obs, 800), semValor: !!d.semValor };
+  for (const x of contasO(o).itens) if (x.i.t !== 'geral' && x.i.q && x.i.s == null && x.S > 0) x.i.s = x.S; // a quantidade conhecida vale para as medidas com que o arquivo chegou
+  return o;
+}
+const hojeO = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const nomeO = o => [o.cliente || 'Sem nome', o.ambiente].filter(Boolean).join(' · '), novoIdO = () => 'o' + novoPid();
+async function recebeOrcs(files) { // tira do anexo os arquivos de orcamento; devolve o resto
+  const resto = [];
+  for (const f of files) {
+    let d = null; if (/\.json$/i.test(f.name) && f.size < 3e7) try { const t = await f.text(); if (t.slice(0, 200).includes('"orcamentoMobcortes"')) d = JSON.parse(t); } catch { d = {}; }
+    if (!d) { resto.push(f); continue; }
+    try {
+      const o = limpaOrc(d); if (orcs.has(o.id) && !confirm(`O orçamento "${nomeO(orcs.get(o.id))}" já está salvo aqui, com os valores que você digitou. Trocar pelo do arquivo?`)) { orcAberto = o.id; } else { orcs.set(o.id, o); orcAberto = o.id; await guardaOrc(o, true); }
+      $('erro').hidden = true; orcDesenhado = ''; vista = 'orcamento'; if (!resto.length) atualizar();
+    } catch (e) { $('erro').textContent = `${f.name}: ${e.amigavel ? e.message : 'não consegui abrir este orçamento.'}`; $('erro').hidden = false; }
+  }
+  return resto;
+}
+// ---------- documento ----------
+const campoO = (k, v, est = '', extra = '') => `<input class="ed" type="text" data-k="${esc(k)}" value="${esc(v ?? '')}" style="${est}" ${extra}>`;
+const numO = (k, v, rot, est = 'width:100%;text-align:right') => campoO(k, v, est, `inputmode="decimal" autocomplete="off" aria-label="${esc(rot)}"`);
+const fotoO = k => `<img data-foto="${k}" alt="">`, medO = m => { const T = m.T || m; return T.L || T.A || T.F ? [T.L, T.A, T.F].filter(Boolean).map(v => fmt(v)).join(' × ') + ' mm' : ''; };
+const contaNc = m => ['porta', 'gaveta', 'prat'].map(c => { const n = (m.N && m.N[c] != null ? m.N[c] : m.nc[c] || 0) * (m.v || 1), r = { porta: 'porta', gaveta: 'gaveta', prat: 'prateleira' }[c]; return n ? `${qtO(n)} ${r}${n > 1 ? 's' : ''}` : ''; }).filter(Boolean).join(', ');
+function capaO(o, c, cli) {
+  const chapas = c.itens.filter(x => x.i.t === 'chapa' && x.entra).reduce((s, x) => s + (x.q || 0), 0), mods = o.mods.reduce((s, m) => s + (m.v || 1), 0);
+  const w = t => `width:calc(${Math.max(4, String(t || '').length)}ch + 5mm)`, conta = t => ['porta', 'gaveta'].includes(t) ? o.mods.reduce((s, m) => s + (m.N && m.N[t] != null ? m.N[t] : m.nc[t] || 0) * (m.v || 1), 0) : 0;
+  return `<div class="topo-c"><img src="logos/mobcortes_branco.svg" alt="MOB CORTES"><span>${o.data.split('-').reverse().join('/')}</span></div><div class="foto-c">${o.foto ? fotoO('capa') : '<p>Sem foto. Use "Foto da capa".</p>'}</div>
+  <div class="tx-c"><div class="olho-o">${cli ? 'Proposta de marcenaria sob medida' : 'Orçamento de custo · uso interno'}</div><h1>${campoO('ambiente', o.ambiente, w(o.ambiente), 'aria-label="Ambiente" placeholder="Ambiente"')}<span>·</span>${campoO('cliente', o.cliente, w(o.cliente), 'aria-label="Nome do cliente" placeholder="Nome do cliente"')}</h1></div>
+  <div class="fatos">${(cli ? [[mods, 'módulos'], [conta('porta'), 'portas'], [conta('gaveta'), 'gavetas'], [c.venda ? rs(c.venda) : 'A definir', c.faltam ? 'valor parcial, faltam preços' : 'valor total']] : [[mods, 'módulos'], [qtO(chapas), 'chapas'], [Math.round(o.mods.reduce((s, m) => s + pecasOrc(m).reduce((t, p) => t + p.q, 0), 0)), 'peças'], [rs(c.custo), c.faltam ? 'custo até agora' : 'custo total']]).map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`;
+}
+const gruposO = o => [...new Set(o.itens.map(i => i.g))];
+function linhasMod(x) { // chapas uma a uma; o resto junto por assunto
+  const l = [], soma = (nome, f, q) => { const y = x.l.filter(f); if (y.length) l.push([nome, q ? q(y) : '', y.reduce((s, z) => s + z.parte, 0), y.some(z => z.falta)]); };
+  for (const y of x.l.filter(y => y.i.t === 'chapa')) l.push([y.i.n, `${nBR(y.uso)} m²`, y.parte, y.falta]);
+  soma('Fita de borda', y => y.i.t === 'fita', y => `${nBR(y.reduce((s, z) => s + z.uso, 0), 1)} m`);
+  soma('Corte, colagem e furação', y => y.i.g === 'Corte e furação' || ['corte', 'cola', 'pecas'].includes(y.i.t) && y.i.g !== 'Ferragens' || y.i.g === 'Mão de obra e serviço' && y.i.t === 'mod' && /furo/i.test(y.i.n), y => { const z = y.find(z => z.i.t === 'corte'); return z ? `${nBR(z.uso, 1)} m de corte` : ''; });
+  const usados = new Set(x.l.filter(y => ['chapa', 'fita', 'corte', 'cola'].includes(y.i.t) || y.i.g === 'Corte e furação' || y.i.t === 'pecas' && y.i.g !== 'Ferragens' || y.i.g === 'Mão de obra e serviço' && /furo/i.test(y.i.n)));
+  const fer = x.l.filter(y => !usados.has(y)), princ = fer.filter(y => y.i.t === 'mod' && !/parafuso|bucha/i.test(y.i.n)), nome = princ.map(y => `${qtO(Math.round(y.uso * 100) / 100)}${y.i.un === 'un' ? '×' : ' ' + y.i.un} ${y.i.n.replace(/ com amortecedor/, '')}`).join('; ');
+  if (fer.length) l.push([`Ferragens e outros${nome ? `<small>${esc(nome)}</small>` : ''}`, '', fer.reduce((s, z) => s + z.parte, 0), fer.some(z => z.falta), true]);
+  return l;
+}
+function cartaoO(o, c, k, cli) {
+  const x = c.mods[k], m = x.m, soma = c.mods.reduce((s, y) => s + y.custo, 0), mats = [...new Set(x.l.filter(y => y.i.t === 'chapa' && !/ 6 mm/.test(y.i.n)).map(y => y.i.n))];
+  const valor = cli ? (o.semValor ? '' : c.venda && soma ? rs(c.vendaMods[k]) : 'A definir') : rs(x.custo);
+  return `<div class="mo" data-mod="${k}"><div class="fo">${m.foto ? fotoO(k) : `<b>${esc(m.s)}</b>`}</div><div><div class="ti"><i>${esc(m.s)}</i><div><strong>${esc(m.n)}${m.v > 1 ? ` (${m.v} iguais)` : ''}</strong><small>${[medO(m), contaNc(m)].filter(Boolean).join(' · ')}</small><button class="fz" data-ajusta="${k}">Ajustar</button></div><b>${valor}</b></div>
+  ${cli ? `<div class="li"><span>${mats.map(esc).join(', ')}</span></div>` : linhasMod(x).map(([n, q, v, f, html]) => `<div class="li ${html ? 'lg' : ''}"><span>${html ? n : esc(n)}</span>${html ? '' : `<span class="num">${q}</span>`}<span class="num ${f ? 'falta-p' : ''}">${f && !v ? 'falta preço' : rs(v) + (f ? ' +' : '')}</span></div>`).join('')}</div></div>`;
+}
+function blocosO(o, c, cli) { // [{ id, html }] na ordem do papel; a pagina quebra entre eles
+  const b = [], por = (id, html) => b.push({ id, html }), linha = (cl, l, ex = '') => `<div class="li ${cl} ${ex}">${l.map((v, i) => `<span class="${i ? 'num' : ''}">${v}</span>`).join('')}</div>`;
+  if (cli) { // folha para o cliente: nenhum custo aparece
+    o.mods.forEach((m, k) => por('m' + k, (k ? '' : '<div class="olho-o">Módulo por módulo</div><h2>O que está incluído</h2>') + cartaoO(o, c, k, true)));
+    const fora = c.itens.filter(x => !x.entra).map(x => x.i.n);
+    por('valor', `<div class="bl"><div class="olho-o">Condições</div><h2>Investimento</h2><div class="grandao"><div><span>${c.faltam ? 'Valor parcial: ainda faltam preços, não entregar' : 'Valor total'}</span><b>${c.venda ? rs(c.venda) : 'A definir'}</b></div></div></div>`);
+    por('cond', `<div class="bl"><div class="cd">${CONDS.map(([k, n]) => `<label>${n}${campoO('cond.' + k, o.cond[k], '', 'placeholder="A definir"')}</label>`).join('')}</div></div>`);
+    if (fora.length) por('fora', `<div class="bl"><h3>Não incluído</h3><p>${fora.map(esc).join('; ')}.</p></div>`);
+    por('assina', `<div class="bl"><p class="nota-o">Todas as medidas são confirmadas no local antes da produção. Se a medição mudar algum móvel, combinamos o ajuste antes de produzir.</p><div class="ass"><div>${esc(o.cliente || 'Cliente')}<br>Data: ____ /____ /______</div><div>MOB CORTES<br>Data: ____ /____ /______</div></div></div>`);
+    return b;
+  }
+  const tot = c.custo || 1;
+  por('grupos', `<div class="bl"><div class="olho-o">Resumo</div><h2>Quanto custa</h2>${linha('g4', ['Assunto', 'Custo', 'Parte'], 'th')}${gruposO(o).map(g => { const l = c.itens.filter(x => x.i.g === g), v = l.reduce((s, x) => s + x.custo, 0), f = l.filter(x => x.falta).length; return linha('g4', [esc(g) + (f ? `<small class="falta-p">falta o preço de ${f} ${f > 1 ? 'itens' : 'item'}</small>` : ''), rs(v), nBR(v / tot * 100, 0) + '%']); }).join('')}${linha('g4', [c.faltam ? 'Custo até agora' : 'Custo total', rs(c.custo), '100%'], 'tot')}</div>`);
+  const ch = c.itens.filter(x => x.i.t === 'chapa' && (x.S > 0 || x.q));
+  if (ch.length) por('chapas', `<div class="bl"><h3>Chapas, sempre inteiras</h3>${linha('g6', ['Material', 'Peças', 'Chapas', 'Preço', 'Total', 'Sobra'], 'th')}${ch.map(x => linha('g6', [esc(x.i.n), nBR(x.S, 1) + ' m²', qtO(x.q), x.i.p == null ? '<i class="falta-p">falta</i>' : rs(x.i.p), rs(x.custo), x.q ? nBR(Math.max(0, 1 - x.S / (x.q * CHAPA_M2)) * 100, 0) + '%' : ''], x.entra ? '' : 'fora')).join('')}${linha('g6', ['Total', '', qtO(ch.filter(x => x.entra).reduce((s, x) => s + (x.q || 0), 0)), '', rs(ch.reduce((s, x) => s + x.custo, 0)), ''], 'tot')}</div>`);
+  const val = { imprevistos: c.imprev, ganho: c.ganho }, tx = k => c.venda == null ? '' : rs(c.venda * (o.pct[k] || 0) / 100);
+  por('venda', `<div class="bl"><h3>Preço de venda</h3>${PCTS.map(([k, n]) => `<div class="li gv"><span>${n}</span><span class="num">${numO('pct.' + k, o.pct[k] == null ? '' : qtO(o.pct[k]), n, 'width:15mm;text-align:right')} %</span><span class="num">${o.pct[k] == null ? '' : k in val ? rs(val[k]) : tx(k)}</span></div>`).join('')}<div class="grandao" style="margin-top:4mm"><div><span>Preço para o cliente</span><b>${c.venda == null ? c.taxa >= 1 ? 'Percentual alto demais' : 'Preencha o seu ganho' : rs(c.venda)}</b></div><div><span>${c.venda == null ? '' : `Seu ganho (${nBR(c.ganho / c.venda * 100, 0)}% da venda)`}</span><b>${c.venda == null ? '' : rs(c.ganho)}</b></div></div>${c.faltam ? `<p class="falta-p" style="margin-top:2mm">Ainda não feche: ${c.faltam > 1 ? `faltam ${c.faltam} preços` : 'falta 1 preço'} na lista do fim.</p>` : ''}</div>`);
+  if (o.obs) por('obs', `<div class="bl"><p class="nota-o">${esc(o.obs)}</p></div>`);
+  if (o.mods.length) o.mods.forEach((m, k) => por('m' + k, (k ? '' : '<div class="olho-o">Módulo por módulo</div><h2>Custo de cada módulo</h2>') + cartaoO(o, c, k, false)));
+  por('soma', `<div class="bl">${linha('gv', ['Soma dos módulos', '', rs(c.custo - c.geral)], 'tot')}${linha('gv', ['Itens da obra inteira, fora dos módulos', '', rs(c.geral)])}${linha('gv', [c.faltam ? 'Custo até agora' : 'Custo total', '', rs(c.custo)], 'tot')}</div>`);
+  gruposO(o).forEach((g, n) => { por('g' + n, `${n ? '' : '<div class="olho-o">Lista completa</div><h2>Itens e preços</h2>'}<h3>${esc(g)}</h3><div class="li gi th"><span>Item</span><span></span><span class="num">Quantidade</span><span class="num">Preço</span><span class="num">Total</span><span></span></div>`); b[b.length - 1].cola = true; c.itens.filter(x => x.i.g === g).forEach(x => { const i = x.i, ger = i.t === 'geral';
+    por('i-' + i.id, `<div class="li gi ${x.entra ? '' : 'fora'}"><span>${ger ? `<span class="com-papel">${campoO(`item.${i.id}.n`, i.n, 'width:100%', 'aria-label="Nome do item"')}</span><span class="so-papel">${esc(i.n)}</span>` : esc(i.n)}${i.o ? `<small>${esc(i.o)}</small>` : ''}${i.e === 'decidir' ? '<small class="falta-p">decidir se entra</small>' : ''}</span><span class="un-o">${esc(i.un)}</span><span>${numO(`item.${i.id}.q`, qtO(x.q), 'Quantidade de ' + i.n)}</span><span>${numO(`item.${i.id}.p`, i.p == null ? '' : nBR(i.p), 'Preço de ' + i.n)}</span><span class="num ${x.falta ? 'falta-p' : ''}">${!x.entra ? 'fora' : x.falta ? i.p == null ? 'falta preço' : 'falta quant.' : rs(x.custo)}</span><button class="tira" data-tira="${esc(i.id)}" title="${x.entra ? 'Tirar da conta' : 'Pôr na conta'}" aria-label="${x.entra ? 'Tirar da conta' : 'Pôr na conta'}: ${esc(i.n)}">${x.entra ? '×' : '+'}</button></div>`); }); por('f' + n, `<div class="bl"><button class="mais-i" data-mais="${esc(g)}">+ Acrescentar item</button></div>`); });
+  return b;
+}
+function docO(o) { const c = contasO(o), soma = c.mods.reduce((s, y) => s + y.custo, 0); // no papel do cliente, a soma dos modulos e o valor total
+  if (c.venda && soma) { c.vendaMods = c.mods.map(x => cent(c.venda * x.custo / soma)); const d = cent(c.venda - c.vendaMods.reduce((s, v) => s + v, 0)), g = c.mods.reduce((a, x, k) => x.custo > c.mods[a].custo ? k : a, 0); c.vendaMods[g] = cent(c.vendaMods[g] + d); } return c; }
+function barraO(o, c) {
+  return `<button class="btn btn-claro" data-faz="lista">← Orçamentos</button><div class="seg" role="group" aria-label="Qual folha"><button data-faz="custo" aria-pressed="${!orcCliente}">Meu custo</button><button data-faz="cliente" aria-pressed="${orcCliente}">Para o cliente</button></div><button class="btn btn-claro" data-faz="modulo">+ Módulo</button><button class="btn btn-claro" data-faz="foto">Foto da capa</button><button class="btn btn-claro" data-faz="copia">Salvar cópia</button>${orcCliente ? `<label><input type="checkbox" id="comValorMod" ${o.semValor ? '' : 'checked'}> Valor de cada módulo</label>` : ''}
+  <div class="vals"><div><span>Custo</span> <b>${rs(c.custo)}</b></div><label><span>Ganho em cima</span> <input type="text" inputmode="decimal" autocomplete="off" data-k="pct.ganho" value="${o.pct.ganho == null ? '' : qtO(o.pct.ganho)}"> %</label><div><span>Venda</span> <b>${c.venda == null ? 'preencha o ganho' : rs(c.venda)}</b></div>${c.faltam ? `<div class="falta-p">${c.faltam > 1 ? `Faltam ${c.faltam} preços` : 'Falta 1 preço'}</div>` : ''}</div><div class="guardou" role="status">${esc(orcAviso)}</div>`;
+}
+const poeFotos = (area, o) => area.querySelectorAll('img[data-foto]').forEach(i => { const f = i.dataset.foto === 'capa' ? o.foto : (o.mods[i.dataset.foto] || {}).foto || ''; if (i.dataset.posta !== f.length + f.slice(-24)) { i.src = f; i.dataset.posta = f.length + f.slice(-24); } });
+function igualaO(velho, novo) { // deixa o velho igual ao novo, sem mexer no campo em que a pessoa escreve
+  if (velho.nodeType !== novo.nodeType || velho.nodeName !== novo.nodeName) { velho.replaceWith(novo); return; }
+  if (velho.nodeType === 3) { if (velho.data !== novo.data) velho.data = novo.data; return; }
+  if (velho.nodeType !== 1) return;
+  if (velho === document.activeElement && velho.tagName === 'INPUT') { velho.style.cssText = novo.style.cssText; return; }
+  for (const a of novo.attributes) if (velho.getAttribute(a.name) !== a.value) velho.setAttribute(a.name, a.value);
+  for (const a of [...velho.attributes]) if (!novo.hasAttribute(a.name) && !(velho.tagName === 'IMG' && (a.name === 'src' || a.name === 'data-posta'))) velho.removeAttribute(a.name);
+  if (velho.tagName === 'INPUT') { if (velho.type === 'checkbox') velho.checked = novo.hasAttribute('checked'); else velho.value = novo.getAttribute('value') || ''; return; }
+  const a = [...velho.childNodes], b = [...novo.childNodes]; b.forEach((n, i) => a[i] ? igualaO(a[i], n) : velho.append(n)); a.slice(b.length).forEach(x => x.remove());
+}
+const deHtml = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content; };
+const cabecaO = o => `<div class="cab-o"><img src="logos/mobcortes.svg" alt="MOB CORTES"><span>${esc(nomeO(o))}</span></div>`;
+const peO = (o, c, n, t) => `<div class="pe-o"><span>MOB CORTES · Parauapebas · PA${orcCliente ? '' : ' · custo, uso interno'}</span><span>${orcCliente && (c.faltam || c.decidir || !c.venda) || !orcCliente && c.faltam ? 'RASCUNHO · ' : ''}${n} / ${t}</span></div>`;
+function pintaOrc() {
+  const area = $('orcamento'), o = orcs.get(orcAberto); $('resumo').textContent = '';
+  if (!o) { orcAberto = null; orcDesenhado = ''; $('btnImprimir').disabled = true; document.title = 'Orçamentos · MOB CORTES'; listaOrcs(area); return; }
+  $('btnImprimir').disabled = false; document.title = `${orcCliente ? 'Proposta' : 'Custo'} - ${[o.cliente, o.ambiente].filter(Boolean).join(' - ') || 'sem nome'}`;
+  const c = docO(o), bl = blocosO(o, c, orcCliente), cara = [o.id, orcCliente, ...bl.map(b => b.id)].join('|');
+  if (cara === orcDesenhado) { // so mudaram valores: troca no lugar, sem perder o campo aberto
+    igualaO(area.querySelector('.barra-orc'), deHtml(`<div class="barra-orc">${barraO(o, c)}</div>`).firstChild);
+    igualaO(area.querySelector('.capa-o'), deHtml(`<div class="folha orc capa-o ${orcCliente ? 'cli' : ''}">${capaO(o, c, orcCliente)}</div>`).firstChild);
+    for (const b of bl) igualaO(area.querySelector(`[data-b="${b.id}"]`), deHtml(`<div data-b="${b.id}"${b.cola ? ' data-cola="1"' : ''}>${b.html}</div>`).firstChild);
+    const f = [...area.querySelectorAll('.folha.orc:not(.capa-o)')]; f.forEach((e, n) => { e.querySelector('.cab-o span').textContent = nomeO(o); igualaO(e.querySelector('.pe-o'), deHtml(peO(o, c, n + 2, f.length + 1)).firstChild); });
+    poeFotos(area, o); ajeitaCapa(area); return;
+  }
+  area.innerHTML = `<div class="barra-orc">${barraO(o, c)}</div><div class="folha orc capa-o ${orcCliente ? 'cli' : ''}">${capaO(o, c, orcCliente)}</div>`; area.classList.add('medindo');
+  let corpo = null; const nova = () => { const f = document.createElement('div'); f.className = 'folha orc' + (orcCliente ? ' cli' : ''); f.style.zoom = 1; f.innerHTML = `${cabecaO(o)}<div class="corpo-o"></div>`; area.append(f); corpo = f.querySelector('.corpo-o'); };
+  nova();
+  for (const b of bl) {
+    const e = document.createElement('div'); e.dataset.b = b.id; if (b.cola) e.dataset.cola = 1; e.innerHTML = b.html;
+    if (/^(m0|g0|valor)$/.test(b.id) && corpo.childElementCount) nova(); // cada parte comeca numa folha
+    corpo.append(e); if (corpo.scrollHeight > corpo.clientHeight + 1 && corpo.childElementCount > 1) { const t = e.previousElementSibling, l = t && t.dataset.cola && t.previousElementSibling ? [t, e] : [e]; nova(); corpo.append(...l); } // o titulo do assunto nunca fica sozinho no pe da folha
+  }
+  const fs = [...area.querySelectorAll('.folha.orc:not(.capa-o)')]; fs.forEach((f, n) => { f.style.zoom = ''; f.insertAdjacentHTML('beforeend', peO(o, c, n + 2, fs.length + 1)); });
+  area.classList.remove('medindo'); orcDesenhado = cara; poeFotos(area, o); ajeitaCapa(area);
+}
+const ajeitaCapa = area => { const i = area.querySelector('[data-foto=capa]'); if (i) i.decode().then(() => i.closest('.foto-c').classList.toggle('cheia', i.naturalWidth / i.naturalHeight > 1.6), () => {}); };
+const passouO = () => [...document.querySelectorAll('#orcamento .corpo-o')].some(c => c.clientHeight && c.scrollHeight > c.clientHeight + 1 && c.childElementCount > 1 && innerWidth > 900);
+function refazO() { // desenha de novo e devolve o cursor ao mesmo campo
+  const a = document.activeElement, k = a && a.dataset && a.dataset.k, naBarra = a && a.closest && a.closest('.barra-orc'), y = scrollY; orcDesenhado = ''; pintaOrc(); scrollTo(0, y);
+  if (k) { const e = [...document.querySelectorAll('#orcamento [data-k]')].find(e => e.dataset.k === k && !!e.closest('.barra-orc') === !!naBarra); if (e) e.focus({ preventScroll: true }); }
+}
+function mudaO(e) { // cada tecla: guarda o valor e refaz as contas
+  const k = e.dataset.k, o = orcs.get(orcAberto); if (!k || !o) return;
+  const p = k.split('.'), num = p[0] === 'pct' || p[2] === 'q' || p[2] === 'p', v = num ? lerNum(e.value) : e.value, ruim = Number.isNaN(v) || p[0] === 'pct' && v > 1000;
+  e.classList.toggle('ruim', ruim); e.setAttribute('aria-invalid', ruim); if (ruim) return;
+  if (p[0] === 'pct') o.pct[p[1]] = v; else if (p[0] === 'cond') o.cond[p[1]] = v.slice(0, 200);
+  else if (p[0] === 'item') { const i = o.itens.find(i => i.id === p[1]); if (p[2] === 'p') i.p = v; else if (p[2] === 'n') i.n = v.slice(0, 200); else if (i.t === 'geral') i.q = v; else i.qm = v; }
+  else o[k] = v.slice(0, 60);
+  guardaOrc(o); pintaOrc();
+}
+// ---------- lista e banco de modulos ----------
+const bancoMods = () => [...orcs.values()].flatMap(o => { const c = contasO(o); return o.mods.map((m, k) => ({ o, m, custo: c.mods[k].custo, falta: c.mods[k].falta })); }).filter(x => x.m.pc.length && (x.m.L || x.m.A));
+const cartoesBanco = () => { const q = sem(buscaBanco), l = bancoMods(), a = l.filter(x => !q || sem([x.m.n, x.m.s, nomeO(x.o), medO(x.m)].join(' ')).includes(q)); return a.length ? `<ul class="cartoes">${a.map(x => `<li><button data-banco="${esc(x.o.id)}|${x.o.mods.indexOf(x.m)}"><i>${x.m.foto ? `<img src="${x.m.foto}" alt="" loading="lazy">` : esc(x.m.s)}</i><strong>${esc(x.m.n)}</strong><small>${medO(x.m)}</small><small>${esc(nomeO(x.o))} · ${esc(x.m.s)}</small><b>${rs(x.custo)}${x.falta ? ' <small class="falta-p">falta preço</small>' : ''}</b></button></li>`).join('')}</ul>` : `<p class="nota">${l.length ? 'Nenhum módulo com esse nome.' : 'O banco se enche sozinho com os módulos dos orçamentos salvos.'}</p>`; };
+function listaOrcs(area) {
+  const l = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
+  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow">Salvos neste navegador</div><h2>Orçamentos</h2></div><div class="faz-o"><button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
+  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-exclui="${esc(o.id)}">Excluir</button></div></li>`; }).join('')}</ul>` : '<div class="sem">Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.</div>'}
+  <p class="nota">Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo ou abrir em outro aparelho.</p>
+  <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Escolha um módulo já feito, mude largura, altura ou fundo, e o custo se refaz.</p><div id="cartoesBanco">${cartoesBanco()}</div></div></div>`;
+}
+const chaveI = i => sem(i.n) + '|' + sem(i.un);
+function trazModulo(m, de, para) { // copia o modulo com os itens (e os precos) que o outro orcamento ainda nao tem
+  m = structuredClone(m); if (de === para) return { m, novos: [] };
+  const cd = contasO(de), novos = [], troca = new Map(), pega = id => {
+    if (!id) return ''; if (troca.has(id)) return troca.get(id);
+    const x = cd.itens.find(y => y.i.id === id); if (!x) return '';
+    const ja = [...para.itens, ...novos].find(i => i.t === x.i.t && chaveI(i) === chaveI(x.i)); if (ja) { troca.set(id, ja.id); return ja.id; }
+    let nid = id, n = 2; while ([...para.itens, ...novos].some(i => i.id === nid)) nid = `${id}-${n++}`; troca.set(id, nid);
+    const i = { ...x.i, id: nid, q: null, s: null, qm: null, r: x.S > 0 && x.q && x.i.t !== 'chapa' ? x.q / x.S : null, e: '' }; novos.push(i); i.fita = pega(x.i.fita); i.larga = pega(x.i.larga); return nid;
+  };
+  m.pc.forEach(p => { p.m = pega(p.m); p.f = pega(p.f); }); m.fe = m.fe.map(f => ({ ...f, i: pega(f.i) }));
+  for (const x of cd.itens) if (AUTOS.includes(x.i.t) && !(para.itens.some(i => i.t === x.i.t && !novos.includes(i)))) pega(x.i.id); // corte, colagem e furacao tambem vem, se ele ainda nao cobra
+  return { m, novos };
+}
+function orcNovo() {
+  const base = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0))[0], ger = base ? base.itens.filter(i => i.t === 'geral' && i.g !== 'Ferragens').map(i => ({ ...i, q: i.un === 'verba' || i.q === 1 ? 1 : null, qm: null, p: null, e: '' })) : ['Embalagem e frete', 'Montagem na oficina', 'Instalação na casa', 'Outros gastos'].map((n, k) => ({ id: 'g' + k, g: 'Oficina e obra', n, un: 'verba', q: 1, p: null, t: 'geral', o: '' }));
+  const o = limpaOrc({ orcamentoMobcortes: 1, id: novoIdO(), cliente: '', ambiente: 'Cozinha', data: hojeO(), itens: ger, mods: [], pct: base ? base.pct : {}, cond: base ? base.cond : {} }); orcs.set(o.id, o); guardaOrc(o); return o;
+}
+// ---------- janela do modulo ----------
+let janO = null; // { o, k, m, novos } k = -1: modulo novo
+const fechaJan = () => { $('fundoOrc').hidden = true; janO = null; document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = false; }); };
+function abreJan(html) { const j = $('fundoOrc'); j.firstElementChild.innerHTML = html; j.hidden = false; document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = true; }); j.firstElementChild.scrollTop = 0; const f = j.querySelector('[data-fecha]'); if (f) f.focus(); }
+const cabJan = (e, t) => `<div class="modal-cab"><div><div class="eyebrow">${e}</div><h2>${esc(t)}</h2></div><button data-fecha title="Fechar" aria-label="Fechar">×</button></div>`;
+function comModulo() { const { o, k, m, novos } = janO, mods = [...o.mods]; if (k < 0) mods.push(m); else mods[k] = m; const c = contasO({ ...o, itens: [...o.itens, ...novos], mods }); return { c, x: c.mods[k < 0 ? mods.length - 1 : k] }; }
+function avisosMod(m) {
+  const T = m.T || m, l = [], ps = pecasOrc(m), largura = p => p.l[0] === 'L' ? p.a : p.l[2] === 'L' ? p.b : 0, lp = Math.max(0, ...ps.filter(p => p.c === 'porta' && p.q > 0).map(largura)), maior = ps.filter(p => p.q > 0 && (Math.max(p.a, p.b) > 2750 || Math.min(p.a, p.b) > 1840)), mudou = ['L', 'A', 'F'].filter(e => m[e] && Math.abs(T[e] / m[e] - 1) > .4);
+  if (lp > 600) l.push(`As portas ficam com ${fmt(Math.round(lp))} mm de largura. Se for muito, aumente o número de portas.`);
+  if (maior.length) l.push(`${maior[0].n}: ${fmt(Math.round(maior[0].a))} × ${fmt(Math.round(maior[0].b))} mm não cabe numa chapa de 2750 × 1840. Vai precisar de emenda.`);
+  if (mudou.length) l.push('A medida mudou bastante em relação ao módulo de origem. Confira se não precisa de mais divisória ou prateleira.');
+  return l;
+}
+function pintaConta() { const { c, x } = comModulo(), antes = contasO(janO.o).custo; $('fundoOrc').querySelector('.conta-o').innerHTML = `<span>Custo deste módulo${x.falta ? ', faltando preço' : ''}</span><b>${rs(x.custo)}</b><span>Total do orçamento: de ${rs(antes)} para ${rs(c.custo)}, contando as chapas inteiras.</span>`; $('fundoOrc').querySelector('.av-o').innerHTML = avisosMod(janO.m).map(t => `<div class="aviso">${esc(t)}</div>`).join(''); }
+function janelaMod(o, k, m, novos = []) {
+  janO = { o, k, m, novos }; const T = m.T || m, itens = [...o.itens, ...novos], usa = [...new Set(m.pc.map(p => p.m))], chapas = itens.filter(i => i.t === 'chapa'), num = (r, d, v) => `<label class="campo">${r}<input type="text" inputmode="decimal" autocomplete="off" data-m="${d}" value="${esc(qtO(v).replace(/\./g, ''))}"></label>`;
+  abreJan(`${cabJan(k < 0 ? 'Pôr no orçamento de ' + esc(o.cliente || 'sem nome') : 'Ajustar módulo', m.n)}${m.foto ? `<img src="${m.foto}" alt="">` : ''}
+  <div class="campos"><label class="campo largo">Nome<input type="text" data-m="n" value="${esc(m.n)}" style="font-family:inherit"></label>${m.L ? num('Largura (mm)', 'T.L', T.L) : ''}${m.A ? num('Altura (mm)', 'T.A', T.A) : ''}${m.F ? num('Fundo (mm)', 'T.F', T.F) : ''}
+  ${[['porta', 'Portas'], ['gaveta', 'Gavetas'], ['prat', 'Prateleiras']].filter(([c]) => m.nc[c]).map(([c, n]) => num(n, 'N.' + c, m.N && m.N[c] != null ? m.N[c] : m.nc[c])).join('')}${num('Módulos iguais', 'v', m.v || 1)}
+  ${usa.map(id => `<label class="campo largo">Chapa: ${esc((itens.find(i => i.id === id) || {}).n || '')}<select data-chapa="${esc(id)}">${chapas.map(i => `<option value="${esc(i.id)}" ${i.id === id ? 'selected' : ''}>${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>`).join('')}</select></label>`).join('')}</div>
+  <div class="conta-o" role="status"></div><div class="av-o"></div><p class="nota">Largura, altura e fundo mudam as peças, a fita, o corte e as dobradiças. É conta para orçar, não lista de corte. O desenho continua o do módulo de origem.</p>
+  <div class="acoes-o"><button class="btn btn-cobre" data-jan="ok">${k < 0 ? 'Pôr no orçamento' : 'Guardar'}</button>${k >= 0 ? '<button class="btn btn-claro" data-jan="dobra">Duplicar</button><button class="btn btn-claro" data-jan="foto">Trocar foto</button><button class="btn-link limpar" data-jan="tira">Tirar do orçamento</button>' : ''}</div>`); pintaConta();
+}
+function escolheMod() { janO = null; abreJan(`${cabJan('Banco de módulos', 'Escolha um módulo')}<input type="search" id="buscaJan" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"><div id="cartoesJan">${cartoesBanco()}</div>`); }
+function usaBanco(chave) { // escolheu no banco: vai para o orcamento aberto, ou pergunta para qual
+  const [id, k] = chave.split('|'), de = orcs.get(id), m = de && de.mods[k]; if (!m) return;
+  const para = orcs.get(orcAberto);
+  if (para) { const r = trazModulo(m, de, para), usadas = new Set(para.mods.map(x => x.s)); for (let n = 0; usadas.has(r.m.s) && n < 200; n++) r.m.s = n < 26 ? String.fromCharCode(65 + n) : 'M' + n; janelaMod(para, -1, r.m, r.novos); return; }
+  const l = [...orcs.values()].sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
+  abreJan(`${cabJan('Banco de módulos', m.n)}<p class="nota">Em qual orçamento?</p><div class="acoes-o"><button class="btn btn-cobre" data-para="novo|${esc(chave)}">+ Novo orçamento</button>${l.map(o => `<button class="btn btn-claro" data-para="${esc(o.id)}|${esc(chave)}">${esc(nomeO(o))}</button>`).join('')}</div>`);
+}
+$('fundoOrc').addEventListener('input', e => {
+  const d = e.target.dataset.m; if (e.target.id === 'buscaJan') { buscaBanco = e.target.value; $('cartoesJan').innerHTML = cartoesBanco(); return; }
+  if (!d || !janO) return; const { m } = janO; if (d === 'n') { m.n = e.target.value.slice(0, 80); return; }
+  const v = lerNum(e.target.value), [a, b] = d.split('.'), inteiro = a !== 'T', ruim = v == null || Number.isNaN(v) || (inteiro ? v !== Math.round(v) || v > 200 || a === 'v' && v < 1 : v < 50 || v > 20000);
+  e.target.style.borderColor = ruim ? '#b3261e' : ''; e.target.setAttribute('aria-invalid', ruim); if (ruim) return;
+  if (a === 'v') m.v = v; else if (a === 'T') m.T = { ...(m.T || { L: m.L, A: m.A, F: m.F }), [b]: v }; else m.N = { ...m.N, [b]: v }; pintaConta();
+});
+$('fundoOrc').addEventListener('change', e => { const de = e.target.dataset.chapa; if (!de || !janO) return; const { o, k, m, novos } = janO, i = [...o.itens, ...novos].find(i => i.id === e.target.value); m.pc.forEach(p => { if (p.m === de) { p.m = i.id; if (p.f && i.fita) p.f = i.fita; } }); janelaMod(o, k, m, novos); });
+$('fundoOrc').addEventListener('click', e => {
+  if (e.target === $('fundoOrc') || e.target.closest('[data-fecha]')) { fechaJan(); return; }
+  const bq = e.target.closest('[data-banco]'), pa = e.target.closest('[data-para]'), j = e.target.closest('[data-jan]');
+  if (bq) { usaBanco(bq.dataset.banco); return; }
+  if (pa) { const [id, ...r] = pa.dataset.para.split('|'); fechaJan(); orcAberto = id === 'novo' ? orcNovo().id : id; pintaOrc(); usaBanco(r.join('|')); return; }
+  if (!j || !janO) return; const { o, k, m, novos } = janO, faz = j.dataset.jan;
+  if (faz === 'ok' && $('fundoOrc').querySelector('[aria-invalid=true]')) { $('fundoOrc').querySelector('[aria-invalid=true]').focus(); return; }
+  if (faz === 'foto') { $('fotoOrc').dataset.para = k; $('fotoOrc').click(); return; }
+  if (faz === 'tira' && !confirm(`Tirar "${m.n}" deste orçamento?`)) return;
+  if (faz === 'tira') o.mods.splice(k, 1); else if (faz === 'dobra') o.mods.splice(k + 1, 0, structuredClone(m)); else { o.itens.push(...novos); if (k < 0) o.mods.push(m); else o.mods[k] = m; }
+  fechaJan(); guardaOrc(o); refazO(); if (faz === 'ok' && k < 0) document.querySelector(`[data-b="m${o.mods.length - 1}"]`)?.scrollIntoView({ block: 'center' });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fundoOrc').hidden) fechaJan(); });
+$('orcamento').addEventListener('input', e => { if (e.target.id === 'buscaBanco') { buscaBanco = e.target.value; $('cartoesBanco').innerHTML = cartoesBanco(); } else mudaO(e.target); });
+$('orcamento').addEventListener('change', e => { const o = orcs.get(orcAberto); if (e.target.id === 'comValorMod') { o.semValor = !e.target.checked; guardaOrc(o); pintaOrc(); } });
+$('orcamento').addEventListener('focusout', e => { if (!e.target.dataset.k) return; setTimeout(() => { if (vista !== 'orcamento' || !orcs.has(orcAberto)) return; if (passouO()) refazO(); else pintaOrc(); }); }); // ao sair do campo, o numero fica no formato certo
+$('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); const l = [...$('orcamento').querySelectorAll('.folha input.ed')], n = l[l.indexOf(e.target) + 1]; (n || e.target).focus(); if (n) n.select(); else e.target.blur(); } });
+$('orcamento').addEventListener('click', e => {
+  const b = e.target.closest('button'), d = b ? b.dataset : {}, o = orcs.get(orcAberto);
+  if (d.abre) { orcAberto = d.abre; orcCliente = false; orcAviso = ''; pintaOrc(); scrollTo(0, 0); }
+  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Os ${x.mods.length} módulos dele saem do banco. Não dá para desfazer.`)) return; comOrcs('readwrite', l => l.delete(x.id)).then(() => { orcs.delete(x.id); atualizar(); }, () => alert('Não consegui excluir. Tente de novo.')); }
+  else if (d.banco) usaBanco(d.banco);
+  else if (d.faz === 'abrir') $('arquivoOrc').click();
+  else if (d.faz === 'novo') { orcAberto = orcNovo().id; orcCliente = false; pintaOrc(); scrollTo(0, 0); $('orcamento').querySelector('[data-k=cliente]').focus(); }
+  else if (!o) return;
+  else if (d.faz === 'lista') { orcAberto = null; pintaOrc(); scrollTo(0, 0); }
+  else if (d.faz === 'custo' || d.faz === 'cliente') { orcCliente = d.faz === 'cliente'; pintaOrc(); }
+  else if (d.faz === 'modulo') escolheMod();
+  else if (d.faz === 'foto') { $('fotoOrc').dataset.para = 'capa'; $('fotoOrc').click(); }
+  else if (d.faz === 'copia') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' })); a.download = `Orcamento ${nomeO(o).replace(/ · /g, ' - ').replace(/[\\/:*?"<>|]/g, '')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  else if (d.tira) { const i = o.itens.find(i => i.id === d.tira); i.e = i.e ? '' : 'nao'; guardaOrc(o); refazO(); }
+  else if (d.mais) { const id = 'n' + novoPid(); o.itens.push({ id, g: d.mais, n: '', un: 'un', q: 1, s: null, r: null, qm: null, p: null, t: 'geral', o: '', e: '', fita: '', larga: '' }); guardaOrc(o); refazO(); [...document.querySelectorAll('#orcamento [data-k]')].find(x => x.dataset.k === `item.${id}.n`)?.focus(); }
+  else { const m = e.target.closest('[data-mod]'); if (m && !e.target.closest('input')) janelaMod(o, +m.dataset.mod, structuredClone(o.mods[m.dataset.mod])); }
+});
+$('arquivoOrc').onchange = async e => { const f = [...e.target.files]; e.target.value = ''; const r = await recebeOrcs(f); if (r.length) { $('erro').textContent = `${r[0].name}: este arquivo não é um orçamento salvo por esta página.`; $('erro').hidden = false; } };
+$('fotoOrc').onchange = async e => {
+  const f = e.target.files[0], para = e.target.dataset.para, o = orcs.get(orcAberto); e.target.value = ''; if (!f || !o) return;
+  try { const u = await new Promise((ok, nao) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = nao; r.readAsDataURL(f); }), im = new Image(); im.src = u; await im.decode(); const z = Math.min(1, (para === 'capa' ? 1400 : 560) / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = Math.round(im.naturalWidth * z); cv.height = Math.round(im.naturalHeight * z); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); const s = cv.toDataURL('image/jpeg', .82);
+    if (para === 'capa') o.foto = s; else { o.mods[para].foto = s; if (janO) fechaJan(); } guardaOrc(o); refazO();
+  } catch { alert('Não consegui abrir esta imagem. Tente PNG ou JPG.'); }
+};
+
 (async () => {
   const g = /^#g=([\w-]+)(?:&([mp]=\d+))?$/.exec(location.hash); // veio do endereco antigo com o que estava guardado la
   if (g) {
@@ -5502,7 +5902,8 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
   if (ler(AVISO_LISTA) || ler(CHAVE)) $('vazio').hidden = true; // ja tem projeto: nao pisca a tela de anexar
   carregaLista();
   try { await Promise.all(['400', '700'].map(p => document.fonts.load(p + ' 12px "MC Sans"')).concat(document.fonts.load('600 12px "MC Mono"'))); } catch {} // as folhas sao medidas com a letra ja pronta
-  await restaurar();
+  await Promise.all([restaurar(), carregaOrcs()]);
+  if (orcs.size && !planilhas.length && !maquinas.length) armaTela();
   comecou = true; listaPronta.then(() => { if (!planilhas.length && !maquinas.length) atualizar(); });
   abrirLink();
 })();</script>

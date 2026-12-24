@@ -128,6 +128,16 @@ As folhas de montagem seguem a identidade de mobcortes.com.br: logo MOB CORTES e
 - Sem espaço ou com o banco bloqueado, a página avisa e nunca apaga um projeto por conta própria.
 - Móvel aberto pelo QR Code não entra na lista. Com um projeto aberto, ele aparece sozinho na tela, e a lista ganha um botão para voltar a ele (`doQR`).
 
+## Orçamento
+
+Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento em folhas A4: capa com foto, resumo do custo, preço de venda, custo de cada módulo e lista de itens. Os campos amarelos são editados na própria folha e viram texto na impressão. "Para o cliente" troca para uma folha sem nenhum custo.
+
+- **Onde fica:** só no navegador (banco `mobcortesOrcamentos`), nada vai para o servidor. "Salvar cópia" baixa o arquivo; "Abrir arquivo" (ou soltar na página) traz de volta e pergunta antes de trocar um já salvo.
+- **Custo (`contasO`):** quantidade × preço de cada item, repartido entre os módulos pelo que cada um usa. A soma dos módulos com os itens gerais fecha com o total, no centavo. Item sem preço aparece como falta e o papel sai marcado como rascunho.
+- **Venda:** (custo + imprevistos) + ganho em cima, dividido pelo que sobra depois de imposto, comissões e cartão, que são sobre a venda.
+- **Medida nova (`pecasOrc`):** cada peça diz quanto acompanha a largura, a altura e o fundo do módulo. Mudou a medida, refaz área, fita, corte e dobradiças. A quantidade do arquivo vale na medida de origem; fora dela arredonda para cima, com chapa inteira e 80% de aproveitamento. Quantidade digitada vale mais; apagar volta à conta.
+- **Banco de módulos:** os módulos de todos os orçamentos salvos. Ao pôr num orçamento, leva junto os itens e preços que faltam.
+
 ## Conferência das peças
 
 - Apontar a câmera para a etiqueta abre a peça com o botão "Marcar como conferida". Com "Marcar sozinha ao apontar" ligado (vale por aparelho), não precisa do toque.
