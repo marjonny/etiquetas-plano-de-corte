@@ -253,6 +253,12 @@ Armário alto com duas fileiras de portas: o maleiro tem portas e prateleiras pr
 
 Porta de correr é do móvel, não do vão: na leitura, a folha cobre os vãos seguintes que não têm folha (`vj`).
 
+## "Achei um erro"
+
+Botão no alto da página, só para quem entrou com a senha: a pessoa conta o erro, anexa foto, print ou PDF e, se quiser, manda junto o orçamento ou a leitura aberta. O pedido vai para uma fila no servidor (`fila.js`, `/dados/f-<código>`, criptografado). O Claude Code do computador do dono olha a fila por `/pc`, corrige numa cópia, testa e responde; a janela mostra "Recebido", "Corrigindo", "Precisa de você", "Pronto, falta publicar" e "No site". Publicar é sempre com o ok dele.
+
+`/fila` pede a sessão da senha e o segredo do cofre. `/pc` pede uma chave tirada de `COFRE_ABERTO` e `SENHA_HASH`, que o navegador não tem. Um conserto por vez; o que parar no meio volta à fila depois de 3 horas. Terminado o pedido, as fotos e o que foi junto são apagados, e a conversa sai depois de 60 dias. Sem `SENHA_HASH` a fila não existe e o botão não aparece.
+
 ## Do orçamento ao manual
 
 A trilha no alto do orçamento mostra os cinco passos: Orçamento, Aprovado, Projeto, Conferência, Etiquetas e manual.
