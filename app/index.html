@@ -6911,7 +6911,7 @@ function tmDesfaz() {
   const v = tmVolta, o = v && orcs.get(v.id); if (!o) { tmVolta = null; $('desfazer').hidden = true; return; }
   if (tmMarca(o) !== v.depois && !confirm((v.r === 4 ? 'Você mexeu neste orçamento depois da resposta. Desfazer volta tudo como estava antes dela, e o que' : 'Você mexeu neste orçamento depois da troca. Desfazer volta tudo como estava antes da troca, e o que') + ' você mexeu depois se perde. Desfazer mesmo assim?')) return;
   const { nv, sujo, mexido, ...d } = v.antes; for (const k of Object.keys(o)) if (!['nv', 'sujo', 'mexido'].includes(k)) delete o[k]; Object.assign(o, d); // a versao do servidor e a de agora, nao a de antes
-  tmVolta = null; guardaOrc(o, true); if (orcAberto === o.id && vista === 'orcamento') refazO(); else orcDesenhado = ''; recado(`${v.r ? 'Desfeito' : 'Troca desfeita'}. O orçamento voltou como estava.`);
+  tmVolta = null; mgGuarda = new WeakMap(); guardaOrc(o, true); if (orcAberto === o.id && vista === 'orcamento') refazO(); else orcDesenhado = ''; recado(`${v.r ? 'Desfeito' : 'Troca desfeita'}. O orçamento voltou como estava.`);
 }
 document.addEventListener('click', e => { // o botao da barra, o do recado e os da janela
   const b = e.target.closest('[data-trocam]'), t = e.target.closest('button[data-tm]'), o = orcs.get(orcAberto);
@@ -7508,7 +7508,7 @@ function mgLados(c, t) { // divisoria com trilho dos dois lados: diz a altura do
   if (!a.length || !b.length) return `no lado ${nome(t.lados[0])} dela`; const igual = a.join() === b.join(); return igual ? 'nos dois lados dela, nas mesmas alturas' : `dos dois lados dela. Do lado esquerdo, a ${listaE(a)} mm da ponta de baixo; do direito, a ${listaE(b)} mm`;
 }
 const mgEmenda = l => l.flatMap(a => l.filter(b => a !== b && Math.abs(a.b[1] - b.b[0]) < 1.5 && Math.abs(a.b[2] - b.b[2]) < 1 && Math.abs(a.b[4] - b.b[4]) < 1).map(b => `!A ${a.num} e a ${b.num} são uma peça só, em duas partes. O desenho não traz furo na emenda: combine como ela é reforçada.`));
-const mgGuarda = new WeakMap(); // o modulo do orcamento de onde o movel saiu; vazio quando o orcamento nao esta neste aparelho
+let mgGuarda = new WeakMap(); // o modulo do orcamento de onde o movel saiu; vazio quando o orcamento nao esta neste aparelho
 function mgModulo(mod) {
   const o = [...orcs.values()].find(o => o.proj && o.proj === mod.pl.pid); if (!o) return null;
   if (!mgGuarda.has(mod.pl.pecas)) mgGuarda.set(mod.pl.pecas, geraProjeto(o).dono); const m = o.mods[mgGuarda.get(mod.pl.pecas)[mod.pecas[0].idMod]]; return m ? { o, m } : null;
@@ -7548,7 +7548,7 @@ function mgAmbientes(M, grupos) { // cada movel de frente, todos na mesma escala
   const fig = x => { const [x0, x1, y0, y1] = x.b, W = x1 - x0, H = y1 - y0, larg = Math.max(26, W * e); return { larg, alto: H * e + 13, h: `<figure style="width:${larg.toFixed(1)}mm"><svg style="width:${mm(W)}mm;height:${mm(H)}mm" viewBox="-6 -6 ${W + 12} ${H + 12}">${[...x.c].sort((a, b) => a.b[5] - b.b[5]).map(c => `<rect x="${(c.b[0] - x0).toFixed(1)}" y="${(y1 - c.b[3]).toFixed(1)}" width="${(c.b[1] - c.b[0]).toFixed(1)}" height="${(c.b[3] - c.b[2]).toFixed(1)}" fill="${c.porta || c.tomba || c.frente || c.p.dob ? '#e9dfd0' : c.fundo || tipoDe(c.p) === 'fundo' ? '#f4f2ee' : '#fff'}" stroke="#4d4a45" stroke-width="7"/>`).join('')}</svg><figcaption><b>${esc(x.g.letra)}</b>${esc(x.n)}<br>${fmt(Math.round(W))} × ${fmt(Math.round(H))} mm</figcaption></figure>` }; };
   const folhas = []; let h = '', alto = 0; const fecha = () => { if (h) folhas.push(`<div class="cab-p"><img src="${LOGO_MANUAL}" alt=""><b>Os móveis, por ambiente</b><span>folha 2 de 2</span></div>${h}`); h = ''; alto = 0; };
   for (const [k, v] of amb) {
-    let tit = `<h3>${esc(k || 'Móveis')}</h3>`, linha = [], larg = 0; const poe = () => { if (!linha.length) return; const a = Math.max(...linha.map(f => f.alto)) + 5 + (tit ? 9 : 0); if (alto + a > 235) fecha(); if (!alto) alto = 14, h += folhas.length ? ' ' : '<p class="leg">Vistos de frente, na mesma escala. A ordem na parede e a altura do piso o orçamento não diz.</p>'; h += `${tit || ''}<div class="mg-l">${linha.map(f => f.h).join('')}</div>`; tit = ''; alto += a; linha = []; larg = 0; };
+    let tit = `<h3>${esc(k || 'Móveis')}</h3>`, linha = [], larg = 0; const poe = () => { if (!linha.length) return; const a = Math.max(...linha.map(f => f.alto)) + 5 + (tit ? 9 : 0); if (alto + a > 235) fecha(); if (!alto) alto = 14, h += folhas.length ? ' ' : `<p class="leg">Vistos de frente, na mesma escala. ${ordemToda(M, grupos) ? 'A ordem foi confirmada. A' : 'A ordem na parede e a'} altura do piso o orçamento não diz.</p>`; h += `${tit || ''}<div class="mg-l">${linha.map(f => f.h).join('')}</div>`; tit = ''; alto += a; linha = []; larg = 0; };
     for (const x of v) { const f = fig(x); if (larg + f.larg > 188) poe(); linha.push(f); larg += f.larg + 5; } poe();
   }
   fecha(); return folhas;
@@ -8443,6 +8443,8 @@ function pgInicia() { // guarda como o movel saiu da leitura, para saber o que f
 function pgConfere() { // refaz a conferencia e os avisos com os valores de agora: o que foi acertado some
   pgInicia(); const X = janI.l.map(xAjustado), acha = chapasLer(baseLido()), l = pgTenta(() => confereLeitura({ moveis: X, geral: janI.geral || [] }), null); janI.l.forEach((e, i) => { if (X[i] === e.x) { if (l) e.av = l.filter(a => a.i === i); return; } if (l) e.av = l.filter(a => a.i === i && !(a.campo === 'maleiro' && respondeu(e, 'maleiro') && !e.p.mal)); const z = pgTenta(() => preparaLido(X[i], null, acha), null); if (z) e.nota = [...new Set([...z.nota, ...(e.nx || [])])]; });
 }
+const pgAplica = (h, p) => { if (respondeu(h, 'pux') && ndTem({ p }, 'pux')) p.pux = RR(h, 'pux') === 'eu'; return semLedP(h, p); }; // o que ja foi respondido para o projeto todo vale tambem para o movel relido
+function pgRelido(k) { const e = janI.l[k]; e.p0 = e.pg = e.du = undefined; janI.volta = pgUlt = null; pgAplica(janI, e.p); pgConfere(); } // "Isto esta errado" trouxe outro movel: as respostas do de antes nao valem
 function pgGuardou(k, p) { // voltou de "Ver e ajustar": o que foi mexido la responde a pergunta
   const e = janI.l[k], a = e.p, s = (q, d) => (q.V || []).reduce((t, v) => t + (v[d] || 0), 0); pgInicia(); p.nd = p.nd || a.nd; p.dn = p.dn || a.dn; if (a.A !== p.A) delete p.a0; const mudou = { largura: a.L !== p.L, altura: a.A !== p.A, fundo: a.F !== p.F, maleiro: (a.mal || 0) !== (p.mal || 0), portas: s(a, 'portas') !== s(p, 'portas') || s(a, 'mp') !== s(p, 'mp'), cab: s(a, 'cab') !== s(p, 'cab'), recuo: (a.rr || 0) !== (p.rr || 0), medida: !!a.dn && a[a.dn.d] !== p[a.dn.d] };
   e.p = p; for (const [q, v] of Object.entries(mudou)) if (v && pgTenta(() => PERG.find(z => z.k === q).quando({ e, x: e.x, p: a, h: e }), false)) poeResp(e, q, 'ajuste'); e.falta = e.falta.filter(d => a[d] === p[d]); pgConfere();
@@ -8501,7 +8503,7 @@ function pintaOrdem(foco) {
 }
 function ordemClica(d) {
   const { alvo, l, de } = janQ, c = pgCtx(alvo), sai = () => { janQ = null; if (c.lido) janelaLido(); else fechaJan(); }; if (d === 'nao') { sai(); return; } if (d !== 'ok') { const [i, s] = d.split('|').map(Number); [l[i], l[i + s]] = [l[i + s], l[i]]; pintaOrdem(`${i + s}|${s}`); return; }
-  const lista = c.lido ? janI.l : c.o.mods, novo = l.map(k => lista[k]), antes = c.lido ? null : structuredClone(c.o), a = antes && contasO(c.o); de.forEach((k, i) => { lista[k] = novo[i]; }); janQ = null; if (c.lido) { janI.par = null; pgConfere(); janI.o9 = contaLido().o; poeResp(janI, 'ordem', 'certa', pgJuntos(janI.o9).ass); pgUlt = null; janelaLido(); return; }
+  const lista = c.lido ? janI.l : c.o.mods, novo = l.map(k => lista[k]), antes = c.lido ? null : structuredClone(c.o), a = antes && contasO(c.o); de.forEach((k, i) => { lista[k] = novo[i]; }); janQ = null; mgGuarda = new WeakMap(); if (c.lido) { janI.par = null; pgConfere(); janI.o9 = contaLido().o; poeResp(janI, 'ordem', 'certa', pgJuntos(janI.o9).ass); pgUlt = null; janelaLido(); return; }
   poeResp(c.o, 'ordem', 'certa', pgJuntos(c.o).ass); fechaJan(); pgGuarda(c.o, antes, a, 'Ordem guardada.'); refazO();
 }
 // ---------- "Falta resolver" ----------
@@ -8523,6 +8525,7 @@ const mgOrdem = (mod, r) => r.ordemOk ? '' : ' A ordem dos módulos é suposiç�
 function mgFixa(mod) { // '' = o orcamento nao diz
   const x = mgModulo(mod); if (!x) return ''; const r = RR(x.m, 'parede') || (['sim', 'nao'].includes(RC(x.o, 'parede')) ? RC(x.o, 'parede') : ''), aereo = x.m.p ? x.m.p.t === 'aereo' : mod.pecas.some(p => p.aereo); return x.m.sp ? '' : r === 'nao' ? 'Não vai preso na parede: fica só apoiado e nivelado.' : r === 'sim' || aereo && x.m.p ? 'Prenda na parede, com parafuso e bucha.' : '';
 }
+const ordemToda = (M, l) => { const r = M.caixas.find(c => c.p.ordemOk); return !!r && l.every(g => !g.letra || g.letra === r.p.letra || r.p.emVolta.split(', ').includes(g.letra)); };
 const mgParedeM = mod => { const x = mgModulo(mod); if (!x) return ''; const r = RC(x.o, 'parede'); return r === 'sim' ? 'Depois, fixe também os módulos na parede.' : r === 'nao' ? 'Os módulos não vão presos na parede.' : ''; };
 const mgDv = m => duvidasDe(m).filter(d => d.s !== 'nao' && !(d.s === 'resp' && !d.r)).map(d => d.s === 'resp' ? /^.*\?.*$/.test(d.r) ? d.r : `${d.t} Resposta: ${d.r}` : d.t);
 // ---------- toques ----------
@@ -8785,7 +8788,7 @@ function malText(x, mudou) { // o mesmo com as portas do maleiro: ditas so na li
 function refazCom(ch, x) { // monta o movel com a leitura nova, sem mexer em nada ainda
   const [id, n] = ch.split('|'), k = +n, p = parDe(ch); let o, r, base;
   if (id === 'l') { base = janI.para ? janI.troca ? semMods(janI.para) : janI.para : { itens: [], mods: [] }; const d = preparaLido(x, base, chapasLer(base)), a = contaLido(); if (d.p.t === 'outro' && !d.p.pecas.length) return null; o = contaLido(k).o; r = montaCriado(o, d.p); r.m.v = qtE(x, janI.l[k].q); const b = { ...o, itens: [...o.itens, ...r.novos], mods: [...o.mods, r.m] }; return { d, m: r.m, novos: r.novos, itens: b.itens, c0: a.c.custo, c1: contasO(b).custo, igual: !!p.m && mesmoE(p.m, r.m) }; }
-  o = orcs.get(id); const v = o.mods[k], d = preparaLido(x, o, chapasLer(o)); if (d.p.t === 'outro' && !d.p.pecas.length) return null; r = montaCriado(o, d.p); Object.assign(r.m, { s: v.s, n: v.n, v: qtE(x, v.v), im: v.im }); const dv = [...d.nota, ...(x.duvidas || [])]; if (dv.length) r.m.dv = dv.slice(0, 12).map(t => t.slice(0, 240)); const mods = [...o.mods]; mods[k] = r.m; const itens = [...o.itens, ...r.novos];
+  o = orcs.get(id); const v = o.mods[k], d = preparaLido(x, o, chapasLer(o)); if (d.p.t === 'outro' && !d.p.pecas.length) return null; r = montaCriado(o, pgAplica(o, d.p)); Object.assign(r.m, { p: pNomes(d.p, [...o.itens, ...r.novos]), s: v.s, n: v.n, v: qtE(x, v.v), im: v.im }); const dv = [...d.nota, ...(x.duvidas || [])]; if (dv.length) r.m.dv = dv.slice(0, 12).map(t => t.slice(0, 240)); const mods = [...o.mods]; mods[k] = r.m; const itens = [...o.itens, ...r.novos];
   return { d, m: r.m, novos: r.novos, itens, c0: contasO(o).custo, c1: contasO({ ...o, itens, mods }).custo, igual: mesmoE(v, r.m) };
 }
 const mesmoE = (a, b) => { const f = m => JSON.stringify([caixasE(m).map(c => [c.n, ...c.b.map(r0)]).sort(), m.pc.filter(p => p.q > 0).map(p => [p.n, r0(p.a), r0(p.b), p.q]).sort()]); return f(a) === f(b); };
@@ -8801,7 +8804,7 @@ async function mandaErro() {
 const vereditoE = (id, v) => { if (id) falaLer(id, { method: 'POST', body: JSON.stringify({ v }) }).catch(() => {}); }; // o que a pessoa achou do conserto, para a lista de erros
 function trocaErro() {
   const J = janE, [id, n] = J.ch.split('|'), k = +n, x = J.r.um.movel; if (!parDe(J.ch) || marcaE(J.ch) !== J.id0) { J.novo = null; J.erro = 'Este móvel mudou em outro aparelho. Feche e tente de novo.'; pintaErro(); return; } vereditoE(J.id, 'certo'); janE = null;
-  if (id === 'l') { const e = janI.l[k], d = J.novo.d; Object.assign(e, { x, p: d.p, falta: d.falta, nota: d.nota, on: true }); e.q = J.novo.m.v; try { const l = confereLeitura({ moveis: janI.l.map(e => e.x) }); janI.l.forEach(e => { e.av = []; }); for (const a of l) if (janI.l[a.i]) janI.l[a.i].av.push(a); } catch (e) { console.error('conferencia', e); }
+  if (id === 'l') { const e = janI.l[k], d = J.novo.d; Object.assign(e, { x, p: d.p, falta: d.falta, nota: d.nota, on: true }); e.q = J.novo.m.v; try { const l = confereLeitura({ moveis: janI.l.map(e => e.x) }); janI.l.forEach(e => { e.av = []; }); for (const a of l) if (janI.l[a.i]) janI.l[a.i].av.push(a); } catch (e) { console.error('conferencia', e); } pgRelido(k);
     const c = lerJ('leituraR', null); if (c && c.id === janI.id && c.r && c.r.projeto) { c.r.projeto.moveis[k] = x; gravar('leituraR', JSON.stringify(c)); } janelaLido(); $('fundoOrc').querySelector(`[data-lver="${k}"]`)?.scrollIntoView({ block: 'center' }); recado(`${e.x.nome}: corrigido. A IA vai lembrar disto nas próximas leituras.`); return; }
   const o = orcs.get(id), antes = structuredClone(o), { novos, m, c0, c1 } = J.novo; o.itens.push(...novos); o.mods[k] = m; tmVolta = { id: o.id, antes, depois: tmMarca(o), r: 2 }; guardaOrc(o, true); refazO(); janelaFicha(id, k); recado(`${m.n}: corrigido, e a IA vai lembrar disto. Custo: de ${rs(c0)} para ${rs(c1)}.`); $('desfazer').insertAdjacentHTML('beforeend', '<button data-trocam="volta">Desfazer</button>');
 }
