@@ -28,11 +28,20 @@ Cada móvel tem uma letra e cada peça um número dentro dela: A1, A2, B1 (`sigl
 - O número da máquina, o da lista e o ID ficam na ficha, e "Achar peça" continua achando por eles.
 - QR impresso antes da letra abre com o número que está no papel. As ferragens do manual usam letra minúscula (a, b, c), para não confundir com o móvel.
 
+## Senha da página
+
+Uma senha só, para todos. Sem ela, o servidor não entrega nem grava orçamento, projeto online ou leitura; o QR da etiqueta e a folha do montador abrem sem senha.
+
+- **Primeiro acesso:** a senha inicial só serve para criar a definitiva. O servidor guarda só o resumo dela, em `/dados/acesso.json`.
+- **Cada aparelho** fica conectado por 90 dias. "Trocar a senha" e "Sair" ficam no fim da tela de entrada; trocar a senha desconecta os outros aparelhos.
+- **Esqueceu:** pôr outro resumo em `SENHA_HASH`. O que estava guardado deixa de valer e a página pede para criar uma nova. Variável mal escrita fecha a página, nunca abre.
+- **Tentativas:** 15 por aparelho e 300 no total a cada 10 minutos.
+
 ## Como está montado
 
-- `app/`: a página. `servidor.js`: serve a página e guarda os móveis e os orçamentos (Node, sem dependências).
+- `app/`: a página. `servidor.js`: serve a página e guarda os móveis e os orçamentos (Node; a única dependência é o `@anthropic-ai/sdk`, usado só na leitura de PDF e foto).
 - `index.html` da raiz: só o redirecionamento do GitHub Pages.
-- Railway: projeto `etiquetas-corte`, disco em `/dados`, variáveis `PASTA_DADOS=/dados` e `COFRE` (resumo da senha do cofre dos orçamentos; sem ela o cofre fica desligado), e `COFRE_ABERTO` enquanto não houver senha. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
+- Railway: projeto `etiquetas-corte`, disco em `/dados`, variáveis `PASTA_DADOS=/dados` e `COFRE` (resumo da senha do cofre dos orçamentos; sem ela o cofre fica desligado), `COFRE_ABERTO` (o segredo do cofre, entregue a quem entrou com a senha), `SENHA_HASH` (senha do primeiro acesso, só o resumo), `ANTHROPIC_API_KEY` (leitura de projeto; sem ela a leitura fica desligada), `LEITURAS_DIA` (20) e `DOLAR_DIA` (5), os limites da leitura por dia. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
 
 Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
 O número da máquina vem do "item" da planilha por uma de duas regras: item mais um valor fixo, ou o número do lote colado na frente da posição (10 a 19 e depois 110, 111…). A página descobre a regra pelas medidas e pelo ID dos programas do verso, e só aceita se todas as peças baterem. Se alguma medida não bater, ela avisa e não imprime o número.
@@ -138,7 +147,8 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 
 - **Onde fica:** no navegador (banco `mobcortesOrcamentos`). Sem o link particular, nada vai para o servidor. "Salvar cópia" baixa o arquivo; "Abrir arquivo" (ou soltar na página) traz de volta e pergunta antes de trocar um já salvo.
 - **Cofre (link particular `#o=`):** aberto uma vez em cada aparelho do dono, faz os mesmos orçamentos aparecerem em todos. Vão criptografados (AES-GCM de 256 bits) para `/dados/o-<código>`; a chave de leitura e o segredo do link nunca saem do navegador. O servidor só atende quem tem a senha do cofre, para ler e para gravar. Antes da primeira mudança do dia, e ao excluir, ele guarda uma cópia do que havia (`.AAAA-MM-DD`, até 15, e `.excluido`). Mudou em dois aparelhos ao mesmo tempo: a página pergunta qual fica. Sem internet, guarda aqui e envia depois. Quem tem o link vê os custos.
-- **Aberto por enquanto:** com a variável `COFRE_ABERTO` (o segredo do cofre), a página entrega o cofre a qualquer visitante, em `/o/aberto`: todos veem, criam, editam e excluem. Para fechar: tirar a variável e trocar o segredo (e `COFRE`), porque o antigo já ficou público. `#orcamento` no endereço abre direto a aba. A tela de entrada (`pintaInicio`) mostra os orçamentos salvos, sem custo; quem chega pelo QR da etiqueta não baixa nenhum.
+- **Quem vê:** com a senha da página ligada, só quem entrou com ela recebe o segredo do cofre (`/o/aberto`) e vê, cria, edita e exclui. Sem `SENHA_HASH`, qualquer visitante. `#orcamento` no endereço abre direto a aba. A tela de entrada (`pintaInicio`) mostra os orçamentos salvos, sem custo; quem chega pelo QR da etiqueta não baixa nenhum.
+- **Dois aparelhos ao mesmo tempo:** a versão que não foi escolhida fica na lista como cópia (`copiaO`).
 - **Custo (`contasO`):** quantidade × preço de cada item, repartido entre os módulos pelo que cada um usa. A soma dos módulos com os itens gerais fecha com o total, no centavo. Item sem preço aparece como falta e o papel sai marcado como rascunho.
 - **Venda:** (custo + imprevistos) + ganho em cima, dividido pelo que sobra depois de imposto, comissões e cartão, que são sobre a venda.
 - **Medida nova (`pecasOrc`):** cada peça diz quanto acompanha a largura, a altura e o fundo do módulo. Mudou a medida, refaz área, fita, corte e dobradiças. A quantidade do arquivo vale na medida de origem; fora dela arredonda para cima, com chapa inteira e 80% de aproveitamento. Quantidade digitada vale mais; apagar volta à conta.
@@ -214,3 +224,27 @@ Porta até 950 mm: 2 dobradiças; até 1600: 3; até 2000: 4; acima: 5. Mudou a 
 Cada ferragem tem desenho em 3D, feito pela própria página: "Ver em 3D" abre, fecha, gira e aproxima. É desenho nosso, sem foto do catálogo; a medida que o catálogo não informa é aproximada. Em aparelho que não mostra 3D, a lista funciona sem as imagens.
 
 Na folha do orçamento, cada módulo mostra as suas ferragens com imagem. Tocar na imagem abre o 3D; "Trocar" escolhe outra (das já cadastradas, do banco HD ou uma nova), mostra o custo antes e depois e vale para o módulo ou para todos que usam. Dá para desfazer. Quando o orçamento não diz o modelo, a imagem sai marcada como exemplo.
+
+## Criar móvel pelas medidas
+
+Em "+ Módulo", "Criar pelas medidas" monta balcão, aéreo, gaveteiro, armário alto, rack, nicho ou painel só com largura, altura, fundo e a quantidade de vãos, portas, gavetas e prateleiras. Saem o desenho em 3D, as peças, a fita, o corte, as ferragens e o custo. Peça maior que a chapa é contada com emenda, com aviso. É estimativa para orçar, não lista de corte.
+
+## Parafusos e furos
+
+A quantidade sai de uma regra que se muda no botão "Parafusos e furos", na barra do orçamento (por peça, por dobradiça, por prateleira ou por metro de largura; zero tira da conta). Entra sozinha em móvel criado pelas medidas e em projeto anexado sem parafusos. Orçamento que já existe só muda pelo botão, com o custo à vista antes, e dá para desfazer. O que já está cobrado não entra duas vezes.
+
+## Ler o projeto por PDF ou foto
+
+"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no navegador. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
+
+## Do orçamento ao manual
+
+A trilha no alto do orçamento mostra os cinco passos: Orçamento, Aprovado, Projeto, Conferência, Etiquetas e manual.
+
+- **Aprovado:** guarda o dia e pode ser desfeito. Se um móvel mudar depois, a tela diz qual e oferece gerar de novo.
+- **Projeto (`projetoDoOrc`):** monta as peças, os furos, a fita e o mapa das chapas a partir dos módulos. Sai como rascunho, com "NÃO CORTAR" nas folhas. Móvel com furo que não fecha ou peça batendo fica de fora, com o motivo.
+- **Conferência (`confereProjeto`):** compara o projeto gerado com o orçamento peça por peça, sem usar a conta que gerou o projeto. Diferença com motivo conhecido vem separada da que precisa de atenção.
+- **Etiquetas:** só abrem depois das três marcações da conferência.
+- **Manual:** sai sozinho, só com o que o orçamento sabe. O que ele não diz (fixação na parede, cola, altura do piso) aparece como ponto a confirmar.
+- **Letras:** cada módulo tem a sua, mesmo que outro saia do orçamento, para a etiqueta impressa continuar valendo.
+- **Borda de 3 cm:** a tira de 60 mm colada por dentro vai em partes onde passa prateleira, divisória ou dobradiça.

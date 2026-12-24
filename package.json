@@ -1,6 +1,13 @@
 {
   "name": "etiquetas-corte",
   "private": true,
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node servidor.js" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  }
 }

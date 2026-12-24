@@ -36,6 +36,43 @@ const grava = (arq, corpo) => { // 0 = gravou; senao, o codigo do erro
   catch (e) { console.error('gravar', e.code); try { fs.unlinkSync(tmp); } catch {} return 500; }
 };
 
+// ---------- senha da pagina ----------
+// SENHA_HASH (sal:resumo) e a senha do primeiro acesso, que so serve para criar a definitiva. A definitiva fica em /dados/acesso.json, tambem so em resumo.
+// Esqueceu a senha: trocar SENHA_HASH por outra. O que estava em acesso.json deixa de valer e a pagina pede para criar de novo.
+// Sem a variavel, a pagina abre sem senha (testes e computador do dono). Variavel escrita errada fecha a porta, nunca abre.
+// Os QR impressos usam /m/, que tem chave propria e continua aberto.
+const cripto = require('crypto'), PORTA = !!process.env.SENHA_HASH, HASH0 = /^[0-9a-f]{32}:[0-9a-f]{64}$/.test(process.env.SENHA_HASH || '') ? process.env.SENHA_HASH : '', ARQ_A = path.join(DADOS, 'acesso.json'), DURA = 90 * 24 * 3600e3;
+let acesso = { de: HASH0, h: '', s: {} }, contando = 0;
+if (PORTA) try { const a = JSON.parse(fs.readFileSync(ARQ_A, 'utf8')); if (a && a.de === HASH0 && typeof a.h === 'string' && a.s && typeof a.s === 'object') acesso = a; } catch (e) { if (e.code !== 'ENOENT') console.error('acesso', e.message); }
+const guardaA = () => { fs.writeFileSync(ARQ_A + '.novo', JSON.stringify(acesso), { mode: 0o600 }); fs.renameSync(ARQ_A + '.novo', ARQ_A); };
+const resumoS = (senha, sal) => new Promise((ok, nao) => cripto.scrypt(senha, Buffer.from(sal, 'hex'), 32, { N: 16384, r: 8, p: 1 }, (e, d) => e ? nao(e) : ok(d)));
+const confereS = async (senha, h) => { if (!h) return false; const [sal, r] = h.split(':'); return cripto.timingSafeEqual(await resumoS(senha, sal), Buffer.from(r, 'hex')); };
+const biscoito = req => { const m = /(?:^|;\s*)mob=([0-9a-f]{64})(?:;|$)/.exec(req.headers.cookie || ''); return m ? createHash('sha256').update(m[1]).digest('hex') : ''; };
+const sessao = req => { const k = biscoito(req); return !!k && Object.hasOwn(acesso.s, k) && acesso.s[k] > Date.now(); }, entrou = req => !PORTA || !!acesso.h && sessao(req); // com a senha do primeiro acesso ainda nao se ve nada
+const novaS = req => { const v = cripto.randomBytes(32).toString('hex'); acesso.s = Object.fromEntries(Object.entries(acesso.s).filter(([, t]) => t > Date.now()).slice(-199)); acesso.s[createHash('sha256').update(v).digest('hex')] = Date.now() + DURA; return `mob=${v}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${DURA / 1000}${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`; };
+function entrada(req, res, url) {
+  const json = { 'Content-Type': 'application/json' }, diz = (dentro, trocar, cab = {}) => fim(res, 200, JSON.stringify({ porta: true, dentro, trocar }), { ...json, ...cab });
+  if (!PORTA) return fim(res, 404);
+  if (url === '/entrar' && req.method === 'GET') return diz(entrou(req), sessao(req) && !acesso.h);
+  if (req.method !== 'POST') return fim(res, 405);
+  if (url === '/sair') { const k = biscoito(req); if (k && Object.hasOwn(acesso.s, k)) { delete acesso.s[k]; try { guardaA(); } catch (e) { console.error('acesso', e.code); return fim(res, 500); } } return fim(res, 204, '', { 'Set-Cookie': 'mob=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0' }); }
+  if (url === '/senha' && !sessao(req)) return fim(res, 401);
+  if (passou('e ' + ipDe(req), 15) || passou('e', 300)) return fim(res, 429); // por aparelho e no total
+  recebe(req, res, async corpo => {
+    let d; try { d = JSON.parse(corpo.toString('utf8')); } catch { return fim(res, 400); }
+    const tx = v => typeof v === 'string' && v.length <= 200 ? v.trim() : '';
+    if (contando >= 4) return fim(res, 503); contando++;
+    try {
+      const vale = acesso.h || HASH0, certa = v => confereS(v, vale);
+      if (url === '/entrar') { if (!d || !tx(d.senha) || !await certa(tx(d.senha))) return fim(res, 403); if (vale !== (acesso.h || HASH0)) return fim(res, 403); const b = novaS(req); guardaA(); return diz(!!acesso.h, !acesso.h, { 'Set-Cookie': b }); }
+      const nova = d ? tx(d.nova) : ''; if (acesso.h && !await certa(tx(d && d.atual))) return fim(res, 403); // no primeiro acesso a sessao ja provou a senha
+      if (nova.length < 8 || new Set(nova.toLowerCase()).size < 4 || /^(?:0?123456789?0?|12345678|87654321|mobcortes\d{0,4}|senha\d{0,6}|password\d*|qwerty\w*)$/i.test(nova) || await confereS(nova, HASH0)) return fim(res, 422);
+      const sal = cripto.randomBytes(16).toString('hex'), h = sal + ':' + (await resumoS(nova, sal)).toString('hex'); if (vale !== (acesso.h || HASH0) || !sessao(req)) return fim(res, 401); // outro aparelho trocou no meio
+      const antes = acesso; acesso = { de: HASH0, h, s: {} }; const b = novaS(req); try { guardaA(); } catch (e) { acesso = antes; throw e; } return diz(true, false, { 'Set-Cookie': b }); // os outros aparelhos saem
+    } catch (e) { console.error('acesso', e.code || e.name); if (!res.headersSent) fim(res, 500); } finally { contando--; }
+  }, 2048);
+}
+
 // ---------- conferencia das pecas ----------
 // Arquivo <codigo>.c: { s: resumo da senha, m: [marcas] }. A marca e um codigo embaralhado; so quem tem a chave do QR sabe de que peca e.
 // A senha nasce da chave do QR, que o servidor nao conhece: vale a de quem marcou primeiro (precisa do codigo do movel, que so esta na etiqueta).
@@ -70,7 +107,7 @@ function conferencia(req, res, cod) {
 // A versao de cada um sao os 12 primeiros bytes, sorteados a cada gravacao: quem mexeu em cima de uma versao velha recebe 409.
 const COFRE = /^[0-9a-f]{64}$/.test(process.env.COFRE || '') ? process.env.COFRE : '', GRANDE = 8 * 1024 * 1024, MAX_ORC = 500, gavetas = { o: new Map(), j: new Map() }; // o = orcamentos, j = projetos que alguem mandou salvar online
 if (COFRE) for (const f of fs.readdirSync(DADOS)) if (/^[oj]-[0-9a-f]{20}$/.test(f)) { const d = fs.openSync(path.join(DADOS, f)), b = Buffer.alloc(12); fs.readSync(d, b, 0, 12, 0); fs.closeSync(d); gavetas[f[0]].set(f.slice(2), b.toString('hex')); }
-// COFRE_ABERTO = o segredo do cofre. Com ele, qualquer visitante ve e edita os orcamentos (decisao do dono, 23/12/2026, ate existir senha). Para fechar: tirar a variavel e trocar o segredo.
+// COFRE_ABERTO = o segredo do cofre. Com ele, quem entrou com a senha da pagina ve e edita os orcamentos (senha unica pedida pelo dono em 24/12/2026). Sem SENHA_HASH, qualquer visitante ve.
 const ABERTO = COFRE && /^[0-9a-f]{64}$/.test(process.env.COFRE_ABERTO || '') ? process.env.COFRE_ABERTO : '', COPIAS = 15;
 function copiaDoDia(nome) { // guarda como o orcamento estava antes da primeira mudanca do dia: com a pagina aberta, alguem pode apagar ou estragar
   const arq = path.join(DADOS, nome), dia = arq + '.' + new Date().toISOString().slice(0, 10);
@@ -102,10 +139,40 @@ function cofre(req, res, gav, item) {
   }, GRANDE);
 }
 
+// ---------- leitura do projeto do arquiteto (PDF, foto, planilha desconhecida) ----------
+// So atende quem tem o segredo do cofre. O arquivo fica na memoria enquanto e lido e nunca vai para o disco; o resultado some em uma hora.
+// Cada leitura gasta credito do dono: ha limite de leituras e de dolares por dia (LEITURAS_DIA, DOLAR_DIA), guardado em /dados/leituras.json, e limite na conta da Anthropic.
+let leitor = null; try { leitor = require('./leitor'); } catch (e) { console.error('leitura desligada:', e.code); } // sem a biblioteca, so a leitura para; etiquetas e orcamentos continuam
+const LER = !!process.env.ANTHROPIC_API_KEY && !!COFRE && !!leitor, LEITURAS_DIA = +process.env.LEITURAS_DIA || 20, MAX_LER = 45 * 1024 * 1024, leituras = new Map(); let recebendo = 0; const ARQ_L = path.join(DADOS, 'leituras.json'), DOLAR_DIA = +process.env.DOLAR_DIA || 5; let lidas = { dia: '', n: 0, us: 0 }; try { const j = JSON.parse(fs.readFileSync(ARQ_L, 'utf8')); if (j && typeof j.dia === 'string') lidas = { dia: j.dia, n: +j.n || 0, us: +j.us || 0 }; } catch {} const anotaL = () => { try { fs.writeFileSync(ARQ_L + '.novo', JSON.stringify(lidas)); fs.renameSync(ARQ_L + '.novo', ARQ_L); } catch (e) { console.error('leituras', e.code); } }; // o limite sobrevive a reinicio e publicacao
+const { randomBytes } = require('crypto'), hojeL = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10), restam = () => lidas.dia !== hojeL() ? LEITURAS_DIA : lidas.us >= DOLAR_DIA ? 0 : Math.max(0, LEITURAS_DIA - lidas.n); // dia de Belem
+setInterval(() => { for (const [k, l] of leituras) if (l.fim && Date.now() - l.fim > 3600e3) leituras.delete(k); }, 60e3).unref();
+const tipoDe = b => b.subarray(0, 1024).includes('%PDF-') ? 'application/pdf' : b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b.subarray(1, 4).toString('latin1') === 'PNG' ? 'image/png' : b.subarray(8, 12).toString('latin1') === 'WEBP' ? 'image/webp' : b.includes(0) ? '' : 'text/plain'; // pelo conteudo, nao pelo nome
+const folhasDe = a => { if (a.tipo !== 'application/pdf') return 1; let n = 0; for (const k of ['/Type /Page', '/Type/Page']) for (let i = a.dados.indexOf(k); i >= 0; i = a.dados.indexOf(k, i + 1)) if (!/[a-z]/i.test(String.fromCharCode(a.dados[i + k.length]))) n++; return n || Math.max(1, Math.round(a.dados.length / 8e5)); }; // so para a previsao de tempo
+function leitura(req, res, id) {
+  const json = { 'Content-Type': 'application/json' }, senha = String(req.headers['x-senha'] || '');
+  if (!LER) return fim(res, 404); if (!/^[0-9a-f]{64}$/.test(senha) || createHash('sha256').update(senha).digest('hex') !== COFRE) return fim(res, passou('o ' + ipDe(req)) ? 429 : 403);
+  if (req.method === 'GET') { if (!id) return fim(res, 200, JSON.stringify({ restam: restam() }), json); const l = leituras.get(id); return l ? fim(res, 200, JSON.stringify(l.fim ? l.r : { lendo: Math.round((Date.now() - l.ini) / 1000), folhas: l.folhas, moveis: l.moveis }), json) : fim(res, 404); }
+  if (req.method !== 'POST' || id) return fim(res, 405);
+  if (!restam()) return fim(res, 429); const andando = [...leituras.values()].filter(l => !l.fim).length + recebendo; if (andando >= 2 || andando && (lidas.dia === hojeL() ? lidas.us : 0) + 1.5 * andando >= DOLAR_DIA) return fim(res, 503); // perto do teto do dia, uma de cada vez
+  recebendo++; let solta = () => { solta = () => {}; recebendo--; }; res.on('close', () => solta()); // conta tambem o que ainda esta subindo
+  recebe(req, res, corpo => {
+    let arqs; try { arqs = JSON.parse(corpo.toString('utf8')); if (!Array.isArray(arqs) || arqs.length > 10 || arqs.some(b => typeof b !== 'string')) return fim(res, 415); arqs = arqs.map(b => { const dados = Buffer.from(b, 'base64'); return { dados, tipo: tipoDe(dados) }; }); } catch { return fim(res, 400); }
+    if (!arqs.length || arqs.length > 10 || arqs.some(a => !a.tipo || a.dados.length < 20 || a.tipo === 'text/plain' && a.dados.length > 1e6)) return fim(res, 415);
+    if (!restam()) return fim(res, 429); if (lidas.dia !== hojeL()) lidas = { dia: hojeL(), n: 0, us: 0 }; lidas.n++; anotaL();
+    const cod = randomBytes(10).toString('hex'), l = { ini: Date.now(), fim: 0, r: null, folhas: arqs.reduce((s, a) => s + folhasDe(a), 0), moveis: 0 }; leituras.set(cod, l);
+    leitor.leProjeto(arqs, n => { l.moveis = n; }).catch(e => { console.error('leitura', e.status || '', e.name); return { ok: false, motivo: e.status === 401 || e.status === 403 ? 'chave' : e.status === 400 && /credit|spend/i.test(e.message) ? 'credito' : e.status === 400 || e.status === 413 ? 'arquivo' : 'fora' }; }).then(r => { l.r = r; l.fim = Date.now(); lidas.us = Math.round(((lidas.us || 0) + (r.custo || 0)) * 100) / 100; anotaL(); console.log('leitura', r.ok ? 'ok' : r.motivo, 'US$', r.custo || 0, Math.round((l.fim - l.ini) / 1000) + 's'); });
+    fim(res, 202, JSON.stringify({ id: cod }), json);
+  }, MAX_LER);
+}
+
 const servidor = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/saude') return fim(res, 200, 'ok');
+  if (url === '/entrar' || url === '/sair' || url === '/senha') return entrada(req, res, url);
+  if (/^\/(?:o|j|ler)(?:\/|$)/.test(url) && !entrou(req)) return fim(res, 401); // orcamentos, projetos salvos e leitura: so com a senha
   if (url === '/o/aberto') return ABERTO ? fim(res, 200, JSON.stringify({ s: ABERTO }), { 'Content-Type': 'application/json' }) : fim(res, 204);
+  const ler = /^\/ler(?:\/([0-9a-f]{20}))?$/.exec(url);
+  if (ler) return leitura(req, res, ler[1]);
   const orc = /^\/([oj])(?:\/([0-9a-f]{20}))?$/.exec(url);
   if (orc) return cofre(req, res, orc[1], orc[2]);
   const conf = /^\/m\/([0-9a-f]{20})\/c$/.exec(url);
@@ -133,6 +200,6 @@ const servidor = http.createServer((req, res) => {
   const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   fim(res, 200, req.method === 'HEAD' ? '' : gz ? a.gz : a.corpo, gz ? { ...cab, 'Content-Encoding': 'gzip' } : cab);
 });
-servidor.requestTimeout = 60000;
+servidor.requestTimeout = 300000; // PDF grande pelo celular demora a subir
 servidor.listen(process.env.PORT || 8080, () => console.log('no ar;', arquivos.size, 'arquivos;', usado, 'bytes guardados'));
 process.on('SIGTERM', () => servidor.close(() => process.exit(0)));
