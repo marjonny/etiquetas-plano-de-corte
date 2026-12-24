@@ -212,3 +212,5 @@ Porta até 950 mm: 2 dobradiças; até 1600: 3; até 2000: 4; acima: 5. Mudou a 
 "Ferragens", na lista de orçamentos: 255 ferragens do catálogo da HD, com código, medida e tipo. O catálogo não traz preço: o que for digitado vai para a tabela de preços. Em "Ajustar", no módulo, a ferragem escolhida entra na conta, e a página sugere a corrediça que cabe no fundo.
 
 Cada ferragem tem desenho em 3D, feito pela própria página: "Ver em 3D" abre, fecha, gira e aproxima. É desenho nosso, sem foto do catálogo; a medida que o catálogo não informa é aproximada. Em aparelho que não mostra 3D, a lista funciona sem as imagens.
+
+Na folha do orçamento, cada módulo mostra as suas ferragens com imagem. Tocar na imagem abre o 3D; "Trocar" escolhe outra (das já cadastradas, do banco HD ou uma nova), mostra o custo antes e depois e vale para o módulo ou para todos que usam. Dá para desfazer. Quando o orçamento não diz o modelo, a imagem sai marcada como exemplo.
