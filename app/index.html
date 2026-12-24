@@ -649,13 +649,18 @@ button, input, select { font-family: inherit; }
 .inicio { max-width: 1240px; margin: 0 auto; padding: 40px 24px 8px; } .inicio[hidden] { display: none; } .inicio h1 { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin: 0 0 20px; } .inicio h2 { font-size: 22px; font-weight: 800; letter-spacing: -.4px; margin: 34px 0 14px; } .com-projeto .inicio { max-width: 1080px; }
 .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .opcoes button { display: flex; gap: 14px; align-items: flex-start; text-align: left; font: inherit; color: inherit; background: #fff; border: 1.5px solid var(--linha); border-radius: 12px; padding: 20px 18px; cursor: pointer; } .opcoes button:hover { border-color: var(--cobre); } .opcoes .ic { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 10px; background: var(--grafite); color: var(--cobre); } .opcoes span span { display: block; font-size: 14px; line-height: 1.45; color: #4a4e57; } .opcoes b { display: block; font-size: 18px; letter-spacing: -.2px; margin-bottom: 3px; }
 #iniLista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; } #iniLista button { width: 100%; height: 100%; padding: 0; overflow: hidden; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--linha); border-radius: 12px; cursor: pointer; } #iniLista button:hover { border-color: var(--cobre); } #iniLista i { display: grid; place-items: center; height: 140px; background: #ece7dd; color: var(--cinza); font-style: normal; font-size: 13px; } #iniLista img { width: 100%; height: 140px; object-fit: cover; display: block; } #iniLista .q { display: block; padding: 12px 14px 14px; } #iniLista strong { display: block; font-size: 17px; } #iniLista small { font-size: 13px; color: #4a4e57; }
-.abertura h2 { font-size: 32px; font-weight: 800; letter-spacing: -.8px; line-height: 1.12; margin: 14px 0 14px; } .abertura .soltar h2 { font-size: 20px; letter-spacing: -.2px; margin: 0; } .com-projeto .inicio + .abertura { max-width: 1080px; }
+.abertura h2 { font-size: 32px; font-weight: 800; letter-spacing: -.8px; line-height: 1.12; margin: 14px 0 14px; } .abertura .soltar h2 { font-size: 20px; letter-spacing: -.2px; margin: 0; } .com-projeto .inicio ~ .abertura { max-width: 1080px; }
 @media (max-width: 700px) { .inicio { padding: 24px 12px 0; } .inicio h1 { font-size: 27px; margin-bottom: 14px; } .opcoes { grid-template-columns: 1fr; gap: 10px; } .opcoes button { padding: 14px; } #iniLista { grid-template-columns: 1fr 1fr; gap: 10px; } #iniLista i, #iniLista img { height: 96px; } .inicio h2 { margin-top: 26px; } .abertura h2 { font-size: 24px; } }
 @media print { .inicio { display: none; } }
 .comeca-o { max-width: 210mm; margin: 0 auto 16px; background: #fff; border: 1.5px solid var(--cobre); border-radius: 12px; padding: 18px 20px; } .comeca-o h2 { font-size: 20px; margin: 0 0 8px; } .comeca-o ol { margin: 0 0 14px; padding-left: 20px; line-height: 1.6; } .comeca-o .btn { width: 100%; justify-content: center; } @media print { .comeca-o { display: none; } }
 @media (max-width: 700px) { .cartoes { grid-template-columns: 1fr 1fr !important; gap: 9px; } }
 .bt-p { border: 0; background: none; font: inherit; text-align: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; padding: 0; } .orc .bt-p.num { text-align: right; white-space: normal; line-height: 1.25; } .orc .g4 .bt-p { display: block; font-size: 9pt; } .barra-orc .faltam { background: #fdecea; color: #b3261e; font-weight: 700; }
-.precos { list-style: none; margin: 12px 0 0; } .precos li { display: flex; align-items: flex-end; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0e9dc; } .precos li > div { flex: 1; min-width: 0; align-self: center; } .precos li.gr { padding: 16px 0 6px; font-weight: 700; color: var(--cobre); } .precos strong { display: block; font-size: 15px; line-height: 1.3; } .precos small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--cinza); } .precos label { flex: none; font-size: 11.5px; color: var(--cinza); } .precos input { display: block; width: 112px; height: 44px; margin-top: 3px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .precos input.q { width: 72px; } .precos input.ruim { border-color: #b3261e; background: #fdecea; } .orc .li.fp { cursor: pointer; } .ch-p { display: grid; grid-template-columns: minmax(0,1fr) 122px; gap: 10px; align-items: end; } .janela-o input.pi { width: 100%; height: 44px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .janela-o .ch-p select { height: 44px; } .janela-o .precos input.pi { width: 112px; } .janela-o input.pi.ruim { border-color: #b3261e; background: #fdecea; } .usa-p { margin-top: 6px; min-height: 34px; padding: 0 10px; border: 1px solid #bfe0cb; border-radius: 6px; background: #e6f4ea; color: #1f5c38; font-size: 13px; font-weight: 600; cursor: pointer; }
+.precos { list-style: none; margin: 12px 0 0; } .precos li { display: flex; align-items: flex-end; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0e9dc; } .precos li > div { flex: 1; min-width: 0; align-self: center; } .precos li.gr { padding: 16px 0 6px; font-weight: 700; color: var(--cobre); } .precos strong { display: block; font-size: 15px; line-height: 1.3; } .precos small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--cinza); } .precos label { flex: none; font-size: 11.5px; color: var(--cinza); } .precos input { display: block; width: 112px; height: 44px; margin-top: 3px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .precos input.q { width: 72px; } .precos input.ruim { border-color: #b3261e; background: #fdecea; } .orc .li.fp { cursor: pointer; } .ch-p { display: grid; grid-template-columns: minmax(0,1fr) 122px; gap: 10px; align-items: end; } .janela-o input.pi { width: 100%; height: 44px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .janela-o .ch-p select { height: 44px; } .janela-o .precos input.pi { width: 112px; } .janela-o input.pi.ruim { border-color: #b3261e; background: #fdecea; } .todos-b { margin: 0 0 16px; height: auto; min-height: 44px; padding: 10px 16px; white-space: normal; text-align: left; } .arq-o { margin: 18px 0 0; } .arq-o summary { cursor: pointer; font-size: 14px; color: var(--cinza); padding: 8px 0; } .arq-o ul { list-style: none; } .arq-o li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 14px; } .arq-o li strong { flex: 1 1 200px; } .arq-o small { color: var(--cinza); } .arq-o button { font: inherit; font-weight: 600; background: none; border: 0; color: var(--acento-txt); cursor: pointer; min-height: 40px; } .arq-o button.limpar { color: #b3261e; }
+.cartoes .var, .ficha-b .var { display: block; margin: 5px 0 0; padding: 5px 7px; background: #fbf0dc; border-radius: 5px; font-size: 12px; line-height: 1.35; color: #6b430c; } .cartoes button { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; } .cartoes button > b { margin-top: auto; padding-top: 6px; } .cartoes .var b { display: inline; font-size: inherit; margin: 0; } .cartoes i svg { width: 100%; height: 100%; } .cartoes .conf, .sug-o { color: #8a5a00; }
+.palco3 { height: 330px; margin: 12px 0 0; border-radius: 10px; background: linear-gradient(#fdfcf9, #efe9dd); touch-action: none; cursor: grab; overflow: hidden; } .palco3:active { cursor: grabbing; } .palco3 svg { display: block; width: 100%; height: 100%; } .palco3 + .diz3 { min-height: 20px; margin: 6px 0 2px; font-size: 13px; color: var(--cinza); text-align: center; } .manda3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; } .manda3 label { font-size: 13px; font-weight: 600; } .manda3 input { display: block; width: 100%; height: 34px; accent-color: var(--cobre); } .manda3 button[aria-pressed=true] { background: var(--grafite); color: #fff; }
+.ficha-b .campo { margin-top: 12px; } .ficha-b textarea { display: block; width: 100%; min-height: 62px; font: inherit; font-size: 15px; padding: 9px 11px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); resize: vertical; } .ficha-b .campo input { font-family: inherit; } .ficha-b table { width: 100%; border-collapse: collapse; font-size: 13.5px; } .ficha-b td { padding: 6px 0; border-bottom: 1px solid #f0e9dc; vertical-align: top; } .ficha-b td + td { padding-left: 10px; white-space: nowrap; text-align: right; } .ficha-b td small { display: block; color: var(--cinza); } .ficha-b details { margin-top: 14px; } .ficha-b summary { cursor: pointer; font-weight: 700; padding: 6px 0; } .ficha-b .foto-b { display: block; max-width: 100%; height: 150px; object-fit: contain; margin: 14px auto 0; }
+.sug-o { display: none; } @media screen { .orc .sug-o { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm 3mm; margin: 1mm 0 2mm; padding: 1.6mm 2.4mm; background: #fbf0dc; border-radius: 1.5mm; font-size: 8.5pt; } .orc .sug-o button { font: 700 8.5pt "MC Sans", Arial, sans-serif; border: 1px solid #d9b36c; background: #fff; border-radius: 1.2mm; padding: 1.2mm 2.4mm; cursor: pointer; color: inherit; } } @media screen and (max-width: 900px) { #orcamento:not(.medindo) .orc .sug-o { font-size: 13px; padding: 10px; } #orcamento:not(.medindo) .orc .sug-o button { min-height: 44px; font-size: 14px; padding: 0 14px; } .palco3 { height: 290px; } }
+.usa-p { margin-top: 6px; min-height: 34px; padding: 0 10px; border: 1px solid #bfe0cb; border-radius: 6px; background: #e6f4ea; color: #1f5c38; font-size: 13px; font-weight: 600; cursor: pointer; }
 .novo-p { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; padding: 14px; margin: 12px 0 16px; background: #faf6ee; border-radius: 10px; } .novo-p .largo, .novo-p .btn { grid-column: 1 / -1; justify-content: center; } @media (max-width: 700px) { .precos li.duas { flex-wrap: wrap; justify-content: flex-end; } .precos li.duas > div { flex: 1 1 100%; } .precos strong { font-size: 14.5px; } }
 @media print { .orc .bt-p { text-decoration: none; } }
 .cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; } .cartoes button { width: 100%; height: 100%; text-align: left; background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px 12px; cursor: pointer; color: inherit; } .cartoes button:hover { border-color: var(--cobre); } .cartoes i { display: grid; place-items: center; height: 118px; margin-bottom: 8px; font-style: normal; font-size: 30px; font-weight: 800; color: #cdbfa6; } .cartoes img { width: 100%; height: 118px; object-fit: contain; } .cartoes strong { display: block; font-size: 14px; line-height: 1.25; } .cartoes small { display: block; font-size: 12px; color: var(--cinza); margin-top: 3px; } .cartoes b { display: block; margin-top: 5px; font-size: 15px; }
@@ -715,6 +720,13 @@ button, input, select { font-family: inherit; }
   <div id="iniOrcs" hidden><h2>Orçamentos salvos</h2><ul id="iniLista"></ul></div>
 </section>
 
+<section class="guardados" id="guardados" aria-label="Projetos salvos" hidden>
+  <div class="g-cab"><div><div class="eyebrow">Salvos</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
+  <ul class="salvos" id="listaSalvos"></ul>
+  <button class="btn-link" id="verQR" hidden></button>
+  <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
+</section>
+
 <section class="abertura" id="vazio">
   <div class="conversa">
     <div class="eyebrow">Anexar um projeto</div>
@@ -735,13 +747,6 @@ button, input, select { font-family: inherit; }
     </div>
     <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Se você tocar em "Salvar online", o projeto vai criptografado, sem o campo Cliente, e quem abre a página passa a ver e abrir ele. Os orçamentos são salvos online e, por enquanto, quem abre a página vê todos. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
   </div>
-</section>
-
-<section class="guardados" id="guardados" aria-label="Projetos salvos" hidden>
-  <div class="g-cab"><div><div class="eyebrow">Salvos</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
-  <ul class="salvos" id="listaSalvos"></ul>
-  <button class="btn-link" id="verQR" hidden></button>
-  <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
 </section>
 
 <section class="barra" id="barra" hidden>
@@ -1322,7 +1327,7 @@ function nomeArquivo(movel) {
 const ETAPAS_TELA = [['projetos', 'abaProjetos', 'Projetos'], ['montagem', 'abaMontagem', 'Móvel montado'], ['mapas', 'abaMapas', 'Mapa das chapas'], ['etiquetas', 'abaEtiquetas', 'Etiquetas'], ['manual', 'abaManual', 'Manual']];
 const proprio = () => maquinas.length > 0 || planilhas.some(p => !p.qr); // projeto de verdade; pelo QR Code e so o movel
 const temLista = () => salvosLista.length + aGuardar.length + doQR.length > 0;
-const soOrcs = () => [...orcs.values()].filter(o => !o.tipo); // a tabela de precos mora no mesmo lugar, mas nao e orcamento
+const soOrcs = () => [...orcs.values()].filter(o => !o.tipo && !o.arq); // a tabela de precos mora no mesmo lugar, mas nao e orcamento
 const semNadaO = o => !o.tipo && !o.nv && !o.mods.length && !o.cliente; // orcamento novo ainda em branco: nao vai para o servidor nem para a entrada
 function pintaInicio(tem = planilhas.length + maquinas.length > 0) { // a entrada: o que fazer e o que ja existe
   $('inicio').hidden = tem || vista === 'orcamento'; if ($('inicio').hidden) return;
@@ -5762,13 +5767,15 @@ async function igualaCofreJa() {
     if (v && v !== o.nv) { // mudou aqui e la
       const n = await baixaOrc(item);
       if (o.tipo === 'precos') { for (const i of n.itens) cadastraP(o, i, i.qd); if (!await sobeOrc(o, item, v) || o.sujo) falta = true; continue; } // cada preco fica com o mais novo
+      if (o.tipo === 'mod' && (n.mexido || 0) > (o.mexido || 0)) { orcs.set(n.id, n); await guardaSo(n); mudou = true; continue; } // modulo do banco: vale o mais novo
       if (soDados(n) === soDados(o)) { o.nv = n.nv; delete o.sujo; await guardaSo(o); continue; }
       const h = t => t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'sem data';
-      if (confirm(`O orçamento "${nomeO(o)}" está diferente em outro aparelho.\n\nOutro aparelho: ${h(n.mexido)} · custo ${rs(contasO(n).custo)}\nEste aparelho: ${h(o.mexido)} · custo ${rs(contasO(o).custo)}\n\nOK = ficar com o do outro aparelho\nCancelar = ficar com o deste`)) { orcs.set(n.id, n); await guardaSo(n); mudou = true; continue; }
+      if (o.tipo !== 'mod' && confirm(`O orçamento "${nomeO(o)}" está diferente em outro aparelho.\n\nOutro aparelho: ${h(n.mexido)} · custo ${rs(contasO(n).custo)}\nEste aparelho: ${h(o.mexido)} · custo ${rs(contasO(o).custo)}\n\nOK = ficar com o do outro aparelho\nCancelar = ficar com o deste`)) { orcs.set(n.id, n); await guardaSo(n); mudou = true; continue; }
     }
     if (!await sobeOrc(o, item, v) || o.sujo) falta = true;
   }
-  for (const item of la.keys()) if (!vistos.has(item)) { const n = await baixaOrc(item); if (orcs.has(n.id)) { falta = true; continue; } orcs.set(n.id, n); await guardaSo(n); mudou = true; }
+  const novosO = [...la.keys()].filter(item => !vistos.has(item));
+  for (let k = 0; k < novosO.length; k += 6) for (const n of await Promise.all(novosO.slice(k, k + 6).map(baixaOrc))) { if (orcs.has(n.id)) { falta = true; continue; } orcs.set(n.id, n); await guardaSo(n); mudou = true; }
   cofreFalhou = false; if (falta) pedeCofre();
   if (mudou && comecou) { orcDesenhado = ''; if (vista === 'orcamento' && !orcs.has(orcAberto)) orcAberto = null; if ($('fundoOrc').hidden && !$('orcamento').contains(document.activeElement)) atualizar(); }
   return !falta;
@@ -5804,13 +5811,17 @@ function limpaOrc(d) { // o arquivo vem de fora: so passa o que a pagina conhece
   const tx = (v, n = 200) => v == null ? '' : String(v).slice(0, n), nu = (v, max = 1e7) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= max ? v : null, id = v => /^[\w-]{1,60}$/.test(v) && !/^__/.test(v) ? v : erro(), ft = v => typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
   if (!d || d.orcamentoMobcortes !== 1 || !Array.isArray(d.itens) || !Array.isArray(d.mods) || d.itens.length > (d.tipo === 'precos' ? 3000 : 500) || d.mods.length > 300) erro();
   const ei = v => v === 'L' || v === 'A' || v === 'F' ? v : null, cl = v => ['porta', 'gaveta', 'prat', 'dob'].includes(v) ? v : undefined, cont = x => Object.fromEntries(['porta', 'gaveta', 'prat'].filter(k => x && nu(x[k], 200) != null).map(k => [k, x[k]]));
+  const tres = d => { // o lugar de cada peca do modulo, para girar em 3D
+    const p = d && Array.isArray(d.p) ? d.p.slice(0, 200).map(x => ({ i: Number.isInteger(x.i) ? x.i : -1, b: (Array.isArray(x.b) ? x.b : []).slice(0, 40).filter(b => Array.isArray(b) && b.length === 6 && b.every(v => typeof v === 'number' && Math.abs(v) < 30000)), t: /^(p[edc]|[Gg]\d{1,2})$/.test(x.t) ? x.t : undefined, n: x.n ? tx(x.n, 60) : undefined })).filter(x => x.b.length) : [];
+    return p.length ? { p, sup: d.sup ? 1 : undefined, o: d.o ? tx(d.o) : undefined } : undefined;
+  };
   const itens = d.itens.map(i => ({ id: id(i.id), g: tx(i.g, 60) || 'Outros', n: tx(i.n), un: tx(i.un, 20), q: nu(i.q), s: nu(i.s), r: nu(i.r), qm: nu(i.qm), p: nu(i.p), qd: nu(i.qd, 9e15) || undefined, t: ['chapa', 'fita', 'corte', 'cola', 'pecas', 'larg', 'mod'].includes(i.t) ? i.t : 'geral', o: tx(i.o, 400), e: i.e === 'nao' || i.e === 'decidir' ? i.e : '', fita: tx(i.fita, 60), larga: tx(i.larga, 60) }));
   const tem = new Set(itens.map(i => i.id)); if (tem.size !== itens.length) erro();
   const mods = d.mods.map(m => {
     const med = x => ({ L: nu(x.L, 20000) || 0, A: nu(x.A, 20000) || 0, F: nu(x.F, 20000) || 0 });
-    return { s: tx(m.s, 6), n: tx(m.n, 80), ...med(m), T: m.T ? med(m.T) : undefined, v: nu(m.v, 200) ?? 1, nc: cont(m.nc), N: m.N ? cont(m.N) : undefined, foto: ft(m.foto), pc: (Array.isArray(m.pc) ? m.pc : erro()).slice(0, 2000).map(p => ({ n: tx(p.n, 80), q: nu(p.q, 5000) || 0, a: nu(p.a, 20000) || 0, b: nu(p.b, 20000) || 0, m: tem.has(p.m) ? p.m : erro(), f: tem.has(p.f) ? p.f : '', fa: nu(p.fa, 2) || 0, fb: nu(p.fb, 2) || 0, l: Array.isArray(p.l) ? [ei(p.l[0]), +p.l[1] || 0, ei(p.l[2]), +p.l[3] || 0] : [null, 0, null, 0], c: cl(p.c), e: p.e ? 1 : 0 })), fe: (Array.isArray(m.fe) ? m.fe : []).filter(f => tem.has(f.i)).map(f => ({ i: f.i, q: nu(f.q) || 0, c: cl(f.c) })) };
+    return { s: tx(m.s, 6), n: tx(m.n, 80), ...med(m), T: m.T ? med(m.T) : undefined, v: nu(m.v, 200) ?? 1, nc: cont(m.nc), N: m.N ? cont(m.N) : undefined, foto: ft(m.foto), d3: tres(m.d3), st: m.st === 'ok' || m.st === 'dif' ? m.st : undefined, pc: (Array.isArray(m.pc) ? m.pc : erro()).slice(0, 2000).map(p => ({ n: tx(p.n, 80), q: nu(p.q, 5000) || 0, a: nu(p.a, 20000) || 0, b: nu(p.b, 20000) || 0, m: tem.has(p.m) ? p.m : erro(), f: tem.has(p.f) ? p.f : '', fa: nu(p.fa, 2) || 0, fb: nu(p.fb, 2) || 0, l: Array.isArray(p.l) ? [ei(p.l[0]), +p.l[1] || 0, ei(p.l[2]), +p.l[3] || 0] : [null, 0, null, 0], c: cl(p.c), e: p.e ? 1 : 0 })), fe: (Array.isArray(m.fe) ? m.fe : []).filter(f => tem.has(f.i)).map(f => ({ i: f.i, q: nu(f.q) || 0, c: cl(f.c) })) };
   });
-  const o = { orcamentoMobcortes: 1, id: id(d.id), tipo: d.tipo === 'precos' ? d.tipo : undefined, cliente: tx(d.cliente, 60), ambiente: tx(d.ambiente, 60), data: /^\d{4}-\d\d-\d\d$/.test(d.data) ? d.data : hojeO(), foto: ft(d.foto), itens, mods, pct: Object.fromEntries(PCTS.map(([k]) => [k, nu(d.pct && d.pct[k], 1000)])), cond: Object.fromEntries(CONDS.map(([k]) => [k, tx(d.cond && d.cond[k])])), obs: tx(d.obs, 800), semValor: !!d.semValor };
+  const o = { orcamentoMobcortes: 1, id: id(d.id), tipo: d.tipo === 'precos' || d.tipo === 'mod' ? d.tipo : undefined, arq: d.arq ? 1 : undefined, origem: d.tipo === 'mod' ? tx(d.origem, 140) : undefined, varDe: d.tipo === 'mod' && d.varDe ? id(d.varDe) : undefined, cliente: tx(d.cliente, 60), ambiente: tx(d.ambiente, 60), data: /^\d{4}-\d\d-\d\d$/.test(d.data) ? d.data : hojeO(), foto: ft(d.foto), itens, mods, pct: Object.fromEntries(PCTS.map(([k]) => [k, nu(d.pct && d.pct[k], 1000)])), cond: Object.fromEntries(CONDS.map(([k]) => [k, tx(d.cond && d.cond[k])])), obs: tx(d.obs, 800), semValor: !!d.semValor };
   for (const x of contasO(o).itens) if (x.i.t !== 'geral' && x.i.q && x.i.s == null && x.S > 0) x.i.s = x.S; // a quantidade conhecida vale para as medidas com que o arquivo chegou
   return o;
 }
@@ -5822,7 +5833,7 @@ async function recebeOrcs(files) { // tira do anexo os arquivos de orcamento; de
     let d = null; if (/\.json$/i.test(f.name) && f.size < 3e7) try { const t = await f.text(); if (t.slice(0, 200).includes('"orcamentoMobcortes"')) d = JSON.parse(t); } catch { d = {}; }
     if (!d) { resto.push(f); continue; }
     try {
-      const o = limpaOrc(d); if (orcs.has(o.id) && !confirm(`O orçamento "${nomeO(orcs.get(o.id))}" já está salvo aqui, com os valores que você digitou. Trocar pelo do arquivo?`)) { orcAberto = o.id; } else { const ja = orcs.get(o.id); if (ja && ja.nv) o.nv = ja.nv; orcs.set(o.id, o); orcAberto = o.id; await guardaOrc(o, true); }
+      const o = limpaOrc(d); if (o.tipo) throw amigavel('este arquivo não é um orçamento.'); if (orcs.has(o.id) && !confirm(`O orçamento "${nomeO(orcs.get(o.id))}" já está salvo aqui, com os valores que você digitou. Trocar pelo do arquivo?`)) { orcAberto = o.id; } else { const ja = orcs.get(o.id); if (ja && ja.nv) o.nv = ja.nv; orcs.set(o.id, o); orcAberto = o.id; await guardaOrc(o, true); }
       $('erro').hidden = true; orcDesenhado = ''; vista = 'orcamento'; if (!resto.length) atualizar();
     } catch (e) { $('erro').textContent = `${f.name}: ${e.amigavel ? e.message : 'não consegui abrir este orçamento.'}`; $('erro').hidden = false; }
   }
@@ -5854,7 +5865,7 @@ function linhasMod(x) { // chapas uma a uma; o resto junto por assunto
 function cartaoO(o, c, k, cli) {
   const x = c.mods[k], m = x.m, soma = c.mods.reduce((s, y) => s + y.custo, 0), mats = [...new Set(x.l.filter(y => y.i.t === 'chapa' && !/ 6 mm/.test(y.i.n)).map(y => y.i.n))];
   const valor = cli ? (o.semValor ? '' : c.venda && soma ? rs(c.vendaMods[k]) : 'A definir') : rs(x.custo);
-  return `<div class="mo" data-mod="${k}"><div class="fo">${m.foto ? fotoO(k) : `<b>${esc(m.s)}</b>`}</div><div><div class="ti"><i>${esc(m.s)}</i><div><strong>${esc(m.n)}${m.v > 1 ? ` (${m.v} iguais)` : ''}</strong><small>${[medO(m), contaNc(m)].filter(Boolean).join(' · ')}</small><button class="fz" data-ajusta="${k}">Ajustar</button></div><b>${valor}</b></div>
+  return `<div class="mo" data-mod="${k}"><div class="fo">${m.foto ? fotoO(k) : `<b>${esc(m.s)}</b>`}</div><div><div class="ti"><i>${esc(m.s)}</i><div><strong>${esc(m.n)}${m.v > 1 ? ` (${m.v} iguais)` : ''}</strong><small>${[medO(m), contaNc(m)].filter(Boolean).join(' · ')}</small><button class="fz" data-ajusta="${k}">Ajustar</button>${m.d3 ? `<button class="fz" data-ficha="${esc(o.id)}|${k}">Ver em 3D</button>` : ''}${cli || !podeBanco(m) || m.st === 'dif' ? '' : `<button class="fz" data-salvab="${k}">${igualNoBanco(m, o.itens) ? 'No banco ✓' : 'Salvar no banco'}</button>`}</div><b>${valor}</b></div>${cli ? '' : estadoM(m, k)}
   ${cli ? `<div class="li"><span>${mats.map(esc).join(', ')}</span></div>` : linhasMod(x).map(([n, q, v, f, html]) => `<div class="li ${html ? 'lg' : ''} ${f ? 'fp' : ''}"><span>${html ? n : esc(n)}</span>${html ? '' : `<span class="num">${q}</span>`}${f ? `<button class="num falta-p bt-p" data-falta="mod.${k}">${v ? rs(v) + ' + falta\u00a0preço' : 'falta preço'}</button>` : `<span class="num">${rs(v)}</span>`}</div>`).join('')}</div></div>`;
 }
 function blocosO(o, c, cli) { // [{ id, html }] na ordem do papel; a pagina quebra entre eles
@@ -5941,14 +5952,157 @@ function mudaO(e) { // cada tecla: guarda o valor e refaz as contas
   guardaOrc(o); pintaOrc();
 }
 // ---------- lista e banco de modulos ----------
-const bancoMods = () => soOrcs().flatMap(o => { const c = contasO(o); return o.mods.map((m, k) => ({ o, m, custo: c.mods[k].custo, falta: c.mods[k].falta })); }).filter(x => x.m.pc.length && (x.m.L || x.m.A));
-const cartoesBanco = () => { const q = sem(buscaBanco), l = bancoMods(), a = l.filter(x => !q || sem([x.m.n, x.m.s, nomeO(x.o), medO(x.m)].join(' ')).includes(q)); return a.length ? `<ul class="cartoes">${a.map(x => `<li><button data-banco="${esc(x.o.id)}|${x.o.mods.indexOf(x.m)}"><i>${x.m.foto ? `<img src="${x.m.foto}" alt="" loading="lazy">` : esc(x.m.s)}</i><strong>${esc(x.m.n)}</strong><small>${medO(x.m)}</small><small>${esc(nomeO(x.o))} · ${esc(x.m.s)}</small><b>${rs(x.custo)}${x.falta ? ' <small class="falta-p">falta preço</small>' : ''}</b></button></li>`).join('')}</ul>` : `<p class="nota">${l.length ? 'Nenhum módulo com esse nome.' : 'O banco se enche sozinho com os módulos dos orçamentos salvos.'}</p>`; };
+// Cada modulo salvo e um registro proprio (tipo 'mod'): um orcamento de um modulo so, com os itens que ele usa.
+// Regra do dono (23/12/2026): modulo igual e salvo uma vez so; parecido com um detalhe diferente e variacao, com a diferenca escrita na observacao.
+const modsBanco = (arq = false) => [...orcs.values()].filter(r => r.tipo === 'mod' && !!r.arq === arq && r.mods[0]);
+const podeBanco = m => m.pc.length > 0 && !!(m.L || m.A);
+function assaMod(m) { // o modulo na medida e na quantidade em que esta agora vira a medida de origem
+  const T = m.T || m, v = { ...m, v: 1 }, ps = pecasOrc(v), mudouN = ['porta', 'gaveta', 'prat'].some(c => vezesDe(m, c) !== 1), arred = x => Math.round(x * 100) / 100;
+  const r = { ...structuredClone(m), L: T.L, A: T.A, F: T.F, T: undefined, N: undefined, v: 1, nc: { ...m.nc, ...m.N }, pc: ps.map(p => ({ ...p, l: [...p.l], a: arred(p.a), b: arred(p.b) })), fe: m.fe.map(f => ({ ...f, q: usoDe({ ...v, fe: [f] }, []).get(f.i) || 0 })) };
+  if (r.d3) r.d3 = mudouN ? undefined : { ...r.d3, p: esticado(m).map(({ i, b, t, n }) => ({ i, b: b.map(q => q.map(arred)), t, n })) }; return r;
+}
+const matDe = itens => { const p = new Map(itens.map(i => [i.id, i])); return id => p.get(id) || { n: '', un: '' }; };
+const assinados = new WeakMap(); // assinatura: medidas, pecas com chapa e fita, e ferragens. Nome e foto nao contam
+function assina(m, itens) {
+  const mat = matDe(itens), pc = new Map(), fe = new Map(), soma = (M, k, q) => M.set(k, Math.round(((M.get(k) || 0) + q) * 100) / 100);
+  for (const p of m.pc) { const deita = p.a >= p.b, [x, y, fx, fy] = deita ? [p.a, p.b, p.fa, p.fb] : [p.b, p.a, p.fb, p.fa]; if (p.q) soma(pc, [Math.round(x), Math.round(y), fx, fy, p.e, chaveP(mat(p.m))].join('/'), p.q); }
+  for (const f of m.fe) if (f.q) soma(fe, chaveP(mat(f.i)), f.q);
+  return JSON.stringify([[m.L, m.A, m.F].map(Math.round), [...pc].sort(), [...fe].sort()]);
+}
+const assinaR = r => { const m = r.mods[0]; if (!assinados.has(m)) assinados.set(m, assina(m, r.itens)); return assinados.get(m); };
+const igualNoBanco = (m, itens, l = [...modsBanco(), ...modsBanco(true)]) => { const a = assina(assaMod(m), itens); return l.find(r => assinaR(r) === a); };
+function difMod(m, itens, n, itensN) { // o que o modulo m tem de diferente do modulo n, em palavras
+  const l = [], A = matDe(itens), B = matDe(itensN), fr = (x, y, u) => `${qtO(x)} ${u}${x > 1 ? 's' : ''} em vez de ${qtO(y)}`;
+  for (const [k, r] of [['porta', 'porta'], ['gaveta', 'gaveta'], ['prat', 'prateleira']]) { const x = m.nc[k] || 0, y = n.nc[k] || 0; if (x !== y) l.push(x && y ? fr(x, y, r) : x ? `com ${qtO(x)} ${r}${x > 1 ? 's' : ''}` : `sem ${r}`); }
+  for (const [k, r] of [['L', 'largura'], ['A', 'altura'], ['F', 'fundo']]) if (Math.round(m[k]) !== Math.round(n[k])) l.push(`${r} ${fmt(Math.round(m[k]))} em vez de ${fmt(Math.round(n[k]))} mm`);
+  const junta = (de, M) => { const r = new Map(); for (const [i, q] of de) { const x = M(i), k = chaveP(x); r.set(k, { n: x.n, un: x.un, q: Math.round(((r.get(k) || { q: 0 }).q + q) * 10) / 10 }); } return r; };
+  const compara = (a, b, conta) => {
+    const so = [...a].filter(([k]) => !b.has(k)).map(x => x[1]), sai = [...b].filter(([k]) => !a.has(k)).map(x => x[1]);
+    for (const x of so) { const k = sai.findIndex(y => sem(y.n.split(' ')[0]) === sem(x.n.split(' ')[0])); if (k >= 0) l.push(`${x.n} em vez de ${sai.splice(k, 1)[0].n}`); else l.push(`com ${x.n}`); }
+    for (const y of sai) l.push(`sem ${y.n}`);
+    if (conta) for (const [k, x] of a) if (b.has(k) && b.get(k).q !== x.q) l.push(`${x.n}: ${qtO(x.q)} em vez de ${qtO(b.get(k).q)}`);
+  };
+  compara(junta(m.pc.filter(p => p.q).map(p => [p.m, 0]), A), junta(n.pc.filter(p => p.q).map(p => [p.m, 0]), B));
+  const fer = (x, M) => x.fe.filter(f => f.q && !/parafuso|bucha|furo/i.test(M(f.i).n)).map(f => [f.i, f.q]); compara(junta(fer(m, A), A), junta(fer(n, B), B), true);
+  if (!l.length) { const ch = (p, M) => [Math.round(Math.max(p.a, p.b)), Math.round(Math.min(p.a, p.b)), p.q, chaveP(M(p.m))].join(), tem = new Set(n.pc.map(p => ch(p, B))), d = [...new Set(m.pc.filter(p => !tem.has(ch(p, A))).map(p => p.n))]; l.push(d.length ? `medida diferente em: ${d.slice(0, 5).join(', ')}` : 'fita ou quantidade de peças diferente'); }
+  const t = l.join('; '); return t[0].toUpperCase() + t.slice(1);
+}
+function parecidoNoBanco(m, itens) { // o mais parecido, se houver: mesmo tamanho aproximado e mesma divisao, ou mesmo nome
+  const perto = (n, t) => ['L', 'A', 'F'].every(k => Math.abs(m[k] - n[k]) <= t * Math.max(m[k], n[k], 1)), dn = n => ['porta', 'gaveta', 'prat'].reduce((s, k) => s + Math.abs((m.nc[k] || 0) - (n.nc[k] || 0)), 0);
+  return modsBanco().map(r => ({ r, n: r.mods[0] })).filter(({ n }) => sem(n.n) === sem(m.n) && perto(n, .35) || !dn(n) && perto(n, .05) || dn(n) <= 1 && perto(n, .03)).map(x => ({ ...x, t: difMod(m, itens, x.n, x.r.itens) })).sort((a, b) => a.t.length - b.t.length)[0];
+}
+function novoMod(o, m) { // o registro que vai para o banco
+  const r = trazModulo(assaMod(m), o, { id: '', itens: [], mods: [] });
+  return limpaOrc({ orcamentoMobcortes: 1, id: 'm' + novoPid(), tipo: 'mod', cliente: '', ambiente: '', data: hojeO(), itens: r.novos, mods: [r.m], pct: {}, cond: {}, origem: `${nomeO(o)} · ${m.s}` });
+}
+const poeNoBanco = r => { orcs.set(r.id, r); return guardaOrc(r, true); };
+const foraDoBanco = () => { const l = [...modsBanco(), ...modsBanco(true)]; return soOrcs().flatMap(o => o.mods.filter(m => podeBanco(m) && m.st !== 'dif' && !igualNoBanco(m, o.itens, l)).map(m => ({ o, m }))); };
+async function guardaTodos() {
+  let novos = 0, vars = 0, iguais = 0;
+  for (const { o, m } of foraDoBanco()) { if (igualNoBanco(m, o.itens)) { iguais++; continue; } const r = novoMod(o, m), p = parecidoNoBanco(r.mods[0], r.itens); if (p) { r.varDe = p.r.varDe || p.r.id; r.obs = p.t; vars++; } else novos++; await poeNoBanco(r); }
+  orcDesenhado = ''; pintaOrc(); recado([`${novos + vars} módulos salvos no banco`, vars ? `${vars} como variação, com a diferença escrita` : '', iguais ? `${iguais} iguais não foram repetidos` : ''].filter(Boolean).join('. ') + '.');
+}
+function custoMod(r, salvos) { // so a parte do modulo, com o ultimo preco de cada material; a chapa entra pela area usada mais a perda normal
+  const u = usoDe(r.mods[0], r.itens); let custo = 0, falta = 0;
+  for (const i of r.itens) { const S = u.get(i.id); if (!S || i.e) continue; const x = sem(i.un) !== 'verba' && salvos.get(chaveP(i)), p = x ? x.p : i.p; if (p == null) falta++; else custo += p * (i.t === 'chapa' ? S / (CHAPA_M2 * APROVEITA) : S * (i.r || (i.un === 'metro' ? 1.1 : 1))); }
+  return { custo: cent(custo), falta };
+}
+function bancoMods() { // cada modulo seguido das variacoes dele
+  const s = precosSalvos(), l = modsBanco().sort((a, b) => a.mods[0].n.localeCompare(b.mods[0].n, 'pt-BR', { numeric: true })), tem = new Set(l.map(r => r.id)), base = l.filter(r => !r.varDe || !tem.has(r.varDe));
+  return base.flatMap(b => [b, ...l.filter(r => r.varDe === b.id && r !== b)]).map(r => ({ o: r, m: r.mods[0], vari: tem.has(r.varDe), ...custoMod(r, s) }));
+}
+const minis3 = new WeakMap(), mini3 = m => { if (!minis3.has(m)) minis3.set(m, desenhoMovel(modelo3(m), { rx: 18, ry: -32, ab: 0, ex: 0, justo: true, numeros: false, volume: true })); return minis3.get(m); };
+const naDuvida = m => !!(m.d3 && m.d3.sup && m.st !== 'ok');
+const cartoesBanco = () => { const q = sem(buscaBanco), l = bancoMods(), a = l.filter(x => !q || sem([x.m.n, x.m.s, x.o.origem, x.o.obs, medO(x.m)].join(' ')).includes(q)); return a.length ? `<ul class="cartoes">${a.map(x => `<li><button data-ficha="${esc(x.o.id)}|0"><i>${x.m.foto ? `<img src="${x.m.foto}" alt="" loading="lazy">` : x.m.d3 ? mini3(x.m) : esc(x.m.s)}</i><strong>${esc(x.m.n)}</strong><small>${medO(x.m)}</small><small>${esc(contaNc(x.m))}</small>${x.o.obs ? `<span class="var">${x.vari ? '<b>Variação.</b> ' : ''}${esc(x.o.obs)}</span>` : ''}${x.m.st === 'dif' ? '<small class="conf">Vai ser projetado</small>' : naDuvida(x.m) ? '<small class="conf">Desenho a conferir</small>' : ''}<b>${rs(x.custo)}${x.falta ? ' <small class="falta-p">falta preço</small>' : ''}</b></button></li>`).join('')}</ul>` : `<p class="nota">${l.length ? 'Nenhum módulo com esse nome.' : 'O banco ainda está vazio. Dentro de um orçamento, toque em "Salvar no banco" no módulo.'}</p>`; };
+// ---------- modulo em 3D ----------
+function esticado(m) { // as pecas na medida de agora: a espessura das chapas fica, o resto estica
+  const T = m.T || m, ps = m.d3.p.map(p => ({ ...p, b: p.b.map(q => [...q]) })), tudo = ps.flatMap(p => p.b), o = [0, 2, 4].map(i => Math.min(...tudo.map(b => b[i])));
+  for (const b of tudo) b.forEach((v, i) => { b[i] = v - o[i >> 1]; });
+  [m.L, m.A, m.F].forEach((de, k) => {
+    const vai = [T.L, T.A, T.F][k] - de; if (!de || !vai) return;
+    const l = [...new Set(tudo.flatMap(b => [b[2 * k], b[2 * k + 1]]))].sort((a, b) => a - b), dura = tudo.filter(b => b[2 * k + 1] - b[2 * k] < 40), mole = l.slice(1).map((z, i) => !dura.some(b => b[2 * k] < z - .01 && b[2 * k + 1] > l[i] + .01)), soma = l.slice(1).reduce((s, z, i) => s + (mole[i] ? z - l[i] : 0), 0); if (!soma) return;
+    const f = Math.max(.05, (soma + vai) / soma), novo = new Map([[l[0], l[0]]]); l.slice(1).forEach((z, i) => novo.set(z, novo.get(l[i]) + (z - l[i]) * (mole[i] ? f : 1)));
+    for (const b of tudo) { b[2 * k] = novo.get(b[2 * k]); b[2 * k + 1] = novo.get(b[2 * k + 1]); }
+  });
+  return ps;
+}
+function modelo3(m) {
+  const ps = esticado(m), junta = l => l[0].map((_, i) => Math[i % 2 ? 'max' : 'min'](...l.map(b => b[i]))), lim = junta(ps.flatMap(p => p.b)), W = lim[1], H = lim[3], D = lim[5], ng = new Set(ps.map(p => /^g/i.test(p.t || '') && p.t.slice(1)).filter(Boolean)).size;
+  const caixas = ps.map(p => {
+    const b = junta(p.b), nome = p.i >= 0 && m.pc[p.i] ? m.pc[p.i].n : p.n || 'Peça', t = [0, 2, 4].map(i => b[i + 1] - b[i]), i = t.indexOf(Math.min(...t)), c = { p: { desc: nome }, nome, b, e: [0, 0, 0], e2: [0, 0, 0], porta: 0, partes: p.b.length > 1 ? p.b : undefined };
+    c.e[i] = (b[2 * i] + b[2 * i + 1] - [W, H, D][i]) / 2 * (i === 2 ? 1.6 : .8);
+    if (/^p/.test(p.t || '')) { c.frente = true; if (i === 2 && p.t !== 'pc' && b[5] > D / 2) { c.porta = p.t === 'pe' ? -1 : 1; c.lim = 90; } }
+    if (/^g/i.test(p.t || '')) { c.gav = +p.t.slice(1); c.frente = p.t[0] === 'G'; c.abre = (c.gav + 1) / ng; c.e = [0, ((ng - 1) / 2 - c.gav) * 60, D * .9]; }
+    return c;
+  });
+  return { W, H, D, P: D, T: 15, caixas, ok: [], sup: [], fora: [], unidades: 1 };
+}
+let p3 = null, pinta3Ja = 0; // o que esta no palco: { M, rx, ry, ab, ex, raio, sel }
+function pinta3() {
+  cancelAnimationFrame(pinta3Ja); pinta3Ja = requestAnimationFrame(() => {
+    const e = $('fundoOrc').querySelector('.palco3'); if (!e || !p3) return; const { width: w, height: h } = e.getBoundingClientRect(); if (!w) return;
+    e.innerHTML = desenhoMovel(p3.M, { rx: p3.rx, ry: p3.ry, ab: p3.ab, ex: p3.ex / 100, sel: p3.sel, raio: p3.raio, numeros: false, volume: true, tela: { w, h } });
+    const c = p3.sel, t = c && [0, 2, 4].map(i => Math.round(c.b[i + 1] - c.b[i])).sort((a, b) => b - a); e.nextElementSibling.textContent = c ? `${c.nome} · ${t.map(v => fmt(v)).join(' × ')} mm` : 'Arraste para girar. Toque numa peça para ver o nome.';
+  });
+}
+function ligaPalco() {
+  const j = $('fundoOrc'); let d = null;
+  j.addEventListener('pointerdown', e => { const s = e.target.closest('.palco3'); if (!s || !p3) return; d = { x: e.clientX, y: e.clientY, rx: p3.rx, ry: p3.ry, andou: false, i: e.target.closest('[data-i]')?.dataset.i }; s.setPointerCapture(e.pointerId); });
+  j.addEventListener('pointermove', e => { if (!d || !p3) return; const x = e.clientX - d.x, y = e.clientY - d.y; if (!d.andou && Math.hypot(x, y) < 6) return; d.andou = true; p3.ry = d.ry + x * .5; p3.rx = Math.max(-60, Math.min(80, d.rx + y * .4)); pinta3(); });
+  j.addEventListener('pointerup', () => { if (d && p3 && !d.andou) { const c = p3.M.caixas[d.i]; p3.sel = c === p3.sel ? null : c || null; pinta3(); } d = null; }); j.addEventListener('pointercancel', () => { d = null; });
+}
+// ---------- desenho sugerido: "Aderir o modulo" ou "Modulo diferente" (dono, 23/12/2026) ----------
+const botoesSt = k => `<button data-st="ok|${k}">Aderir o módulo</button><button data-st="dif|${k}">Módulo diferente</button>`;
+const estadoM = (m, k) => !(m.d3 && m.d3.sup) ? '' : `<div class="sug-o">${m.st === 'ok' ? `<span>Módulo aderido ✓</span><button data-st="|${k}">Mudar</button>` : m.st === 'dif' ? `<span>Módulo diferente: vai ser projetado.</span><button data-st="|${k}">Mudar</button>` : `<span>Desenho sugerido.</span>${botoesSt(k)}`}</div>`;
+function poeSt(o, k, st) { // vale para o orcamento, para o banco e para os modulos iguais
+  const a = assina(assaMod(o.mods[k]), o.itens); for (const x of [...soOrcs(), ...modsBanco()]) { let mudou = false; for (const m of x.mods) if (m.d3 && m.d3.sup && (x === o && m === o.mods[k] || assina(assaMod(m), x.itens) === a)) { m.st = st || undefined; mudou = true; } if (mudou) guardaOrc(x, true); }
+}
+// ---------- ficha e salvar ----------
+function janelaFicha(id, k) {
+  const o = orcs.get(id), m = o && o.mods[k]; if (!m) return; janO = janP = null; const banco = o.tipo === 'mod', mat = matDe(o.itens), c = banco ? custoMod(o, precosSalvos()) : contasO(o).mods[k], ps = pecasOrc({ ...m, v: 1 }).filter(p => p.q), mae = banco && o.varDe && orcs.get(o.varDe), giro = p3 && p3.de === id + '|' + k ? p3 : null;
+  p3 = m.d3 ? giro || { de: id + '|' + k, M: modelo3(m), rx: 18, ry: -32, ab: 0, ex: 0, raio: false, sel: null } : null;
+  abreJan(`${cabJan(banco ? 'Banco de módulos' : 'Módulo do orçamento', m.n)}<div class="ficha-b">${m.d3 ? `<div class="palco3" role="img" aria-label="Módulo em 3D"></div><p class="diz3"></p><div class="manda3"><label>Abrir<input type="range" min="0" max="105" value="${p3.ab}" data-p3="ab"></label><label>Separar as peças<input type="range" min="0" max="100" value="${p3.ex}" data-p3="ex"></label><button class="btn btn-claro" data-raio aria-pressed="${p3.raio}">Raio-x</button></div>${m.d3.o ? `<p class="nota">${esc(m.d3.o)}</p>` : ''}${m.T ? '<p class="nota">O desenho foi esticado para a medida deste orçamento.</p>' : ''}` : ''}
+  ${m.foto ? `<img class="foto-b" src="${m.foto}" alt="">` : ''}
+  <p style="margin-top:14px"><strong>${medO(m)}</strong>${contaNc({ ...m, v: 1 }) ? ' · ' + esc(contaNc({ ...m, v: 1 })) : ''}</p><p>Custo ${banco ? 'aproximado' : 'neste orçamento'}: <strong>${rs(c.custo)}</strong>${c.falta ? ' <span class="falta-p">falta preço</span>' : ''}</p>
+  ${m.d3 && m.d3.sup ? `<div class="aviso">${m.st === 'ok' ? 'Módulo aderido: o desenho vale.' : m.st === 'dif' ? 'Módulo diferente: o projeto dele ainda vai ser feito.' : 'O desenho deste módulo é uma sugestão, feita pela lista de peças e pelo desenho do arquiteto. Ele serve?'}</div><div class="acoes-o">${m.st ? `<button class="btn btn-claro" data-st="|${k}" data-de="${esc(id)}">Mudar a resposta</button>` : `<button class="btn btn-cobre" data-st="ok|${k}" data-de="${esc(id)}">Aderir o módulo</button><button class="btn btn-claro" data-st="dif|${k}" data-de="${esc(id)}">Módulo diferente</button>`}</div>` : ''}
+  ${banco ? `<label class="campo">Nome<input type="text" data-bk="n" value="${esc(m.n)}"></label><label class="campo">${mae ? `Variação de "${esc(mae.mods[0].n)}". O que muda` : 'Observação'}<textarea data-bk="obs" maxlength="800">${esc(o.obs)}</textarea></label>` : ''}
+  <details><summary>Peças (${qtO(ps.reduce((s, p) => s + p.q, 0))})</summary><table>${ps.map(p => `<tr><td>${esc(p.n)}<small>${esc(mat(p.m).n)}</small></td><td>${qtO(p.q)} × ${fmt(Math.round(p.a))} × ${fmt(Math.round(p.b))}</td></tr>`).join('')}</table></details>
+  ${m.fe.some(f => f.q) ? `<details><summary>Ferragens e outros</summary><table>${m.fe.filter(f => f.q).map(f => `<tr><td>${esc(mat(f.i).n)}</td><td>${qtO(Math.round(f.q * 100) / 100)} ${esc(mat(f.i).un)}</td></tr>`).join('')}</table></details>` : ''}
+  ${banco && o.origem ? `<p class="nota">Veio de ${esc(o.origem)}.</p>` : ''}<div class="acoes-o">${banco ? `<button class="btn btn-cobre" data-banco="${esc(id)}|0">Pôr no orçamento</button><button class="btn btn-claro" data-arqb="${esc(id)}">Arquivar</button>` : `${podeBanco(m) && m.st !== 'dif' ? `<button class="btn btn-cobre" data-salvab="${k}">${igualNoBanco(m, o.itens) ? 'No banco ✓' : 'Salvar no banco'}</button>` : ''}<button class="btn btn-claro" data-ajusta="${k}">Ajustar medida e preço</button>`}</div></div>`); pinta3();
+}
+let janS = null; // { o, r, p } modulo a caminho do banco e o parecido que ja esta la
+function janelaSalva(o, k) {
+  const m = o.mods[k], ja = igualNoBanco(m, o.itens); janO = janP = p3 = null;
+  if (ja && ja.arq) { ja.arq = undefined; guardaOrc(ja, true); refazO(); recado(`${ja.mods[0].n} estava arquivado e voltou para o banco.`); }
+  if (ja) { janS = null; abreJan(`${cabJan('Banco de módulos', 'Já está no banco')}<p style="margin-top:12px">Este módulo é igual a <strong>${esc(ja.mods[0].n)}</strong>, que já está salvo. Igual não se repete: no orçamento, use o campo "Módulos iguais" para pôr mais de um.</p><div class="acoes-o"><button class="btn btn-cobre" data-ficha="${esc(ja.id)}|0">Ver no banco</button><button class="btn btn-claro" data-fecha>Fechar</button></div>`); return; }
+  const r = novoMod(o, m), p = parecidoNoBanco(r.mods[0], r.itens); janS = { o, r, p };
+  abreJan(`${cabJan('Banco de módulos', p ? 'Parecido com um que já existe' : 'Salvar módulo no banco')}<div class="ficha-b">${p ? `<p style="margin-top:12px">Parecido com <strong>${esc(p.n.n)}</strong> (${medO(p.n)}). Confira o que muda:</p>` : ''}<label class="campo">Nome<input type="text" id="svN" maxlength="80" value="${esc(r.mods[0].n)}"></label><label class="campo">${p ? 'O que muda' : 'Observação, se quiser'}<textarea id="svO" maxlength="800">${esc(p ? p.t : '')}</textarea></label><div class="acoes-o">${p ? '<button class="btn btn-cobre" data-sv="var">Salvar como variação</button><button class="btn btn-claro" data-sv="novo">É outro módulo</button><button class="btn btn-claro" data-sv="troca">Trocar o que está no banco</button>' : '<button class="btn btn-cobre" data-sv="novo">Salvar no banco</button>'}</div></div>`);
+}
+function cliqueBanco(e) { // cliques do banco, na lista, na folha e na janela
+  const t = q => e.target.closest(q), f = t('[data-ficha]'), sb = t('[data-salvab]'), sv = t('[data-sv]'), st = t('[data-st]'), aq = t('[data-arqb]'), naJan = !!t('#fundoOrc');
+  if (f) { const [id, k] = f.dataset.ficha.split('|'); janelaFicha(id, +k); return true; }
+  if (t('[data-raio]') && p3) { p3.raio = !p3.raio; t('[data-raio]').setAttribute('aria-pressed', p3.raio); pinta3(); return true; }
+  if (sb) { janelaSalva(orcs.get(orcAberto), +sb.dataset.salvab); return true; }
+  if (naJan && t('[data-ajusta]')) { const o = orcs.get(orcAberto), k = +t('[data-ajusta]').dataset.ajusta; p3 = null; janelaMod(o, k, structuredClone(o.mods[k])); return true; }
+  if (aq) { const r = orcs.get(aq.dataset.arqb); r.arq = 1; guardaOrc(r, true); fechaJan(); refazO(); recado(`${r.mods[0].n} foi para os arquivados. Dá para voltar quando quiser.`); return true; }
+  if (st) { const [v, k] = st.dataset.st.split('|'), o = orcs.get(st.dataset.de || orcAberto); poeSt(o, +k, v); if (naJan) janelaFicha(o.id, +k); refazO(); recado(v === 'ok' ? 'Módulo aderido.' : v === 'dif' ? 'Marcado como diferente: vai ser projetado.' : 'Pode escolher de novo.'); return true; }
+  if (sv && janS) {
+    const { r, p } = janS, n = $('svN').value.trim(), obs = $('svO').value.trim(), como = sv.dataset.sv; if (!n) { $('svN').focus(); return true; } if (como === 'var' && !obs) { $('svO').focus(); return true; }
+    r.mods[0].n = n; r.obs = obs; if (como === 'var') r.varDe = p.r.varDe || p.r.id;
+    if (como === 'troca') { if (!confirm(`Trocar "${p.n.n}" do banco por este? O que está lá sai.`)) return true; r.id = p.r.id; r.nv = p.r.nv; r.varDe = p.r.varDe; r.obs = p.r.obs; }
+    poeNoBanco(r); janS = null; fechaJan(); refazO(); recado(`${n} está no banco de módulos${como === 'var' ? ', como variação' : ''}.`); return true;
+  }
+  return false;
+}
+document.addEventListener('change', e => { const c = e.target.dataset && e.target.dataset.bk, r = c && p3 !== undefined && orcs.get(($('fundoOrc').querySelector('[data-arqb]') || { dataset: {} }).dataset.arqb); if (!r) return; const v = e.target.value.trim(); if (c === 'n') { if (!v) { e.target.value = r.mods[0].n; return; } r.mods[0].n = v.slice(0, 80); } else r.obs = v.slice(0, 800); guardaOrc(r, true); if (!orcs.has(orcAberto)) { orcDesenhado = ''; pintaOrc(); } });
 function listaOrcs(area) {
+  const guardados = [...orcs.values()].filter(o => !o.tipo && o.arq), mb = modsBanco(true), fora = foraDoBanco().length;
   const l = soOrcs().sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
   area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="tabela">Tabela de preços</button><button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
-  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-exclui="${esc(o.id)}">Excluir</button></div></li>`; }).join('')}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.'}</div>`}
+  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-arq="${esc(o.id)}">Arquivar</button></div></li>`; }).join('')}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.'}</div>`}
+  ${guardados.length ? `<details class="arq-o"><summary>Orçamentos arquivados (${guardados.length})</summary><ul>${guardados.map(o => `<li><strong>${esc(nomeO(o))}</strong><button data-volta="${esc(o.id)}">Voltar para a lista</button><button class="limpar" data-exclui="${esc(o.id)}">Excluir</button></li>`).join('')}</ul></details>` : ''}
   <p class="nota">${cofre && cofreAberto ? 'Por enquanto, quem abre esta página vê e edita estes orçamentos.' : cofre ? 'Os orçamentos aparecem em todos os aparelhos em que você abriu o seu link particular. Não passe esse link para clientes: ele mostra os custos.' : 'Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo.' + (NUVEM ? '' : '')}</p>
-  <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Escolha um módulo já feito, mude largura, altura ou fundo, e o custo se refaz.</p><div id="cartoesBanco">${cartoesBanco()}</div></div></div>`;
+  <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Toque num módulo para girar, abrir as portas e ver as peças. Num orçamento, mude largura, altura ou fundo e o custo se refaz.</p>${fora ? `<button class="btn btn-claro todos-b" data-faz="todos">Salvar no banco ${fora > 1 ? `os ${fora} módulos` : 'o módulo'} dos orçamentos que ainda não ${fora > 1 ? 'estão' : 'está'} aqui</button>` : ''}<div id="cartoesBanco">${cartoesBanco()}</div>${mb.length ? `<details class="arq-o"><summary>Módulos arquivados (${mb.length})</summary><ul>${mb.map(r => `<li><strong>${esc(r.mods[0].n)}</strong><small>${medO(r.mods[0])}</small><button data-volta="${esc(r.id)}">Voltar para o banco</button></li>`).join('')}</ul></details>` : ''}</div></div>`;
 }
 // ---------- tabela de precos: o ultimo preco digitado de cada material, para o proximo orcamento ja vir com ele ----------
 const TABELA = 'tabela-precos';
@@ -5995,7 +6149,7 @@ function trazModulo(m, de, para) { // copia o modulo com os itens (e os precos) 
     const x = cd.itens.find(y => y.i.id === id); if (!x) return '';
     const ja = [...para.itens, ...novos].find(i => i.t === x.i.t && chaveI(i) === chaveI(x.i)); if (ja) { troca.set(id, ja.id); return ja.id; }
     let nid = id, n = 2; while ([...para.itens, ...novos].some(i => i.id === nid)) nid = `${id}-${n++}`; troca.set(id, nid);
-    const i = { ...x.i, id: nid, novoP: undefined, q: null, s: null, qm: null, r: x.S > 0 && x.q && x.i.t !== 'chapa' ? x.q / x.S : null, e: '' }; poeSalvo(i, salvosP); novos.push(i); i.fita = pega(x.i.fita); i.larga = pega(x.i.larga); return nid;
+    const i = { ...x.i, id: nid, novoP: undefined, q: null, s: null, qm: null, r: de.tipo === 'mod' ? x.i.r : x.S > 0 && x.q && x.i.t !== 'chapa' ? x.q / x.S : null, e: '' }; poeSalvo(i, salvosP); novos.push(i); i.fita = pega(x.i.fita); i.larga = pega(x.i.larga); return nid;
   };
   m.pc.forEach(p => { p.m = pega(p.m); p.f = pega(p.f); }); m.fe = m.fe.map(f => ({ ...f, i: pega(f.i) }));
   for (const x of cd.itens) if (AUTOS.includes(x.i.t) && !(para.itens.some(i => i.t === x.i.t && !novos.includes(i)))) pega(x.i.id); // corte, colagem e furacao tambem vem, se ele ainda nao cobra
@@ -6007,7 +6161,7 @@ function orcNovo() {
 }
 // ---------- janela do modulo ----------
 let janO = null; // { o, k, m, novos } k = -1: modulo novo
-const fechaJan = () => { const p = janP; if (p && document.activeElement && $('fundoOrc').contains(document.activeElement)) document.activeElement.blur(); $('fundoOrc').hidden = true; janO = janP = null; if (p) setTimeout(() => { if (vista === 'orcamento' && orcs.has(orcAberto)) refazO(); }); document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = false; }); };
+const fechaJan = () => { p3 = null; const p = janP; if (p && document.activeElement && $('fundoOrc').contains(document.activeElement)) document.activeElement.blur(); $('fundoOrc').hidden = true; janO = janP = null; if (p) setTimeout(() => { if (vista === 'orcamento' && orcs.has(orcAberto)) refazO(); }); document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = false; }); };
 function abreJan(html) { const j = $('fundoOrc'); j.firstElementChild.innerHTML = html; j.hidden = false; document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = true; }); j.firstElementChild.scrollTop = 0; const f = j.querySelector('[data-fecha]'); if (f) f.focus(); }
 const cabJan = (e, t) => `<div class="modal-cab"><div><div class="eyebrow">${e}</div><h2>${esc(t)}</h2></div><button data-fecha title="Fechar" aria-label="Fechar">×</button></div>`;
 function comModulo() { const { o, k, m, novos, precos } = janO, mods = [...o.mods]; if (k < 0) mods.push(m); else mods[k] = m; const c = contasO({ ...o, itens: [...o.itens, ...novos].map(i => i.id in precos ? { ...i, p: precos[i.id] } : i), mods }); return { c, x: c.mods[k < 0 ? mods.length - 1 : k] }; }
@@ -6027,7 +6181,7 @@ function janelaMod(o, k, m, novos = []) {
   ${[['porta', 'Portas'], ['gaveta', 'Gavetas'], ['prat', 'Prateleiras']].filter(([c]) => m.nc[c]).map(([c, n]) => num(n, 'N.' + c, m.N && m.N[c] != null ? m.N[c] : m.nc[c])).join('')}${num('Módulos iguais', 'v', m.v || 1)}
   ${usa.map(id => `<div class="largo ch-p"><label class="campo">Chapa: ${esc((itens.find(i => i.id === id) || {}).n || '')}<select data-chapa="${esc(id)}">${chapas.map(i => `<option value="${esc(i.id)}" ${i.id === id ? 'selected' : ''}>${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>`).join('')}${outras.length ? `<optgroup label="Da tabela de preços">${outras.map(([k, i]) => `<option value="tab|${esc(k)}">${esc(i.n)} · ${rs(i.p)}</option>`).join('')}</optgroup>` : ''}</select></label><label class="campo">Preço por chapa${preco(itens.find(i => i.id === id) || { id, n: '' })}</label></div>`).join('')}</div>
   ${faltam.length ? `<h3>Falta o preço destes itens do módulo</h3><ul class="precos">${faltam.map(x => `<li><div><strong>${esc(x.i.n)}</strong><small>${nBR(x.uso, x.i.un === 'un' || x.i.un === 'par' || x.i.un === 'conjunto' || x.i.un === 'verba' ? 0 : 1)} ${esc(x.uso > 1 ? varios(x.i.un) : x.i.un)} neste módulo${salvos.has(chaveP(x.i)) && x.i.un !== 'verba' ? ` · último preço: ${rs(salvos.get(chaveP(x.i)).p)}` : ''}</small></div><label>Preço por ${esc(x.i.un)}${preco(x.i)}</label></li>`).join('')}</ul><p class="nota">O preço vale para o orçamento todo e fica cadastrado para os próximos.</p>` : ''}
-  <div class="conta-o" role="status"></div><div class="av-o"></div><p class="nota">Largura, altura e fundo mudam as peças, a fita, o corte e as dobradiças. É conta para orçar, não lista de corte. O desenho continua o do módulo de origem.</p>
+  <div class="conta-o" role="status"></div><div class="av-o"></div><p class="nota">Largura, altura e fundo mudam as peças, a fita, o corte e as dobradiças. É conta para orçar, não lista de corte. A foto continua a do módulo de origem.</p>
   <div class="acoes-o"><button class="btn btn-cobre" data-jan="ok">${k < 0 ? 'Pôr no orçamento' : 'Guardar'}</button>${k >= 0 ? '<button class="btn btn-claro" data-jan="dobra">Duplicar</button><button class="btn btn-claro" data-jan="foto">Trocar foto</button><button class="btn-link limpar" data-jan="tira">Tirar do orçamento</button>' : ''}</div>`); pintaConta();
 }
 function escolheMod() { janO = null; abreJan(`${cabJan('Banco de módulos', 'Escolha um módulo')}<input type="search" id="buscaJan" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"><div id="cartoesJan">${cartoesBanco()}</div>`); }
@@ -6039,6 +6193,7 @@ function usaBanco(chave) { // escolheu no banco: vai para o orcamento aberto, ou
   abreJan(`${cabJan('Banco de módulos', m.n)}<p class="nota">Em qual orçamento?</p><div class="acoes-o"><button class="btn btn-cobre" data-para="novo|${esc(chave)}">+ Novo orçamento</button>${l.map(o => `<button class="btn btn-claro" data-para="${esc(o.id)}|${esc(chave)}">${esc(nomeO(o))}</button>`).join('')}</div>`);
 }
 $('fundoOrc').addEventListener('input', e => {
+  if (e.target.dataset.p3) { if (p3) { p3[e.target.dataset.p3] = +e.target.value; pinta3(); } return; }
   if (e.target.dataset.k && janP) { mudaO(e.target); contaPrecos(); return; }
   if (e.target.id === 'buscaPreco') { buscaPreco = e.target.value; $('listaPrecos').innerHTML = linhasTabela(); return; }
   if (e.target.dataset.tab || e.target.id === 'npP') { const v = lerNum(e.target.value), ruim = v == null && !!e.target.dataset.tab || Number.isNaN(v); e.target.style.borderColor = ruim ? '#b3261e' : ''; e.target.setAttribute('aria-invalid', ruim); return; }
@@ -6057,6 +6212,7 @@ $('fundoOrc').addEventListener('click', e => {
   if (e.target === $('fundoOrc') || e.target.closest('[data-fecha]')) { fechaJan(); return; }
   const us = e.target.closest('[data-usa]'); if (us && janP) { const { o } = janP, m = precosSalvos(o); for (const id of us.dataset.usa === '*' ? janP.ids : [us.dataset.usa]) { const i = o.itens.find(i => i.id === id); if (i && i.p == null) poeSalvo(i, m); } guardaOrc(o); pintaOrc(); const y = $('fundoOrc').firstElementChild.scrollTop; janelaPrecos(o, janP.titulo); $('fundoOrc').firstElementChild.scrollTop = y; return; }
   if (e.target.closest('[data-novop]')) { const n = $('npN').value.trim().slice(0, 200), p = lerNum($('npP').value), [g, un, t] = $('npG').value.split('|'); if (!n) { $('npN').focus(); return; } if (p == null || Number.isNaN(p)) { $('npP').focus(); return; } naTabela([{ g, un, t, n, p }]); $('npN').value = $('npP').value = ''; buscaPreco = $('buscaPreco').value = ''; $('listaPrecos').innerHTML = linhasTabela(); recado(`${n} cadastrado por ${rs(p)}.`); $('npN').focus(); return; }
+  if (cliqueBanco(e)) return;
   const bq = e.target.closest('[data-banco]'), pa = e.target.closest('[data-para]'), j = e.target.closest('[data-jan]');
   if (bq) { usaBanco(bq.dataset.banco); return; }
   if (pa) { const [id, ...r] = pa.dataset.para.split('|'); fechaJan(); orcAberto = id === 'novo' ? orcNovo().id : id; pintaOrc(); usaBanco(r.join('|')); return; }
@@ -6075,13 +6231,17 @@ function saiuDoPreco(e) { // terminou de digitar: cadastra o preco; item novo co
   const p = (e.target.dataset.k || '').split('.'), o = orcs.get(orcAberto), i = p[0] === 'item' && o && o.itens.find(i => i.id === p[1]); if (!i) return;
   if (p[2] === 'p' && i.novoP) { delete i.novoP; naTabela([i], i.qd); } else if (p[2] === 'n' && i.p == null && poeSalvo(i, precosSalvos(o))) guardaOrc(o);
 }
+ligaPalco();
 $('orcamento').addEventListener('focusout', e => { if (!e.target.dataset.k) return; saiuDoPreco(e); setTimeout(() => { if (vista !== 'orcamento' || !orcs.has(orcAberto)) return; if (passouO()) refazO(); else pintaOrc(); }); }); // ao sair do campo, o numero fica no formato certo
 $('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); const l = [...$('orcamento').querySelectorAll('.folha input.ed')], n = l[l.indexOf(e.target) + 1]; (n || e.target).focus(); if (n) n.select(); else e.target.blur(); } });
 $('orcamento').addEventListener('click', e => {
   const fp = e.target.closest('.li.fp'), b = e.target.closest('button') || fp && fp.querySelector('[data-falta]'), d = b ? b.dataset : {}, o = orcs.get(orcAberto);
+  if (cliqueBanco(e)) return;
   if (d.abre) { orcAberto = d.abre; orcCliente = false; orcAviso = ''; pintaOrc(); scrollTo(0, 0); }
-  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Os ${x.mods.length} módulos dele saem do banco${cofre ? ', em todos os seus aparelhos' : ''}. Não dá para desfazer.`)) return; for (const i of x.itens) if (cadastravel(i)) naTabela([i], i.qd || 1); comOrcs('readwrite', l => l.delete(x.id)).then(async () => { orcs.delete(x.id); atualizar(); if (cofre && x.nv) { gravar('cofreSaem', JSON.stringify([...saemO(), { item: await itemCofre(x.id), nv: x.nv }])); pedeCofre(0); } }, () => alert('Não consegui excluir. Tente de novo.')); }
+  else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`Excluir o orçamento de "${nomeO(x)}"? Ele sai da lista${cofre ? ' em todos os seus aparelhos' : ''} e não dá para desfazer. Os módulos salvos no banco continuam lá.`)) return; for (const i of x.itens) if (cadastravel(i)) naTabela([i], i.qd || 1); comOrcs('readwrite', l => l.delete(x.id)).then(async () => { orcs.delete(x.id); atualizar(); if (cofre && x.nv) { gravar('cofreSaem', JSON.stringify([...saemO(), { item: await itemCofre(x.id), nv: x.nv }])); pedeCofre(0); } }, () => alert('Não consegui excluir. Tente de novo.')); }
   else if (d.banco) usaBanco(d.banco);
+  else if (d.arq || d.volta) { const x = orcs.get(d.arq || d.volta); x.arq = d.arq ? 1 : undefined; if (x.arq && !x.tipo) naTabela(x.itens.filter(cadastravel), 1); guardaOrc(x, true); orcDesenhado = ''; pintaOrc(); recado(x.arq ? `${x.tipo ? x.mods[0].n : nomeO(x)} foi para os arquivados, no fim da lista.` : `${x.tipo ? x.mods[0].n : nomeO(x)} voltou.`); }
+  else if (d.faz === 'todos') guardaTodos();
   else if (d.faz === 'abrir') $('arquivoOrc').click();
   else if (d.faz === 'tabela') janelaTabela();
   else if (d.falta && o) { const [t, ...r] = d.falta.split('.'), v = r.join('.'), c = contasO(o), dele = t === 'mod' ? new Set(c.mods[v].l.map(x => x.i.id)) : null; janP = null; janelaPrecos(o, t === 'mod' ? o.mods[v].n : t === 'grupo' ? v : 'Preços que faltam', x => dele ? dele.has(x.i.id) : x.falta && (t !== 'grupo' || x.i.g === v)); }

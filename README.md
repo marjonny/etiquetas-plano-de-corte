@@ -164,3 +164,7 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - Etiqueta: o QR pequeno leva o código e a chave do móvel salvo online, mais o ID da peça. Abre em qualquer celular, com a peça destacada, as outras em raio-x (o botão "Raio-x" desliga e liga) e a ficha. A chave não vai para o servidor. Sai só nas peças que entram no desenho e pode ser desligado em Configurações.
 - Corrigir ou anexar de novo a mesma lista, no mesmo navegador, atualiza o móvel: a etiqueta já impressa mostra a versão nova. Em outro navegador, nasce outro código.
 - Não mudar o endereço do Railway: ele está impresso nas etiquetas.
+## Banco de módulos
+
+"Salvar no banco", em cada módulo do orçamento, guarda o módulo para os próximos. Módulo igual é salvo uma vez só; parecido entra como variação, com a diferença escrita. A ficha mostra o módulo em 3D: girar, abrir, separar as peças e tocar numa peça para ver o nome e a medida. Quando o desenho é uma sugestão, a pessoa responde "Aderir o módulo" ou "Módulo diferente". Arquivar tira da lista e dá para voltar.
+
