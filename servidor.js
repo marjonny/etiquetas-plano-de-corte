@@ -117,7 +117,7 @@ function copiaDoDia(nome) { // guarda como o orcamento estava antes da primeira 
   for (const f of l.slice(0, -COPIAS)) { const v = path.join(DADOS, f); usado -= fs.statSync(v).size; fs.unlinkSync(v); }
 }
 function cofre(req, res, gav, item) {
-  const orcs = gavetas[gav], nome = gav + '-' + item;
+  const orcs = gavetas[gav], nome = gav + '-' + item, pj = req.headers['x-projeto'];
   const senha = String(req.headers['x-senha'] || '');
   if (!COFRE || !/^[0-9a-f]{64}$/.test(senha) || createHash('sha256').update(senha).digest('hex') !== COFRE) return fim(res, passou('o ' + ipDe(req)) ? 429 : 403);
   if (!item) return req.method === 'GET' ? fim(res, 200, JSON.stringify([...orcs]), { 'Content-Type': 'application/json' }) : fim(res, 405);
@@ -126,7 +126,7 @@ function cofre(req, res, gav, item) {
   if (req.method === 'DELETE') {
     if (!orcs.has(item)) return fim(res, 204);
     if (velha()) return fim(res, 409);
-    try { copiaDoDia(nome); fs.renameSync(arq, arq + '.excluido'); orcs.delete(item); return fim(res, 204); } catch (e) { console.error('cofre', e.code); return fim(res, 500); }
+    try { copiaDoDia(nome); fs.renameSync(arq, arq + '.excluido'); orcs.delete(item); if (gav === 'o' && projetos) projetos.saiu(item, !!req.headers['x-fica']); return fim(res, 204); } catch (e) { console.error('cofre', e.code); return fim(res, 500); }
   }
   if (req.method !== 'PUT') return fim(res, 405);
   recebe(req, res, corpo => {
@@ -134,18 +134,19 @@ function cofre(req, res, gav, item) {
     if (velha()) return fim(res, 409);
     if (!orcs.has(item) && orcs.size >= MAX_ORC) return fim(res, 507);
     try { copiaDoDia(nome); } catch (e) { console.error('copia', e.code); return fim(res, 500); }
-    const e = grava(arq, corpo); if (!e) orcs.set(item, corpo.subarray(0, 12).toString('hex'));
+    const e = grava(arq, corpo); if (!e) { orcs.set(item, corpo.subarray(0, 12).toString('hex')); if (gav === 'o' && pj && projetos) projetos.usos(item, String(pj).split(',').filter(x => /^[0-9a-f]{20}$/.test(x)).slice(0, 20)); }
     fim(res, e || 204);
   }, GRANDE);
 }
 
 // ---------- leitura do projeto do arquiteto (PDF, foto, planilha desconhecida) ----------
-// So atende quem tem o segredo do cofre. O arquivo fica na memoria enquanto e lido. So vai para o disco, criptografado, quando a pessoa diz que a leitura esta errada (e-*).
+// So atende quem tem o segredo do cofre. O projeto original fica guardado, criptografado, enquanto a leitura ou o orcamento existir (projetos.js; GUARDA_PROJETO=0 desliga). Quando a pessoa diz que a leitura esta errada, vai tambem para e-*.
 // O resultado fica 7 dias em /dados/l-<codigo>, criptografado com a senha do cofre, que so chega com o pedido: a leitura paga nao se perde e aparece em qualquer aparelho do dono (24/12/2026).
 // Cada leitura gasta credito do dono: ha limite de leituras e de dolares por dia (LEITURAS_DIA, DOLAR_DIA), guardado em /dados/leituras.json, e limite na conta da Anthropic.
 let leitor = null; try { leitor = require('./leitor'); } catch (e) { console.error('leitura desligada:', e.code); } // sem a biblioteca, so a leitura para; etiquetas e orcamentos continuam
 const LER = !!process.env.ANTHROPIC_API_KEY && !!COFRE && !!leitor, LEITURAS_DIA = +process.env.LEITURAS_DIA || 20, MAX_LER = 45 * 1024 * 1024, leituras = new Map(); let recebendo = 0; const ARQ_L = path.join(DADOS, 'leituras.json'), DOLAR_DIA = +process.env.DOLAR_DIA || 5; let lidas = { dia: '', n: 0, us: 0 }; try { const j = JSON.parse(fs.readFileSync(ARQ_L, 'utf8')); if (j && typeof j.dia === 'string') lidas = { dia: j.dia, n: +j.n || 0, us: +j.us || 0 }; } catch {} const anotaL = () => { try { fs.writeFileSync(ARQ_L + '.novo', JSON.stringify(lidas)); fs.renameSync(ARQ_L + '.novo', ARQ_L); } catch (e) { console.error('leituras', e.code); } }; // o limite sobrevive a reinicio e publicacao
 const { randomBytes, createCipheriv, createDecipheriv } = require('crypto'), hojeL = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10), restam = () => lidas.dia !== hojeL() ? LEITURAS_DIA : lidas.us >= DOLAR_DIA ? 0 : Math.max(0, LEITURAS_DIA - lidas.n); // dia de Belem
+const soltaA = a => { const n = fs.statSync(a).size; fs.unlinkSync(a); usado -= n; };
 const SEMANA = 7 * 864e5, arqL = id => path.join(DADOS, 'l-' + id), chaveL = senha => createHash('sha256').update('leitura|' + senha).digest(); let abriuL = false;
 function guardaL(id, l, chave, g = 'l-') { // e-: erro que a pessoa mostrou, com a foto, para corrigir a causa (sem prazo)
   const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', chave, iv), t = Buffer.concat([c.update(JSON.stringify(l), 'utf8'), c.final()]);
@@ -183,37 +184,58 @@ function limpaL() { // passou de 7 dias
   for (const [k, l] of leituras) if (l.fim && Date.now() - l.ini > SEMANA) leituras.delete(k);
   for (const f of fs.readdirSync(DADOS)) if (/^l-[0-9a-f]{20}$/.test(f) && !leituras.has(f.slice(2))) try { const a = path.join(DADOS, f), s = fs.statSync(a); if (abriuL || Date.now() - s.mtimeMs > SEMANA) { fs.unlinkSync(a); usado -= s.size; } } catch (e) { console.error('limpar leitura', e.code); }
 }
-setInterval(limpaL, 3600e3).unref();
+// O projeto original e as duvidas por movel (dono, 24/12/2026). Ver projetos.js e duvidas.js.
+const projetos = LER || fs.existsSync(path.join(DADOS, 'projetos.json')) ? require('./projetos').monta({ DADOS, grava, solta: soltaA, cabe: n => usado + n <= TOTAL - RESERVA }) : null, vivaL = (id, ini) => { const l = leituras.get(id); return abriuL ? !!l && !l.usada && Date.now() - l.ini < SEMANA : Date.now() - ini < SEMANA; };
+const andaL = () => [...leituras.values()].filter(l => !l.fim).length + recebendo, gastoHoje = () => lidas.dia === hojeL() ? lidas.us || 0 : 0, viraDia = () => { if (lidas.dia !== hojeL()) lidas = { dia: hojeL(), n: 0, us: 0 }; };
+const duvidas = LER ? require('./duvidas').monta({ DADOS, grava, solta: soltaA, leitor, projetos, memoria: vaiM, erro: guardaE, cabeUs: (est, n) => { const outras = 1.5 * andaL() + .3 * n; return outras ? gastoHoje() + outras + est <= DOLAR_DIA : gastoHoje() < DOLAR_DIA; }, soma: (us, q, r, ms) => { viraDia(); lidas.us = Math.round((lidas.us + us) * 100) / 100; anotaL(); console.log(q, r.ok ? 'ok' : r.motivo, 'US$', us, Math.round(ms / 1000) + 's'); } }) : null;
+function poeAjustes(l, d) { // o que a pessoa mudou na conferencia, movel por movel: vale o que chegou por ultimo
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return 400; const m = d.m && typeof d.m === 'object' && !Array.isArray(d.m) ? Object.entries(d.m) : []; if (m.length > 400 || m.some(([k, v]) => !/^[\w-]{4,40}$/.test(k) || !v || typeof v !== 'object' || Array.isArray(v) || JSON.stringify(v).length > 6e4)) return 415;
+  const a = l.aj || (l.aj = { n: 0, m: {} }); a.n++; for (const [k, v] of m) a.m[k] = v; if (d.led === 0 || d.led === 1) a.led = d.led; if (Array.isArray(d.pg) && JSON.stringify(d.pg).length < 2e4) a.pg = d.pg.slice(0, 60); return 0;
+}
+function pedeDuvida(j, chave, res) { // so com "de": pergunta ou correcao de um movel, que espera a vez na fila
+  const s = j.so, m = s.movel, d = s.de, t = require('./duvidas').tx, json = { 'Content-Type': 'application/json' }; if (!m || typeof m !== 'object' || Array.isArray(m) || JSON.stringify(m).length > 2e4 || !/^[\w-]{4,40}$/.test(d.c) || !Array.isArray(j.a) || j.a.length > 4 || j.a.some(b => typeof b !== 'string')) return fim(res, 415);
+  const fotos = j.a.map(b => Buffer.from(b, 'base64')); if (fotos.some(b => b.length < 20 || !/^image\//.test(tipoDe(b)))) return fim(res, 415);
+  const so = { movel: m, desenho: t(s.desenho, 4000), diz: t(s.diz, 1500), duv: s.duv ? 1 : undefined }; if (!fotos.length && !(so.duv && so.diz.length > 2)) return fim(res, 415);
+  const f = s.proj && projetos.ficha(s.proj.id), q = f && Array.isArray(s.proj.f) ? s.proj.f.filter(x => Array.isArray(x) && f.a[x[0]] && f.a[x[0]].s && x[1] >= 1 && x[1] <= f.a[x[0]].f && Number.isInteger(x[1])).slice(0, 6) : [], proj = f ? { id: s.proj.id, f: q.length ? q.map(x => [x[0], x[1]]) : undefined } : undefined, est = .2 + (f && !q.length ? .03 * f.a.reduce((n, a) => n + a.f, 0) : 0);
+  const r = duvidas.poe(so, j.a, { o: t(d.o, 60), c: d.c, v: t(d.v, 60), n: t(d.n, 90), ds: (Array.isArray(d.ds) ? d.ds : []).slice(0, 40).filter(x => /^[\w-]{1,40}$/.test(x)) }, proj, est); return r.e ? fim(res, r.e) : fim(res, r.ja ? 200 : 202, JSON.stringify(r), json);
+}
+setInterval(() => { limpaL(); if (duvidas) duvidas.limpa(); if (projetos) projetos.limpa(vivaL); }, 3600e3).unref();
 const tipoDe = b => b.subarray(0, 1024).includes('%PDF-') ? 'application/pdf' : b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b.subarray(1, 4).toString('latin1') === 'PNG' ? 'image/png' : b.subarray(8, 12).toString('latin1') === 'WEBP' ? 'image/webp' : b.includes(0) ? '' : 'text/plain'; // pelo conteudo, nao pelo nome
 const folhasDe = a => { if (a.tipo !== 'application/pdf') return 1; let n = 0; for (const k of ['/Type /Page', '/Type/Page']) for (let i = a.dados.indexOf(k); i >= 0; i = a.dados.indexOf(k, i + 1)) if (!/[a-z]/i.test(String.fromCharCode(a.dados[i + k.length]))) n++; return n || Math.max(1, Math.round(a.dados.length / 8e5)); }; // so para a previsao de tempo
-function leitura(req, res, id) {
+function leitura(req, res, id, sub) {
   const json = { 'Content-Type': 'application/json' }, senha = String(req.headers['x-senha'] || '');
   if (!LER) return fim(res, 404); if (!/^[0-9a-f]{64}$/.test(senha) || createHash('sha256').update(senha).digest('hex') !== COFRE) return fim(res, passou('o ' + ipDe(req)) ? 429 : 403);
-  const chave = chaveL(senha); abreL(chave);
-  if (id === 'todas') return req.method === 'GET' ? fim(res, 200, JSON.stringify([...leituras].filter(([, l]) => !l.so && !l.trocada && Date.now() - l.ini < SEMANA).sort((a, b) => b[1].ini - a[1].ini).map(([k, l]) => ({ id: k, ini: l.ini, fim: l.fim, nome: l.nome, para: l.para, troca: l.troca, velha: l.velha, tudo: l.tudo, antes: l.antes, usada: !!l.usada, ok: !!(l.r && l.r.ok), motivo: l.r && l.r.motivo, n: l.r && l.r.ok ? l.r.projeto.moveis.length : 0 }))), json) : fim(res, 405);
+  const chave = chaveL(senha); abreL(chave); duvidas.entra(chave);
+  if (sub === 'projeto') return !/^[0-9a-f]{20}$/.test(id) ? fim(res, 404) : req.method !== 'DELETE' ? fim(res, 405) : fim(res, 200, JSON.stringify({ usam: projetos.apaga(id, /^[0-9a-f]{20}$/.test(req.headers['x-item'] || '') ? req.headers['x-item'] : '') }), json);
+  if (sub === 'ajustes') { const l = leituras.get(id); if (!l || !l.fim || l.usada || l.so) return fim(res, 404); return req.method !== 'POST' ? fim(res, 405) : recebe(req, res, corpo => { let d; try { d = JSON.parse(corpo.toString('utf8')); } catch { return fim(res, 400); } const e = poeAjustes(l, d); if (e) return fim(res, e); guardaL(id, l, chave); fim(res, 200, JSON.stringify({ n: l.aj.n }), json); }, 3e6); }
+  if (id === 'duvidas') return req.method === 'GET' ? fim(res, 200, JSON.stringify({ l: duvidas.lista(), us: gastoHoje(), max: DOLAR_DIA }), json) : fim(res, 405);
+  if (id === 'projetos') return req.method === 'GET' ? fim(res, 200, JSON.stringify({ liga: projetos.liga, l: projetos.lista(chave) }), json) : fim(res, 405);
+  if (id && duvidas.tem(id)) { if (req.method === 'GET') return fim(res, 200, JSON.stringify(duvidas.ve(id)), json); if (req.method === 'DELETE') return fim(res, duvidas.apaga(id)); }
+  if (id === 'todas') return req.method === 'GET' ? fim(res, 200, JSON.stringify([...leituras].filter(([, l]) => !l.so && !l.trocada && Date.now() - l.ini < SEMANA).sort((a, b) => b[1].ini - a[1].ini).map(([k, l]) => ({ id: k, ini: l.ini, fim: l.fim, nome: l.nome, para: l.para, troca: l.troca, velha: l.velha, tudo: l.tudo, antes: l.antes, usada: !!l.usada, ok: !!(l.r && l.r.ok), motivo: l.r && l.r.motivo, n: l.r && l.r.ok ? l.r.projeto.moveis.length : 0, aj: l.aj ? l.aj.n : 0 }))), json) : fim(res, 405);
   if (id === 'memoria') {
     if (req.method === 'GET') return fim(res, 200, JSON.stringify({ l: abreM(chave), fixas: leitor.FIXAS }), json); if (req.method !== 'POST') return fim(res, 405);
     return recebe(req, res, corpo => { let j; try { j = JSON.parse(corpo.toString('utf8')); } catch {} abreM(chave); if (!j || !memoria) return fim(res, j ? 500 : 400); const t = String(j.poe || '').replace(/\s+/g, ' ').trim().slice(0, 500);
       if (t.length > 4) { if (!memoria.some(x => x.t === t)) memoria.unshift({ id: randomBytes(10).toString('hex'), dia: Date.now(), t }); } else if (/^[0-9a-f]{20}$/.test(j.tira)) memoria = memoria.filter(x => x.id !== j.tira); else return fim(res, 400); guardaM(chave); fim(res, 200, JSON.stringify({ l: memoria }), json); }, 4000);
   }
   if (req.method === 'DELETE' && id) { // virou orcamento ou foi jogada fora: fica so a marca, para os outros aparelhos saberem
-    const l = leituras.get(id); if (!l) return fim(res, 204); if (!l.fim) return fim(res, 409); Object.assign(l, { usada: 1, nome: '', para: '', r: { ok: false, motivo: 'usada' } }); guardaL(id, l, chave); return fim(res, 204);
+    const l = leituras.get(id); if (!l) return fim(res, 204); if (!l.fim) return fim(res, 409); Object.assign(l, { usada: 1, nome: '', para: '', aj: undefined, r: { ok: false, motivo: 'usada' } }); if (req.headers['x-virou']) projetos.virou(id); else projetos.joga(id); guardaL(id, l, chave); return fim(res, 204);
   }
-  if (req.method === 'GET') { if (!id) return fim(res, 200, JSON.stringify({ restam: restam() }), json); const l = leituras.get(id); return l ? fim(res, 200, JSON.stringify(l.fim ? l.r : { lendo: Math.round((Date.now() - l.ini) / 1000), folhas: l.folhas, moveis: l.moveis }), json) : fim(res, 404); }
+  if (req.method === 'GET') { if (!id) return fim(res, 200, JSON.stringify({ restam: restam() }), json); const l = leituras.get(id); return l ? fim(res, 200, JSON.stringify(l.fim ? { ...l.r, aj: l.aj, semP: l.semP } : { lendo: Math.round((Date.now() - l.ini) / 1000), folhas: l.folhas, moveis: l.moveis }), json) : fim(res, 404); }
   if (req.method === 'POST' && id) return recebe(req, res, corpo => { // o que a pessoa achou do conserto
     let v; try { v = JSON.parse(corpo.toString('utf8')).v; } catch {} if (v === 'volta') { const l = leituras.get(id), n = l && l.trocada && leituras.get(l.trocada); if (!l || !l.trocada) return fim(res, 404); if (n && !n.usada) { n.trocada = id; guardaL(l.trocada, n, chave); } delete l.trocada; guardaL(id, l, chave); return fim(res, 204); } // a leitura de antes volta a valer, em todos os aparelhos
-    if (!['certo', 'errado', 'deixou', 'montagem'].includes(v)) return fim(res, 400);
+    const duv = duvidas.tem(id); if (![...(duv ? ['lida', 'desfez', 'denovo'] : []), 'certo', 'errado', 'deixou', 'montagem'].includes(v)) return fim(res, 400); if (duv) { const e = duvidas.diz(id, v); if (e !== 204 || ['lida', 'desfez', 'denovo'].includes(v) || !fs.existsSync(path.join(DADOS, 'e-' + id))) return fim(res, e); }
     try { const x = abreE('e-' + id, chave); x.v = v; abreM(chave); guardaL(id, x, chave, 'e-'); if (memoria) { const t = v === 'certo' && licaoDe(x), n = memoria.length; memoria = memoria.filter(m => m.id !== id); if (t) memoria.unshift({ id, e: 1, dia: Date.now(), t }); if (t || memoria.length !== n) guardaM(chave); } fim(res, 204); } catch (e) { fim(res, e.code === 'ENOENT' ? 404 : 500); }
   }, 1000);
   if (req.method !== 'POST') return fim(res, 405);
-  if (!restam()) return fim(res, 429); const andando = [...leituras.values()].filter(l => !l.fim).length + recebendo; if (andando >= 2 || andando && (lidas.dia === hojeL() ? lidas.us : 0) + 1.5 * andando >= DOLAR_DIA) return fim(res, 503); // perto do teto do dia, uma de cada vez
+  if (req.headers['x-duvida']) return recebe(req, res, corpo => { let j; try { j = JSON.parse(corpo.toString('utf8')); } catch { return fim(res, 400); } if (!j || !j.so || !j.so.de) return fim(res, 415); pedeDuvida(j, chave, res); }, 24e6); // nao recusa a segunda: espera a vez na fila
+  if (!restam()) return fim(res, 429); const andando = andaL(); if (andando >= 2 || andando && (lidas.dia === hojeL() ? lidas.us : 0) + 1.5 * andando >= DOLAR_DIA) return fim(res, 503); // perto do teto do dia, uma de cada vez
   recebendo++; let solta = () => { solta = () => {}; recebendo--; }; res.on('close', () => solta()); // conta tambem o que ainda esta subindo
   recebe(req, res, corpo => {
-    let arqs, nome = '', para = '', so = null, tudo = null; try { arqs = JSON.parse(corpo.toString('utf8')); if (arqs && Array.isArray(arqs.a)) { nome = String(arqs.nome || '').slice(0, 200); para = String(arqs.para || '').slice(0, 40); if (arqs.so) { const s = arqs.so, m = s.movel; if (!m || typeof m !== 'object' || Array.isArray(m) || JSON.stringify(m).length > 2e4) return fim(res, 415); so = { movel: m, desenho: String(s.desenho || '').slice(0, 4000), diz: String(s.diz || '').slice(0, 600) }; }
-      else if (arqs.tudo) { const s = arqs.tudo; if (!Array.isArray(s.antes) || s.antes.length > 300 || JSON.stringify(s.antes).length > 2e5) return fim(res, 415); tudo = { antes: s.antes, diz: String(s.diz || '').slice(0, 1500), velha: /^[0-9a-f]{20}$/.test(s.velha) ? s.velha : '', troca: s.troca ? 1 : undefined }; } arqs = arqs.a; } if (!Array.isArray(arqs) || arqs.length > 10 || arqs.some(b => typeof b !== 'string')) return fim(res, 415); arqs = arqs.map(b => { const dados = Buffer.from(b, 'base64'); return { dados, tipo: tipoDe(dados) }; }); } catch { return fim(res, 400); }
+    let arqs, nome = '', para = '', so = null, tudo = null, nomes = [], velho = null; try { arqs = JSON.parse(corpo.toString('utf8')); if (arqs && Array.isArray(arqs.nomes)) nomes = arqs.nomes.slice(0, 10).map(n => String(n).slice(0, 120)); if (arqs && arqs.tudo && projetos.tem(arqs.proj)) velho = projetos.le(arqs.proj, chave); if (arqs && Array.isArray(arqs.a)) { nome = String(arqs.nome || '').slice(0, 200); para = String(arqs.para || '').slice(0, 40); if (arqs.so) { const s = arqs.so, m = s.movel; if (!m || typeof m !== 'object' || Array.isArray(m) || JSON.stringify(m).length > 2e4) return fim(res, 415); so = { movel: m, desenho: String(s.desenho || '').slice(0, 4000), diz: String(s.diz || '').slice(0, 600) }; }
+      else if (arqs.tudo) { const s = arqs.tudo; if (!Array.isArray(s.antes) || s.antes.length > 300 || JSON.stringify(s.antes).length > 2e5) return fim(res, 415); tudo = { antes: s.antes, diz: String(s.diz || '').slice(0, 1500), velha: /^[0-9a-f]{20}$/.test(s.velha) ? s.velha : '', troca: s.troca ? 1 : undefined }; } arqs = arqs.a; } if (!Array.isArray(arqs) || arqs.length > 10 || arqs.some(b => typeof b !== 'string')) return fim(res, 415); arqs = arqs.map(b => { const dados = Buffer.from(b, 'base64'); return { dados, tipo: tipoDe(dados) }; }); arqs.forEach((a, k) => { a.nome = nomes[k] || (arqs.length === 1 ? nome : ''); }); if (velho) arqs = [...velho, ...arqs]; } catch { return fim(res, 400); } // le de novo com o projeto que ja estava guardado
     if (!arqs.length || arqs.length > (so ? 4 : 10) || arqs.some(a => !a.tipo || a.dados.length < 20 || a.tipo === 'text/plain' && a.dados.length > 1e6)) return fim(res, 415);
     if (!restam()) return fim(res, 429); if (lidas.dia !== hojeL()) lidas = { dia: hojeL(), n: 0, us: 0 }; if (!so) lidas.n++; anotaL(); // a releitura de um movel conta so no teto de dolares
-    const cod = randomBytes(10).toString('hex'), l = { ini: Date.now(), fim: 0, r: null, nome, para, so: so ? 1 : undefined, ...(tudo ? { tudo: 1, troca: tudo.troca, velha: tudo.velha, antes: tudo.antes.length } : {}), folhas: arqs.reduce((s, a) => s + folhasDe(a), 0), moveis: 0 }; leituras.set(cod, l); guardaL(cod, l, chave);
+    const cod = randomBytes(10).toString('hex'), l = { ini: Date.now(), fim: 0, r: null, nome, para, so: so ? 1 : undefined, ...(tudo ? { tudo: 1, troca: tudo.troca, velha: tudo.velha, antes: tudo.antes.length } : {}), folhas: arqs.reduce((s, a) => s + folhasDe(a), 0), moveis: 0 }; leituras.set(cod, l); if (!so) l.semP = projetos.guarda(cod, chave, arqs) || undefined; guardaL(cod, l, chave);
     leitor.leProjeto(arqs, n => { l.moveis = n; }, so, tudo, vaiM(chave)).catch(e => { console.error('leitura', e.status || '', e.name); return { ok: false, motivo: e.status === 401 || e.status === 403 ? 'chave' : e.status === 400 && /credit|spend/i.test(e.message) ? 'credito' : e.status === 400 || e.status === 413 ? 'arquivo' : 'fora' }; }).then(r => { l.r = r; l.fim = Date.now(); guardaL(cod, l, chave); if (so) guardaE(cod, { ini: l.ini, so, fotos: arqs.map(a => a.dados.toString('base64')), r }, chave);
       if (tudo) { const v = leituras.get(tudo.velha), certa = r.ok && r.projeto.moveis.length; if (certa && v && !v.usada) { v.trocada = cod; guardaL(tudo.velha, v, chave); } const cabe = arqs.reduce((s, a) => s + a.dados.length, 0) < 12e6; guardaE(cod, { ini: l.ini, tudo: { antes: tudo.antes, diz: tudo.diz }, tipos: arqs.map(a => a.tipo), fotos: cabe ? arqs.map(a => a.dados.toString('base64')) : [], r }, chave); } // a de antes sai da lista, mas da para voltar
       lidas.us = Math.round(((lidas.us || 0) + (r.custo || 0)) * 100) / 100; anotaL(); console.log(so ? 'releitura' : 'leitura', r.ok ? 'ok' : r.motivo, 'US$', r.custo || 0, Math.round((l.fim - l.ini) / 1000) + 's'); });
@@ -234,8 +256,8 @@ const servidor = http.createServer((req, res) => {
   if (pc) return !fila ? fim(res, 404) : pc[1] === 'pc' ? fila.computador(req, res, pc[2]) : entrou(req) ? fila.site(req, res, pc[2]) : fim(res, 401);
   if (/^\/(?:o|j|ler)(?:\/|$)/.test(url) && !entrou(req)) return fim(res, 401); // orcamentos, projetos salvos e leitura: so com a senha
   if (url === '/o/aberto') return ABERTO ? fim(res, 200, JSON.stringify({ s: ABERTO }), { 'Content-Type': 'application/json' }) : fim(res, 204);
-  const ler = /^\/ler(?:\/([0-9a-f]{20}|todas|memoria))?$/.exec(url);
-  if (ler) return leitura(req, res, ler[1]);
+  const ler = /^\/ler(?:\/([0-9a-f]{20}|todas|memoria|duvidas|projetos)(?:\/(projeto|ajustes))?)?$/.exec(url);
+  if (ler) return leitura(req, res, ler[1], ler[2]);
   const orc = /^\/([oj])(?:\/([0-9a-f]{20}))?$/.exec(url);
   if (orc) return cofre(req, res, orc[1], orc[2]);
   const conf = /^\/m\/([0-9a-f]{20})\/c$/.exec(url);

@@ -41,7 +41,7 @@ Uma senha só, para todos. Sem ela, o servidor não entrega nem grava orçamento
 
 - `app/`: a página. `servidor.js`: serve a página e guarda os móveis e os orçamentos (Node; a única dependência é o `@anthropic-ai/sdk`, usado só na leitura de PDF e foto).
 - `index.html` da raiz: só o redirecionamento do GitHub Pages.
-- Railway: projeto `etiquetas-corte`, disco em `/dados`, variáveis `PASTA_DADOS=/dados` e `COFRE` (resumo da senha do cofre dos orçamentos; sem ela o cofre fica desligado), `COFRE_ABERTO` (o segredo do cofre, entregue a quem entrou com a senha), `SENHA_HASH` (senha do primeiro acesso, só o resumo), `ANTHROPIC_API_KEY` (leitura de projeto; sem ela a leitura fica desligada), `LEITURAS_DIA` (20) e `DOLAR_DIA` (5), os limites da leitura por dia. Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
+- Railway: projeto `etiquetas-corte`, disco em `/dados`, variáveis `PASTA_DADOS=/dados` e `COFRE` (resumo da senha do cofre dos orçamentos; sem ela o cofre fica desligado), `COFRE_ABERTO` (o segredo do cofre, entregue a quem entrou com a senha), `SENHA_HASH` (senha do primeiro acesso, só o resumo), `ANTHROPIC_API_KEY` (leitura de projeto; sem ela a leitura fica desligada), `LEITURAS_DIA` (20) e `DOLAR_DIA` (5), os limites da leitura por dia, `GUARDA_PROJETO` (`0` desliga o projeto guardado) e `MAX_PROJETOS` (120 MB, o espaço dele). Publicar: `railway up` nesta pasta. O push no GitHub não publica no Railway.
 
 Com o arquivo da máquina, a etiqueta ganha o número da peça na máquina e o aviso de furo no verso, e a aba "Mapa das chapas" imprime o desenho de cada chapa.
 O número da máquina vem do "item" da planilha por uma de duas regras: item mais um valor fixo, ou o número do lote colado na frente da posição (10 a 19 e depois 110, 111…). A página descobre a regra pelas medidas e pelo ID dos programas do verso, e só aceita se todas as peças baterem. Se alguma medida não bater, ela avisa e não imprime o número.
@@ -235,7 +235,7 @@ A quantidade sai de uma regra que se muda no botão "Parafusos e furos", na barr
 
 ## Ler o projeto por PDF ou foto
 
-"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no servidor (`/dados/l-<código>`, criptografada com a senha do cofre; o PDF e a foto do projeto não vão para o disco). Depois que o arquivo sobe, dá para fechar tudo: o resultado aparece em qualquer aparelho que entrar com a senha, e some de todos quando vira orçamento ou é jogado fora. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
+"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no servidor (`/dados/l-<código>`, criptografada com a senha do cofre; o projeto original fica ao lado, ver "Projeto guardado"). Depois que o arquivo sobe, dá para fechar tudo: o resultado aparece em qualquer aparelho que entrar com a senha, e some de todos quando vira orçamento ou é jogado fora. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
 
 Imagem ao lado: a página tira do PDF as imagens de cada folha (no próprio aparelho) e põe a do móvel ao lado do desenho do orçamento, na conferência e na ficha do módulo. Dá para trocar a imagem ou a folha. Folha só de linha fica sem imagem. Não aparece na folha do cliente.
 
@@ -254,6 +254,16 @@ Armário alto com duas fileiras de portas: o maleiro tem portas e prateleiras pr
 Porta de correr é do móvel, não do vão: na leitura, a folha cobre os vãos seguintes que não têm folha (`vj`).
 
 Moldura em volta do roupeiro: quando as réguas fecham com um único conjunto de módulos, o projeto gerado encosta os módulos e desenha a moldura em volta (`molduraEmVolta`), e a etiqueta e o manual dizem o lado de cada régua. Se a conta não fecha, ela fica separada, com o motivo na tela.
+
+## Conferência da leitura e dúvida por móvel
+
+O que a pessoa ajusta na lista "O que li no projeto" (medida, quantidade, desmarcado, conserto aceito, conferido) vai para o servidor junto da leitura e volta em qualquer aparelho. Cada móvel tem um código fixo, que segue com ele para o orçamento.
+
+**Tirar dúvida** fica em cada móvel, na conferência e na ficha do módulo. A pessoa escreve, escolhe quem responde (IA do site ou Claude do computador) e volta para a lista. O servidor atende duas por vez e o resto espera na fila, dentro do `DOLAR_DIA`; a resposta fica em `/dados/d-*`, criptografada, até a pessoa dizer o que fez com ela, e mais 60 dias. Nada muda sozinho: a correção mostra antes e agora, e só vale com "Agora está certo", com desfazer. Se o móvel mudou depois da pergunta, a resposta fica, mas não se aplica. A mesma pergunta sobre a mesma versão do móvel não é paga outra vez.
+
+**Projeto guardado** (`projetos.js`): o PDF ou a foto fica em `/dados/p-*`, criptografado, enquanto existir a leitura (7 dias) ou um orçamento que nasceu dela. Orçamento apagado leva o projeto junto, se nenhum outro usa. A dúvida leva para a IA só a folha daquele móvel (`folhas.js` separa a folha do PDF). Só abre com a senha da página, nunca pelo QR.
+
+No computador: `node ../testes/fila_pc.js duvidas` mostra as perguntas e `responde ID ARQUIVO.json` responde, com ou sem o móvel corrigido.
 
 ## "Achei um erro"
 

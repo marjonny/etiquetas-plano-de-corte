@@ -2,13 +2,13 @@
 // Nada do arquivo e gravado aqui. Quem confere e poe preco e a pagina.
 'use strict';
 const Anthropic = require('@anthropic-ai/sdk');
-const MODELO = 'claude-opus-5-6', PRECO = { entrada: 4, saida: 20 }; // US$ por milhao, so para mostrar quanto a leitura custou
+const MODELO = 'claude-opus-5-6', PRECO = { entrada: 4, saida: 20, guarda: 5, reusa: .2 }; // US$ por milhao. guarda e reusa: as regras longas ficam 5 minutos na memoria da API, e as duvidas seguidas pagam bem menos por elas
 const TIPOS = ['balcao', 'aereo', 'gaveteiro', 'alto', 'rack', 'nicho', 'painel', 'outro'];
 const txt = description => ({ type: 'string', description }), num = description => ({ type: 'integer', description }), op = (e, description) => ({ type: 'string', enum: e, description });
 const lista = (items, description) => ({ type: 'array', items, description }), obj = p => ({ type: 'object', properties: p, required: Object.keys(p), additionalProperties: false });
 const FORMATO = obj({
   moveis: lista(obj({
-    nome: txt('Nome curto, como um marceneiro chamaria. Sem nome de cliente.'), ambiente: txt('Ambiente. Vazio se o projeto não diz.'), pagina: num('Página do PDF (1 é a primeira) em que está o desenho principal. Em foto, o número da foto.'), detalhe: txt('Número do detalhe no projeto, se houver. Ex.: DET. 05. Senão, vazio.'),
+    nome: txt('Nome curto, como um marceneiro chamaria. Sem nome de cliente.'), ambiente: txt('Ambiente. Vazio se o projeto não diz.'), pagina: num('Página do PDF (1 é a primeira) em que está o desenho principal. Em foto, o número da foto.'), arquivo: num('Quando vieram vários arquivos, o número do arquivo em que está essa página, na ordem em que vieram: 1 é o primeiro. Em PDF, a página conta dentro dele. Em foto, é o mesmo número da página. Com um arquivo só, 1.'), detalhe: txt('Número do detalhe no projeto, se houver. Ex.: DET. 05. Senão, vazio.'),
     tipo: op(TIPOS, 'balcao: armário baixo com portas. aereo: preso na parede, no alto. gaveteiro: só gavetas. alto: roupeiro, torre ou armário de piso a teto. rack: móvel baixo e largo com tampo. nicho: aberto, sem portas. painel: chapa lisa ou ripada na parede. outro: não se encaixa em nenhum.'),
     quantidade: num('Quantos móveis iguais'), largura: num('mm, medida de fora a fora. 0 se não dá para saber.'), altura: num('mm. 0 se não dá para saber.'), fundo: num('Profundidade em mm. 0 se não dá para saber.'),
     origem: op(['cotada', 'somada', 'estimada'], 'cotada: as três medidas estão escritas. somada: alguma saiu da soma ou subtração de cotas escritas. estimada: alguma foi medida no desenho pela proporção ou falta.'),
@@ -72,6 +72,8 @@ Antes de responder, confira cada móvel: os vãos mais as chapas em pé dão a l
 const FORMATO_UM = obj({
   leitura: op(['errada', 'certa'], 'errada: alguma medida, contagem ou divisão da leitura de antes não bate com a foto ou com a frase da pessoa. certa: a leitura de antes já dizia o que a foto mostra, e o erro é do desenho que a página montou.'),
   mudou: lista({ type: 'string' }, 'O que mudou em relação à leitura de antes, uma frase curta cada, com o número de antes e o de agora. Se a leitura estava certa, o que o desenho deve mostrar.'),
+  resposta: txt('A resposta para a pessoa, em até 4 frases curtas de português simples, sem termo técnico. Diga onde está no projeto o que você usou. Se não dá para saber, diga isso.'),
+  perguntas: lista(obj({ texto: txt('Pergunta curta para a pessoa da marcenaria'), opcoes: lista({ type: 'string' }, 'De 2 a 4 respostas prontas, curtas') }), 'Só quando a resposta depende de algo que o projeto não mostra e a pessoa sabe. No máximo 3. Senão, vazia.'),
   movel: FORMATO.properties.moveis.items,
 });
 const pedeUm = so => `Corrija um móvel só. As imagens mostram como ele é de verdade.
@@ -82,6 +84,20 @@ ${JSON.stringify(so.movel)}
 </leitura_de_antes>
 ${so.desenho ? `\nComo a página desenhou:\n<desenho>\n${so.desenho}\n</desenho>\n` : ''}${so.diz ? `\nO que a pessoa diz que está errado:\n<pessoa>\n${so.diz}\n</pessoa>\n` : ''}
 Compare a imagem com a leitura de antes e devolva o móvel inteiro, já certo. O que a imagem não mostra continua como estava antes. Se a imagem mostra outros móveis, use só este. Não mude medida cotada sem ver outra cota ou sem a pessoa dizer. Em "duvidas", tire as que a imagem responde.`;
+// "Tirar duvida" (dono, 24/12/2026): a resposta pode ser so explicacao, ou uma correcao. Nada muda na pagina sem a pessoa confirmar.
+const pedeDuv = so => `A pessoa está conferindo um móvel do orçamento e tem uma dúvida só sobre ele. ${so.folhas === 'parte' ? 'Vai junto a folha do projeto em que ele aparece, e o número dela é outro aqui: não mude "pagina" nem "arquivo".' : so.folhas === 'tudo' ? 'Vai junto o projeto inteiro: olhe só este móvel.' : 'O projeto pode não ter vindo junto. Sem imagem, responda pelo que está escrito e diga o que faltou ver.'}
+
+O que está no orçamento agora, já com o que a pessoa ajustou:
+<movel_de_agora>
+${JSON.stringify(so.movel)}
+</movel_de_agora>
+${so.desenho ? `\nComo a página desenhou:\n<desenho>\n${so.desenho}\n</desenho>\n` : ''}
+O que a pessoa quer saber:
+<pessoa>
+${so.diz}
+</pessoa>
+
+Responda em "resposta", respondendo cada ponto que ela escreveu. Se a dúvida é só de entender, ponha "certa" em "leitura", deixe "mudou" vazia e devolva o móvel igual ao de agora. Se o móvel está mesmo errado, ou se ela disse como é o certo, ponha "errada", diga em "mudou" o que muda, com o antes e o agora, e devolva o móvel inteiro já corrigido. Não mexa no que ela não perguntou: medida, porta, gaveta e prateleira que ela ajustou ficam como estão. Não chute: sem certeza, pergunte em "perguntas". Em "duvidas", tire as que ficaram respondidas.`;
 // "A leitura toda está errada" (dono, 24/12/2026): o projeto inteiro de novo, sabendo o que saiu errado antes.
 const pedeTudo = t => `Liste os móveis de marcenaria deste projeto.
 
@@ -103,8 +119,8 @@ async function leProjeto(arquivos, aviso = () => {}, so = null, tudo = null, mem
   let gasto = 0;
   for (let vez = 0; vez < 2; vez++) {
     let n = 0, fim = ''; aviso(0);
-    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: (so ? pedeUm(so) : tudo ? pedeTudo(tudo) : (arquivos.length > 1 ? `Liste os móveis de marcenaria deste projeto. São ${arquivos.length} arquivos do mesmo projeto: um completa o outro.` : 'Liste os móveis de marcenaria deste projeto.')) + falaMem(memoria) }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
-    gasto += (r.usage.input_tokens * PRECO.entrada + r.usage.output_tokens * PRECO.saida) / 1e6; const uso = { entrada: r.usage.input_tokens, saida: r.usage.output_tokens, custo: Math.round(gasto * 100) / 100 };
+    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: so ? [{ type: 'text', text: SISTEMA, cache_control: { type: 'ephemeral' } }] : SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: (so ? so.duv ? pedeDuv(so) : pedeUm(so) : tudo ? pedeTudo(tudo) : (arquivos.length > 1 ? `Liste os móveis de marcenaria deste projeto. São ${arquivos.length} arquivos do mesmo projeto: um completa o outro.` : 'Liste os móveis de marcenaria deste projeto.')) + falaMem(memoria) }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
+    gasto += (r.usage.input_tokens * PRECO.entrada + (r.usage.cache_creation_input_tokens || 0) * PRECO.guarda + (r.usage.cache_read_input_tokens || 0) * PRECO.reusa + r.usage.output_tokens * PRECO.saida) / 1e6; const uso = { entrada: r.usage.input_tokens, saida: r.usage.output_tokens, custo: Math.round(gasto * 100) / 100 };
     if (r.stop_reason === 'schema_enforcement_failed') continue; // a documentacao manda jogar fora e pedir de novo
     if (r.stop_reason !== 'end_turn') return { ok: false, motivo: r.stop_reason === 'max_tokens' ? 'grande' : 'recusou', ...uso };
     const t = r.content.filter(b => b.type === 'text').pop(); try { return { ok: true, [so ? 'um' : 'projeto']: JSON.parse(t.text), ...uso }; } catch { return { ok: false, motivo: 'formato', ...uso }; }
