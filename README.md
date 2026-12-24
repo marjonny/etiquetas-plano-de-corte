@@ -235,7 +235,7 @@ A quantidade sai de uma regra que se muda no botão "Parafusos e furos", na barr
 
 ## Ler o projeto por PDF ou foto
 
-"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no navegador. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
+"Anexar projeto" também aceita o PDF ou a foto do projeto do arquiteto. O servidor (`leitor.js`, `/ler`) manda as folhas para a API da Anthropic e devolve os móveis com medida, folha e grau de certeza; a barra mostra a previsão, mesmo em outra aba, e a leitura pronta fica guardada 7 dias no servidor (`/dados/l-<código>`, criptografada com a senha do cofre; o PDF e a foto nunca vão para o disco). Depois que o arquivo sobe, dá para fechar tudo: o resultado aparece em qualquer aparelho que entrar com a senha, e some de todos quando vira orçamento ou é jogado fora. `conhecimento.json` junta as regras aprendidas com erros de leitura. É estimativa: a pessoa confere cada móvel antes de pôr no orçamento. O que está fora da marcenaria e os avisos do projeto ficam na folha de custo.
 
 ## Do orçamento ao manual
 
