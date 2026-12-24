@@ -702,6 +702,15 @@ button, input, select { font-family: inherit; }
 @media print { @page lcfolha { size: A4; margin: 13mm 14mm; }
   body:has(#fundoOrc:not([hidden]) .lc-corpo) > :not(#fundoOrc) { display: none !important; } body:has(.lc-corpo) #fundoOrc:not([hidden]) { display: block !important; position: static; background: none; page: lcfolha; } body:has(.lc-corpo) #fundoOrc .modal { width: auto; height: auto; overflow: visible; padding: 0; box-shadow: none; } body:has(.lc-corpo) #fundoOrc :is(.modal-cab button, .lc-faz, .lc-serv, .lc-texto) { display: none !important; }
   .lc-t { font-size: 10pt; margin-top: 6mm; } .lc-t tr { break-inside: avoid; } .lc-t :is(thead, tbody:first-of-type tr:first-child) { break-after: avoid; } .lc-t tbody tr:first-child { break-before: avoid; } .lc-t td { padding: 1.5mm 0; border-color: #cfc8ba; } .lc-t caption { break-after: avoid; } .lc-t small { font-size: 8.5pt; } .lc-t :is(th, td):first-child { width: 36mm; } .lc-t :is(th, td):nth-child(3) { width: 40mm; } .lc-t :is(th, td):nth-child(4) { width: 26mm; } .lc-q::before { content: ""; display: inline-block; width: 3.4mm; height: 3.4mm; margin-right: 2.4mm; border: .3mm solid #16181d; vertical-align: -.4mm; } .lc-tot { background: none; color: #16181d; border: .4mm solid #16181d; break-inside: avoid; } .lc-tot small { color: #4a5058; } }
+.hd-topo { position: sticky; top: -26px; z-index: 2; background: #fff; padding: 10px 0 8px; border-bottom: 1px solid var(--linha); } .janela-o .hd-topo input[type=search] { width: 100%; height: 46px; font-size: 16px; } .hd-tipos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .hd-tipos button { flex: none; font: 600 13px var(--sans); min-height: 38px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; color: inherit; cursor: pointer; } .hd-tipos button span { font-weight: 500; color: var(--cinza); } .hd-tipos [aria-pressed=true], .hd-tipos [aria-pressed=true] span { background: var(--grafite); border-color: var(--grafite); color: #fff; }
+#hdLista { padding-top: 12px; } .hd-conta { margin: 0; font-size: 13px; color: var(--cinza); } .hd-vazio { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 16px 0; line-height: 1.6; } .hd-lin { position: relative; padding: 18px 0 4px; } .modal .hd-lin h3 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.3; } .hd-lin > p { font-size: 13px; line-height: 1.45; color: var(--cinza); } .hd-lin > p span, .hd-lin > p b { white-space: nowrap; } .hd-lin > p b { font-weight: 600; color: var(--cobre-texto); } .hd-lin ul { list-style: none; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; border-top: 1px solid #f0e9dc; } .hd-lin li { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 0; border-bottom: 1px solid #f0e9dc; } .hd-lin li > div { flex: 1; min-width: 0; } .hd-lin strong { display: block; font-size: 15px; line-height: 1.25; } .hd-lin small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--cinza); } .hd-lin input { flex: none; width: 104px; height: 44px; padding: 0 10px; text-align: right; font: 700 16px var(--sans); border: 1px solid #ecd9a0; background: #fff6cf; border-radius: 6px; } .hd-lin input::placeholder { font-weight: 500; font-size: 13.5px; color: #7a6a3c; } .hd-lin input.ruim { border-color: #b3261e; background: #fdecea; } .hd-pr { flex: none; font-size: 13px; color: var(--cinza); } .hd-lin li .btn { flex: none; padding: 0 12px; height: 44px; font-size: 13px; } .hd-nao { color: #8a1c12; } .hd-mais { margin: 18px auto 0; display: flex; } .hd-volta { min-height: 40px; padding: 0; margin: -8px 0 4px; font-size: 14px; }
+.ferr-a .hd-sug { margin: 0 0 8px; padding: 9px 12px; font-size: 13px; line-height: 1.5; background: #faf6ee; border-radius: 8px; } .ferr-a .hd-sug:empty { display: none; } .hd-sug .btn-link { display: block; padding: 4px 0 0; font-size: 13.5px; text-decoration: underline; } .ferr-a .hd-qual { margin: 0 0 8px; font-size: 12.5px; line-height: 1.45; color: var(--cinza); }
+@media (max-width: 900px) { .hd-lin ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .hd-topo { top: -18px; } .hd-tipos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 8px -16px 0; padding: 0 16px 2px; } .hd-tipos::-webkit-scrollbar { display: none; } .hd-tipos button { min-height: 44px; } .hd-lin ul { grid-template-columns: minmax(0, 1fr); } .hd-lin input { width: 116px; } .hd-sug .btn-link { min-height: 40px; } }
+.an-arq { overflow-wrap: anywhere; margin: 0; } .an-tot { font-size: 16px; margin: 4px 0 10px; } .an-l, .an-c { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid var(--linha); }
+.an-l li, .an-c li { border-bottom: 1px solid var(--linha); } .an-l label { display: flex; gap: 12px; padding: 10px 2px; min-height: 44px; cursor: pointer; align-items: flex-start; } .an-l input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; } .an-l label > span { display: grid; gap: 3px; min-width: 0; } .an-l small { color: var(--cinza); font-size: 13px; }
+.an-l em { font-style: normal; font-size: 12.5px; font-weight: 600; } .an-ok { color: #1d6b3a; } .an-sug { color: #8a5a12; } .an-ja { color: #b3261e; } .an-c li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 2px; } .an-c b { white-space: nowrap; }
+#fundoOrc .conta-o.an-conta { position: static; }
 </style>
 </head>
 <body>
@@ -839,7 +848,7 @@ button, input, select { font-family: inherit; }
 <div id="falta" hidden></div>
 <div id="orcamento" hidden></div>
 <div class="fundo-modal" id="fundoOrc" hidden><div class="modal janela-o" role="dialog" aria-modal="true" aria-label="Módulo"></div></div>
-<input type="file" id="arquivoOrc" accept=".json" hidden><input type="file" id="fotoOrc" accept="image/*" hidden>
+<input type="file" id="arquivoOrc" accept=".json,.csv,.txt,.rar,.zip,.dat,.promob,text/csv" multiple hidden><input type="file" id="fotoOrc" accept="image/*" hidden>
 
 <div id="nadaImprimir">Não há nada para imprimir nesta tela.</div>
 <footer class="rodape"><div><span>MOB CORTES · Corte e fitagem de chapas MDF · Parauapebas-PA</span><a href="https://mobcortes.com.br/" target="_blank" rel="noopener">mobcortes.com.br</a></div></footer>
@@ -5608,7 +5617,7 @@ const anexa = async f => { const r = await recebeOrcs(f); if (r.length) carregar
 $('arquivo').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) anexa(f); };
 ['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('soltar').classList.add('arrastando'); }));
 ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); $('soltar').classList.remove('arrastando'); }));
-document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if (f.length) anexa(f); });
+document.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if (f.length) (vista === 'orcamento' ? anexaNoOrc : anexa)(f); });
 $('arquivoLogo').onchange = e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   const fr = new FileReader();
@@ -5928,7 +5937,7 @@ function blocosO(o, c, cli) { // [{ id, html }] na ordem do papel; a pagina queb
 function docO(o) { const c = contasO(o), soma = c.mods.reduce((s, y) => s + y.custo, 0); // no papel do cliente, a soma dos modulos e o valor total
   if (c.venda && soma) { c.vendaMods = c.mods.map(x => cent(c.venda * x.custo / soma)); const d = cent(c.venda - c.vendaMods.reduce((s, v) => s + v, 0)), g = c.mods.reduce((a, x, k) => x.custo > c.mods[a].custo ? k : a, 0); c.vendaMods[g] = cent(c.vendaMods[g] + d); } return c; }
 function barraO(o, c) {
-  return `<button class="btn btn-claro" data-faz="lista">← Orçamentos</button><div class="seg" role="group" aria-label="Qual folha"><button data-faz="custo" aria-pressed="${!orcCliente}">Meu custo</button><button data-faz="cliente" aria-pressed="${orcCliente}">Para o cliente</button></div><button class="btn ${o.mods.length ? 'btn-claro' : 'btn-cobre'}" data-faz="modulo">+ Módulo</button><button class="btn btn-claro" data-faz="projeto">${projDe(o) ? 'Ver o projeto' : 'Ligar ao projeto'}</button>${o.mods.length ? '<button class="btn btn-claro" data-plano="">Plano de corte</button>' : ''}${o.mods.length && !orcCliente ? '<button class="btn btn-claro" data-compras="">Lista de compras</button>' : ''}${tmBarra(o)}<button class="btn btn-claro" data-faz="foto">Foto da capa</button><button class="btn btn-claro" data-faz="copia">Salvar cópia</button>${orcCliente ? `<label><input type="checkbox" id="comValorMod" ${o.semValor ? '' : 'checked'}> Valor de cada módulo</label>` : ''}
+  return `<button class="btn btn-claro" data-faz="lista">← Orçamentos</button><div class="seg" role="group" aria-label="Qual folha"><button data-faz="custo" aria-pressed="${!orcCliente}">Meu custo</button><button data-faz="cliente" aria-pressed="${orcCliente}">Para o cliente</button></div><button class="btn ${o.mods.length ? 'btn-claro' : 'btn-cobre'}" data-faz="modulo">+ Módulo</button><button class="btn btn-claro" data-faz="abrir">Anexar projeto</button><button class="btn btn-claro" data-faz="projeto">${projDe(o) ? 'Ver o projeto' : 'Ligar ao projeto'}</button>${o.mods.length ? '<button class="btn btn-claro" data-plano="">Plano de corte</button>' : ''}${o.mods.length && !orcCliente ? '<button class="btn btn-claro" data-compras="">Lista de compras</button>' : ''}${tmBarra(o)}<button class="btn btn-claro" data-faz="foto">Foto da capa</button><button class="btn btn-claro" data-faz="copia">Salvar cópia</button>${orcCliente ? `<label><input type="checkbox" id="comValorMod" ${o.semValor ? '' : 'checked'}> Valor de cada módulo</label>` : ''}
   <div class="vals"><div><span>${c.faltam ? 'Custo parcial' : 'Custo'}</span> <b>${rs(c.custo)}</b></div><label><span>Ganho em cima</span> <input type="text" inputmode="decimal" autocomplete="off" data-k="pct.ganho" value="${o.pct.ganho == null ? '' : qtO(o.pct.ganho)}"> %</label><div><span>Venda</span> <b>${c.venda == null ? 'preencha o ganho' : rs(c.venda)}</b></div>${c.faltam ? `<button class="btn faltam" data-falta="tudo">${c.faltam > 1 ? `Faltam ${c.faltam} preços` : 'Falta 1 preço'} <span class="seta">→</span></button>` : ''}</div><div class="guardou" role="status">${esc(orcAviso)}</div>`;
 }
 const poeFotos = (area, o) => area.querySelectorAll('img[data-foto]').forEach(i => { const f = i.dataset.foto === 'capa' ? o.foto : (o.mods[i.dataset.foto] || {}).foto || ''; if (i.dataset.posta !== f.length + f.slice(-24)) { i.src = f; i.dataset.posta = f.length + f.slice(-24); } });
@@ -6311,8 +6320,8 @@ document.addEventListener('change', e => { const c = e.target.dataset && e.targe
 function listaOrcs(area) {
   const guardados = [...orcs.values()].filter(o => !o.tipo && o.arq), mb = modsBanco(true), fora = foraDoBanco().length;
   const l = soOrcs().sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
-  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="tabela">Tabela de preços</button><button class="btn btn-claro" data-faz="abrir">Abrir arquivo</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
-  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-arq="${esc(o.id)}">Arquivar</button></div></li>`; }).join('')}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou abra um arquivo de orçamento.'}</div>`}
+  area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="tabela">Tabela de preços</button><button class="btn btn-claro" data-faz="ferragens">Ferragens</button><button class="btn btn-claro" data-faz="abrir">Anexar projeto</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
+  ${l.length ? `<ul class="salvos">${l.map(o => { const c = contasO(o); return `<li class="salvo"><button class="abre" data-abre="${esc(o.id)}"><i>${o.foto ? `<img src="${o.foto}" alt="">` : ''}</i><span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><span class="arq">${esc(o.ambiente)} · ${o.mods.length} módulos</span></span><span class="vl">custo<b>${rs(c.custo)}</b>${c.faltam ? `<span class="falta-p">faltam ${c.faltam} preços</span>` : c.venda ? 'venda ' + rs(c.venda) : ''}</span></button><div class="faz"><button data-arq="${esc(o.id)}">Arquivar</button></div></li>`; }).join('')}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou anexe o projeto do cliente.'}</div>`}
   ${guardados.length ? `<details class="arq-o"><summary>Orçamentos arquivados (${guardados.length})</summary><ul>${guardados.map(o => `<li><strong>${esc(nomeO(o))}</strong><button data-volta="${esc(o.id)}">Voltar para a lista</button><button class="limpar" data-exclui="${esc(o.id)}">Excluir</button></li>`).join('')}</ul></details>` : ''}
   <p class="nota">${cofre && cofreAberto ? 'Por enquanto, quem abre esta página vê e edita estes orçamentos.' : cofre ? 'Os orçamentos aparecem em todos os aparelhos em que você abriu o seu link particular. Não passe esse link para clientes: ele mostra os custos.' : 'Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo.' + (NUVEM ? '' : '')}</p>
   <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Toque num módulo para girar, abrir as portas e ver as peças. Num orçamento, mude largura, altura ou fundo e o custo se refaz.</p>${fora ? `<button class="btn btn-claro todos-b" data-faz="todos">Salvar no banco ${fora > 1 ? `os ${fora} módulos` : 'o módulo'} dos orçamentos que ainda não ${fora > 1 ? 'estão' : 'está'} aqui</button>` : ''}<div id="cartoesBanco">${cartoesBanco()}</div>${mb.length ? `<details class="arq-o"><summary>Módulos arquivados (${mb.length})</summary><ul>${mb.map(r => `<li><strong>${esc(r.mods[0].n)}</strong><small>${medO(r.mods[0])}</small><button data-volta="${esc(r.id)}">Voltar para o banco</button></li>`).join('')}</ul></details>` : ''}</div></div>`;
@@ -6335,7 +6344,7 @@ function precosSalvos(menos) { // chave -> item; vale o mais novo entre a tabela
   return m;
 }
 function poeSalvo(i, m) { const x = sem(i.un) !== 'verba' && m.get(chaveP(i)); if (x && (i.p == null || (x.qd || 0) > (i.qd || 0))) { i.p = x.p; i.qd = x.qd; return true; } return false; }
-const varios = u => ({ chapa: 'chapas', metro: 'metros', par: 'pares', conjunto: 'conjuntos', cartela: 'cartelas', peça: 'peças', diária: 'diárias', visita: 'visitas', viagem: 'viagens' })[u] || u;
+const varios = u => ({ chapa: 'chapas', metro: 'metros', par: 'pares', conjunto: 'conjuntos', cartela: 'cartelas', peça: 'peças', diária: 'diárias', visita: 'visitas', viagem: 'viagens', barra: 'barras' })[u] || u;
 const linhaPreco = (o, x, salvos) => { const i = x.i, s = i.p == null && sem(i.un) !== 'verba' && salvos.get(chaveP(i)); return `<li class="${x.q == null || i.t === 'geral' ? 'duas' : ''}"><div><strong>${esc(i.n || 'Item sem nome')}</strong><small>${[x.q == null ? '' : `${qtO(x.q)} ${esc(x.q > 1 ? varios(i.un) : i.un)}`, esc(i.o)].filter(Boolean).join(' · ')}</small>${s ? `<button type="button" class="usa-p" data-usa="${esc(i.id)}">Usar ${rs(s.p)}, já cadastrado</button>` : ''}</div>${x.q == null || i.t === 'geral' ? `<label>Quantidade<input type="text" class="q" inputmode="decimal" autocomplete="off" data-k="item.${esc(i.id)}.q" value="${esc(x.q == null ? '' : qtO(x.q))}"></label>` : ''}<label>Preço por ${esc(i.un)}<input type="text" inputmode="decimal" autocomplete="off" data-k="item.${esc(i.id)}.p" value="${i.p == null ? '' : nBR(i.p)}" placeholder="R$"></label></li>`; };
 let janP = null; // janela de precos aberta: { titulo, ids }
 function janelaPrecos(o, titulo, quais) { // quais: funcao que escolhe os itens
@@ -6555,10 +6564,10 @@ function poeFe(m, f, v) { // a pessoa disse quantas quer: vale o numero dela
 const letraLivre = o => { const u = new Set(o.mods.map(x => x.s)), num = o.mods.length && o.mods.every(x => /^\d+$/.test(x.s)); if (num) return String(Math.max(...o.mods.map(x => +x.s)) + 1).padStart(2, '0'); for (let n = 0; n < 200; n++) { const s = n < 26 ? String.fromCharCode(65 + n) : 'M' + n; if (!u.has(s)) return s; } return ''; };
 function ferrAjuste(m, itens, salvos) { // trocar, mudar a quantidade ou acrescentar ferragem
   const por = new Map(itens.map(i => [i.id, i])), l = m.fe.map((f, n) => ({ f, n, i: por.get(f.i) })).filter(x => ehFerr(x.i)), daqui = itens.filter(ehFerr), tem = new Set(daqui.map(chaveP)), tab = [...salvos].filter(([k, i]) => i.t === 'mod' && ehFerr(i) && !tem.has(k)), op = (i, v) => `<option value="${esc(v)}">${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>`, op1 = i => sem(i.n.split(' ')[0]);
-  return `<h3>Ferragens deste módulo</h3><div class="ferr-a">${l.map(({ f, n, i }) => { const mesmo = x => op1(x) === op1(i); return `<div><select data-fe="${n}" aria-label="Trocar ${esc(i.n)}"><option value="${esc(i.id)}" selected>${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>${[...daqui.filter(x => x !== i && mesmo(x)).map(x => op(x, x.id)), ...tab.filter(([, x]) => mesmo(x)).map(([k, x]) => op(x, 'tab|' + k))].join('')}</select><label><input type="text" inputmode="decimal" autocomplete="off" data-feq="${n}" value="${esc(qtO(Math.round(f.q * usaFe(m, f) * 100) / 100).replace(/\./g, ''))}" aria-label="Quantidade de ${esc(i.n)}"> ${esc(i.un)}</label></div>`; }).join('') || '<p class="nota">Nenhuma ferragem própria.</p>'}<select data-femais aria-label="Acrescentar ferragem"><option value="">+ Acrescentar ferragem</option>${[...daqui.filter(x => !m.fe.some(f => f.i === x.id)).map(x => op(x, x.id)), ...tab.map(([k, x]) => op(x, 'tab|' + k))].join('')}</select></div>`;
+  return `<h3>Ferragens deste módulo</h3><div class="ferr-a">${l.map(({ f, n, i }) => { const mesmo = x => op1(x) === op1(i); return `<div><select data-fe="${n}" aria-label="Trocar ${esc(i.n)}"><option value="${esc(i.id)}" selected>${esc(i.n)}${i.p == null ? ' (sem preço)' : ' · ' + rs(i.p)}</option>${[...daqui.filter(x => x !== i && mesmo(x)).map(x => op(x, x.id)), ...tab.filter(([, x]) => mesmo(x)).map(([k, x]) => op(x, 'tab|' + k))].join('')}${hdOpcoes(m, itens, salvos, i)}</select><label><input type="text" inputmode="decimal" autocomplete="off" data-feq="${n}" value="${esc(qtO(Math.round(f.q * usaFe(m, f) * 100) / 100).replace(/\./g, ''))}" aria-label="Quantidade de ${esc(i.n)}"> ${esc(i.un)}</label></div>${hdQual(i)}${hdSugere(m, i, n)}`; }).join('') || '<p class="nota">Nenhuma ferragem própria.</p>'}${hdSemCorredica(m, itens)}<select data-femais aria-label="Acrescentar ferragem"><option value="">+ Acrescentar ferragem</option>${[...daqui.filter(x => !m.fe.some(f => f.i === x.id)).map(x => op(x, x.id)), ...tab.map(([k, x]) => op(x, 'tab|' + k))].join('')}${hdOpcoes(m, itens, salvos, null)}</select></div>`;
 }
 function itemDe(v, o, novos) { // item do orcamento, ou da tabela de precos, que entra agora
-  let i = [...o.itens, ...novos].find(i => i.id === v); if (i || !v.startsWith('tab|')) return i;
+  let i = [...o.itens, ...novos].find(i => i.id === v); if (i || !v.startsWith('tab|')) return i || hdItem(v, o, novos);
   const x = precosSalvos(o).get(v.slice(4)); if (!x) return null; i = { ...x, id: 'n' + novoPid(), g: x.g || 'Ferragens', q: null, s: null, r: null, qm: null, novoP: undefined, e: '', o: '', fita: '', larga: '' }; novos.push(i); return i;
 }
 function furosDob(m, itens, antes) { // o furo de dobradica acompanha a quantidade de dobradicas
@@ -6636,6 +6645,319 @@ function saiuDoPreco(e) { // terminou de digitar: cadastra o preco; item novo co
   const p = (e.target.dataset.k || '').split('.'), o = orcs.get(orcAberto), i = p[0] === 'item' && o && o.itens.find(i => i.id === p[1]); if (!i) return;
   if (p[2] === 'p' && i.novoP) { delete i.novoP; naTabela([i], i.qd); } else if (p[2] === 'n' && i.p == null && poeSalvo(i, precosSalvos(o))) guardaOrc(o);
 }
+// ---------- banco de ferragens: catalogo da HD Ferragens, volume 2 (dono, 24/12/2026). So fatos; o preco fica na tabela de precos ----------
+// Cada linha: tipo, nome com {} no lugar da variacao, unidade de compra, pagina do catalogo, fatos, [codigo, variacao, fato so dela], titulo quando o nome sem a variacao nao basta
+const HD_TIPOS = { dob: ['Dobradiças', 'dobradica'], cor: ['Corrediças', 'corredica trilho gaveta'], tip: ['Pulsadores', 'pulsador tipon tip on abre toque fecho'], pis: ['Pistões', 'pistao pistoes gas'], fec: ['Fechaduras', 'fechadura chave'], par: ['Parafusos', 'parafuso'], pes: ['Pés e niveladores', 'pe pes sapata nivelador'], rod: ['Rodízios', 'rodizio rodinha'], cab: ['Cabideiros e tubos', 'cabideiro tubo suporte'] };
+const HD_LINHAS = (() => {
+  const c35 = 'porta de 15 a 25 mm', rcs = (...c) => c.map((x, i) => [x, ['reta', 'curva', 'super curva'][i]]), mm = (de, ...c) => c.map((x, i) => [x, de + 50 * i + ' mm']), forca = (cor, n, ...c) => c.map((x, i) => [x, `${n[i]} N${cor}`]), N6 = [40, 60, 80, 100, 120, 150];
+  const par = (cab, d, cod, fatos) => ['par', `Parafuso ${cab} {}`, 'un', cab.includes('tampinha') ? 37 : 36, fatos, Object.entries(cod).map(([c, x]) => [x, `${d} × ${c} mm`]), `Parafuso ${cab}, ${d} mm de grossura`];
+  const chata = 'chipboard cabeça chata', fla = 'chipboard flangeado', bi = f => ['rosca inteira', 'bicromatizado', 'fenda PH' + f];
+  return [
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, calço fixo', 'un', 8, ['abre 105°', c35, '200 na caixa'], rcs(379, 380, 399)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, calço fixo leve', 'un', 9, ['abre 105°', c35, '200 na caixa'], rcs(548, 549, 550)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, slide-on', 'un', 10, ['abre 105°', c35, '100 na caixa'], rcs(375, 376)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, engate rápido', 'un', 11, ['clip-on', 'abre 110°', c35, '100 na caixa'], rcs(313, 294, 364)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, calço fixo, inox', 'un', 8, ['inox 201', 'abre 110°', c35, '200 na caixa'], rcs(402, 403, 470)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, engate rápido, inox', 'un', 11, ['clip-on', 'inox 201', 'abre 110°', c35, '100 na caixa'], rcs(388, 389, 508)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, engate rápido, inox 304', 'un', 14, ['clip-on', 'inox 304', 'abre 110°', c35, '200 na caixa'], rcs(569, 570)],
+    ['dob', 'Dobradiça {} 35 mm slide-on', 'un', 7, ['abre 105°', c35, '250 na caixa'], rcs(270, 271, 272)],
+    ['dob', 'Dobradiça {} 35 mm inox', 'un', 7, ['inox 201', 'abre 105°', c35, '200 na caixa'], rcs(471, 472)],
+    ['dob', 'Dobradiça {} 35 mm força inversa', 'un', 10, ['para usar com o pulsador de toque', 'abre 110°', c35, '250 na caixa'], rcs(377, 378)],
+    ['dob', 'Dobradiça 165° {} 35 mm com amortecedor, engate rápido', 'un', 13, ['clip-on', 'abre 165°', c35, '100 na caixa'], rcs(365, 366)],
+    ['dob', 'Dobradiça 165° {} 35 mm', 'un', 13, ['abre 165°', c35, '100 na caixa'], rcs(311, 312)],
+    ['dob', 'Dobradiça {} 35 mm com amortecedor, engate rápido', 'un', 12, ['clip-on', c35, '100 na caixa'], [[372, '45°'], [373, '90° canto cego']], 'Dobradiça de canto 35 mm com amortecedor, engate rápido'],
+    ['dob', 'Dobradiça {} 35 mm', 'un', 12, ['usada junto com as de 90° e 165°', c35, '50 na caixa'], [[477, '135°']], 'Dobradiça 135°, 35 mm'],
+    ['dob', 'Dobradiça {} 26 mm com calço H5', 'un', 6, ['abre 97°', 'porta de 12 a 20 mm', '500 na caixa'], rcs(546, 547)],
+    ['dob', 'Dobradiça {} 26 mm sem calço', 'un', 6, ['abre 97°', 'porta de 12 a 20 mm', 'o calço é a HD 514, vendida à parte', '500 na caixa'], [[274, 'curva']]],
+    ['dob', 'Calço {} para a HD 274', 'un', 6, ['para a dobradiça curva 26 mm sem calço', '1000 na caixa'], [[514, 'H5']]],
+    ['cor', 'Corrediça {} telescópica H45', 'par', 19, ['abre toda', 'aguenta 40 kg', '15 pares na caixa'], mm(200, 564, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285)],
+    ['cor', 'Corrediça {} telescópica H45 com amortecedor', 'par', 20, ['fecha macio', 'abre toda', 'aguenta 45 kg', '15 pares na caixa'], mm(250, 528, 387, 341, 342, 343, 344, 345)],
+    ['cor', 'Corrediça {} telescópica H45 abre com toque', 'par', 22, ['push open', 'abre toda', 'aguenta 45 kg', '15 pares na caixa'], mm(250, 529, 426, 351, 352, 353, 354, 355)],
+    ['cor', 'Corrediça {} invisível com amortecedor', 'par', 23, ['fecha macio', 'abre toda', 'aguenta 35 kg', '10 pares na caixa'], mm(250, 520, 381, 363, 346, 347, 348, 382)],
+    ['cor', 'Corrediça {} invisível 3D com amortecedor', 'par', 24, ['regula altura, lado e fundo', 'fecha macio', 'abre toda', 'aguenta 35 kg', '10 pares na caixa'], mm(300, 521, 522, 523, 524, 525, 526)],
+    ['cor', 'Corrediça {} invisível abre com toque', 'par', 25, ['push open', 'abre toda', 'aguenta 35 kg', '10 pares na caixa'], mm(250, 527, 509, 383, 384, 385, 386, 565)],
+    ['cor', 'Corrediça {} telescópica H42', 'par', 18, ['abre toda', 'aguenta 35 kg', '15 pares na caixa'], mm(250, 462, 463, 464, 465, 466, 467, 468, 469)],
+    ['cor', 'Corrediça {} telescópica H35', 'par', 17, ['linha leve', 'abre toda', 'aguenta 30 kg', '20 pares na caixa'], mm(250, 315, 316, 317, 318, 319, 320, 321, 322)],
+    ['cor', 'Corrediça {} telescópica H30', 'par', 16, ['linha leve', 'abre toda', 'aguenta 20 kg', '30 pares na caixa'], mm(250, 337, 338, 339, 340)],
+    ['cor', 'Corrediça {} telescópica H45 inox', 'par', 21, ['inox 201', 'abre toda', 'aguenta 45 kg', '15 pares na caixa'], mm(300, 551, 390, 391, 392, 393, 544)],
+    ['cor', 'Corrediça {} telescópica H45 inox com amortecedor', 'par', 21, ['inox 201', 'fecha macio', 'abre toda', 'aguenta 45 kg', '15 pares na caixa'], mm(300, 552, 473, 474, 475, 476, 545)],
+    ['tip', 'Pulsador de toque (tip-on) {}', 'un', 27, ['com regulagem', 'vem com parafusos e chapinha da porta', '150 na caixa'], [[369, 'branco'], [368, 'cinza'], [479, 'metálico', 'plástico e aço']]],
+    ['tip', 'Pulsador de toque (tip-on) de embutir {}', 'un', 27, ['com regulagem', 'vem com chapinha da porta', '150 na caixa'], [[478, 'branco']]],
+    ['pis', 'Pistão a gás {}, porta para cima', 'un', 28, ['N é a força do pistão', 'abre de 75° a 110°', '270 mm de comprimento', 'vem com conectores e parafusos', '50 na caixa'], [...forca(' branco', N6, 496, 497, 498, 499, 500, 501), ...forca(' cinza', N6, 324, 325, 326, 327, 328, 329)]],
+    ['pis', 'Pistão a gás força inversa {}, porta para baixo', 'un', 29, ['N é a força do pistão', 'abre de 75° a 110°', '270 mm de comprimento', 'vem com conectores e parafusos', '50 na caixa'], [...forca(' branco', N6, 502, 503, 504, 505, 506, 507), ...forca(' cinza', N6, 330, 331, 332, 333, 334, 335)]],
+    ['pis', 'Pistão a gás mini {}, porta para cima', 'un', 30, ['N é a força do pistão', 'abre de 75° a 100°', '205 mm de comprimento', 'vem com conectores e parafusos', '50 na caixa'], forca('', N6, 510, 511, 512)],
+    ['pis', 'Pistão a gás com amortecedor {}, porta para cima', 'un', 31, ['N é a força do pistão', 'abre de 75° a 110°', '299 mm de comprimento', 'vem com conectores e parafusos', '50 na caixa'], forca('', N6.slice(1), 566, 567, 568)],
+    ['fec', 'Fechadura chave fixa {}', 'un', 33, ['para porta e gaveta', '2 chaves', '240 na caixa'], [[359, '22 mm com batente'], [360, '31 mm com batente'], [398, '22 mm sem batente']]],
+    ['fec', 'Fechadura chave que dobra {}', 'un', 33, ['chave escamoteável', 'para porta e gaveta', '2 chaves', '240 na caixa'], [[361, '22 mm com batente'], [362, '31 mm com batente']]],
+    ['fec', 'Fechadura de pressão {}', 'un', 34, ['para porta de correr', 'chave que dobra (escamoteável)', '2 chaves', '240 na caixa'], [[541, '23 mm'], [542, '32 mm']]],
+    ['fec', 'Pino prolongador {} para fechadura de pressão', 'un', 34, ['para as HD 541 e 542', '120 na caixa'], [[543, '7 mm']]],
+    par(chata, '3,5', { 12: 495, 14: 408, 16: 409, 20: 410, 25: 411, 30: 412, 35: 413, 40: 414 }, bi(2)),
+    par(chata, '4,0', { 14: 415, 16: 416, 20: 417, 25: 418, 30: 419, 35: 420, 40: 421, 45: 422, 50: 423, 60: 557 }, bi(2)),
+    par(chata, '4,5', { 25: 428, 30: 429, 35: 430, 40: 431, 45: 432, 50: 433, 60: 434 }, bi(2)),
+    par(chata, '5,0', { 25: 558, 30: 559, 35: 560, 40: 435, 45: 436, 50: 437, 60: 438, 70: 439, 80: 440 }, bi(2)),
+    par(chata, '6,0', { 50: 441, 60: 442, 70: 443, 80: 444, 90: 445, 100: 446 }, bi(3)),
+    par(fla, '3,5', { 14: 480, 16: 481, 20: 482, 25: 483 }, bi(2)),
+    par(fla, '4,0', { 16: 484, 20: 485, 25: 486, 30: 487 }, bi(2)),
+    par(fla, '4,5', { 45: 561 }, bi(2)),
+    par(fla, '5,0', { 50: 562, 60: 488 }, bi(2)),
+    par(fla, '6,0', { 50: 563, 60: 489 }, bi(3)),
+    ['par', 'Parafuso chipboard cabeça oval {}', 'un', 37, ['para fixar dobradiça', 'rosca inteira', 'niquelado', 'fenda PH2'], [[490, '4,0 × 16 mm']]],
+    par('tampinha', '5,5', { 50: 553, 55: 554, 65: 555, 75: 556 }, ['zincado', 'fenda PH3']),
+    ['pes', 'Pé nivelador {}', 'un', 39, ['com bucha plástica', '100 na caixa'], [[424, 'base de 21 mm', 'aguenta 80 kg'], [425, 'base de 32 mm', 'aguenta 150 kg']]],
+    ...[['cônico', 447], ['quadrado', 452], ['redondo', 457]].map(([f, c]) => ['pes', `Pé ${f} {} cromado`, 'un', 39, ['regula a altura', 'aguenta 100 kg', '100 na caixa (o de 200 mm, 50)'], [80, 100, 120, 150, 200].map((h, i) => [c + i, h + ' mm'])]),
+    ...[['Rodízio em gel {} com freio', 41, 302, 304, 306], ['Rodízio em gel {} sem freio', 41, 301, 303, 305], ['Rodízio em gel roda plana {} com freio', 42, 531, 533, 535], ['Rodízio em gel roda plana {} sem freio', 42, 530, 532, 534], ['Rodízio em gel base fixa {}', 43, 536, 537]].map(([n, pg, ...c]) => ['rod', n, 'un', pg, ['base com 4 parafusos', c[2] ? '100 na caixa (o de 75 mm, 50)' : '100 na caixa'], c.map((x, i) => [x, [35, 50, 75][i] + ' mm', `aguenta ${[35, 40, 55][i]} kg`])]),
+    ['cab', 'Cabideiro basculante {}', 'un', 45, ['preto e cromado', 'aguenta 12 kg', 'vem com kit de instalação', '6 na caixa'], [[404, '650 a 910 mm'], [405, '880 a 1220 mm']]],
+    ['cab', 'Tubo cabideiro {}, barra de 3 m', 'barra', 46, ['cromado', 'chapa de 0,5 mm', '20 na caixa'], [[394, 'oblongo 15 × 30 mm'], [395, 'redondo 25 mm']]],
+    ['cab', 'Tubo cabideiro curvo 90° {}, 750 × 750 mm', 'un', 45, ['cromado', 'chapa de 0,8 mm', '10 na caixa'], [[493, 'oblongo 15 × 30 mm'], [494, 'redondo 25 mm']]],
+    ['cab', 'Suporte lateral para tubo {}', 'un', 46, ['cromado', '100 na caixa'], [[396, 'oblongo 15 × 30 mm'], [397, 'redondo 25 mm']]],
+    ['cab', 'Suporte central para tubo {}', 'un', 46, ['cromado', 'para tubo comprido não envergar', '100 na caixa'], [[538, 'oblongo'], [539, 'redondo']]],
+  ].map(([t, n, un, pg, f, v, tit]) => { const L = { t, un, pg, f, tit: tit || n.replace(' {}', '') }; L.v = v.map(([c, r, x]) => ({ c, r, x, L, n: `${n.replace('{}', r)} (HD ${c})`, mm: t === 'cor' ? parseInt(r) : 0 })); return L; });
+})();
+const HD_TUDO = HD_LINHAS.flatMap(L => L.v), HD_COD = new Map(HD_TUDO.map(p => [String(p.c), p])), hdItemNovo = p => ({ g: 'Ferragens', n: p.n, un: p.L.un, t: 'mod' });
+HD_TUDO.forEach(p => { p.k = chaveP(hdItemNovo(p)); });
+// procura: numero vale inteiro (35 nao acha 350) e so vale como comeco quando nada bate; "com" e "sem" contam
+const hdLimpa = s => String(s).toLowerCase().replace(/(\d),(\d)/g, '$1.$2').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1x').replace(/(\d)\.0(?!\d)/g, '$1').replace(/(\d)\s*(?:°|º|graus?\b)/g, '$1').replace(/(\d)\s+(mm|kg|n)\b/g, '$1$2').replace(/tip-on|tip on/g, 'tipon').replace(/[^a-z0-9.]+/g, ' ').trim().split(' ').filter(Boolean);
+const hdPalavras = p => p.w = p.w || (() => { const l = hdLimpa([p.n, p.L.tit, p.L.f.filter(f => !/na caixa|porta de \d|chapa de|comprimento/.test(f)).join(' | '), p.x || '', HD_TIPOS[p.L.t].join(' '), p.L.t === 'cor' && /amortecedor/.test(p.n) ? 'soft closing' : '', p.L.un === 'par' && /telesc/.test(p.n) ? 'telescopico' : '', /inox/.test(p.n) ? '' : 'seminox'].join(' | ')), s = new Set([...l, String(p.c)]); l.forEach((w, i) => { const m = /^([\d.]+)(?:mm|n)$/.exec(w); if (m) s.add(m[1]); if (/x/.test(w) && /^\d/.test(w)) w.replace(/mm$/, '').split('x').concat(w.replace(/mm$/, '')).forEach(x => s.add(x)); if (w === 'sem' && l[i + 1]) s.add('sem' + l[i + 1]); }); return [...s]; })();
+function hdAcha(q, tipo = '', lista = HD_TUDO) {
+  const t = hdLimpa(q).filter(w => !/^(hd|cod|codigo|de|da|do|para|e|a|o|um|uma)$/.test(w)), pede = []; lista = lista.filter(p => !tipo || p.L.t === tipo);
+  for (let i = 0; i < t.length; i++) { const w = t[i].replace(/^([a-z]{4,})s$/, '$1').replace(/oe$/, 'o'), x = (t[i + 1] || '').replace(/^([a-z]{4,})s$/, '$1'); if (w === 'sem' && x) { pede.push([p => p.some(y => y.startsWith('sem' + x)), 0]); i++; } else if (w === 'com' && x) { pede.push([p => p.some(y => y.startsWith(x)) && !p.includes('sem' + x), 0]); i++; } else if (w === 'com' || w === 'sem') continue; else if (/\d/.test(w)) pede.push([p => p.includes(w), p => p.some(y => y.startsWith(w))]); else pede.push([p => p.some(y => y.startsWith(w)), 0]); }
+  const r = f => lista.filter(p => pede.every(x => f(x)(hdPalavras(p)))), l = r(x => x[0]); return l.length ? l : r(x => x[1] || x[0]);
+}
+// ---------- tela ----------
+let hdJ = null; // { tipo, q, lim, esc } esc = de onde veio, quando e para escolher uma ferragem do modulo
+const hdAberta = () => hdJ && !$('fundoOrc').hidden && !!$('fundoOrc').querySelector('.hd-jan');
+const hdFundo = m => (m.T || m).F || 0, hdLivre = m => hdFundo(m) - 20; // a mesma folga do aviso "nao cabe no fundo"
+function hdLista() {
+  const { tipo, q, lim, esc: es } = hdJ, base = es ? HD_TUDO.filter(p => p.L.t !== 'par') : HD_TUDO, l = hdAcha(q, tipo, base), salvos = precosSalvos(), F = es && hdFundo(es.jan.m), tem = l.filter(p => salvos.has(p.k)).length; let n = 0, corpo = '';
+  for (const L of HD_LINHAS) {
+    const v = l.filter(p => p.L === L); if (!v.length) continue; if (n >= lim) break; n += v.length; const un = L.un === 'un' ? 'unidade' : L.un;
+    corpo += `<section class="hd-lin"><h3>${esc(L.tit)}</h3><p>${[...L.f, `catálogo p. ${L.pg}`].map(f => `<span>${esc(f)}</span>`).join(' · ')} · <b>preço por ${un}</b></p><ul>${v.map(p => { const i = salvos.get(p.k), nao = F && p.mm > hdLivre(es.jan.m); return `<li><div><strong>${esc(p.r[0].toUpperCase() + p.r.slice(1))}</strong><small>HD ${p.c}${p.x ? ' · ' + esc(p.x) : ''}${nao ? ` · <span class="hd-nao">não cabe no fundo de ${fmt(F)} mm</span>` : ''}</small></div>${es ? `<span class="hd-pr">${i ? rs(i.p) : 'sem preço'}</span><button class="btn btn-claro" data-hd-pega="${p.c}" aria-label="Escolher ${esc(p.n)}">Escolher</button>` : `<input type="text" inputmode="decimal" autocomplete="off" data-hd-preco="${p.c}" aria-label="Preço por ${un}: ${esc(p.n)}" placeholder="sem preço" value="${i ? nBR(i.p) : ''}">`}</li>`; }).join('')}</ul></section>`;
+  }
+  const fora = !l.length && tipo ? hdAcha(q, '', base).length : 0;
+  return `<p class="hd-conta" role="status">${l.length ? `${l.length} ${l.length > 1 ? 'ferragens' : 'ferragem'} · ${tem ? `${tem} com preço` : 'nenhuma com preço'}` : ''}</p>${corpo || `<p class="hd-vazio">Nada com "${esc(q)}"${tipo ? ` em ${HD_TIPOS[tipo][0]}` : ' no banco'}.${fora ? ` <button class="btn btn-claro" data-hd-tipo="">Ver em todas (${fora})</button>` : ' Tente o código, a medida ou só uma parte do nome.'}</p>`}${n < l.length ? `<button class="btn btn-claro hd-mais" data-hd-mais>Mostrar mais (faltam ${l.length - n})</button>` : ''}`;
+}
+const hdTipos = () => { const b = hdJ.esc ? HD_TUDO.filter(p => p.L.t !== 'par') : HD_TUDO; return [['', ['Todas']], ...Object.entries(HD_TIPOS)].map(([k, [n]]) => { const q = b.filter(p => !k || p.L.t === k).length; return q ? `<button type="button" data-hd-tipo="${k}" aria-pressed="${hdJ.tipo === k}">${n} <span>${q}</span></button>` : ''; }).join(''); };
+function hdJanela(tipo = '', q = '', es = null) {
+  if (!es) janO = null; janP = null; hdJ = { tipo, q, lim: 40, esc: es };
+  abreJan(`<div class="hd-jan">${es ? `<button type="button" class="btn-link hd-volta" data-hd-volta>‹ Voltar para o módulo, sem mudar</button>` : ''}${cabJan('Catálogo HD Ferragens', es ? 'Escolha a ferragem' : 'Ferragens')}<p class="nota">${es ? 'Sem preço também pode: o módulo avisa o que falta preencher.' : 'O preço que você digita fica na tabela de preços e vale para os próximos orçamentos. O catálogo não traz preço.'}</p>
+  <div class="hd-topo"><input type="search" id="hdBusca" placeholder="Nome, código ou medida" aria-label="Procurar ferragem" value="${esc(q)}" autocomplete="off"><div class="hd-tipos" role="group" aria-label="Tipo de ferragem">${hdTipos()}</div></div><div id="hdLista">${hdLista()}</div></div>`, true); hdMostraTipo();
+}
+const hdMostraTipo = () => { const c = $('fundoOrc').querySelector('.hd-tipos'), b = c.querySelector('[aria-pressed=true]'); if (b) c.scrollLeft = b.offsetLeft - c.offsetLeft - 40; };
+function hdRefaz(tipos) { $('hdLista').innerHTML = hdLista(); if (tipos) { $('fundoOrc').querySelector('.hd-tipos').innerHTML = hdTipos(); hdMostraTipo(); } }
+const hdSobe = () => { const m = $('fundoOrc').firstElementChild, y = $('hdLista').getBoundingClientRect().top - $('fundoOrc').querySelector('.hd-topo').getBoundingClientRect().bottom; if (y < 0) m.scrollTop += y; }; // lista nova comeca do comeco, com a busca a vista
+// ---------- no modulo ----------
+const hdTipoDe = n => { const s = sem(n); return /alumin|vidro/.test(s) ? '' : /^(dobradi|calco)/.test(s) ? 'dob' : /^(corredi|trilho)/.test(s) ? 'cor' : /^(pulsador|tipon|fechotoque)/.test(s) ? 'tip' : /^pist/.test(s) ? 'pis' : /^(fechadura|pinoprolong)/.test(s) ? 'fec' : /^(penivel|peconico|pequadrado|peredondo|sapata)/.test(s) ? 'pes' : /^rod(izio|inha)/.test(s) ? 'rod' : /^(cabideiro|tubocabide|suporte(lateral|central))/.test(s) ? 'cab' : ''; };
+const hdGavetas = m => (m.N && m.N.gaveta != null ? m.N.gaveta : m.nc.gaveta || 0) > 0, hdDoJeito = n => /invis/.test(sem(n)) ? L => /invis/i.test(L.tit) : sem(n) ? L => /telesc/i.test(L.tit) : () => true;
+function hdMaiores(m, n = '') { // de cada linha de corredica, a mais comprida que cabe no fundo; a mais parecida com a de agora primeiro
+  const s = sem(n), jeito = hdDoJeito(n), ponto = L => { const t = sem(L.tit + L.f.join('')); return (jeito(L) ? 0 : 8) + [/amortec|soft|fechamacio/, /toque|push/, /inox/, /3d/].reduce((v, r) => v + (r.test(s) !== r.test(t) ? 1 : 0), 0); };
+  return HD_LINHAS.filter(L => L.t === 'cor').map(L => L.v.filter(p => p.mm <= hdLivre(m)).pop()).filter(Boolean).sort((a, b) => ponto(a.L) - ponto(b.L) || b.mm - a.mm);
+}
+function hdParecidas(m, n) { // poucas opcoes do mesmo tipo; as outras ficam na tela de procura
+  const t = hdTipoDe(n), s = sem(n); if (!t) return []; if (t === 'cor') return hdFundo(m) ? hdMaiores(m, n) : [];
+  let l = HD_TUDO.filter(p => p.L.t === t); const so = f => { const x = l.filter(f); if (x.length) l = x; };
+  if (t === 'dob') { const f = /165|135|canto|45|90/.test(s) ? (/165/.test(s) ? /165°/ : /135/.test(s) ? /135°/ : /45°|90°/) : /supercurva/.test(s) ? /super curva/ : /curva/.test(s) ? /a curva/ : /reta/.test(s) ? /a reta/ : /a (reta|curva|super)/; so(p => f.test(p.n)); if (/amortec/.test(s)) so(p => /amortecedor/.test(p.n)); if (/26mm/.test(s)) so(p => / 26 mm/.test(p.n)); else so(p => / 35 mm/.test(p.n)); if (/inox/.test(s)) so(p => /inox/.test(p.n)); else if (l.length > 14) so(p => !/inox/.test(p.n)); }
+  if (t === 'pis') { const f = /(\d{2,3})n/.exec(s); if (f) so(p => p.r.startsWith(+f[1] + ' N')); if (/invers|baixo/.test(s)) so(p => /inversa/.test(p.n)); else if (/cima/.test(s)) so(p => /cima/.test(p.n)); }
+  return l.length > 14 ? [] : l;
+}
+function hdOpcoes(m, itens, salvos, i) { // depois das do orcamento e da tabela: as do banco. i = a ferragem que vai ser trocada; vazio = acrescentar
+  const ja = new Set([...itens.map(chaveP), ...salvos.keys()]), temCor = m.fe.some(f => hdTipoDe((itens.find(x => x.id === f.i) || {}).n || '') === 'cor'), t = i ? hdTipoDe(i.n) : '', l = i ? hdParecidas(m, i.n) : hdGavetas(m) && !temCor && hdFundo(m) ? hdMaiores(m) : [], cor = i ? t === 'cor' : l.length > 0;
+  return `<optgroup data-hd-op="${i ? esc(i.id) : ''}" label="${cor && l.length ? `Do banco: a maior de cada linha que cabe no fundo` : 'Do banco de ferragens'}">${l.filter(p => !ja.has(p.k)).map(p => `<option value="hd|${p.c}">${esc(p.n)} (sem preço)</option>`).join('')}${i ? `<option value="hdver|${t}">Procurar ${t ? `em ${HD_TIPOS[t][0].toLowerCase()} ` : ''}no banco...</option>` : Object.entries(HD_TIPOS).filter(([k]) => k !== 'par').map(([k, [n]]) => `<option value="hdver|${k}">Procurar em ${n.toLowerCase()}...</option>`).join('')}</optgroup>`;
+}
+const hdQual = i => { const c = i && /\(HD (\d+)\)$/.exec(i.n), p = c && HD_COD.get(c[1]); return p ? `<p class="hd-qual">${esc(p.n)}: ${[...(p.x ? [p.x] : []), ...p.L.f.filter(f => !/na caixa/.test(f))].map(esc).join(', ')}.</p>` : ''; }; // no celular o nome nao cabe na lista
+function hdSugere(m, i, n) { // i = corredica do modulo; vazio = modulo com gaveta e sem corredica
+  const F = hdFundo(m); if (!F || !hdGavetas(m) || i && hdTipoDe(i.n) !== 'cor') return ''; const l = hdMaiores(m, i ? i.n : ''), jeito = hdDoJeito(i ? i.n : ''), cabe = Math.max(0, ...l.filter(p => jeito(p.L)).map(p => p.mm)), tem = i && +(/(\d{3})\s*mm/.exec(i.n.replace(/\(HD \d+\)/, '')) || [])[1];
+  return `<p class="hd-sug" data-hd-sug="${i ? esc(i.id) : ''}" data-hd-n="${n ?? ''}">${!cabe ? `Nenhuma corrediça do banco cabe no fundo de ${fmt(F)} mm.` : tem === cabe ? `A de ${cabe} mm já é a maior do banco que cabe no fundo de ${fmt(F)} mm.` : `<strong>Sugestão: corrediça${i && /invis/i.test(i.n) ? ' invisível' : ''} de ${cabe} mm.</strong> É a maior do banco que cabe no fundo de ${fmt(F)} mm, com 20 mm de folga. <button type="button" class="btn-link" data-hd-ver="${cabe}">Ver as de ${cabe} mm</button>`}</p>`;
+}
+function hdSemCorredica(m, itens) { return m.fe.some(f => hdTipoDe((itens.find(x => x.id === f.i) || {}).n || '') === 'cor') ? '' : hdSugere(m, null); }
+function hdItem(v, o, novos) { // a ferragem do banco vira item do orcamento; se ja existe la, usa a mesma
+  const p = String(v).startsWith('hd|') && HD_COD.get(v.slice(3)); if (!p) return undefined; const ja = [...o.itens, ...novos].find(i => i.t === 'mod' && chaveP(i) === p.k); if (ja) return ja;
+  const i = { id: 'n' + novoPid(), ...hdItemNovo(p), q: null, s: null, r: null, qm: null, p: null, o: '', e: '', fita: '', larga: '' }; poeSalvo(i, precosSalvos(o)); novos.push(i); return i;
+}
+function hdProcura(campo, tipo, q = '') { hdJanela(tipo, q, { jan: janO, campo, y: $('fundoOrc').firstElementChild.scrollTop }); }
+function hdVolta(cod) { // volta ao modulo como estava; com codigo, escolhe a ferragem no mesmo campo
+  const { jan, campo, y } = hdJ.esc, { o, k, m, novos, av } = jan; hdJ = null; janO = jan; janelaMod(o, k, m, novos); janO.av = av; pintaConta(); $('fundoOrc').firstElementChild.scrollTop = y;
+  const s = $('fundoOrc').querySelector(campo); if (!s) return; if (cod) { s.add(new Option('', 'hd|' + cod)); s.value = 'hd|' + cod; s.dispatchEvent(new Event('change', { bubbles: true })); } $('fundoOrc').querySelector(campo)?.focus({ preventScroll: true });
+}
+$('fundoOrc').addEventListener('change', e => { // antes dos outros: "Procurar no banco" nao e uma ferragem
+  const v = e.target.tagName === 'SELECT' ? e.target.value : ''; if (!janO || !v.startsWith('hdver|')) return; e.stopImmediatePropagation(); hdProcura(e.target.dataset.fe !== undefined ? `[data-fe="${e.target.dataset.fe}"]` : '[data-femais]', v.slice(6));
+}, true);
+$('fundoOrc').addEventListener('click', e => {
+  const s = e.target.closest('[data-hd-ver]'); if (s && janO && !hdAberta()) { const n = s.closest('[data-hd-n]').dataset.hdN; hdProcura(n ? `[data-fe="${n}"]` : '[data-femais]', 'cor', s.dataset.hdVer + ' mm'); return; }
+  if (!hdAberta()) return; const t = e.target.closest('[data-hd-tipo]'), p = e.target.closest('[data-hd-pega]');
+  if (hdJ.esc && (e.target === $('fundoOrc') || e.target.closest('[data-fecha], [data-hd-volta]'))) { e.stopImmediatePropagation(); hdVolta(); }
+  else if (p) { e.stopImmediatePropagation(); hdVolta(p.dataset.hdPega); }
+  else if (t) { hdJ.tipo = t.dataset.hdTipo; hdJ.lim = 40; hdRefaz(true); hdSobe(); }
+  else if (e.target.closest('[data-hd-mais]')) { hdJ.lim += 60; const n = $('hdLista').querySelectorAll('li').length; hdRefaz(); $('hdLista').querySelectorAll('li')[n]?.querySelector('input, button').focus({ preventScroll: true }); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && hdAberta() && hdJ.esc) { e.stopImmediatePropagation(); e.preventDefault(); hdVolta(); } }, true);
+$('fundoOrc').addEventListener('input', e => {
+  if (e.target.id === 'hdBusca') { hdJ.q = e.target.value; hdJ.lim = 40; hdRefaz(); hdSobe(); return; }
+  if (e.target.dataset.hdPreco) { const ruim = Number.isNaN(lerNum(e.target.value)); e.target.classList.toggle('ruim', ruim); e.target.setAttribute('aria-invalid', ruim); return; }
+  if (/^(T\.F|N\.gaveta)$/.test(e.target.dataset.m || '') && janO) { // mudou o fundo: a sugestao acompanha
+    const { o, m, novos } = janO, itens = [...o.itens, ...novos], por = id => itens.find(i => i.id === id) || null, troca = (el, html) => { const d = document.createElement('template'); d.innerHTML = html; if (d.content.firstElementChild) el.replaceWith(d.content.firstElementChild); };
+    $('fundoOrc').querySelectorAll('[data-hd-sug]').forEach(p => troca(p, hdSugere(m, por(p.dataset.hdSug), p.dataset.hdN) || `<p class="hd-sug" data-hd-sug="${esc(p.dataset.hdSug)}" data-hd-n="${p.dataset.hdN}"></p>`)); const s = precosSalvos(o); $('fundoOrc').querySelectorAll('[data-hd-op]').forEach(g => { const c = g.closest('select'), v = c.value; troca(g, hdOpcoes(m, itens, s, por(g.dataset.hdOp))); c.value = v; });
+  }
+});
+$('fundoOrc').addEventListener('change', e => {
+  const p = HD_COD.get(e.target.dataset.hdPreco || ''); if (!p) return; const v = lerNum(e.target.value), antes = precosSalvos().get(p.k); if (Number.isNaN(v)) return;
+  if (v == null) { e.target.value = antes ? nBR(antes.p) : ''; return; } if (!antes || antes.p !== v) { naTabela([{ ...hdItemNovo(p), p: v }]); recado(`${p.n}: ${rs(v)} vale para os próximos orçamentos.`); } e.target.value = nBR(v);
+  const c = $('hdLista').querySelector('.hd-conta'), l = hdAcha(hdJ.q, hdJ.tipo), s = precosSalvos(); if (c) c.textContent = `${l.length} ${l.length > 1 ? 'ferragens' : 'ferragem'} · ${l.filter(x => s.has(x.k)).length} com preço`;
+});
+$('fundoOrc').addEventListener('keydown', e => { if (e.key !== 'Enter' || !(e.target.dataset.hdPreco || e.target.id === 'hdBusca')) return; e.preventDefault(); const l = [...$('hdLista').querySelectorAll('[data-hd-preco]')], n = l[l.indexOf(e.target) + 1]; if (e.target.id === 'hdBusca' || !n) e.target.blur(); else { n.focus(); n.select(); } });
+// ---------- anexar o projeto no orcamento (dono, 24/12/2026) ----------
+// Le os mesmos arquivos da tela de projetos e monta os modulos, com pecas, chapas, fita e corte. Mostra antes de por no orcamento.
+// Ferragem: a do projeto, quando ele traz; senao a do modulo igual do banco; senao sugestao pela altura da porta e pelo tamanho da gaveta, dita como sugestao.
+let janA = null; // { para, t: orcamento montado, info: [por modulo], fora: Set, faltam: [frases], nome }
+async function lePecasOrc(files) {
+  const listas = [], erros = [], fitas = new Map(), dat = files.find(f => /\.dat$/i.test(f.name)), prom = files.find(f => /\.promob$/i.test(f.name)); let maq = false;
+  const texto = async (nome, buf) => {
+    if (/\.json$/i.test(nome)) { let d = null; try { d = JSON.parse(decodificar(buf)); } catch {} if (ehNest(d)) { listas.push({ nome, ...lerNesting(d, nome.replace(/\.json$/i, '')) }); return true; } }
+    const r = await lerPlanilha(nome, buf); if (!r.pecas.length) return false;
+    if (!/\.json$/i.test(nome)) coresDaFita(decodificar(buf), fitas); listas.push({ nome, ...r }); return true;
+  };
+  for (const f of files) try {
+    const buf = await f.arrayBuffer();
+    if (/\.nc$/i.test(f.name)) { maq = true; continue; }
+    if (f === prom && dat) continue;
+    if (/\.promob$/i.test(f.name)) { erros.push(`${f.name}: sozinho não serve. Anexe o .rar inteiro que o Promob gerou.`); continue; }
+    if (/\.dat$/i.test(f.name)) { listas.push({ nome: f.name, ...await lerPromob(buf, prom && await prom.arrayBuffer()) }); continue; }
+    if (/\.(rar|zip)$/i.test(f.name)) {
+      const l = abrirRar(buf) || await abrirZip(buf); if (!l) { erros.push(`${f.name}: não consegui abrir este arquivo compactado.`); continue; }
+      const d = l.find(a => /\.dat$/i.test(a.nome)); if (d) { listas.push({ nome: f.name, ...await lerPromob(d.dados, (l.find(a => /\.promob$/i.test(a.nome)) || {}).dados) }); continue; }
+      let achou = false; for (const a of l) if (/\.(csv|json)$/i.test(a.nome) && await texto(a.nome.split(/[\\/]/).pop(), a.dados)) achou = true;
+      if (!achou) { if (l.some(a => /\.nc$/i.test(a.nome))) maq = true; else erros.push(`${f.name}: não encontrei lista de peças dentro dele.`); } continue;
+    }
+    if (!await texto(f.name, buf)) erros.push(`${f.name}: não encontrei peças.`);
+  } catch (e) { erros.push(`${f.name}: ${e.amigavel ? e.message : 'o arquivo parece estar incompleto ou danificado.'}`); }
+  if (maq && !listas.length) erros.push('O arquivo da máquina não diz os módulos nem os nomes das peças. Anexe a planilha (CSV) ou o .json do projeto.');
+  return { listas: listas.filter(l => l.pecas.length), erros, fitas };
+}
+function coresDaFita(txt, fitas) { // a planilha do Upmobb diz a fita de cada lado: CMBOR19X045BEIGE_ARAUCO
+  const [cab, ...l] = txt.split(/\r?\n/).map(x => x.split(';')), c = cab.map(sem), id = c.indexOf('idpeca'), lados = c.map((n, k) => /^border/.test(n) ? k : -1).filter(k => k >= 0); if (id < 0 || !lados.length) return;
+  for (const x of l) for (const k of lados) { const r = /^CMBOR(\d+)X\d+(.+)$/i.exec((x[k] || '').trim()); if (r) { fitas.set((x[id] || '').trim(), { n: r[2].replace(/_+/g, ' ').trim(), mm: +r[1] }); break; } }
+}
+const bonitoO = s => (s || '').trim().replace(/\s+/g, ' ').toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\bMdf\b/g, 'MDF').replace(/\bTx\b/g, 'TX').replace(/(\d)\s*mm\b/gi, '$1 mm');
+const corFitaO = n => sem(nomeFita(n)).replace(/tx/g, '').replace(/branca$/, 'branco').replace(/preta$/, 'preto');
+const medidasO = p => `${[p.a, p.b].map(v => Math.round(v)).sort((x, y) => y - x).join('x')}`;
+function assinaPecas(m, itens) { // medida, quantidade e espessura: a cor pode ser outra
+  const mat = matDe(itens), g = new Map(); for (const p of m.pc) { const k = medidasO(p) + '/' + mmDe(mat(p.m).n); g.set(k, (g.get(k) || 0) + p.q); } return JSON.stringify([...g].sort());
+}
+function mesmasPecas(a, b) { // duas listas do mesmo projeto: metade das medidas da menor aparece na outra
+  const c = l => { const m = new Map(); l.pecas.forEach(p => { const k = [p.comp, p.larg].map(v => Math.round(v || 0)).sort((x, y) => x - y).join('x'); m.set(k, (m.get(k) || 0) + (p.qtdN || 1)); }); return m; }, x = c(a), y = c(b); let n = 0, na = 0, nb = 0;
+  x.forEach((q, k) => { na += q; n += Math.min(q, y.get(k) || 0); }); y.forEach(q => { nb += q; }); return n >= Math.min(na, nb) / 2;
+}
+const riquezaO = l => (l.pecas.some(p => p.pos) ? 4 : 0) + (l.pecas.some(p => p.kits || p.ferr) ? 2 : 0) + (l.pecas.some(p => p.furos) ? 1 : 0);
+function montaDoProjeto(lista, fitas, para) { // lista de pecas -> { t, info, faltam }
+  const pl = { id: 'anexo', nome: lista.nome, pecas: lista.pecas }, itens = [], porCh = new Map(), base = [...(para ? para.itens : []), ...precosSalvos(para || undefined).values()], faltam = new Set(), porId = new Map(pl.pecas.map(p => [p.idPeca, p]));
+  const item = (g, n, un, t, mais = {}) => { // com o nome que ja se usa na tabela de precos, para o preco vir junto
+    const novo = { id: 'x' + (itens.length + 1), g, n, un, q: null, s: null, r: null, qm: null, p: null, t, o: '', e: '', fita: '', larga: '', ...mais }, k = chaveP(novo) + '|' + t; if (porCh.has(k)) return porCh.get(k);
+    const ja = base.find(i => i.t === t && chaveP(i) === chaveP(novo)); if (ja) novo.n = ja.n; porCh.set(k, novo); itens.push(novo); return novo;
+  };
+  const fitaDe = (p, ch) => {
+    const f = fitas.get(p.idPeca), cor = f ? f.n : p.corFita ? p.corFita.split(' e ')[0] : ch.n.replace(/\b(mdf|mdp)\b/gi, '').replace(/\d+(?:[.,]\d+)?\s*mm/i, '').trim(), k = corFitaO(cor);
+    const tem = !f && base.find(i => i.t === 'fita' && corFitaO(i.n) === k); return tem ? item('Fita de borda', tem.n, tem.un, 'fita') : item('Fita de borda', `Fita ${bonitoO(cor)}${f ? ` ${f.mm} mm` : ''}`, 'metro', 'fita');
+  };
+  // grupos: o movel da letra leva junto os paineis dele; peca solta fica num grupo so
+  const grupos = new Map(), limpa = n => (n || '').replace(/^m[óo]vel\s+[A-Z0-9]+\s*[·-]\s*/i, '').replace(/\s*\([\d.,x ]+\)\s*$/i, '').trim();
+  for (const md of modulosDe(pl)) {
+    const l = md.pecas[0].letra, q = md.pecas.reduce((s, p) => s + (p.qtdN || 1), 0), movel = md.pecas.some(p => /^(lateral|base)/.test(sem(p.desc)));
+    const k = l ? 'L' + l : md.pecas[0].semLugar || md.pecas.some(p => p.pos) && !movel ? 'solta' : !movel && q <= 2 ? 'nome ' + sem(md.nome) : md.chave;
+    if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push({ ...md, movel });
+  }
+  const nomeMov = (n, nc) => { const r = /^(AER|BAL|TOR|PAN|ARM|GAV)[A-Z]*_\d+\s*-?\s*/i.exec(n); if (!r) return n; const q = contaNc({ nc }), c = /canto/i.test(n) ? ' de canto' : ''; return `${{ AER: 'Aéreo', BAL: nc.gaveta && !nc.porta ? 'Gaveteiro' : 'Balcão', GAV: 'Gaveteiro' }[r[1].toUpperCase()] || 'Armário alto'}${c}${q ? ', ' + q : ''}`; };
+  const sig = siglasDe(pl), mods = [], info = [], usadas = new Set(), tabFe = r => base.find(i => ehFerr(i) && r.test(sem(i.n)));
+  const temFerr = pl.pecas.some(p => p.kits && p.kits.some(k => k[1])) || pl.pecas.some(p => p.ferr && p.ferr.length), nomeKit = new Map(pl.pecas.flatMap(p => p.kitsGeral || []).map(x => [x[0], x[1]])), ferr = (pl.pecas.find(p => p.ferr) || {}).ferr || [];
+  for (const [k, l] of [...grupos].sort((a, b) => (a[0] === 'solta') - (b[0] === 'solta'))) {
+    const dono = l.find(x => x.movel) || l[0], solto = k === 'solta' || k.startsWith('nome '), pecas = l.flatMap(x => x.pecas); let M = null;
+    if (!solto) try { M = deduzir(dono); } catch { M = null; } if (M && (!M.caixas || !M.caixas.length || !(M.W > 0))) M = null;
+    const v = M && M.unidades > 1 && pecas.every(p => p.qtdN % M.unidades === 0) ? M.unidades : 1, W = M ? M.W : 0, H = M ? M.H : 0, D = M ? M.D : 0, pc = [], donoDe = new Map(), porP = new Map();
+    let semFita = 0, portas = [], artic = 0, gavs = 0, prats = 0;
+    if (M) for (const c of M.caixas) { if (!porP.has(c.p)) porP.set(c.p, []); porP.get(c.p).push(c); }
+    for (const p of pecas) {
+      if (!(p.comp > 0) || !(p.larg > 0)) { faltam.add('Há peça sem medida na lista, e ela ficou fora da conta.'); continue; }
+      const s = sem(p.desc || p.peca), n = Math.max(1, Math.round((p.qtdN || 1) / v)), ch = item('Chapas', /^(mdf|mdp|compensado)/i.test(p.material || '') ? bonitoO(p.material) : 'MDF ' + (bonitoO(p.material) || 'sem nome'), 'chapa', 'chapa'), cx = (porP.get(p) || [])[0];
+      const gav = /gavet/.test(s) && !/gaveteiro|afastador/.test(s), frente = gav && /frente/.test(s) && !/contra/.test(s), porta = !gav && /^(chapa)?porta/.test(s) && !/tempero/.test(s), prat = /^prateleira/.test(s), c = porta ? 'porta' : gav ? 'gaveta' : prat ? 'prat' : undefined;
+      const lados = [p.bFrente, p.bTras, p.bEsq, p.bDir], cab = /(\d)C/.exec(p.acab || ''), lat = /(\d)L(?!A)/.exec(p.acab || ''), quatro = /4\s*lados/i.test(p.acab || ''), sabe = lados.some(x => x), fa = sabe ? +!!p.bFrente + +!!p.bTras : quatro ? 2 : cab ? Math.min(2, +cab[1]) : 0, fb = sabe ? +!!p.bEsq + +!!p.bDir : quatro ? 2 : lat ? Math.min(2, +lat[1]) : 0;
+      if (paraColar(p) && !fa && !fb) semFita++;
+      // para que lado a peca cresce: pelo lugar dela no desenho; sem lugar, pelo nome
+      const eixo = (med, pula) => { if (!M) return [null, 0]; const T = [W, H, D], E = 'LAF';
+        if (cx) { const t = [0, 1, 2].map(i => cx.b[2 * i + 1] - cx.b[2 * i]), i = [0, 1, 2].filter(i => i !== pula && Math.abs(t[i] - med) < 6).sort((x, y) => Math.abs(t[x] - med) - Math.abs(t[y] - med))[0]; if (i == null) return [null, 0]; const r = med / T[i]; return [E[i], r > .85 ? 1 : r < .2 ? 0 : Math.round(r * 1000) / 1000, i]; }
+        if (gav && /lateral/.test(s)) return med === Math.max(p.comp, p.larg) ? ['F', 1, 2] : [null, 0]; if (gav && med > W * .5 && med <= W) return ['L', 1, 0]; return [null, 0]; };
+      const [ea, ka, ia] = eixo(p.comp), [eb, kb] = eixo(p.larg, ia); donoDe.set(p, pc.length);
+      pc.push({ n: p.desc || p.peca || 'Peça', q: n, a: p.comp, b: p.larg, m: ch.id, f: fa || fb ? fitaDe(p, ch).id : '', fa, fb, l: [ea, ka, eb, kb], c, e: 0 });
+      if (porta) { if (/articul|bascul/.test(s)) artic += n; else portas.push([p, n]); } if (frente) gavs += n; if (prat) prats += n;
+    }
+    if (!pc.length) continue;
+    const conta = r => pecas.filter(p => r.test(sem(p.desc || p.peca))).reduce((s, p) => s + (p.qtdN || 1), 0) / v, caixasG = Math.max(conta(/^fundo.*gavet/), conta(/^traseira.*gavet/), conta(/^contrafrente/), Math.ceil(conta(/^lateral.*gavet/) / 2)); gavs = caixasG ? Math.max(gavs, caixasG) : conta(/utilit|tempero/) ? gavs : 0; // frente sem caixa atras e frente falsa; o porta-temperos corre como gaveta
+    const nPortas = portas.reduce((s, [, n]) => s + n, 0) + artic, nc = {}; if (nPortas) nc.porta = nPortas; if (gavs) nc.gaveta = Math.round(gavs); if (prats) nc.prat = prats;
+    // letra: a mesma da etiqueta
+    let letra = pecas[0].letra || (solto && k === 'solta' ? 'SL' : (/^[A-Z]+/.exec(sig.get(pecas[0]) || '') || [''])[0]); if (usadas.has(letra)) letra = letraLivre({ mods }); usadas.add(letra);
+    const m = { s: letra, n: (k === 'solta' ? 'Painéis e peças sem letra' : solto ? pecas.length > 1 ? 'Peças soltas: ' + limpa(dono.nome).toLowerCase().replace(/\bregua/, 'régua') : limpa(dono.nome) : nomeMov(limpa(dono.nome), nc) || 'Móvel').slice(0, 80), L: Math.round(W * 10) / 10, A: Math.round(H * 10) / 10, F: Math.round(D * 10) / 10, v, nc, foto: '', pc, fe: [] };
+    if (M) { // o desenho da ficha: so as pecas que tem lugar
+      const p3d = M.caixas.map(c => { const b = c.partes || [c.b]; return { i: donoDe.has(c.p) ? donoDe.get(c.p) : -1, b: b.map(q => q.map(x => Math.round(x * 10) / 10)), t: c.gav != null ? (c.frente ? 'G' : 'g') + c.gav : c.porta ? c.porta < 0 ? 'pe' : 'pd' : c.frente ? 'pc' : undefined, n: c.nome }; }), mn = [0, 2, 4].map(i => Math.min(...p3d.flatMap(p => p.b.map(b => b[i])))); // o desenho comeca do zero
+      if (mn.some(x => x < 0)) p3d.forEach(p => p.b.forEach(b => b.forEach((x, i) => { b[i] = Math.round((x - Math.min(0, mn[i >> 1])) * 10) / 10; })));
+      const des = M.caixas.length, tot = pecas.reduce((s, p) => s + (p.qtdN || 1), 0) / v; m.d3 = { p: p3d, o: `${pecas.some(p => p.pos) ? 'Desenho do próprio projeto.' : 'Desenho montado pela medida das peças.'}${tot > des ? ` ${Math.round(tot - des)} ${tot - des > 1 ? 'peças não aparecem' : 'peça não aparece'}: o arquivo não diz o lugar ${tot - des > 1 ? 'delas' : 'dela'}.` : ''}` };
+    }
+    const poe = (n, un, q, c, o = '') => { if (!(q > 0)) return; const i = item('Ferragens', n, un, 'mod', { o }), ja = m.fe.find(f => f.i === i.id); if (ja) ja.q += q; else m.fe.push({ i: i.id, q, c }); }, inf = { diz: [], origem: '' };
+    const classe = n => { const s = sem(n); return /^dobradi/.test(s) && nc.porta ? 'dob' : /corredi|telescop/.test(s) && nc.gaveta ? 'gaveta' : /puxador/.test(s) && nc.porta && !nc.gaveta ? 'porta' : undefined; };
+    if (temFerr) {
+      const ids = new Set(pecas.map(p => p.idPeca)), soma = new Map(), mais = (n, q) => soma.set(n, (soma.get(n) || 0) + q);
+      for (const p of pecas) for (const [cod, n, q] of p.kits || []) { const x = /PAR_(\d)X(\d+)/i.exec(cod); if (n && !/^kit parafuso/i.test(n)) mais(/corredi/i.test(n) && !/\d{3}/.test(n) && /_(\d{3})$/.test(cod) ? `${n.trim()} ${/_(\d{3})$/.exec(cod)[1]} mm` : n, +q || 0); else if (x) mais(`Parafuso ${x[1]} x ${x[2]} mm`, +q || 0); }
+      for (const [cod, q, de] of ferr) if (de && ids.has(de[0])) mais(nomeKit.get(cod) || cod, +q || 0);
+      soma.forEach((q, n) => poe(n.trim().slice(0, 120), /corredi|telescop/i.test(n) ? 'par' : 'un', q / v, classe(n))); inf.origem = m.fe.length ? 'projeto' : '';
+    } else {
+      const a = assinaPecas(m, itens), r = !solto && [...modsBanco(), ...modsBanco(true)].find(r => assinaPecas(assaMod(r.mods[0]), r.itens) === a);
+      if (r) { const b = assaMod(r.mods[0]); for (const f of b.fe) { const i = r.itens.find(i => i.id === f.i); if (i && f.q > 0) { const y = item(i.g, i.n, i.un, i.t), ja = m.fe.find(z => z.i === y.id); if (ja) ja.q += f.q; else m.fe.push({ i: y.id, q: f.q, c: f.c }); } } inf.origem = 'banco'; inf.banco = r.mods[0].n; }
+      else {
+        const furo = portas.concat().every(([p]) => p.furos && p.furos.some(f => f.d >= 34 && f.d <= 36)) && portas.length, nd = portas.reduce((s, [p, n]) => s + n * (furo ? p.furos.filter(f => f.d >= 34 && f.d <= 36).length : dobras(Math.max(p.comp, p.larg))), 0), nota = 'Sugestão da página: confira o modelo';
+        if (nd) { const d = tabFe(/^dobradi(?!.*(165|curva|inox|invisi))/); poe(d ? d.n : 'Dobradiça reta com amortecedor', d ? d.un : 'un', nd, 'dob', nota); inf.diz.push(`${nd} dobradiças, ${furo ? 'pelos furos das portas' : 'pela altura das portas'}`); inf.origem = 'sugestao'; }
+        if (artic) { poe(tabFe(/^dobradi(?!.*(165|curva|inox|invisi))/)?.n || 'Dobradiça reta com amortecedor', 'un', artic * 2, undefined, nota); inf.diz.push(`${artic * 2} dobradiças da porta articulada`); inf.origem = 'sugestao'; faltam.add('Pistão das portas articuladas: escolha em "Ajustar", no módulo.'); }
+        if (nc.gaveta) { const lat = pecas.filter(p => /lateral.*gavet/.test(sem(p.desc))).map(p => Math.max(p.comp, p.larg)), comp = lat.length ? Math.floor((Math.max(...lat) + 1) / 50) * 50 : 0;
+          if (comp >= 200 && comp <= 700) { const d = tabFe(new RegExp('^corredi.*' + comp + 'mm')); poe(d ? d.n : `Corrediça ${comp} mm`, 'par', nc.gaveta, 'gaveta', nota); inf.diz.push(`${nc.gaveta} ${nc.gaveta > 1 ? 'pares' : 'par'} de corrediça de ${comp} mm, pela lateral da gaveta`); inf.origem = 'sugestao'; } else faltam.add('Corrediça das gavetas: não deu para saber o tamanho pela lista.'); }
+      }
+    }
+    if (semFita) faltam.add('A fita das chapas que se colam uma na outra: este arquivo não diz. Confira nas peças de duplagem ou engrosso.');
+    mods.push(m); info.push(inf);
+  }
+  if (base.some(i => /^furodedobradi/.test(sem(i.n)))) mods.forEach(m => { // o corte cobra o furo, um por dobradica
+    const n = f => itens.find(i => i.id === f.i).n; if (m.fe.some(f => /^furo de dobradi/i.test(n(f)))) return; for (const f of m.fe.filter(f => /^dobradi/i.test(n(f)))) { const i = item('Corte e furação', 'Furo de dobradiça', 'un', 'mod'), ja = m.fe.find(z => z.i === i.id && z.c === f.c); if (ja) ja.q += f.q; else m.fe.push({ i: i.id, q: f.q, c: f.c }); }
+  });
+  item('Corte e furação', 'Corte na máquina', 'metro', 'corte'); if (itens.some(i => i.t === 'fita')) item('Corte e furação', 'Colagem de fita', 'metro', 'cola');
+  if (!temFerr) faltam.add('Puxador, parafusos e fixação não vêm neste arquivo. Acrescente em "Ajustar", no módulo.');
+  for (const i of itens) if (i.t === 'chapa' && !i.fita) { const f = mods.flatMap(m => m.pc).filter(p => p.m === i.id && p.f), c = corFitaO(i.n.replace(/\b(mdf|mdp)\b/gi, '')), x = f.find(p => corFitaO(itens.find(y => y.id === p.f).n) === c) || f[0]; if (x) i.fita = x.f; }
+  const p0 = pl.pecas[0], amb = [...new Set(pl.pecas.map(p => p.projeto).filter(Boolean))]; const salvos = precosSalvos(para || undefined); for (const i of itens) poeSalvo(i, salvos);
+  const t = limpaOrc({ orcamentoMobcortes: 1, id: novoIdO(), cliente: bonitoO(p0.cliente || '').slice(0, 60), ambiente: amb.length === 1 ? bonitoO(amb[0].split(' · ').pop()).slice(0, 60) : '', data: hojeO(), itens, mods, pct: {}, cond: {} });
+  return { t, info, faltam: [...faltam] };
+}
+function chapasPeloPlano(o, ids) { // projeto inteiro: compra as chapas do plano de corte, que bateu com os cortes reais. Peca que nao cabe ou lista enorme: fica a conta por area
+  for (const x of contasO(o).itens) if (x.i.t === 'chapa' && (!ids || ids.has(x.i.id))) { x.i.q = x.i.s = null; const p = x.S > 0 && planoDe(o, x.i); if (p && !p.demais && !p.fora.length && p.n) { x.i.q = p.n; x.i.s = x.S; } }
+}
+async function anexaNoOrc(files) {
+  files = [...files]; files = await recebeOrcs(files); if (!files.length) return; const para = orcs.get(orcAberto) || null;
+  $('erro').hidden = true; recado('Lendo o arquivo...'); await new Promise(r => setTimeout(r, 30));
+  const { listas, erros, fitas } = await lePecasOrc(files); $('desfazer').hidden = true; const mostra = () => { if (erros.length) { $('erro').textContent = erros.join(' '); $('erro').hidden = false; scrollTo(0, 0); } };
+  if (!listas.length) { if (!erros.length) erros.push('Não encontrei peças neste arquivo.'); mostra(); return; }
+  listas.sort((a, b) => riquezaO(b) - riquezaO(a)); const l = listas[0], outras = listas.slice(1).filter(x => !mesmasPecas(l, x)); if (outras.length) erros.push(`${outras.map(x => x.nome).join(', ')}: é de outro projeto. Anexe um de cada vez.`);
+  try { const r = montaDoProjeto(l, fitas, para); if (!r.t.mods.length) throw amigavel('não encontrei módulos.'); const ja = para ? new Set(para.mods.map(m => assinaPecas(m, para.itens))) : new Set(); janA = { para, ...r, nome: l.nome, fora: new Set() }; r.t.mods.forEach((m, k) => { if (ja.has(assinaPecas(m, r.t.itens))) { r.info[k].ja = true; janA.fora.add(k); } }); mostra(); janelaAnexo(); }
+  catch (e) { console.error(e); erros.push(`${l.nome}: ${e.amigavel ? e.message : 'li as peças, mas não consegui montar o orçamento.'}`); mostra(); }
+}
+function janelaAnexo() {
+  const { para, t, info, fora, faltam, nome } = janA, n = m => m.pc.reduce((s, p) => s + p.q, 0) * (m.v || 1), so = { ...t, itens: t.itens.map(i => ({ ...i })), mods: t.mods.filter((_, k) => !fora.has(k)) }, c = (chapasPeloPlano(so), contasO(so)), y = $('fundoOrc').firstElementChild.scrollTop, falta = c.itens.filter(x => x.falta);
+  const selo = i => i.ja ? '<em class="an-ja">Já está neste orçamento</em>' : i.origem === 'projeto' ? '<em class="an-ok">Ferragens do projeto</em>' : i.origem === 'banco' ? `<em class="an-ok">Igual ao do seu banco: ${esc(i.banco)}. Trouxe as ferragens dele</em>` : i.origem === 'sugestao' ? `<em class="an-sug">Sugestão: ${esc(i.diz.join('; '))}</em>` : '';
+  abreJan(`${cabJan('Projeto anexado', 'O que encontrei')}<p class="nota an-arq">${esc(nome)}</p><p class="an-tot"><strong>${t.mods.length}</strong> ${t.mods.length > 1 ? 'módulos' : 'módulo'} · <strong>${qtO(t.mods.reduce((s, m) => s + n(m), 0))}</strong> peças</p>
+  <ul class="an-l">${t.mods.map((m, k) => `<li><label><input type="checkbox" data-anx="${k}" ${fora.has(k) ? '' : 'checked'}><span><strong>${esc(m.s)} · ${esc(m.n)}</strong><small>${[medO(m), `${qtO(n(m))} ${n(m) > 1 ? 'peças' : 'peça'}`, contaNc(m)].filter(Boolean).join(' · ')}</small>${selo(info[k])}</span></label></li>`).join('')}</ul>
+  <h3>Chapas e fita</h3><ul class="an-c">${c.itens.filter(x => ['chapa', 'fita'].includes(x.i.t) && x.q).map(x => `<li><span>${esc(x.i.n)}</span><b>${qtO(x.q)} ${esc(x.q > 1 ? varios(x.i.un) : x.i.un)}</b></li>`).join('') || '<li><span>Escolha ao menos um módulo.</span></li>'}</ul><p class="nota">Chapas inteiras, pelo plano de corte. A fita e o corte levam 10% de folga.</p>
+  <div class="conta-o an-conta">Custo${c.faltam ? ' parcial' : ''}: <strong>${rs(c.custo)}</strong>${falta.length ? `<br><small>Falta o preço de ${esc(falta.slice(0, 6).map(x => x.i.n).join(', '))}${falta.length > 6 ? ` e mais ${falta.length - 6}` : ''}.</small>` : ''}</div>
+  ${faltam.length ? `<div class="aviso"><strong>Para conferir</strong><ul>${faltam.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+  <div class="acoes-o">${para ? `<button class="btn btn-cobre" data-anexo="aqui" ${so.mods.length ? '' : 'disabled'}>Pôr no orçamento de ${esc(para.cliente || 'sem nome')}</button><button class="btn btn-claro" data-anexo="novo" ${so.mods.length ? '' : 'disabled'}>Fazer outro orçamento</button>` : `<button class="btn btn-cobre" data-anexo="novo" ${so.mods.length ? '' : 'disabled'}>Fazer o orçamento</button>`}<button class="btn-link" data-fecha>Cancelar</button></div>`); $('fundoOrc').firstElementChild.scrollTop = y;
+}
+function poeAnexo(novo) {
+  const { para, t, fora } = janA, o = novo || !para ? orcNovo() : para, novosI = [], n0 = o.mods.length; if (o !== para) { o.cliente = t.cliente; if (t.ambiente) o.ambiente = t.ambiente; }
+  t.mods.forEach((m, k) => { if (fora.has(k)) return; const r = trazModulo(m, t, o); for (const i of r.novos) { i.r = null; o.itens.push(i); novosI.push(i); } if (!r.m.s || o.mods.some(x => x.s === r.m.s)) r.m.s = letraLivre(o); o.mods.push(r.m); });
+  chapasPeloPlano(o, new Set(novosI.map(i => i.id))); const n = o.mods.length - n0; janA = null; fechaJan(); orcAberto = o.id; orcCliente = false; vista = 'orcamento'; guardaOrc(o, true); orcDesenhado = ''; atualizar(); if (o !== para) scrollTo(0, 0); recado(`${n} ${n > 1 ? 'módulos entraram' : 'módulo entrou'} no orçamento${o.cliente ? ' de ' + o.cliente : ''}.`);
+}
+$('fundoOrc').addEventListener('change', e => { const k = e.target.dataset.anx; if (k === undefined || !janA) return; if (e.target.checked) janA.fora.delete(+k); else janA.fora.add(+k); janelaAnexo(); $('fundoOrc').querySelector(`[data-anx="${k}"]`)?.focus({ preventScroll: true }); });
+$('fundoOrc').addEventListener('click', e => { const b = e.target.closest('[data-anexo]'); if (b && janA) poeAnexo(b.dataset.anexo === 'novo'); });
 ligaPalco();
 $('orcamento').addEventListener('focusout', e => { if (!e.target.dataset.k) return; saiuDoPreco(e); setTimeout(() => { if (vista !== 'orcamento' || !orcs.has(orcAberto)) return; if (passouO()) refazO(); else pintaOrc(); }); }); // ao sair do campo, o numero fica no formato certo
 $('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); const l = [...$('orcamento').querySelectorAll('.folha input.ed')], n = l[l.indexOf(e.target) + 1]; (n || e.target).focus(); if (n) n.select(); else e.target.blur(); } });
@@ -6649,6 +6971,7 @@ $('orcamento').addEventListener('click', e => {
   else if (d.faz === 'todos') guardaTodos();
   else if (d.faz === 'abrir') $('arquivoOrc').click();
   else if (d.faz === 'tabela') janelaTabela();
+  else if (d.faz === 'ferragens') hdJanela();
   else if (d.falta && o) { const [t, ...r] = d.falta.split('.'), v = r.join('.'), c = contasO(o), dele = t === 'mod' ? new Set(c.mods[v].l.map(x => x.i.id)) : null; janP = null; janelaPrecos(o, t === 'mod' ? o.mods[v].n : t === 'grupo' ? v : 'Preços que faltam', x => dele ? dele.has(x.i.id) : x.falta && (t !== 'grupo' || x.i.g === v)); }
   else if (d.faz === 'link') { const l = SITE + '#o=' + cofre, diz = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copiar meu link'; }, 2500); }; navigator.clipboard.writeText(l).then(() => diz('Link copiado'), () => prompt('Copie o seu link particular:', l)); }
   else if (d.faz === 'novo') { orcAberto = orcNovo().id; orcCliente = false; pintaOrc(); scrollTo(0, 0); }
@@ -6662,7 +6985,7 @@ $('orcamento').addEventListener('click', e => {
   else if (d.mais) { const id = 'n' + novoPid(); o.itens.push({ id, g: d.mais, n: '', un: 'un', q: 1, s: null, r: null, qm: null, p: null, t: 'geral', o: '', e: '', fita: '', larga: '' }); guardaOrc(o); refazO(); [...document.querySelectorAll('#orcamento [data-k]')].find(x => x.dataset.k === `item.${id}.n`)?.focus(); }
   else { const m = e.target.closest('[data-mod]'); if (m && !e.target.closest('input')) janelaMod(o, +m.dataset.mod, structuredClone(o.mods[m.dataset.mod])); }
 });
-$('arquivoOrc').onchange = async e => { const f = [...e.target.files]; e.target.value = ''; const r = await recebeOrcs(f); if (r.length) { $('erro').textContent = `${r[0].name}: este arquivo não é um orçamento salvo por esta página.`; $('erro').hidden = false; } };
+$('arquivoOrc').onchange = async e => { const f = [...e.target.files]; e.target.value = ''; await anexaNoOrc(f); };
 $('fotoOrc').onchange = async e => {
   const f = e.target.files[0], para = e.target.dataset.para, o = orcs.get(orcAberto); e.target.value = ''; if (!f || !o) return;
   try { const u = await new Promise((ok, nao) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = nao; r.readAsDataURL(f); }), im = new Image(); im.src = u; await im.decode(); const z = Math.min(1, (para === 'capa' ? 1400 : 560) / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = Math.round(im.naturalWidth * z); cv.height = Math.round(im.naturalHeight * z); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height); const s = cv.toDataURL('image/jpeg', .82);

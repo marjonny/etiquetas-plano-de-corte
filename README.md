@@ -196,3 +196,17 @@ No orçamento, "Plano de corte" encaixa as peças em chapas de 2750 × 1840 mm (
 ## Regras das dobradiças no orçamento
 
 Porta até 950 mm: 2 dobradiças; até 1600: 3; até 2000: 4; acima: 5. Mudou a altura, a conta é porta por porta, e furo e parafuso acompanham. Quantidade digitada à mão manda.
+
+## Anexar o projeto no orçamento
+
+"Anexar projeto", na lista de orçamentos ou dentro de um deles, lê os mesmos arquivos da tela de projetos (planilha do Upmobb, listagem do Promob, `.json`, `.rar`, mapa das chapas) e mostra o que encontrou antes de pôr no orçamento. Também dá para soltar o arquivo na tela.
+
+- **Módulos**: com a letra da etiqueta, medida, peças, chapas, fita, corte e, quando dá, o desenho. Painel sem letra e peça avulsa ficam num grupo só.
+- **Ferragens**: as do projeto, quando o arquivo traz (`.json` do Upmobb e `.rar` do Promob). Senão, as do módulo igual do banco. Senão, sugestão: dobradiça pelos furos ou pela altura da porta, corrediça pela lateral da gaveta. A sugestão é dita na tela. Puxador, parafuso e fixação não são inventados.
+- **Chapas**: inteiras, pelo plano de corte simulado. Fita e corte levam 10% de folga.
+- **Preço**: vem da tabela de preços. O que não tem preço aparece como falta.
+- Módulo que já está no orçamento vem desmarcado. Dois arquivos do mesmo projeto não somam: vale o mais completo.
+
+## Banco de ferragens
+
+"Ferragens", na lista de orçamentos: 255 ferragens do catálogo da HD, com código, medida e tipo. O catálogo não traz preço: o que for digitado vai para a tabela de preços. Em "Ajustar", no módulo, a ferragem escolhida entra na conta, e a página sugere a corrediça que cabe no fundo.
