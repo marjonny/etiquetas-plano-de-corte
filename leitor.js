@@ -29,6 +29,7 @@ const PEDIDO = `Você lê projetos de interiores para uma marcenaria brasileira 
 
 Como ler:
 - Leia todas as páginas. O mesmo móvel costuma aparecer em planta, vista, corte e perspectiva: junte tudo e liste uma vez só.
+- Vários arquivos na mesma leitura são do mesmo projeto, e um completa o outro: o desenho traz a vista e a cor, a lista traz as peças e as ferragens. Antes de escrever, compare os dois. O móvel que aparece nos dois é um só: não liste duas vezes. O que falta num, procure no outro. A dúvida que o outro arquivo resolve não é dúvida: use a resposta. Se os dois dão números diferentes para a mesma coisa, fique com o cotado na peça e diga os dois números e de que arquivo é cada um. Só separe se forem claramente de ambientes diferentes.
 - As cotas podem estar em metros, centímetros ou milímetros. Devolva sempre em milímetros inteiros. 0,58 m = 580.
 - Use a cota escrita. Se falta uma medida, veja se sai da soma de outras cotas ou de outra vista. Só estime pela escala do desenho quando não houver cota, e marque como estimada.
 - Conte portas, gavetas e prateleiras nas vistas. Prateleira interna só se aparece num corte, numa vista interna ou num texto; se o interior não aparece, ponha 0 e registre a dúvida.
@@ -102,7 +103,7 @@ async function leProjeto(arquivos, aviso = () => {}, so = null, tudo = null, mem
   let gasto = 0;
   for (let vez = 0; vez < 2; vez++) {
     let n = 0, fim = ''; aviso(0);
-    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: (so ? pedeUm(so) : tudo ? pedeTudo(tudo) : 'Liste os móveis de marcenaria deste projeto.') + falaMem(memoria) }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
+    const r = await cliente.beta.messages.stream({ model: MODELO, max_tokens: 64000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: so ? 'medium' : 'high', format: { type: 'json_schema', schema: so ? FORMATO_UM : FORMATO } }, system: SISTEMA, messages: [{ role: 'user', content: [...partes, { type: 'text', text: (so ? pedeUm(so) : tudo ? pedeTudo(tudo) : (arquivos.length > 1 ? `Liste os móveis de marcenaria deste projeto. São ${arquivos.length} arquivos do mesmo projeto: um completa o outro.` : 'Liste os móveis de marcenaria deste projeto.')) + falaMem(memoria) }] }] }).on('text', d => { const s = fim + d, k = s.split('"ambiente":').length - 1; fim = k ? s.slice(s.lastIndexOf('"ambiente":') + 11).slice(-10) : s.slice(-10); if (k) aviso(n += k); }).finalMessage();
     gasto += (r.usage.input_tokens * PRECO.entrada + r.usage.output_tokens * PRECO.saida) / 1e6; const uso = { entrada: r.usage.input_tokens, saida: r.usage.output_tokens, custo: Math.round(gasto * 100) / 100 };
     if (r.stop_reason === 'schema_enforcement_failed') continue; // a documentacao manda jogar fora e pedir de novo
     if (r.stop_reason !== 'end_turn') return { ok: false, motivo: r.stop_reason === 'max_tokens' ? 'grande' : 'recusou', ...uso };
