@@ -8883,7 +8883,7 @@ function ordemClica(d) {
 }
 // ---------- "Falta resolver" ----------
 FALTA.push((o) => { if (o.id !== orcAberto) return []; const vai = (alvo, k) => () => pgLeva(alvo, k), f = (alvo, m) => abertasPg(alvo).map(z => ({ g: 'pergunta', t: pgTenta(() => z.q.texto(pgCtx(alvo)), z.q.k), m: m ? m.c || m.s : undefined, l: m ? m.s : '', grave: z.grave ? 1 : 0, vai: vai(alvo, z.q.k) })); return [...f('o'), ...o.mods.flatMap((m, k) => m.v === 0 ? [] : f('o:' + k, m))]; },
-  o => o.mods.flatMap((m, k) => m.v === 0 ? [] : semRepetir('o:' + k, abertasDe(m)).map(d => ({ g: 'duvida', t: d.t, m: m.c || m.s, l: m.s, vai: () => pgLeva('o:' + k, '', d.id) })))); // os precos que faltam quem conta e a parte do dinheiro
+  o => o.id !== orcAberto ? [] : o.mods.flatMap((m, k) => m.v === 0 ? [] : semRepetir('o:' + k, abertasDe(m)).map(d => ({ g: 'duvida', t: d.t, m: m.c || m.s, l: m.s, vai: () => pgLeva('o:' + k, '', d.id) })))); // os precos que faltam quem conta e a parte do dinheiro
 function pgLeva(alvo, k, id) { // abre o lugar da pergunta ou da duvida, com ela a vista
   const [, n] = alvo.split(':'); if (n != null) janelaFicha(orcAberto, +n); else { fechaJan(); pgCx[orcAberto] = true; pintaOrc(); } const e = document.querySelector(id ? `[data-dul="${alvo}|${id}"]` : `[data-pgq="${alvo}|${k}"]`); if (!e) return; for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; e.scrollIntoView({ block: 'center' }); const b = e.querySelector('button'); if (b) b.focus({ preventScroll: true });
 }
