@@ -178,3 +178,21 @@ No orçamento, "Ver tudo em 3D" abre a ficha: o desenho na cor da chapa, com vis
 - **Sobra**: o custo cobra chapa inteira. A ficha e a janela "Ajustar" dizem quanto do custo é chapa que sobra.
 - "Ajustar" também troca, soma e tira ferragens, e avisa corrediça que não cabe no fundo e chapa de outra espessura.
 
+
+## Plano de corte simulado
+
+No orçamento, "Plano de corte" encaixa as peças em chapas de 2750 × 1840 mm (11 mm de borda e 12 mm entre as peças, medidos num mapa real da máquina) e mostra cada chapa com a sobra. É simulação para orçar: o corte de verdade sai do programa da máquina.
+
+- Chapa com veio não vira a peça. A página adivinha pelo nome e a caixinha "Tem veio" corrige.
+- A quantidade do orçamento só muda se a pessoa tocar em "Usar N chapas".
+- A mesma lista dá sempre o mesmo plano. Acima de 1200 peças da mesma chapa, não simula.
+- A tira da borda de 3 cm entra no plano. Peça curva entra como retângulo.
+
+## Lista de compras e troca de material
+
+- **Lista de compras**: o que comprar, quanto e em que módulo vai, separado do que é serviço. O texto do WhatsApp sai sem preço e sem nome de cliente. Compra + serviços = custo do orçamento.
+- **Trocar material**: troca chapa, fita ou ferragem na obra toda, com o custo antes e depois e "Desfazer". Só muda a borda que acompanhava a chapa; borda de outra cor fica.
+
+## Regras das dobradiças no orçamento
+
+Porta até 950 mm: 2 dobradiças; até 1600: 3; até 2000: 4; acima: 5. Mudou a altura, a conta é porta por porta, e furo e parafuso acompanham. Quantidade digitada à mão manda.
