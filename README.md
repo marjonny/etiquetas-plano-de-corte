@@ -153,6 +153,11 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - **Venda:** (custo + imprevistos) + ganho em cima, dividido pelo que sobra depois de imposto, comissões e cartão, que são sobre a venda.
 - **Medida nova (`pecasOrc`):** cada peça diz quanto acompanha a largura, a altura e o fundo do módulo. Mudou a medida, refaz área, fita, corte e dobradiças. A quantidade do arquivo vale na medida de origem; fora dela arredonda para cima, com chapa inteira e 80% de aproveitamento. Quantidade digitada vale mais; apagar volta à conta.
 - **Orçamento novo:** começa com 4 itens gerais e um guia que leva ao banco de módulos.
+- **Página do módulo:** tocar num módulo abre uma página só dele, um assunto por vez: medidas; gavetas, portas e prateleiras; peças; chapas e cores; ferragens; dúvidas; preço, 3D e mais. O que muda vale na hora, mostra a diferença de custo e tem "Desfazer". O Voltar do celular sobe um nível.
+  - Módulo criado pelas medidas é montado de novo sozinho. O que veio pronto mostra antes e agora, e só troca com "Trocar por este". Móvel de canto e lista de peças não são remontados: muda-se peça por peça.
+  - Peça mudada à mão guarda a medida da pessoa mesmo quando o móvel muda (`mao`, em cada módulo), e o desenho não a acompanha.
+  - A dúvida aparece no alto, uma por vez. Dá para responder, marcar "Não se aplica" ou perguntar ao Claude. "Vale para os próximos móveis" põe a resposta na memória da IA.
+- **No celular**, o orçamento abre numa lista curta de módulos. "Ver a folha" mostra a folha de custo; a impressão não muda.
 - **Preços que faltam:** o botão "Faltam N preços" da barra abre a lista com um campo para cada item. Cada linha "falta preço" abre os do módulo. Na janela "Ajustar" do módulo, o preço fica ao lado da chapa. Enquanto falta preço, a barra diz "Custo parcial".
 - **Tabela de preços:** preço digitado em qualquer orçamento fica cadastrado (registro `tabela-precos`, no mesmo cofre) e o próximo orçamento com aquele material já vem preenchido. Mudar a tabela não mexe em orçamento já feito. "Verba" não é cadastrada. Dois aparelhos mudando ao mesmo tempo: vale o preço mais novo de cada item.
 - **Banco de módulos:** os módulos que você salvou. Ao pôr num orçamento, leva junto os itens e preços que faltam.
