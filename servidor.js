@@ -8,7 +8,7 @@ const LIMITE = 64 * 1024, TOTAL = 400 * 1024 * 1024, POR_IP = 300, MARCAS_POR_IP
 fs.mkdirSync(DADOS, { recursive: true });
 let usado = fs.readdirSync(DADOS).reduce((s, f) => { try { return s + fs.statSync(path.join(DADOS, f)).size; } catch { return s; } }, 0);
 
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.js': 'text/javascript; charset=utf-8' }; // o .js e so o sw.js, que guarda a pagina no aparelho
 const arquivos = new Map(); // so o que esta em app/ sai daqui
 const inclui = (dir, url) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) { if (f.isDirectory()) { inclui(path.join(dir, f.name), url + f.name + '/'); continue; }
   const corpo = fs.readFileSync(path.join(dir, f.name)), tipo = TIPOS[path.extname(f.name)]; if (!tipo) continue;

@@ -169,7 +169,18 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - **No celular**, o orçamento abre numa lista curta de módulos. "Ver a folha" mostra a folha de custo; a impressão não muda.
 - **Preços que faltam:** o botão "Faltam N preços" da barra abre a lista com um campo para cada item. Cada linha "falta preço" abre os do módulo. Na janela "Ajustar" do módulo, o preço fica ao lado da chapa. Enquanto falta preço, a barra diz "Custo parcial".
 - **Tabela de preços:** preço digitado em qualquer orçamento fica cadastrado (registro `tabela-precos`, no mesmo cofre) e o próximo orçamento com aquele material já vem preenchido. Mudar a tabela não mexe em orçamento já feito. "Verba" não é cadastrada. Dois aparelhos mudando ao mesmo tempo: vale o preço mais novo de cada item.
+- **Como o móvel é feito (`opsC`, `opPoe`):** chapa atrás, travessas ou tampo de MDF, prateleira com parafuso ou em suporte, borda de 3 cm e tipo de porta. Vale na criação e na página do módulo. Prateleira em suporte perde 1 mm de cada lado e sai sem furo: a página não inventa o furo do suporte.
+- **Proposta em PDF (`propostaPdf`):** escritor próprio, sem biblioteca. Nenhum custo entra. Cada envio guarda uma versão (`o.en`).
+- **Entrega (`o.ent`):** dia, quem recebeu, pendência, até 6 fotos e a folha de aceite em PDF.
 - **Banco de módulos:** os módulos que você salvou. Ao pôr num orçamento, leva junto os itens e preços que faltam.
+
+## Listas da oficina
+
+Ficam em cima do mapa das chapas. **Lista de corte** (`listaCorte`): CSV com as mesmas colunas do Upmobb, texto ANSI. No projeto gerado só abre depois da conferência. A própria página lê o arquivo de volta igual. **Lista para separar** (`listaSepara`): PDF com as peças de cada móvel e as ferragens da obra. No mapa do projeto gerado, a risca grossa mostra o lado da fita, e o pé diz o sentido do veio.
+
+## Na obra, sem internet
+
+`app/sw.js` guarda a página e os últimos 80 móveis abertos pelo QR naquele aparelho. Com internet vale sempre a página nova. Senha, orçamentos e conferência nunca passam por ele. No celular, o manual mostra um passo por vez (`psArma`).
 
 ## Conferência das peças
 
