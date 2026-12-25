@@ -154,6 +154,8 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - **Medida nova (`pecasOrc`):** cada peça diz quanto acompanha a largura, a altura e o fundo do módulo. Mudou a medida, refaz área, fita, corte e dobradiças. A quantidade do arquivo vale na medida de origem; fora dela arredonda para cima, com chapa inteira e 80% de aproveitamento. Quantidade digitada vale mais; apagar volta à conta.
 - **Orçamento novo:** começa com 4 itens gerais e um guia que leva ao banco de módulos.
 - **Página do módulo:** tocar num módulo abre uma página só dele, um assunto por vez: medidas; gavetas, portas e prateleiras; peças; chapas e cores; ferragens; dúvidas; preço, 3D e mais. O que muda vale na hora, mostra a diferença de custo e tem "Desfazer". O Voltar do celular sobe um nível.
+  - O módulo aparece em 3D, com portas e gavetas abertas: arrastar gira, "Fechar" fecha, "Ver medidas" mostra de frente com as cotas. A gaveta, porta ou prateleira que acabou de entrar fica em laranja.
+  - "Desfazer" volta um passo por vez e "Refazer" repete. Os passos continuam valendo ao sair do módulo (a lista também oferece), até a página ser recarregada ou o orçamento mudar por outro lugar.
   - Módulo criado pelas medidas é montado de novo sozinho. O que veio pronto mostra antes e agora, e só troca com "Trocar por este". Móvel de canto e lista de peças não são remontados: muda-se peça por peça.
   - Peça mudada à mão guarda a medida da pessoa mesmo quando o móvel muda (`mao`, em cada módulo), e o desenho não a acompanha.
   - A dúvida aparece no alto, uma por vez. Dá para responder, marcar "Não se aplica" ou perguntar ao Claude. "Vale para os próximos móveis" põe a resposta na memória da IA.
