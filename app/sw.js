@@ -1,7 +1,7 @@
 // Guarda a pagina neste aparelho para o QR abrir na obra sem internet (25/12/2026).
 // Com internet vale sempre a pagina nova: a guardada so entra quando a rede falha ou demora mais de 4 segundos. Os moveis passam aqui criptografados, como vem do servidor.
 const PAG = 'pagina-v1', MOV = 'moveis-v1', LIMITE = 80;
-self.addEventListener('install', e => { e.waitUntil(caches.open(PAG).then(c => c.addAll(['./', 'logos/mobcortes_branco.svg'])).catch(() => {}).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(PAG).then(c => c.addAll(['./', 'logos/mobcortes_branco.svg', 'logos/mobcortes.svg'])).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== PAG && k !== MOV).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 async function guarda(nome, chave, r) {
   if (!r.ok) return; const c = await caches.open(nome); await c.put(chave, r);
