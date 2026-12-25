@@ -6373,10 +6373,11 @@ function igualaO(velho, novo) { // deixa o velho igual ao novo, sem mexer no cam
   if (velho.tagName === 'INPUT') { if (velho.type === 'checkbox') velho.checked = novo.hasAttribute('checked'); else velho.value = novo.getAttribute('value') || ''; return; }
   const a = [...velho.childNodes], b = [...novo.childNodes]; b.forEach((n, i) => a[i] ? igualaO(a[i], n) : velho.append(n)); a.slice(b.length).forEach(x => x.remove());
 }
-let voltaGuarda = !!(history.state && history.state.mob);
+let voltaGuarda = !!(history.state && history.state.mob), hashDe = location.hash;
 const guardaVolta = () => { if (voltaGuarda || soMovelQR()) return; try { history.pushState({ mob: 1 }, ''); voltaGuarda = true; } catch {} }, soMovelQR = () => planilhas.length && planilhas.every(p => p.qr);
 addEventListener('click', () => setTimeout(() => { guardaVolta(); mpGuarda(); }), true);
 addEventListener('popstate', () => {
+  const h = location.hash, era = hashDe; hashDe = h; if (h !== era && /^#[mpeo]=/.test(h)) { voltaGuarda = false; mpN = 0; return; } // abriu o endereco de uma etiqueta: nao e o Voltar
   if (mpN > 0) { mpN--; if (mpN >= mpFundo()) history.back(); else mpCima(); return; } // passo da pagina do modulo; o que sobrou de uma pagina ja fechada e pulado
   if (!voltaGuarda) return; voltaGuarda = false;
   if (!$('fundoConfig').hidden) $('fecharConfig').click(); else if (!$('fundoColunas').hidden) { const b = $('fundoColunas').querySelector('#colNao, [data-fecha]'); if (b) b.click(); } else if (!$('fundoOrc').hidden) fechaJan();
