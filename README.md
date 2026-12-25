@@ -155,7 +155,12 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
 - **Orçamento novo:** começa com 4 itens gerais e um guia que leva ao banco de módulos.
 - **Página do módulo:** tocar num módulo abre uma página só dele, um assunto por vez: medidas; gavetas, portas e prateleiras; peças; chapas e cores; ferragens; dúvidas; preço, 3D e mais. O que muda vale na hora, mostra a diferença de custo e tem "Desfazer". O Voltar do celular sobe um nível.
   - O módulo aparece em 3D, com portas e gavetas abertas: arrastar gira, "Fechar" fecha, "Ver medidas" mostra de frente com as cotas. A gaveta, porta ou prateleira que acabou de entrar fica em laranja.
-  - "Desfazer" volta um passo por vez e "Refazer" repete. Os passos continuam valendo ao sair do módulo (a lista também oferece), até a página ser recarregada ou o orçamento mudar por outro lugar.
+  - "Desfazer" volta um toque por vez e "Refazer" repete. Os passos continuam valendo ao sair do módulo (a lista oferece na barra de baixo). Foto e mudança feita na folha também viram passo. Recarregar a página, ou o orçamento chegar mudado de outro aparelho, zera os passos.
+  - O 3D mostra largura, altura e fundo mesmo com as portas abertas. Tocar numa peça mostra o nome dela, e tocar no nome abre a tela que muda a peça. Porta de correr e porta que levanta não giram: somem para mostrar dentro.
+  - No celular deitado, em tela baixa e no computador o desenho fica de um lado e os campos do outro. Com o teclado aberto o desenho encolhe.
+  - Módulo pronto montado de novo guarda a divisão, a fita, o fundo, a corrediça e o lado da porta que o projeto traz (`mpColunas`, `mpMesmas`, `ladoPortas`, `refazMod` com `base`).
+  - Se o orçamento mudar em outro aparelho com o módulo aberto, a tela passa a mostrar o de lá e avisa (`mpNovo`).
+  - Módulo com peça mudada ou posta à mão fica fora do projeto gerado, com o motivo escrito: o desenho não sabe onde essa peça entra.
   - Módulo criado pelas medidas é montado de novo sozinho. O que veio pronto mostra antes e agora, e só troca com "Trocar por este". Móvel de canto e lista de peças não são remontados: muda-se peça por peça.
   - Peça mudada à mão guarda a medida da pessoa mesmo quando o móvel muda (`mao`, em cada módulo), e o desenho não a acompanha.
   - A dúvida aparece no alto, uma por vez. Dá para responder, marcar "Não se aplica" ou perguntar ao Claude. "Vale para os próximos móveis" põe a resposta na memória da IA.
