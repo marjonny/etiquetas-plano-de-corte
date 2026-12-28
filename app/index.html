@@ -317,7 +317,7 @@ button, input, select { font-family: inherit; }
   .abas button { display: flex; align-items: center; gap: 12px; }
   .abas button:not(:disabled):hover { color: #fff; } .abas button:disabled { opacity: .36; cursor: default; }
   .abas .n { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); font: 500 10.5px/1 var(--mono); } .abas .ativa .n { background: var(--cobre2); border-color: var(--cobre2); color: var(--grafite2); }
-  .abas button.ativa { color: #fff; background: #0e0f12; }
+  .abas button.ativa { color: #fff; background: #0e0f12; } .sem-etapas .abas .n { display: none; }
   .com-projeto .topo { background: #fff; border-color: var(--linha); }
   .com-projeto .topo-in { max-width: none; height: var(--topo); padding: 0 16px; gap: 12px; }
   .com-projeto #resumo { color: var(--cinza); overflow: hidden; text-overflow: ellipsis; }
@@ -450,7 +450,7 @@ button, input, select { font-family: inherit; }
   .salvo .q { min-width: 0; flex: 1; } .salvo .q > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .salvo strong { font-size: 16px; line-height: 1.3; } .salvo .arq { font-size: 13px; color: var(--cinza); line-height: 1.45; } .salvo small { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--cinza); }
   .salvo time { flex: none; font-size: 13px; color: var(--cinza); } .salvo .selo { flex: none; font-size: 12px; font-weight: 700; color: #1f5c38; background: #e6f4ea; border-radius: 999px; padding: 3px 10px; }
   .salvo .selo.online { color: #5b4a1f; background: #f6ecd2; }
-  .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz [data-faz=abrir] { border: 1px solid var(--linha); padding: 0 16px; } .salvo .faz [data-faz=abrir]:hover { border-color: var(--cobre); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
+  .salvo .faz { flex: none; display: flex; gap: 4px; } .salvo .faz button { height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font-size: 13px; font-weight: 600; color: var(--grafite); cursor: pointer; } .salvo .faz button:hover { background: var(--papel); } .salvo .faz [data-faz=abrir] { border: 1px solid var(--linha); padding: 0 16px; } .salvo .faz [data-faz=abrir]:hover { border-color: var(--cobre); } .salvo .faz .segue { margin-left: 8px; } .salvo .faz .segue, .salvo .faz .segue:hover { background: var(--cobre); border-color: var(--cobre); color: var(--grafite2); } .salvo .faz .apaga { color: #b3261e; } .salvo .faz .apaga:hover { background: #fdecea; }
   .guardados .nota { font-size: 13px; line-height: 1.55; color: var(--cinza); margin-top: 16px; }
   .salvo .dia { display: none; }
   .nao-montou { overflow-y: auto; } .nao-montou .topo-movel { border-bottom: 1px solid var(--linha); border-radius: 10px; margin-bottom: 10px; }
@@ -473,7 +473,7 @@ button, input, select { font-family: inherit; }
   .com-projeto .topo { background: var(--grafite2); } .com-projeto .topo-in { padding: 0 12px; } .com-projeto #tituloVista { display: none; } .com-projeto .topo .marca img { height: 24px; }
   .com-projeto #btnConfig { color: #fff; border-color: rgba(255,255,255,.4); padding: 0 11px; } #btnConfig .ic { display: block; } .com-projeto #btnConfig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lat-cab, .lat-site { display: none; } .abas { display: flex; } .abas button { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 0 3px; font-size: 11px !important; white-space: nowrap; } .abas button.ativa { box-shadow: inset 0 -3px 0 var(--cobre2); } .abas .ic { width: 17px; height: 17px; }
-  .so-qr .abas .n { display: none; } .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; } .abas button { position: relative; } .abas .n { position: absolute; left: calc(50% - 27px); top: 7px; width: 15px; height: 15px; font-size: 9.5px; }
+  .so-qr .abas .n { display: none; } .sem-etapas .abas button { flex: 1 1 0; } .abas:not(:has(button:not([hidden]) ~ button:not([hidden]))) { display: none; } .abas button { position: relative; } .abas .n { position: absolute; left: calc(50% - 27px); top: 7px; width: 15px; height: 15px; font-size: 9.5px; }
   :is([data-vista=montagem], [data-vista=manual]).com-projeto #btnImprimir { display: none; }
   :is([data-vista=montagem], [data-vista=manual]) .barra { left: 0; } .qual button, #btnTrocar { height: 42px; background: none; color: #fff; border-color: rgba(255,255,255,.4); padding: 0 10px; } #nProjetos small { color: var(--areia); }
   .qual { left: 12px; } .com-projeto .topo-in { justify-content: flex-end; } .com-projeto:not([data-vista=projetos], .so-qr) .topo .marca { display: none; } #btnTrocar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -1392,7 +1392,7 @@ function pintaSalvos() {
   $('listaSalvos').innerHTML = aLista().map(x => {
     const on = naTela(x.pid), nome = esc(nomeSalvo(x)), d = new Date(x.mexido);
     const conta = x.pecas ? [x.modulos ? plural(x.moveis, 'módulo', 'módulos') : plural(x.moveis, 'móvel', 'móveis'), plural(x.pecas, 'peça', 'peças'), x.maq && (/\(gerado\)$/.test(x.nome || '') ? 'feito do orçamento' : 'com o arquivo da máquina')] : ['só o arquivo da máquina', plural(x.chapas, 'chapa', 'chapas')];
-    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}${x.nv ? `<b class="selo online">${x.mexeu ? 'Online, com mudanças aqui' : 'Online'}</b>` : ''}<div class="faz">${NUVEM && (!x.nv || x.mexeu) && salvosLista.includes(x) ? `<button data-faz="sobe" aria-label="${x.nv ? 'Enviar mudanças de' : 'Salvar online'} ${nome}">${x.nv ? 'Enviar mudanças' : 'Salvar online'}</button>` : ''}${on ? `<button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : `<button data-faz="abrir" aria-label="Abrir ${nome}">Abrir</button>`}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
+    return `<li class="salvo${on ? ' aberto' : ''}" data-pid="${esc(x.pid)}"><button class="abre" data-faz="abre" title="${on ? 'Voltar para o projeto' : 'Abrir'}"><i>${x.foto ? `<img src="${esc(x.foto)}" alt="">` : ic('chapa')}</i><span class="q"><strong>${esc(x.cliente || x.nome)}</strong>${x.cliente ? `<span class="arq">${esc(x.nome)}</span>` : ''}<small>${conta.filter(Boolean).join(' · ')}<span class="dia"> · ${d.toLocaleDateString('pt-BR')}</span></small></span><time datetime="${d.toISOString()}" title="Última mudança: ${d.toLocaleString('pt-BR')}">${d.toLocaleDateString('pt-BR')}</time></button>${on ? '<b class="selo">Aberto</b>' : ''}${x.nv ? `<b class="selo online">${x.mexeu ? 'Online, com mudanças aqui' : 'Online'}</b>` : ''}<div class="faz">${NUVEM && (!x.nv || x.mexeu) && salvosLista.includes(x) ? `<button data-faz="sobe" aria-label="${x.nv ? 'Enviar mudanças de' : 'Salvar online'} ${nome}">${x.nv ? 'Enviar mudanças' : 'Salvar online'}</button>` : ''}${on ? `<button data-faz="abrir" class="segue" aria-label="Continuar ${nome}">Continuar</button><button data-faz="fecha" aria-label="Fechar ${nome}">Fechar</button>` : `<button data-faz="abrir" aria-label="Abrir ${nome}">Abrir</button>`}<button class="apaga" data-faz="exclui" aria-label="Excluir ${nome}">Excluir</button></div></li>`;
   }).join('') || '<li class="nota">Nenhum projeto salvo ainda.</li>';
   if (foco) { const b = area.querySelector(`[data-pid="${foco[0]}"] [data-faz=${foco[1]}]`); if (b) b.focus(); }
 }
@@ -1568,13 +1568,20 @@ function pintaInicio(tem = planilhas.length + maquinas.length > 0) { // a entrad
   $('iniOrcs').hidden = !l.length; const h = l.slice(0, 8).map(o => `<li><button type="button" data-orc="${esc(o.id)}">${o.foto ? `<img src="${o.foto}" alt="">` : '<i>Sem foto</i>'}<span class="q"><strong>${esc(o.cliente || 'Sem nome')}</strong><small>${esc(o.ambiente)} · ${o.mods.length} ${o.mods.length === 1 ? 'módulo' : 'módulos'}</small>${camSelo(o)}</span></button></li>`).join('');
   if ($('iniLista').dataset.h !== String(h.length) + l.map(o => o.id + o.mexido)) { $('iniLista').innerHTML = h; $('iniLista').dataset.h = String(h.length) + l.map(o => o.id + o.mexido); }
 }
+function etapasNaBarra() { // dono, 28/12/2026: na lista, so Projetos e Orcamento; dentro de um projeto, as etapas dele e nada de Orcamento; dentro de um orcamento, nada de Projetos. Para trocar, volta. Pelo QR, fica como estava
+  const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), dentro = tem && (soQR || vista !== 'projetos' && vista !== 'orcamento');
+  for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') $(aba).hidden = !dentro || soQR && v !== 'montagem' && v !== 'manual';
+  const noOrc = vista === 'orcamento' && !!orcAberto && orcs.has(orcAberto);
+  $('abaOrcamento').hidden = dentro; $('abaProjetos').hidden = noOrc || soQR && !temLista();
+  document.body.classList.toggle('sem-etapas', !dentro);
+}
 function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
   const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista() || soOrcs().length > 0 || vista === 'orcamento';
   if (!tem) { if (vista !== 'orcamento') vista = casa ? 'projetos' : 'etiquetas'; } else if (soQR && vista !== 'projetos' && vista !== 'manual') vista = 'montagem';
   $('vazio').hidden = tem || temLista() || vista === 'orcamento'; pintaInicio(tem); $('barra').hidden = !tem; $('abas').hidden = $('lateral').hidden = !casa;
   document.body.classList.toggle('com-projeto', casa); document.body.classList.toggle('so-qr', soQR);
-  for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') { $(aba).hidden = soQR && v !== 'montagem' && v !== 'manual'; $(aba).disabled = !tem; }
-  $('abaOrcamento').hidden = soQR; $('abaProjetos').hidden = $('btnTrocar').hidden = soQR && !temLista();
+  etapasNaBarra();
+  $('btnTrocar').hidden = soQR && !temLista();
   $('btnFechar').textContent = soQR ? 'Fechar' : 'Fechar projeto'; $('btnExcluir').hidden = $('dica').hidden = soQR;
   if (!tem) abreProjetos(false); ajustaZoom();
 }
@@ -1764,7 +1771,7 @@ function desenharTela() {
   const area = $('folhas');
   area.innerHTML = '';
   montarMapas();
-  for (const [v, aba] of ETAPAS_TELA) { $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v); }
+  etapasNaBarra(); for (const [v, aba] of ETAPAS_TELA) { $(aba).className = vista === v ? 'ativa' : ''; $(aba).setAttribute('aria-selected', vista === v); }
   $('abaOrcamento').className = vista === 'orcamento' ? 'ativa' : ''; $('abaOrcamento').setAttribute('aria-selected', vista === 'orcamento'); $('orcamento').hidden = vista !== 'orcamento';
   const semNada = pintaEtapa();
   $('folhas').hidden = semNada || vista !== 'etiquetas'; $('mapas').hidden = semNada || vista !== 'mapas'; $('montagem').hidden = semNada || vista !== 'montagem' && vista !== 'manual';
@@ -6005,7 +6012,7 @@ const contaAvisos = () => {
 for (const id of ['avisos', 'nuvem']) new MutationObserver(contaAvisos).observe($(id), { childList: true, subtree: true });
 for (const [v, aba] of ETAPAS_TELA) $(aba).onclick = () => irPara(v);
 const irOrcamento = () => { vista = 'orcamento'; porQR = false; portaVe(); buscaAberto(); if (planilhas.length || maquinas.length) irPara('orcamento'); else { atualizar(); scrollTo(0, 0); } if (voltaO && orcs.has(voltaO.id)) { const { id, y } = voltaO; orcAberto = id; pintaOrc(); requestAnimationFrame(() => scrollTo(0, y)); } voltaO = null; };
-$('abaOrcamento').onclick = irOrcamento; $('soOrcamento').onclick = irOrcamento; $('iniNovo').onclick = () => { orcAberto = orcNovo().id; orcCliente = false; irOrcamento(); }; $('iniProjeto').onclick = () => $('arquivo').click();
+$('abaOrcamento').onclick = () => { if (vista === 'orcamento' && orcAberto) { orcAberto = null; pintaOrc(); scrollTo(0, 0); } else irOrcamento(); }; $('soOrcamento').onclick = irOrcamento; $('iniNovo').onclick = () => { orcAberto = orcNovo().id; orcCliente = false; irOrcamento(); }; $('iniProjeto').onclick = () => $('arquivo').click();
 $('iniLista').onclick = e => { const b = e.target.closest('[data-orc]'); if (b && orcs.has(b.dataset.orc)) { orcAberto = b.dataset.orc; orcCliente = false; irOrcamento(); } };
 $('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
 $('btnImprimir').onclick = () => imprimir();
@@ -6497,6 +6504,7 @@ const deHtml = h => { const t = document.createElement('template'); t.innerHTML 
 const cabecaO = o => `<div class="cab-o"><img src="logos/mobcortes.svg" alt="MOB CORTES"><span>${esc(nomeO(o))}</span></div>`;
 const peO = (o, c, n, t) => `<div class="pe-o"><span>${orcCliente ? esc([casaDe().empresa || 'MOB CORTES', casaDe().cnpj, casaDe().fone, casaDe().endereco || 'Parauapebas · PA'].filter(Boolean).join(' · ')) : 'MOB CORTES · Parauapebas · PA · custo, uso interno'}</span><span>${!orcCliente && c.fr ? `Falta resolver: ${c.fr} · ` : ''}${orcCliente ? c.rasc ? 'RASCUNHO · ' : '' : c.faltam ? 'RASCUNHO · ' : ''}${n} / ${t}</span></div>`;
 function pintaOrc() {
+  etapasNaBarra();
   const area = $('orcamento'), o = orcs.get(orcAberto); $('resumo').textContent = '';
   if (!o) { orcAberto = null; orcDesenhado = ''; $('btnImprimir').disabled = true; area.classList.remove('so-lista'); document.title = 'Orçamentos · MOB CORTES'; listaOrcs(area); return; }
   $('btnImprimir').disabled = false; document.title = `${orcCliente ? 'Proposta' : 'Custo'} - ${[o.cliente, o.ambiente].filter(Boolean).join(' - ') || 'sem nome'}`;
@@ -6849,7 +6857,7 @@ const VISTAS3 = { canto: ['De canto', 18, -32], frente: ['Frente', 0, 0], lado: 
 const projDe = o => o.proj && salvosLista.find(x => x.pid === o.proj);
 async function verProjeto(o, letra) { // abre o projeto ligado a este orcamento, ja no movel
   const x = projDe(o); if (!x) { escolheProj(o); return; }
-  MP = null; fechaJan(); voltaO = { id: o.id, y: scrollY }; await abrirSalvo(x.pid); if (!naTela(x.pid)) return; vista = 'montagem'; atualizar(); scrollTo(0, 0);
+  MP = null; fechaJan(); voltaO = { id: o.id, y: scrollY, p: x.pid }; await abrirSalvo(x.pid); if (!naTela(x.pid)) return; vista = 'montagem'; atualizar(); scrollTo(0, 0);
   if (letra) for (let n = 0; n < 40; n++) { const b = [...document.querySelectorAll('[data-vai]')].find(b => b.dataset.vai.endsWith('|letra|' + letra)); if (b) { b.click(); break; } await new Promise(r => setTimeout(r, 100)); }
 }
 let voltaO = null; // de onde saiu do orcamento, para voltar ao mesmo lugar
@@ -8045,7 +8053,9 @@ function camOrc(o, c) { // a trilha em cima do orcamento aberto
 }
 const camAberto = () => { const p = planilhas.find(x => !x.qr && x.pecas[0] && x.pecas[0].gerado && x.pid); return p ? soOrcs().find(o => o.proj === p.pid) || null : null; };
 function camProj() { // a mesma trilha, em uma linha, enquanto o projeto gerado esta aberto
-  csFaixa(); const a = $('trilhaP'), o = !/^(orcamento|projetos)$/.test(vista) && camAberto(); a.hidden = !o; document.body.classList.toggle('com-trilha', !!o); if (!o) { a.innerHTML = ''; return; }
+  csFaixa(); const a = $('trilhaP'), o = !/^(orcamento|projetos)$/.test(vista) && camAberto(); v = !o && !/^(orcamento|projetos)$/.test(vista) && voltaO && voltaO.p && naTela(voltaO.p) && orcs.get(voltaO.id); a.hidden = !o && !v; document.body.classList.toggle('com-trilha', !!(o || v));
+  if (v) { a.className = ''; a.innerHTML = `<button type="button" class="btn btn-claro tri-v" data-cam="volta">← <span class="longo">Voltar ao orçamento</span><span class="tri-c">Orçamento</span></button><p>${esc(nomeO(v))}</p>`; return; } // projeto aberto a partir do orcamento ligado a ele: a barra nao tem Orcamento, entao a volta fica aqui
+  if (!o) { a.innerHTML = ''; return; }
   const e = camDe(o), solto = vista === 'etiquetas' && rascunhoDe() && e.bt && e.bt[1] !== 'gerar', bt = e.bt && !solto && !(e.bt[1] === 'etiquetas' && vista === 'etiquetas') ? e.bt : null, passo = CAM[e.atual].join('');
   a.className = e.av ? 'tri-av' : ''; a.innerHTML = `<button type="button" class="btn btn-claro tri-v" data-cam="volta">← <span class="longo">Voltar ao orçamento</span><span class="tri-c">Orçamento</span></button>${camPassos(e, true)}<p>${e.av ? `<strong>${esc(e.curto)}</strong>` : `<span class="tri-n">Passo ${e.atual + 1} de 5<br><strong>${passo}</strong></span>`}</p>${bt ? `<button type="button" class="btn btn-claro tri-f" ${bt[1] === 'gerar' ? 'data-gproj="abre"' : `data-cam="${bt[1]}"`}>${bt[1] === 'gerar' ? 'Gerar de novo' : bt[0]} <span class="seta">→</span></button>` : ''}`;
 }
@@ -8065,6 +8075,7 @@ function camAprova(o) { // a janela da aprovacao: o que falta e dito antes, e na
   <div class="acoes-o fim-f"><button class="btn btn-cobre" data-cam="sim">${ja ? 'Guardar a data' : 'Sim, aprovou'}</button>${!ja && c.faltam ? '<button class="btn btn-claro" data-cam="precos">Preencher os preços</button>' : ''}${o.apr ? '<button class="btn btn-claro" data-cam="desfaz">Desfazer a aprovação</button>' : ''}${ja || o.apr || c.faltam ? '' : '<button class="btn btn-claro" data-fecha>Ainda não</button>'}</div>`);
 }
 function camFaz(f) {
+  if (f === 'volta' && vista !== 'orcamento' && !camAberto()) { irOrcamento(); return; }
   const o = vista === 'orcamento' ? orcs.get(orcAberto) : camAberto(); if (!o) return;
   if (f === 'volta') camVolta(); else if (f === 'custo') { orcCliente = false; pintaOrc(); }
   else if (f === 'aprova') camAprova(o); else if (f === 'entrega') janelaEnt(o);

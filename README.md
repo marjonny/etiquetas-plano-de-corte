@@ -17,6 +17,8 @@ Um projeto aberto por vez. O cliente e o nome do arquivo ficam sempre no alto, c
 4. **Etiquetas**
 5. **Manual**
 
+A barra segue onde a pessoa está (`etapasNaBarra`): nas listas, só Projetos e Orçamento, mesmo com um projeto aberto por trás; dentro de um projeto, as etapas dele, sem Orçamento; dentro de um orçamento, sem Projetos. Para trocar, volta para a lista. "Continuar", na lista, volta para a etapa em que ele parou.
+
 Os números mostram a sequência, mas qualquer etapa abre a qualquer hora. Só com o arquivo da máquina, o projeto abre no mapa; se nada monta, abre nas etiquetas.
 
 ## Numeração das peças
