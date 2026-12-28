@@ -19,11 +19,12 @@ Um projeto aberto por vez. O cliente e o nome do arquivo ficam sempre no alto, c
 
 Os números mostram a sequência, mas qualquer etapa abre a qualquer hora. Só com o arquivo da máquina, o projeto abre no mapa; se nada monta, abre nas etiquetas.
 
-## Numeração por letra
+## Numeração das peças
 
-Cada móvel tem uma letra e cada peça um número dentro dela: A1, A2, B1 (`siglasDe`, `numDe`). É o mesmo número na etiqueta, no mapa das chapas, no móvel montado e no manual.
+No Promob, cada móvel tem uma letra e cada peça um número dentro dela: A1, A2, B1. No Upmobb, na frente vai o número do módulo que já vem no arquivo (`Id Master`, o "ID MOD." da etiqueta deles): 4-12 é o módulo 4, peça 12 (`siglasDe`, `numDe`, `porModulo`). É o mesmo número na etiqueta, no mapa das chapas, no móvel montado e no manual.
 
-- No Promob vale a letra do projeto. Peça sem letra sai como SL1, SL2. No Upmobb, os módulos ganham A, B, C na ordem, e as peças avulsas ficam juntas na última letra.
+- No Promob vale a letra do projeto. Peça sem letra sai como SL1, SL2. Planilha de outro programa, sem o número do módulo, ganha A, B, C na ordem.
+- De 23 a 28/12/2026 o Upmobb também saiu com letra. O QR impresso assim abre com a letra (projeto com `letras: 1`; o de agora leva `letras: 2`), "Achar peça" acha pela letra e a ficha mostra "Na etiqueta com letra" (`letraAntes`).
 - O número sai do tipo, do nome, da medida e do ID da peça, e não da ordem do arquivo: por isso é o mesmo por qualquer arquivo do projeto.
 - O número da máquina, o da lista e o ID ficam na ficha, e "Achar peça" continua achando por eles.
 - QR impresso antes da letra abre com o número que está no papel. As ferragens do manual usam letra minúscula (a, b, c), para não confundir com o móvel.
