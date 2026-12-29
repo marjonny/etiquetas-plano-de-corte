@@ -112,6 +112,13 @@ O `..._LISTAGEM.csv` do Promob é reconhecido pelo cabeçalho (`lerListagem`), s
 Folha padrão: A4, 10 adesivos de 99 x 56 mm (2 colunas x 5 linhas), margens de 6 mm nas laterais e 8 mm em cima e embaixo.
 Na impressão: escala 100% (tamanho real), margens "Nenhuma", sem cabeçalhos e rodapés.
 
+## No celular, como aplicativo
+- Dá para instalar: no iPhone, Compartilhar > Adicionar à Tela de Início; no Android, menu > Instalar. Abre em tela cheia, com ícone (`app/app.webmanifest`, `app/logos/icone-*.png`).
+- A barra fica embaixo e fixa (até 900 px de largura e com 501 px de altura ou mais). Celular deitado e computador seguem como antes. Respeita a regra da barra: `etapasNaBarra` e `pintaNavO`.
+- O Voltar do aparelho anda uma tela por vez, também pelo QR (`voltaQR`). Cada tela volta ao ponto em que estava (`guardaT`, `voltaT`).
+- Mapa e Etiquetas abrem no desenho; o quadro do projeto abre pelo nome, no alto. Aviso grave continua à vista.
+- Elemento fixo na tela não pode ficar dentro de um pai com `transform`: por isso as animações saem da classe ao terminar (`entraT`).
+
 ## Uso do dia a dia
 
 - Clicar em etiquetas imprime só as marcadas. Sai sempre só o projeto aberto.
@@ -169,7 +176,7 @@ Aba à parte, que funciona sem projeto aberto. Cada orçamento é um documento e
   - Módulo criado pelas medidas é montado de novo sozinho. O que veio pronto mostra antes e agora, e só troca com "Trocar por este". Móvel de canto e lista de peças não são remontados: muda-se peça por peça.
   - Peça mudada à mão guarda a medida da pessoa mesmo quando o móvel muda (`mao`, em cada módulo), e o desenho não a acompanha.
   - A dúvida aparece no alto, uma por vez. Dá para responder, marcar "Não se aplica" ou perguntar ao Claude. "Vale para os próximos móveis" põe a resposta na memória da IA.
-- **No celular**, o orçamento abre numa lista curta de módulos. "Ver a folha" mostra a folha de custo; a impressão não muda.
+- **No celular**, dentro do orçamento, a barra de baixo tem Módulos, Custo (Resumo, Por módulo, Preços), Proposta (a folha do cliente) e Mais. O orçamento abre sempre em Módulos; a impressão não muda.
 - **Preços que faltam:** o botão "Faltam N preços" da barra abre a lista com um campo para cada item. Cada linha "falta preço" abre os do módulo. Na janela "Ajustar" do módulo, o preço fica ao lado da chapa. Enquanto falta preço, a barra diz "Custo parcial".
 - **Tabela de preços:** preço digitado em qualquer orçamento fica cadastrado (registro `tabela-precos`, no mesmo cofre) e o próximo orçamento com aquele material já vem preenchido. Mudar a tabela não mexe em orçamento já feito. "Verba" não é cadastrada. Dois aparelhos mudando ao mesmo tempo: vale o preço mais novo de cada item.
 - **Como o móvel é feito (`opsC`, `opPoe`):** chapa atrás, travessas ou tampo de MDF, prateleira com parafuso ou em suporte, borda de 3 cm e tipo de porta. Vale na criação e na página do módulo. Prateleira em suporte perde 1 mm de cada lado e sai sem furo: a página não inventa o furo do suporte.

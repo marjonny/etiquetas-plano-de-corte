@@ -2,9 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Etiquetas do Plano de Corte · MOB CORTES</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="logos/icone-192.png"><link rel="apple-touch-icon" href="logos/icone-180.png"><meta name="theme-color" content="#16181d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOB CORTES"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -62,7 +63,7 @@ button, input, select { font-family: inherit; }
 .soltar p { font-size: 14px; color: var(--cinza); line-height: 1.55; }
 .soltar .btn { margin-top: 20px; }
 .privado { margin-top: 14px; font-size: 12px; color: var(--cinza); display: flex; gap: 8px; justify-content: center; align-items: center; }
-.privado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fa66b; }
+@media (min-width: 901px) { .privado { display: block; position: relative; padding-left: 15px; } .privado::before { position: absolute; left: 0; top: 50%; } } .privado summary { display: none; } .privado p { margin: 0; } @media (max-width: 900px) { .privado { display: block; text-align: center; } .privado::before { display: none !important; } .privado summary { display: block; min-height: 44px; line-height: 44px; font-size: 14px; } .privado p { text-align: left; } } .privado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fa66b; }
 
 /* barra das planilhas carregadas */
 .barra { max-width: 1240px; margin: 0 auto; padding: 22px 24px 0; }
@@ -274,7 +275,7 @@ button, input, select { font-family: inherit; }
 .ficha header b { font-size: 24px; line-height: 1; color: var(--cobre-texto); }
 .ficha header h3 { flex: 1; font-size: 15px; margin: 0; }
 .ficha header h3 small { display: block; font-size: 12px; font-weight: 400; color: var(--cinza); }
-.ficha header button { width: 32px; height: 32px; margin: -6px -6px 0 0; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--cinza); }
+.ficha header button { width: 44px; height: 44px; margin: -12px -12px 0 0; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--cinza); }
 .ficha h4 { font-size: 12px; margin: 14px 0 2px; }
 .ficha svg { display: block; width: 100%; height: auto; }
 .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin-top: 10px; }
@@ -536,7 +537,7 @@ button, input, select { font-family: inherit; }
 dialog.pj { margin: auto; width: min(420px, calc(100vw - 32px)); padding: 22px 20px 20px; border: 0; border-radius: 12px; background: #fff; color: var(--grafite); box-shadow: 0 18px 50px rgba(0,0,0,.35); } dialog.pj::backdrop { background: rgba(20,22,26,.55); } dialog.pj h2 { margin: 0 0 8px; font-size: 21px; } dialog.pj p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; } dialog.pj div { display: grid; gap: 8px; margin-top: 16px; } dialog.pj .btn { width: 100%; min-height: 48px; justify-content: center; font-size: 16px; }
 .cm-nt { margin: 10px 0 4px; padding: 12px 14px; background: #fbf0dc; border-radius: 8px; font-size: 15px; line-height: 1.45; }
 .ps-reg { margin: 14px 0 4px; padding: 12px 14px; background: #f4efe6; border-radius: 8px; font-size: 16px; line-height: 1.45; }
-.prob { margin-top: 10px; } .prob summary { list-style: none; min-height: 46px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--linha); border-radius: 8px; background: #fff; font-size: 16px; font-weight: 600; color: #8c2b20; cursor: pointer; } .prob summary::-webkit-details-marker { display: none; } .prob-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; } .prob-b .btn { width: auto; height: auto; min-height: 48px; padding: 6px 8px; font-size: 15px; } .prob-t { background: #fbe4e1; color: #7d1f16; border-radius: 8px; padding: 10px 14px; font-size: 16px; font-weight: 600; margin-top: 8px; } .prob-t .btn-link { min-height: 40px; margin-right: 16px; font-size: 15px; } #probs li { padding: 6px 0; }
+.prob { margin-top: 10px; } .prob summary { list-style: none; min-height: 46px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--linha); border-radius: 8px; background: #fff; font-size: 16px; font-weight: 600; color: #8c2b20; cursor: pointer; } .prob summary::-webkit-details-marker { display: none; } .prob-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; } .prob-b .btn { width: auto; height: auto; min-height: 48px; padding: 6px 8px; font-size: 15px; } .prob-t { background: #fbe4e1; color: #7d1f16; border-radius: 8px; padding: 10px 14px; font-size: 16px; font-weight: 600; margin-top: 8px; } .prob-t .btn-link { min-height: 48px; padding: 0 6px; margin-right: 16px; font-size: 15px; } #probs li { padding: 6px 0; }
 @media screen and (max-width: 900px) and (max-height: 500px) { /* celular deitado: desenho de um lado, lista do outro */
   :root { --topo: 46px; } [data-vista=montagem].com-projeto > .lateral { position: absolute; top: 0; left: 296px; right: 70px; } .lateral .abas button { height: 45px; } .ajuda { display: none; } .rodape-lado > .acoes { margin: 0; } .movel-in { display: grid; grid-template: "topo painel" auto "cena painel" minmax(0, 1fr) "controles painel" auto / minmax(0, 1fr) 42%; column-gap: 0; padding-bottom: 0; } .painel, [data-gaveta] .painel { grid-area: painel; height: auto !important; border-radius: 0; padding-bottom: 65px; } .alca { display: none; } .acoes { left: 58%; } .qual { max-width: 276px; } .com-projeto #btnProjetos { max-width: 226px; } #nAvisos { display: none; } #falta { padding-top: 20px; }
 }
@@ -549,7 +550,7 @@ dialog.pj { margin: auto; width: min(420px, calc(100vw - 32px)); padding: 22px 2
 .linha-imp .forte { font-weight: 600; color: var(--cobre-texto); }
 #usados { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; } #usados[hidden] { display: none; }
 .chip .tirar-maq { margin-left: -8px; background: none; }
-.achada { box-shadow: 0 0 0 1mm #2c7a4b; background: #eaf7ee !important; }
+.achada { box-shadow: 0 0 0 1mm #2c7a4b; background: #eaf7ee !important; } @media screen { g.achada :is(rect, polygon) { fill: #bfe8cc; stroke: #2c7a4b; stroke-width: 16; } }
 #desfazer { margin: 8px 12px 0; flex: none; background: #e6f4ea; color: #1f5c38; border: 1px solid #b9dcc5; padding: 7px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.4; display: flex; gap: 14px; align-items: center; } /* fica no fluxo da pagina, para nao tapar botao nenhum */
 @media (max-width: 820px) { body:has(#fundoOrc:not([hidden])) #desfazer { display: none; } body:has(.lm):has(#fundoOrc[hidden]) #desfazer:not([hidden]) { position: fixed; left: 10px; right: 10px; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 30; margin: 0; min-height: 52px; font-size: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.25); } body:has(.lm) #desfazer button { min-height: 44px; margin-left: auto; font-size: 15px; } } #desfazer[hidden] { display: none; } #desfazer button { background: none; border: 0; color: #1f5c38; text-decoration: underline; font-weight: 700; font-size: 14px; cursor: pointer; padding: 6px; }
 #nadaImprimir { display: none; }
@@ -581,7 +582,7 @@ dialog.pj { margin: auto; width: min(420px, calc(100vw - 32px)); padding: 22px 2
   .mapa tr { break-inside: avoid; }
 }
 .mapa .lotada td { padding: 0.25mm 0.5mm; line-height: 1.1; } .mapa .lotada td:first-child { font-size: 8pt; line-height: 1.1; } .mapa .lotada td small { display: none; }
-.mapa td small { display: block; font-size: 6pt; font-weight: 400; white-space: nowrap; }
+.mapa td:first-child { white-space: nowrap; } .mapa td small { display: block; font-size: 6pt; font-weight: 400; white-space: nowrap; }
 
 /* ---------- folhas do manual: identidade de mobcortes.com.br ----------
    So aparencia, e so nas folhas de montagem (#montagem .folha). Etiqueta e mapa das chapas ficam como estao.
@@ -905,6 +906,56 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
   .lm-tot { display: flex; align-items: center; gap: 12px; position: sticky; bottom: 0; margin: 10px -12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--grafite2); color: #fff; z-index: 3; } .lm-tot { flex-wrap: wrap; } .lm-df { flex: 1 0 100%; min-height: 44px; border: 1px solid #5f646d; border-radius: 6px; background: none; color: #fff; font: 600 15px var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 12px; cursor: pointer; } .lm-cab .mp-sv { color: var(--cinza); } .lm-cab .mp-sv.grave { color: #a3231a; } .lm-t em.quer { color: #1f5c38; } .lm-t em.ruim { color: #a3231a; } .lm-tot > div { flex: 1; min-width: 0; } .lm-tot small { display: block; font-size: 13px; color: var(--areia); } .lm-tot b { font-size: 16px; } .lm-tot .mp-bt { flex: none; color: var(--grafite); border: 0; } }
 @media print { .lm-cx { display: none !important; } }
 .lm-j { margin-top: 10px; }
+/* ---------- celular com cara de aplicativo (dono, 29/12/2026): barra embaixo, um assunto por tela, desenho primeiro ---------- */
+#navO, #folhaO { display: none; }
+button, summary, .btn, .abas button, [role=tab] { touch-action: manipulation; }
+@media screen and (max-width: 900px) {
+  * { -webkit-tap-highlight-color: transparent; } button, summary, .btn, [role=tab] { -webkit-user-select: none; user-select: none; }
+  :is(button, .btn, summary):not(:disabled):active { opacity: .72; transform: scale(.98); } .abas button:active, #navO button:active { opacity: 1; transform: none; background: #f4ecdf; }
+  body { overscroll-behavior-y: contain; } .rodape { display: none; }
+  :is(.linha-imp, .planilhas, #fundoConfig, .lista-orc, .barra-orc) :is(input:not([type=checkbox], [type=radio]), select, textarea) { font-size: 16px; } .linha-imp input { min-height: 44px; }
+  #fundoConfig .check { min-height: 44px; display: flex; align-items: center; gap: 10px; } #fundoConfig .check input { flex: none; width: 22px; height: 22px; }
+  .modal:not(.jan-mp) > .modal-cab { position: sticky; top: -26px; z-index: 6; background: #fff; margin: -26px -16px 6px; padding: 14px 16px 10px; border-bottom: 1px solid var(--linha); } .modal:not(.jan-mp) { padding-left: 16px; padding-right: 16px; } .modal.jan-larga:not(.jan-mp) > .modal-cab { top: -18px; margin-top: -18px; } .modal-cab h2 { font-size: 21px; margin-top: 2px; }
+  .so-qr:not(.tem-lista) :is(#btnConfig, #btnArquivo, #btnFechar, .barra .tirar, .barra .tirar-maq, .barra .fecha) { display: none !important; }
+}
+@media screen and (max-width: 900px) and (min-height: 501px) {
+  body { --nav: 0px; } body.com-nav { --nav: calc(58px + env(safe-area-inset-bottom)); padding-bottom: var(--nav); }
+  .com-nav > .lateral, #navO.on { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: #fff; border: 0; border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom); }
+  .com-nav .abas button, #navO button { flex: 1 1 0; min-width: 0; height: auto; min-height: 57px; padding: 0 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 0; background: none; color: #5d626c; font: 600 12px/1.1 var(--sans); font-size: 12px !important; box-shadow: none; }
+  .com-nav .abas button:not(:disabled):hover { color: #5d626c; background: none; } /* no toque o hover fica grudado: branco no branco */ .com-nav .abas button.ativa:not(:disabled):hover, .com-nav .abas button.ativa, #navO [aria-current=page] { color: var(--cobre-texto); background: none; box-shadow: inset 0 3px 0 var(--cobre2); } .com-nav .abas .ic, #navO .ic { width: 22px; height: 22px; } .com-nav .abas .n { display: none; }
+  #navO.on { display: flex; } #navO i { position: absolute; top: 5px; margin-left: 30px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #b3261e; color: #fff; font: 700 11px/18px var(--sans); text-align: center; }
+  .com-projeto #btnProxima { display: none !important; } .com-projeto .topo .marca { display: flex !important; } .com-projeto:not([data-vista=projetos], [data-vista=orcamento], .so-qr) .topo .marca { display: none !important; } .com-projeto .topo-in { justify-content: flex-end; } .com-projeto .topo .marca { margin-right: auto; }
+  :is([data-vista=projetos], [data-vista=orcamento]:not(.cli-o)).com-projeto #btnImprimir { display: none; }
+  .com-projeto[data-vista=montagem] .acoes { position: static; padding: 12px 16px 20px; border: 0; } .com-projeto[data-vista=montagem] .movel-in { padding-bottom: 0; } .ps-pe { bottom: var(--nav); padding-bottom: 10px; } .um-passo > .ps-tela { padding-bottom: 92px; }
+  /* mapa e etiquetas: o desenho primeiro; o quadro do projeto abre pelo nome, no alto. Aviso grave continua a vista */
+  :is([data-vista=etiquetas], [data-vista=mapas]) .barra { padding-top: 10px; padding-bottom: 6px; } :is([data-vista=etiquetas], [data-vista=mapas]) .barra:not(.aberta) #projetos > :not(.avisos), :is([data-vista=etiquetas], [data-vista=mapas]) .barra:not(.aberta) .avisos > :not(.grave) { display: none; }
+  :is([data-vista=etiquetas], [data-vista=mapas]) .barra.aberta #projetos { position: fixed; z-index: 12; top: calc(var(--topo) + 6px); left: 8px; right: 8px; max-height: calc(100dvh - var(--topo) - var(--nav) - 20px); overflow-y: auto; background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 16px; box-shadow: 0 18px 50px rgba(22,24,29,.3); }
+  :is([data-vista=etiquetas], [data-vista=mapas]) .linha-imp { margin-top: 0; gap: 8px 12px; } .linha-imp > label:first-child { flex: 1 1 100%; } .linha-imp #achar { flex: 1; width: auto; min-width: 0; } :is([data-vista=etiquetas], [data-vista=mapas]) #btnProjetos { max-width: calc(100vw - 268px); } :is([data-vista=etiquetas], [data-vista=mapas]) .topo #btnConfig { display: none; } :is([data-vista=etiquetas], [data-vista=mapas]) #btnProjetos { max-width: calc(100vw - 210px); }
+  /* orcamento: as telas trocam pela barra de baixo */
+  .com-nav .lm-tot { bottom: var(--nav); padding-bottom: 10px; } .nav-o #orcamento .barra-orc > :is([data-faz=lista], .seg, [data-faz=modulo], .mais-o) { display: none; } .nav-o #orcamento.so-lista > :is(.trilha-o, .barra-orc, .pg-o) { display: none; } .nav-o #orcamento .lm-cx .larga[data-lm=lista] { display: none; }
+  .nav-o .barra-orc .vals { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 14px; } .nav-o .barra-orc { order: -1; } .nav-o #orcamento:not([hidden]) { display: flex; flex-direction: column; } .nav-o #orcamento > .lm-cx { order: -2; }
+  .barra-orc label:has(input[type=checkbox]) { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; } .barra-orc input[type=checkbox] { width: 22px; height: 22px; }
+  .nav-o.cli-o #orcamento > :is(.trilha-o, .pg-o) { display: none; }
+  .vazio-o #orcamento > :is(.trilha-o, .barra-orc, .pg-o, .folha) { display: none; } .vazio-o .comeca-o { margin: 12px; }
+  #orcamento[data-gc] :is(.folha.fora-g) { display: none; } #orcamento[data-gc=r] [data-g]:not([data-g=r]), #orcamento[data-gc=m] [data-g]:not([data-g=m]), #orcamento[data-gc=p] [data-g]:not([data-g=p]), #orcamento:is([data-gc=m], [data-gc=p]) > :is(.trilha-o, .barra-orc, .pg-o) { display: none; }
+  .gc-o { display: flex; margin: 10px 0 4px; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; background: #fff; } .gc-o button { flex: 1; min-height: 44px; border: 0; background: none; font: 600 14px var(--sans); color: var(--grafite); } .gc-o [aria-pressed=true] { background: var(--grafite); color: #fff; }
+  .com-projeto:not(.so-qr) .ficha:not([hidden]) { display: flex; flex-direction: column; } .com-projeto:not(.so-qr) .ficha > :is(.confere, .prob) { order: 2; }
+  .com-nav[data-vista=manual]:has(.um-passo) > #desfazer:not([hidden]) { bottom: calc(var(--nav) + 84px); }
+  .barra.aberta .fecha-q { display: inline-flex !important; } .barra.aberta .barra-cab { position: relative; padding-right: 48px; }
+  .inicio:not([hidden]) ~ .abertura :is(.conversa, .soltar) { display: none; } .topo #btnImprimir:disabled { display: none; } .guardados > .nota { font-size: 13px; }
+  .liga button { width: auto; min-width: 58px; height: 46px; flex-direction: column; gap: 2px; padding: 0 5px; border-radius: 10px; } .liga span, .ferramentas .modos span { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip-path: none !important; font: 600 11px/1.1 var(--sans); white-space: nowrap; } .ferramentas .modos button { width: auto; min-width: 56px; height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 5px; }
+  .painel { height: 43%; } .movel-in:has(.etapas):not([data-gaveta="0"], [data-gaveta="2"]) .painel { height: 37%; } [data-gaveta="2"].movel-in .painel { height: 54%; } .painel .cab h2, .painel .cab h3 { font-size: 16px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rodape-lado .aviso { padding: 6px 12px; min-height: 0; }
+  .lista-orc .faz-o { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; } .lista-orc > .g-cab:first-child { flex-wrap: wrap; } .lista-orc .faz-o .btn { width: 100%; height: 46px; justify-content: center; padding: 0 8px; } .lista-orc .faz-o [data-faz=novo] { order: -3; } .lista-orc .faz-o [data-faz=abrir] { order: -2; } .lista-orc .faz-o .so-mais { display: none; } .lista-orc .faz-o.tudo .so-mais { display: flex; } .lista-orc .faz-o .mais-l { display: block; grid-column: 1 / -1; min-height: 40px; text-align: center; }
+  body.com-nav > #desfazer:not([hidden]) { position: fixed; z-index: 11; left: 10px; right: 10px; bottom: calc(var(--nav) + 10px); margin: 0; box-shadow: 0 8px 26px rgba(22,24,29,.22); } .com-nav:has(.lm-tot) > #desfazer:not([hidden]) { bottom: calc(var(--nav) + 84px); }
+  /* folha que sobe de baixo, com o que sobra do orcamento */
+  #folhaO:not([hidden]) { display: flex; position: fixed; inset: 0; z-index: 15; align-items: flex-end; background: rgba(22,24,29,.5); animation: apaga-e .16s ease-out; } #folhaO > div { width: 100%; max-height: 80dvh; overflow-y: auto; background: #fff; border-radius: 18px 18px 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); animation: sobe-e .24s cubic-bezier(.2,.8,.2,1); } #folhaO > div::before { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto 10px; border-radius: 3px; background: #cfc6b5; }
+  #folhaO button { display: flex; align-items: center; width: 100%; min-height: 52px; padding: 0 4px; border: 0; border-bottom: 1px solid #f0e9dc; border-radius: 0; background: none; color: var(--grafite); font: 600 16px var(--sans); text-align: left; } #folhaO button.limpar { color: #a3231a; } #folhaO button:last-child { border: 0; }
+  /* movimento curto ao trocar de tela */
+  .entra { animation: apaga-e .2s ease-out; } .entra-lado > * { animation: lado-e .24s cubic-bezier(.2,.8,.2,1); } .entra-volta > * { animation: volta-e .24s cubic-bezier(.2,.8,.2,1); } .fundo-modal:not([hidden]) > .modal:not(.jan-mp) { animation: sobe-e .24s cubic-bezier(.2,.8,.2,1); }
+}
+.mais-l, .fecha-q, #instala { display: none; } .fecha-q { position: absolute; right: -6px; top: -8px; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: none; font-size: 24px; color: var(--grafite); } @media (max-width: 900px) and (display-mode: browser) { #instala { display: block; margin: 14px 0 0; padding: 0 14px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; } #instala summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; } #instala p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; } #instala .btn { margin: 0 0 14px; } #instala .btn[hidden] { display: none; } } .co-q { display: grid; gap: 10px; margin: 0 0 16px; } .co-q label { font-weight: 600; font-size: 14px; } .co-q input { display: block; width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); font: 400 16px var(--sans); color: var(--grafite); } .co-a { display: flex; flex-wrap: wrap; gap: 8px; } .co-a button { min-height: 44px; padding: 0 14px; border: 1px solid var(--linha); border-radius: 22px; background: #fff; font: 600 14px var(--sans); color: var(--grafite); } .co-a [aria-pressed=true] { background: var(--grafite); color: #fff; } .co-b { display: grid; gap: 8px; } .so-cel { display: none; } @media screen and (max-width: 820px) { .so-cel { display: block; } .co-b.so-cel { display: grid; } .so-pc { display: none !important; } }
+@keyframes apaga-e { from { opacity: 0; } } @keyframes sobe-e { from { transform: translateY(40px); opacity: 0; } } @keyframes lado-e { from { transform: translateX(28px); opacity: 0; } } @keyframes volta-e { from { transform: translateX(-28px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .entra, .entra-lado > *, .entra-volta > *, #folhaO, #folhaO > div, .fundo-modal > .modal { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -948,6 +999,7 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
     <button type="button" id="iniNovo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><b>Fazer um orçamento</b><span>Escolha módulos prontos, mude as medidas e ponha o seu ganho</span></span></button>
     <button type="button" id="iniProjeto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18.500v-13h6l2 2.500h9v10.500z"/></svg><span><b>Anexar um projeto</b><span>Etiquetas, mapa das chapas, móvel em 3D e manual</span></span></button>
   </div>
+  <details id="instala"><summary>Pôr na tela de início, como aplicativo</summary><p><b>iPhone:</b> no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".<br><b>Android:</b> no Chrome, toque nos três pontos e depois em "Instalar aplicativo".</p><button type="button" class="btn btn-cobre" id="instalaJa" hidden>Instalar agora</button></details>
   <div id="iniOrcs" hidden><h2>Orçamentos salvos</h2><ul id="iniLista"></ul></div>
   <p id="iniPorta" hidden><button type="button" class="btn-link" id="ptMuda">Trocar a senha</button><button type="button" class="btn-link" id="ptSai">Sair</button></p>
 </section>
@@ -956,7 +1008,7 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
   <div class="g-cab"><div><div class="eyebrow">Salvos</div><h2 id="tituloSalvos" tabindex="-1">Seus projetos</h2></div><button class="btn btn-cobre" id="btnNovo">+ Anexar projeto</button></div>
   <ul class="salvos" id="listaSalvos"></ul>
   <button class="btn-link" id="verQR" hidden></button>
-  <p class="nota">Abra um projeto para seguir as etapas. Para anexar, você também pode soltar os arquivos em qualquer lugar da página. Cada projeto anexado fica salvo sozinho neste computador e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
+  <p class="nota">Abra um projeto para seguir as etapas. <span class="so-pc">Para anexar, você também pode soltar os arquivos em qualquer lugar da página. </span>Cada projeto anexado fica salvo sozinho neste aparelho e neste navegador. Se você limpar os dados do navegador, eles se apagam: guarde também os arquivos originais.</p>
 </section>
 
 <section class="abertura" id="vazio">
@@ -977,7 +1029,7 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
       <p><b>Projeto do Promob</b> (o .rar inteiro)<br><b>Projeto do Upmobb</b> (.json) ou <b>planilha</b> de peças (.csv), do Upmobb ou de outro programa<br><b>Arquivo da máquina</b> (.rar, .zip ou .nc), opcional<br>Pode soltar todos os arquivos do projeto juntos.</p>
       <button type="button" class="btn btn-cobre">Escolher arquivos <span class="seta">→</span></button>
     </div>
-    <div class="privado">Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Se você tocar em "Salvar online", o projeto vai criptografado, sem o campo Cliente, e quem entra com a senha passa a ver e abrir ele. Os orçamentos são salvos online, e só vê quem entra com a senha da página. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</div>
+    <details class="privado" id="privado" open><summary>Onde ficam os seus arquivos</summary><p>Seus arquivos e o campo Cliente ficam só neste navegador, até você excluir o projeto. Se você tocar em "Salvar online", o projeto vai criptografado, sem o campo Cliente, e quem entra com a senha passa a ver e abrir ele. Os orçamentos são salvos online, e só vê quem entra com a senha da página. Para o QR Code abrir o móvel e o manual no celular, a lista de peças do projeto, com furos, cortes e os nomes do projeto e dos móveis, é salva online embaralhada: só abre quem tem o QR Code. Desligando o QR Code na etiqueta, em Configurações, ela não é enviada.</p></details>
   </div>
 </section>
 
@@ -989,6 +1041,7 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
     <button class="btn-link" id="btnArquivo">+ Adicionar arquivos</button>
     <button class="btn-link fecha" id="btnFechar">Fechar projeto</button>
     <button class="btn-link limpar" id="btnExcluir">Excluir</button>
+    <button type="button" class="fecha-q" aria-label="Fechar este quadro">×</button>
   </div>
   <div class="planilhas" id="planilhas"></div>
   <div class="avisos" id="avisos"></div>
@@ -997,7 +1050,7 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
   </div>
   <div class="linha-imp">
     <label>Achar peça <input type="search" id="achar" placeholder="nº, ID ou nome"></label><span id="achou" role="status"></span>
-    <span id="usados"><label>Adesivos já usados na 1ª folha <input type="number" id="pular" min="0" max="99" value="0"></label><span class="forte" id="ondeComeca"></span><button class="btn-link" id="folhaNova">Folha nova</button><span id="marcas">Para imprimir só algumas, clique nas etiquetas.</span><button class="btn-link" id="todas">Voltar a todas</button></span>
+    <span id="usados"><label>Adesivos já usados na 1ª folha <input type="number" id="pular" min="0" max="99" value="0"></label><span class="forte" id="ondeComeca"></span><button class="btn-link" id="folhaNova">Folha nova</button><span id="marcas">Para imprimir só algumas, toque nas etiquetas.</span><button class="btn-link" id="todas">Voltar a todas</button></span>
   </div>
 </section>
 
@@ -1045,6 +1098,7 @@ body.fechada{overflow:hidden}body.fechada>:not(#porta){visibility:hidden!importa
 <div id="montagem" hidden></div>
 <div id="falta" hidden></div>
 <div id="orcamento" hidden></div>
+<nav id="navO" aria-label="Partes do orçamento"></nav><div id="folhaO" hidden></div>
 <div class="fundo-modal" id="fundoOrc" hidden><div class="modal janela-o" role="dialog" aria-modal="true" aria-label="Módulo"></div></div>
 <input type="file" id="arquivoOrc" accept=".json,.csv,.txt,.rar,.zip,.dat,.promob,text/csv,.pdf,application/pdf,image/*" multiple hidden><input type="file" id="fotoOrc" accept="image/*" hidden><input type="file" id="fotoEnt" accept="image/*" multiple hidden><input type="file" id="arquivoDuv" accept="image/*" multiple hidden><input type="file" id="arquivoErr" accept="image/*" multiple hidden><input type="file" id="arquivoTudo" accept=".pdf,application/pdf,image/*,.csv,.txt" multiple hidden><input type="file" id="arquivoPC" accept="image/*,.pdf,application/pdf" multiple hidden><input type="file" id="arquivoIm" accept=".pdf,application/pdf,image/*" multiple hidden>
 
@@ -1384,7 +1438,8 @@ async function excluirSalvo(pid) { // o unico lugar que apaga um projeto
   fila = fila.then(() => noBanco('readwrite', (l, d) => { l.delete(pid); d.delete(pid); })).then(() => { naLista.delete(pid); gravar(AVISO_LISTA, String(Date.now())); return carregaLista(); }).catch(() => { $('erro').textContent = `Não consegui excluir "${nomeSalvo(x)}". Atualize a página e tente de novo.`; $('erro').hidden = false; });
   await fila; atualizar(); $('tituloSalvos').focus();
 }
-function recado(txt, cls = '') { const b = $('desfazer'); b.innerHTML = `<span class="${cls}">${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, 9000); }
+function recado(txt, cls = '') { const b = $('desfazer'); b.innerHTML = `<span class="${cls}">${esc(txt)}</span>`; b.hidden = false; clearTimeout(recado.t); recado.t = setTimeout(() => { b.hidden = true; }, telaPeq() ? 5000 : 9000); }
+$('desfazer').addEventListener('click', e => { if (telaPeq() && !e.target.closest('button')) $('desfazer').hidden = true; });
 function pintaSalvos() {
   const area = $('guardados'); area.hidden = vista !== 'projetos' || !temLista() && !planilhas.length && !maquinas.length; if (area.hidden) return;
   $('verQR').hidden = !doQR.length; $('verQR').textContent = doQR.length > 1 ? `Ver os ${doQR.length} móveis abertos pelo QR Code` : 'Ver o móvel aberto pelo QR Code';
@@ -1573,7 +1628,7 @@ function etapasNaBarra() { // dono, 28/12/2026: na lista, so Projetos e Orcament
   for (const [v, aba] of ETAPAS_TELA) if (v !== 'projetos') $(aba).hidden = !dentro || soQR && v !== 'montagem' && v !== 'manual';
   const noOrc = vista === 'orcamento' && !!orcAberto && orcs.has(orcAberto);
   $('abaOrcamento').hidden = dentro; $('abaProjetos').hidden = noOrc || soQR && !temLista();
-  document.body.classList.toggle('sem-etapas', !dentro);
+  document.body.classList.toggle('sem-etapas', !dentro); if (comecou) pintaNavO();
 }
 function armaTela() { // sem projeto aberto, so Projetos fica ativo; sem nada salvo, a tela de anexar
   const tem = planilhas.length + maquinas.length > 0, soQR = tem && !proprio(), casa = tem || temLista() || soOrcs().length > 0 || vista === 'orcamento';
@@ -1604,7 +1659,7 @@ function pintaEtapa() { // o nome do projeto no alto, o botao da proxima etapa e
   if (f && f[2]) area.querySelector('button').onclick = () => $('arquivo').click();
   return !!f;
 }
-const irPara = v => { if ($('desfazer').querySelector('.dica-manual')) $('desfazer').hidden = true; vista = v; if (!planilhas.length && !maquinas.length) atualizar(); else if (!lendo) montar(); scrollTo(0, 0); };
+const irPara = v => { if ($('desfazer').querySelector('.dica-manual')) $('desfazer').hidden = true; const mesma = vista === v; guardaT(); vista = v; if (!planilhas.length && !maquinas.length) atualizar(); else if (!lendo) montar(); if (mesma) scrollTo(0, 0); else { voltaT(); entraT(document.querySelector('main') || { projetos: 'guardados', etiquetas: 'folhas', mapas: 'mapas', montagem: 'montagem', manual: 'montagem', orcamento: 'orcamento' }[v]); } };
 function atualizar() {
   portaVe();
   if (lendo) return; // o anexo desenha tudo quando terminar
@@ -1727,7 +1782,7 @@ const usadosNaFolha = c => Math.min(Math.max(0, parseInt($('pular').value) || 0)
 function mostrarMarcas() {
   const n = marcadas.size;
   $('folhas').classList.toggle('tem-marca', n > 0);
-  $('marcas').textContent = n ? `${n} etiqueta${n > 1 ? 's marcadas' : ' marcada'}: só ${n > 1 ? 'elas saem' : 'ela sai'} na impressão.` : 'Para imprimir só algumas, clique nas etiquetas.';
+  $('marcas').textContent = n ? `${n} etiqueta${n > 1 ? 's marcadas' : ' marcada'}: só ${n > 1 ? 'elas saem' : 'ela sai'} na impressão.` : 'Para imprimir só algumas, toque nas etiquetas.';
   $('marcas').className = n ? 'forte' : ''; $('todas').hidden = !n;
   if (vista === 'etiquetas') $('oQueImprime').textContent = n ? `${n} marcada${n > 1 ? 's' : ''}` : 'etiquetas';
 }
@@ -1743,7 +1798,7 @@ function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
   const q = oQueAcha($('achar').value), area = $({ etiquetas: 'folhas', mapas: 'mapas', montagem: 'montagem' }[vista]);
   if (!q || !area) { $('achou').textContent = ''; return; }
   const l = [...area.querySelectorAll('[data-ids]')].filter(e => EH_NUM.test(q) ? e.dataset.ids.toLowerCase().split('|').includes(q) : sem(e.dataset.t).includes(q));
-  l.forEach(e => e.classList.add('achada'));
+  l.forEach(e => e.classList.add('achada')); const noMapa = vista === 'mapas' ? l.flatMap(e => [...e.closest('.folha').querySelectorAll('[data-pc]')].filter(g => g.dataset.pc === e.dataset.ids.split('|')[0])) : []; noMapa.forEach(g => g.classList.add('achada'));
   $('achou').textContent = l.length ? `${l.length} encontrada${l.length > 1 ? 's' : ''}` : vista === 'mapas' ? 'Não achei no mapa das chapas.' : 'Não achei neste projeto.';
   if (!l.length && vista === 'montagem') { // a peca pode ser de outro movel: abre ele
     const o = acharNoutro(q); if (!o) return;
@@ -1751,11 +1806,11 @@ function achar(rolar) { // procura pelo numero, ID ou nome na aba aberta
     $('achou').textContent = `${o.p.peca || o.p.desc}: ${o.mod.chave !== cena.mod ? `está em ${o.mod.nome}.` : o.M.avulsa ? 'é uma peça avulsa.' : 'é deste móvel, mas ficou fora do desenho.'}`;
     return;
   }
-  if (!rolar || !l.length) return;
+  if (rolar && telaPeq() && vista !== 'montagem') recado($('achou').textContent); if (!rolar || !l.length) return;
   if (vista === 'montagem') document.querySelector('#aba-pecas')?.click();
   const d = l[0].closest('details'); if (d) d.open = true;
   if (vista === 'montagem' && !l[0].classList.contains('on')) l[0].click();
-  l[0].scrollIntoView({ block: 'center' });
+  (telaPeq() && noMapa[0] || l[0]).scrollIntoView({ block: 'center' });
 }
 function montar() {
   salvarLogo();
@@ -1890,7 +1945,7 @@ function desenhoChapa(ch, m) {
   let s = `<rect width="${W}" height="${H}" fill="#fff" stroke="#000" stroke-width="8"/>`;
   for (const p of [...ch.pecas, ...(ch.sobras || [])]) {
     const w = p.x1 - p.x0, h = p.y1 - p.y0, cx = (p.x0 + p.x1) / 2, cy = H - (p.y0 + p.y1) / 2;
-    s += `<rect x="${p.x0}" y="${H - p.y1}" width="${w}" height="${h}" fill="${p.sobra ? '#fff' : '#ececec'}" stroke="#000" stroke-width="${p.sobra ? 3 : 5}"${p.sobra ? ' stroke-dasharray="18 14"' : ''}/>`.replace(/^<rect.*$/, q => p.forma ? `<polygon points="${p.forma.map(([a, b]) => `${a.toFixed(1)},${(H - b).toFixed(1)}`).join(' ')}" fill="#ececec" stroke="#000" stroke-width="5"/>` : q);
+    s += `<g${p.sobra ? '' : ` data-pc="${esc(m.plan && m.plan.casou.porCod.get(p.cod) ? numDe(m.plan, m.plan.casou.porCod.get(p.cod)) : String(p.cod))}"`}>` + `<rect x="${p.x0}" y="${H - p.y1}" width="${w}" height="${h}" fill="${p.sobra ? '#fff' : '#ececec'}" stroke="#000" stroke-width="${p.sobra ? 3 : 5}"${p.sobra ? ' stroke-dasharray="18 14"' : ''}/>`.replace(/^<rect.*$/, q => p.forma ? `<polygon points="${p.forma.map(([a, b]) => `${a.toFixed(1)},${(H - b).toFixed(1)}`).join(' ')}" fill="#ececec" stroke="#000" stroke-width="5"/>` : q) + '</g>';
     const rs = ch.rasgos.filter(r => r.x0 > p.x0 - 1 && r.x1 < p.x1 + 1 && r.y0 > p.y0 - 1 && r.y1 < p.y1 + 1);
     for (const r of rs) s += `<rect class="rasgo" x="${r.x0.toFixed(1)}" y="${(H - r.y1).toFixed(1)}" width="${(r.x1 - r.x0).toFixed(1)}" height="${(r.y1 - r.y0).toFixed(1)}" fill="${r.passa ? '#1a46d8' : '#a9bcf5'}" stroke="#1a46d8" stroke-width="3"/>`;
     const pg = m.plan && !p.sobra && m.plan.casou.porCod.get(p.cod); if (pg && pg.gerado && !p.forma) { const e = 13, a = p.x0 + e, b = p.x1 - e, t = H - p.y1 + e, d = H - p.y0 - e, C = [`M${a} ${d}H${b}`, `M${a} ${t}H${b}`], V = [`M${b} ${t}V${d}`, `M${a} ${t}V${d}`], [fr, tr, es, di] = p.girada ? [C[1], C[0], V[0], V[1]] : [V[0], V[1], C[0], C[1]], f = [pg.bFrente && fr, pg.bTras && tr, pg.bEsq && es, pg.bDir && di].filter(Boolean); if (f.length && w > 40 && h > 40) s += `<path class="fita-m" d="${f.join('')}" stroke="#b2621c" stroke-width="13" fill="none"/>`; }
@@ -1917,7 +1972,7 @@ function montarMapas() {
     const pl = m.plan, boas = ch.pecas.filter(p => !p.sobra), x0 = pl && pl.pecas[0];
     const nomeDe = p => { const x = pl && pl.casou.porCod.get(p.cod); return x ? numDe(pl, x) : String(p.cod); }, linhas = [...boas].sort((a, b) => porSigla(nomeDe(a), nomeDe(b))).map(p => {
       const x = pl ? pl.casou.porCod.get(p.cod) : null, v = m.versos.find(v => v.cod === p.cod);
-      return `<tr data-ids="${esc(nomeDe(p))}|${esc(x ? [letraAntes(m.plan, x), numAntigo(m.plan, x)].filter(Boolean).join('|') : p.cod)}|${esc(x ? x.idPeca || x.idProm || '' : '')}" data-t="${esc(x ? x.peca : '')}"><td>${esc(nomeDe(p))}${x ? `<small>${ehMapa(m) ? 'peça' : 'máq.'} ${esc(String(p.cod).split('-').pop())}</small>` : ''}</td><td>${esc(x ? x.peca : '—')}${v ? `<br><b>Furar verso: ${esc(v.arq)}</b>` : ''}</td><td>${x && x.comp > 0 && x.larg > 0 ? `${fmt(x.comp)} × ${fmt(x.larg)}` : `${fmt(p.C)} × ${fmt(p.L)}`}</td><td>${esc(x ? x.acab : '—')}</td></tr>`;
+      return `<tr data-ids="${esc(nomeDe(p))}|${esc(x ? [letraAntes(m.plan, x), numAntigo(m.plan, x)].filter(Boolean).join('|') : p.cod)}|${esc(x ? x.idPeca || x.idProm || '' : '')}" data-t="${esc(x ? x.peca : '')}"><td>${esc(nomeDe(p))}${x ? `<small>${ehMapa(m) ? 'peça' : 'máq.'} ${esc(String(p.cod).split('-').pop())}</small>` : ''}</td><td>${esc(x ? x.peca : '—')}${v ? `<br><b>Furar verso: ${esc(v.arq)}</b>` : ''}</td><td>${x && x.comp > 0 && x.larg > 0 ? `${fmt(x.comp)} × ${fmt(x.larg)}` : `${fmt(p.C)} × ${fmt(p.L)}`}</td><td>${esc(x ? x.acab.replace(/^4LADOS$/, '4 LADOS') : '—')}</td></tr>`;
     }).join('');
     const d = document.createElement('div');
     d.className = 'folha mapa';
@@ -3770,8 +3825,8 @@ function psArma(area, espera) { // celular: um passo por tela, com letra grande.
     const folhas = cena.psFolhas; area.classList.toggle('um-passo', !folhas); m.innerHTML = [['Um passo por vez', !folhas], ['Ver as folhas', !!folhas]].map(([n, on]) => `<button type="button" aria-pressed="${on}">${n}</button>`).join(''); [...m.children].forEach((b, i) => { b.onclick = () => { cena.psFolhas = i === 1; pinta(true); }; });
     if (folhas) { t.innerHTML = ''; ajustaZoom(); return; }
     const x = l[k], grupo = l.filter(y => y.de === x.de), n = grupo.indexOf(x) + 1, varios = grupo.length < l.length;
-    t.innerHTML = `<div class="ps-cab">${varios ? `<b>${esc(x.de.split(' · ').slice(0, 2).join(' · '))}</b>` : ''}<span>Passo <b>${n}</b> de ${grupo.length}</span><div class="ps-barra"><i style="width:${100 * n / grupo.length}%"></i></div></div><div class="ps-c">${x.p.innerHTML}${/regule as portas/i.test(x.p.textContent) ? '<p class="ps-reg"><b>Como regular.</b> O parafuso da frente leva a porta para os lados. O de trás aproxima ou afasta do móvel. Os do calço, presos na lateral, sobem e descem. Comece pela altura. Em algumas dobradiças a ordem muda: gire um pouco e olhe.</p>' : ''}</div><button type="button" class="ps-mais">Ver ferragens e onde prender</button>${espera ? '<p class="nota">Juntando os outros móveis…</p>' : ''}<div class="ps-pe"><button type="button"${k ? '' : ' disabled'}>← Voltar</button><button type="button"${k < l.length - 1 ? '' : ' disabled'}>${k < l.length - 1 ? (l[k + 1].de !== x.de ? 'Próximo móvel →' : 'Próximo passo →') : 'Último passo'}</button></div>`;
-    const [a, b] = t.querySelectorAll('.ps-pe button'), vai = d => { k += d; gravar(chave, String(k)); pinta(true); }; a.onclick = () => vai(-1); b.onclick = () => vai(1); t.querySelector('.ps-mais').onclick = () => { Object.assign(cena, { aba: 'ferragens', gaveta: 2, sel: null }); irPara('montagem'); }; if (topo) scrollTo(0, 0);
+    t.innerHTML = `<div class="ps-cab">${varios ? `<b>${esc(x.de.split(' · ').slice(0, 2).join(' · '))}</b>` : ''}<span>Passo <b>${n}</b> de ${grupo.length}</span><div class="ps-barra"><i style="width:${100 * n / grupo.length}%"></i></div></div><div class="ps-c">${x.p.innerHTML}${/regule as portas/i.test(x.p.textContent) ? '<p class="ps-reg"><b>Como regular.</b> O parafuso da frente leva a porta para os lados. O de trás aproxima ou afasta do móvel. Os do calço, presos na lateral, sobem e descem. Comece pela altura. Em algumas dobradiças a ordem muda: gire um pouco e olhe.</p>' : ''}</div><button type="button" class="ps-mais">Ver ferragens e onde prender</button>${espera ? '<p class="nota">Juntando os outros móveis…</p>' : ''}<div class="ps-pe"><button type="button"${k ? '' : ' disabled'}>← Voltar</button><button type="button">${k < l.length - 1 ? (l[k + 1].de !== x.de ? 'Próximo móvel →' : 'Próximo passo →') : 'Concluir ✓'}</button></div>`;
+    const [a, b] = t.querySelectorAll('.ps-pe button'), vai = d => { k += d; gravar(chave, String(k)); pinta(true); }; a.onclick = () => vai(-1); b.onclick = () => { if (k < l.length - 1) vai(1); else { gravar(chave, '0'); irPara('montagem'); recado('Passo a passo concluído.'); } }; t.querySelector('.ps-mais').onclick = () => { Object.assign(cena, { aba: 'ferragens', gaveta: 2, sel: null }); irPara('montagem'); }; if (topo) scrollTo(0, 0);
   }; pinta();
 }
 function montarMontagem() {
@@ -3904,7 +3959,7 @@ function montarMontagem() {
     if (naFicha !== c) {
       naFicha = c; fi.hidden = !c; fi.innerHTML = c ? fichaPeca(mod.pl, c, M) : ''; fi.scrollTop = 0; if (c) fichaConf(fi, partesConf.find(m => m.pecas.includes(c.p)) || mod, c.p);
       if (c) {
-        fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
+        fi.querySelector('header button').classList.add('fecha-f'); fi.querySelector('header button').onclick = () => { cena.sel = null; des(); };
         const b = document.createElement('button'); b.className = 'btn-link some'; b.innerHTML = ic('olhoNao') + 'Esconder esta peça e ver o que está atrás'; b.onclick = () => esconde([c], true); fi.querySelector('dl').after(b);
       }
     }
@@ -3924,7 +3979,8 @@ function montarMontagem() {
   tela.querySelectorAll('[data-aba]').forEach((b, k, l) => { b.onclick = () => { aba(b.dataset.aba); sobe(); }; b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = l[(k + d + l.length) % l.length]; n.click(); n.focus(); } }; });
   const sobe = () => { const n = el('.movel-in'); if (estreita() && n.dataset.gaveta !== '2') { cena.gaveta = 2; n.dataset.gaveta = 2; el('.painel').style.height = ''; } };
   const abreAba = k => { aba(k); sobe(); if (estreita()) el('.abas-lado').scrollIntoView({ block: 'start' }); };
-  tela.querySelectorAll('[data-abre]').forEach(b => { b.onclick = () => abreAba(b.dataset.abre); });
+  tela.querySelectorAll('[data-abre]').forEach(b => { b.onclick = () => { abreAba(b.dataset.abre); const d = b.dataset.abre === 'conferencia' && tela.querySelector('#painel-conferencia .prova.duvida'); if (d) setTimeout(() => { if (d.isConnected) d.previousElementSibling.scrollIntoView({ block: 'start' }); }, 450); // a conferencia chega depois e empurra a lista
+ }; });
   const modo = m => {
     cena.modo = m;
     if (cena.sel && (m === 'caixa' ? cena.sel.porta || cena.sel.gav !== undefined : m === 'gaveta' && cena.sel.gav !== cena.gav)) cena.sel = null;
@@ -4219,7 +4275,7 @@ async function subirTudo() { // false = nao salvou
       const ids = idsDe(m); if (vistos.includes(ids)) continue;
       const jaTinha = new Set(vistos.join().split(',')); if (m.pecas.some(p => /^\d+$/.test(p.idPeca) && jaTinha.has(p.idPeca))) mudaram.add(ids);
       vistos.unshift(ids); gravar('moveisV1', JSON.stringify(vistos.slice(0, 100))); }
-    diz('✓ Salvo online: o QR da etiqueta abre a peça em qualquer celular.' + (mods.some(([m]) => mudaram.has(idsDe(m))) ? ' <b>A lista de um móvel ganhou ou perdeu peças: imprima todas as etiquetas dele de novo. A conferência dele começa do zero.</b>' : ''));
+    diz('✓ Salvo online para o QR: a etiqueta abre a peça em qualquer celular.' + (mods.some(([m]) => mudaram.has(idsDe(m))) ? ' <b>A lista de um móvel ganhou ou perdeu peças: imprima todas as etiquetas dele de novo. A conferência dele começa do zero.</b>' : ''));
     if (novos) montarJa(); // as etiquetas trocam para o QR que abre em qualquer celular
     return true;
   } catch {
@@ -4482,7 +4538,7 @@ function problemasDe(mod) { // [{ x, t, n, marca, espera }]
 }
 function fichaProb(fi, mod, p) {
   const cod = codConf(mod), c = cod && confDe(cod), topo = fi.querySelector('.confere'); if (!topo || !c || !c.probs) return; let e = fi.querySelector('.prob'); if (!e) { e = document.createElement('div'); e.className = 'prob'; topo.after(e); }
-  const x = pecasConf(mod).find(x => x.id === idConf(p)); if (!x) return; const ja = problemasDe(mod).filter(y => y.x.id === x.id), html = ja.map(y => `<div class="prob-t">⚠ ${esc(y.n)}${y.espera ? '<br><small>Guardado neste aparelho. Vai quando a internet voltar.</small>' : '<br><small>A oficina vê isto no projeto.</small>'}<br><button class="btn-link" data-pm="${y.t}">Mandar com foto</button><button class="btn-link" data-pr="${y.t}">Resolvido</button></div>`).join('') + (ja.length < PROBS.length ? `<details><summary>${ja.length ? 'Tem outro problema' : 'Problema nesta peça?'}</summary><div class="prob-b">${PROBS.filter(([t]) => !ja.some(y => y.t === t)).map(([t, n]) => `<button class="btn btn-claro" data-pa="${t}">${n}</button>`).join('')}</div></details>` : '');
+  const x = pecasConf(mod).find(x => x.id === idConf(p)); if (!x) return; const ja = problemasDe(mod).filter(y => y.x.id === x.id), html = ja.map(y => `<div class="prob-t">⚠ ${esc(y.n)}${y.espera ? '<br><small>Guardado neste aparelho. Vai quando a internet voltar.</small>' : '<br><small>A oficina vê isto no projeto.</small>'}<br><button class="btn-link" data-pm="${y.t}">Mandar para a oficina</button><button class="btn-link" data-pr="${y.t}">Resolvido</button></div>`).join('') + (ja.length < PROBS.length ? `<details><summary>${ja.length ? 'Tem outro problema' : 'Problema nesta peça?'}</summary><div class="prob-b">${PROBS.filter(([t]) => !ja.some(y => y.t === t)).map(([t, n]) => `<button class="btn btn-claro" data-pa="${t}">${n}</button>`).join('')}</div></details>` : '');
   if (e.dataset.html === html) return; e.dataset.html = html; e.innerHTML = html; const m = t => c.probs.get(x.id + '|' + t);
   e.querySelectorAll('[data-pa]').forEach(b => { b.onclick = () => muda(mod, [m(b.dataset.pa)], 1); }); e.querySelectorAll('[data-pr]').forEach(b => { b.onclick = () => { if (confirm('O problema desta peça foi resolvido? O aviso sai de todos os aparelhos.')) muda(mod, [m(b.dataset.pr)], 0); }; });
   e.querySelectorAll('[data-pm]').forEach(b => { b.onclick = async () => { const tx = `Problema na peça ${x.num} (${x.p.peca || x.p.desc}, ${fmt(x.p.comp)} × ${fmt(x.p.larg)} mm), ${mod.nome}: ${PROBS.find(y => y[0] === b.dataset.pm)[1].toLowerCase()}.`; try { if (navigator.share) { await navigator.share({ text: tx }); return; } throw 0; } catch (er) { if (er && er.name === 'AbortError') return; try { await navigator.clipboard.writeText(tx); recado('Texto copiado. Cole no WhatsApp e junte a foto.'); } catch { prompt('Copie o texto:', tx); } } }; });
@@ -6002,7 +6058,7 @@ recolhe((ler('lateralV1') || (innerWidth < 1500 ? 'fina' : 'larga')) === 'fina')
 $('btnLateral').onclick = () => { const sim = !document.body.classList.contains('lat-fina'); gravar('lateralV1', sim ? 'fina' : 'larga'); recolhe(sim); };
 // na aba do movel, os projetos e os avisos ficam num botao que abre por cima, para nao empurrar o desenho
 function abreProjetos(sim) { $('barra').classList.toggle('aberta', sim); $('btnProjetos').setAttribute('aria-expanded', sim); }
-$('btnProjetos').onclick = () => vista === 'etiquetas' || vista === 'mapas' ? scrollTo(0, 0) : abreProjetos( // nessas duas o quadro do projeto ja esta no comeco da pagina
+document.querySelector('.fecha-q').onclick = () => abreProjetos(false); $('btnProjetos').onclick = () => !telaPeq() && (vista === 'etiquetas' || vista === 'mapas') ? scrollTo(0, 0) : abreProjetos( // nessas duas o quadro do projeto ja esta no comeco da pagina
   !$('barra').classList.contains('aberta'));
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#barra, #desfazer')) abreProjetos(false); });
 const contaAvisos = () => {
@@ -6011,8 +6067,8 @@ const contaAvisos = () => {
 };
 for (const id of ['avisos', 'nuvem']) new MutationObserver(contaAvisos).observe($(id), { childList: true, subtree: true });
 for (const [v, aba] of ETAPAS_TELA) $(aba).onclick = () => irPara(v);
-const irOrcamento = () => { vista = 'orcamento'; porQR = false; portaVe(); buscaAberto(); if (planilhas.length || maquinas.length) irPara('orcamento'); else { atualizar(); scrollTo(0, 0); } if (voltaO && orcs.has(voltaO.id)) { const { id, y } = voltaO; orcAberto = id; pintaOrc(); requestAnimationFrame(() => scrollTo(0, y)); } voltaO = null; };
-$('abaOrcamento').onclick = () => { if (vista === 'orcamento' && orcAberto) { orcAberto = null; pintaOrc(); scrollTo(0, 0); } else irOrcamento(); }; $('soOrcamento').onclick = irOrcamento; $('iniNovo').onclick = () => { orcAberto = orcNovo().id; orcCliente = false; irOrcamento(); }; $('iniProjeto').onclick = () => $('arquivo').click();
+const irOrcamento = () => { guardaT(); vista = 'orcamento'; porQR = false; portaVe(); buscaAberto(); if (planilhas.length || maquinas.length) irPara('orcamento'); else { atualizar(); scrollTo(0, 0); } if (voltaO && orcs.has(voltaO.id)) { const { id, y } = voltaO; orcAberto = id; pintaOrc(); requestAnimationFrame(() => scrollTo(0, y)); } voltaO = null; };
+$('abaOrcamento').onclick = () => { if (vista === 'orcamento' && orcAberto) listaT(); else irOrcamento(); }; $('soOrcamento').onclick = irOrcamento; $('iniNovo').onclick = () => { orcAberto = orcNovo().id; orcCliente = false; irOrcamento(); }; $('iniProjeto').onclick = () => $('arquivo').click();
 $('iniLista').onclick = e => { const b = e.target.closest('[data-orc]'); if (b && orcs.has(b.dataset.orc)) { orcAberto = b.dataset.orc; orcCliente = false; irOrcamento(); } };
 $('padrao').onclick = () => { for (const k in PADRAO) $(k).value = PADRAO[k]; montar(); };
 $('btnImprimir').onclick = () => imprimir();
@@ -6291,7 +6347,7 @@ const codM = m => m.c || (m.c = 'm' + novoPid()), respDe = (x, k) => (x.pg || []
 const poeResp = (x, k, r, v) => { x.pg = [...(x.pg || []).filter(y => y.k !== k), { k, r, v, d: hojeO() }]; }, duvidasDe = m => (m.dv || []).map(t => { const id = idDu(t), e = m.du && m.du[id]; return { id, t, s: e ? e.s : '', r: e ? e.r : '', d: e ? e.d : '' }; }), abertasDe = m => duvidasDe(m).filter(d => !['resp', 'nao'].includes(d.s));
 // "Falta resolver": cada parte da pagina poe aqui a sua conta. f(o, c) -> [{ g: 'preco' | 'pergunta' | 'duvida' | 'fora' | 'condicao' | 'corte', t: texto, m: codigo do modulo, grave: 1, vai: funcao que leva ate la }]
 const FALTA = [], faltaDe = (o, c = contasO(o)) => FALTA.flatMap(f => { try { return f(o, c) || []; } catch (e) { console.error('falta', e); return []; } });
-const levaA = (o, k, cli) => () => { MP = null; verFolhaO = true; fechaJan(); orcAberto = o.id; orcCliente = !!cli; orcDesenhado = ''; if (vista !== 'orcamento') irOrcamento(); else pintaOrc(); const e = [...document.querySelectorAll('#orcamento .folha [data-k], #orcamento .folha [data-b]')].find(e => e.dataset.k === k || e.dataset.b === k); if (e) { e.scrollIntoView({ block: 'center' }); if (e.focus) e.focus({ preventScroll: true }); } }; // leva ao campo (data-k) ou ao bloco (data-b) da folha
+const levaA = (o, k, cli) => () => { MP = null; verFolhaO = true; GC = '';  fechaJan(); orcAberto = o.id; orcCliente = !!cli; orcDesenhado = ''; if (vista !== 'orcamento') irOrcamento(); else pintaOrc(); const e = [...document.querySelectorAll('#orcamento .folha [data-k], #orcamento .folha [data-b]')].find(e => e.dataset.k === k || e.dataset.b === k); if (e) { e.scrollIntoView({ block: 'center' }); if (e.focus) e.focus({ preventScroll: true }); } }; // leva ao campo (data-k) ou ao bloco (data-b) da folha
 FALTA.push(function dinheiro(o, c) { // avisos de dinheiro (dono, 24/12/2026)
   if (!o.mods.length && !c.custo) return []; const l = [], casa = casaDe(), so = (tit, f) => () => { janP = null; janelaPrecos(o, tit, f); }, junta = (g, t, vai, grave = 1, so) => l.push({ g, t, grave: grave || undefined, vai, so }), // so = 1: aviso so da marcenaria, nao faz a proposta virar rascunho
      dia = d => new Date(d).toLocaleDateString('pt-BR');
@@ -6488,14 +6544,15 @@ function igualaO(velho, novo) { // deixa o velho igual ao novo, sem mexer no cam
   const a = [...velho.childNodes], b = [...novo.childNodes]; b.forEach((n, i) => a[i] ? igualaO(a[i], n) : velho.append(n)); a.slice(b.length).forEach(x => x.remove());
 }
 let voltaGuarda = !!(history.state && history.state.mob), hashDe = location.hash;
-const guardaVolta = () => { if (voltaGuarda || soMovelQR()) return; try { history.pushState({ mob: 1 }, ''); voltaGuarda = true; } catch {} }, soMovelQR = () => planilhas.length && planilhas.every(p => p.qr);
+const listaT = () => { guardaT(); orcAberto = null; pintaOrc(); voltaT(); entraT('orcamento', 'entra-volta'); }; // volta para a lista no ponto em que estava
+const guardaVolta = () => { if (voltaGuarda || soMovelQR() && !voltaQR()) return; try { history.scrollRestoration = 'manual'; history.pushState({ mob: 1 }, ''); voltaGuarda = true; } catch {} }, soMovelQR = () => planilhas.length && planilhas.every(p => p.qr);
 addEventListener('click', () => setTimeout(() => { guardaVolta(); mpGuarda(); }), true);
 addEventListener('popstate', () => {
   const h = location.hash, era = hashDe; hashDe = h; if (h !== era && /^#[mpeo]=/.test(h)) { voltaGuarda = false; mpN = 0; return; } // abriu o endereco de uma etiqueta: nao e o Voltar
   if (mpN > 0) { mpN--; if (mpN >= mpFundo()) history.back(); else mpCima(); return; } // passo da pagina do modulo; o que sobrou de uma pagina ja fechada e pulado
   if (!voltaGuarda) return; voltaGuarda = false;
-  if (!$('fundoConfig').hidden) $('fecharConfig').click(); else if (!$('fundoColunas').hidden) { const b = $('fundoColunas').querySelector('#colNao, [data-fecha]'); if (b) b.click(); } else if (!$('fundoOrc').hidden) fechaJan();
-  else if (vista === 'orcamento' && orcAberto) { orcAberto = null; pintaOrc(); scrollTo(0, 0); } else if (vista !== 'projetos') $('abaProjetos').click(); else { history.back(); return; }
+  if (!$('fundoConfig').hidden) $('fecharConfig').click(); else if (!$('fundoColunas').hidden) { const b = $('fundoColunas').querySelector('#colNao, [data-fecha]'); if (b) b.click(); } else if (!$('fundoOrc').hidden) { if (hdNo3D()) hdParaLista(); else fechaJan(); }
+  else if (!$('folhaO').hidden) $('folhaO').hidden = true; else if (document.body.classList.contains('nav-o') && (orcCliente || verFolhaO)) vaiNavO('mod'); else if (vista === 'orcamento' && orcAberto) listaT(); else if (soMovelQR()) { const f = voltaQR(); if (f) f(); else { history.back(); return; } } else if (voltaPs()) voltaPs()(); else if (vista !== 'projetos') $('abaProjetos').click(); else { history.back(); return; }
   guardaVolta();
 });
 addEventListener('pagehide', () => { try { sessionStorage.setItem('ondeOrc', vista === 'orcamento' && orcAberto && !soMovelQR() ? JSON.stringify({ id: orcAberto, c: orcCliente, y: scrollY, mp: MP && MP.id === orcAberto ? mpK() : undefined }) : ''); } catch {} });
@@ -6503,7 +6560,14 @@ const voltaOnde = () => { let d = null; try { d = JSON.parse(sessionStorage.getI
 const deHtml = h => { const t = document.createElement('template'); t.innerHTML = h; return t.content; };
 const cabecaO = o => `<div class="cab-o"><img src="logos/mobcortes.svg" alt="MOB CORTES"><span>${esc(nomeO(o))}</span></div>`;
 const peO = (o, c, n, t) => `<div class="pe-o"><span>${orcCliente ? esc([casaDe().empresa || 'MOB CORTES', casaDe().cnpj, casaDe().fone, casaDe().endereco || 'Parauapebas · PA'].filter(Boolean).join(' · ')) : 'MOB CORTES · Parauapebas · PA · custo, uso interno'}</span><span>${!orcCliente && c.fr ? `Falta resolver: ${c.fr} · ` : ''}${orcCliente ? c.rasc ? 'RASCUNHO · ' : '' : c.faltam ? 'RASCUNHO · ' : ''}${n} / ${t}</span></div>`;
-function pintaOrc() {
+let GC = ler('folhaO') === '1' ? '' : 'r'; // celular, tela Custo: resumo, por modulo ou precos. Vazio mostra tudo
+function grupoO() {
+  const a = $('orcamento'), on = document.body.classList.contains('nav-o') && verFolhaO && !orcCliente && GC; if (!on) { delete a.dataset.gc; return; } a.dataset.gc = GC; let g = 'r';
+  a.querySelectorAll('.folha.orc [data-b]').forEach(b => { const t = b.querySelector('.olho-o'); if (t) g = /Módulo por módulo/.test(t.textContent) ? 'm' : /Lista completa/.test(t.textContent) ? 'p' : g; b.dataset.g = g; });
+  a.querySelectorAll('.folha.orc').forEach(f => f.classList.toggle('fora-g', !(f.classList.contains('capa-o') ? GC === 'r' : f.querySelector(`[data-g=${GC}]`))));
+}
+function pintaOrc() { pintaOrcT(); grupoO(); }
+function pintaOrcT() {
   etapasNaBarra();
   const area = $('orcamento'), o = orcs.get(orcAberto); $('resumo').textContent = '';
   if (!o) { orcAberto = null; orcDesenhado = ''; $('btnImprimir').disabled = true; area.classList.remove('so-lista'); document.title = 'Orçamentos · MOB CORTES'; listaOrcs(area); return; }
@@ -6518,7 +6582,7 @@ function pintaOrc() {
     poeFotos(area, o); ajeitaCapa(area); hdFotos(); return;
   }
   const nb = o.mods.length || orcCliente ? 0 : bancoMods().length; area.classList.toggle('so-lista', !verFolhaO && !orcCliente && o.mods.length > 0);
-  area.innerHTML = `<div class="lm-cx">${lmLista(o, c)}</div>${camOrc(o, c)}<div class="barra-orc">${barraO(o, c)}</div><div class="pg-o">${pgFolha(o)}</div>${o.mods.length || orcCliente ? '' : `<div class="comeca-o"><h2>Comece por aqui</h2><ol><li>Ponha os módulos${nb ? `: já existem ${nb} prontos` : ''}, ou crie pelas medidas.</li><li>Mude a medida de cada um, se precisar. O custo se refaz sozinho.</li><li>Digite o seu ganho em cima e o nome do cliente.</li></ol><button class="btn btn-cobre" data-faz="modulo">+ Pôr um módulo pronto</button></div>`}<div class="folha orc capa-o ${orcCliente ? 'cli' : ''}${c.rasc ? ' rasc' : ''}">${capaO(o, c, orcCliente)}</div>`; area.classList.add('medindo');
+  area.innerHTML = `<div class="lm-cx">${lmLista(o, c)}</div>${camOrc(o, c)}<div class="barra-orc">${barraO(o, c)}</div><div class="pg-o">${pgFolha(o)}</div>${o.mods.length || orcCliente ? '' : `<div class="comeca-o"><div class="so-pc"><h2>Comece por aqui</h2><ol><li>Ponha os módulos${nb ? `: já existem ${nb} prontos` : ''}, ou crie pelas medidas.</li><li>Mude a medida de cada um, se precisar. O custo se refaz sozinho.</li><li>Digite o seu ganho em cima e o nome do cliente.</li></ol><button class="btn btn-cobre" data-faz="modulo">+ Pôr um módulo pronto</button></div>${comecoO(o)}</div>`}<div class="folha orc capa-o ${orcCliente ? 'cli' : ''}${c.rasc ? ' rasc' : ''}">${capaO(o, c, orcCliente)}</div>`; area.classList.add('medindo');
   let corpo = null; const nova = () => { const f = document.createElement('div'); f.className = 'folha orc' + (orcCliente ? ' cli' : ''); f.style.zoom = 1; f.innerHTML = `${cabecaO(o)}<div class="corpo-o"></div>`; area.append(f); corpo = f.querySelector('.corpo-o'); };
   nova();
   for (const b of bl) {
@@ -6984,10 +7048,10 @@ function cartoesOrc(l) { // venda em destaque, custo discreto (dono, 24/12/2026)
 function listaOrcs(area) {
   const guardados = [...orcs.values()].filter(o => !o.tipo && o.arq), mb = modsBanco(true), fora = foraDoBanco().length;
   const l = soOrcs().sort((a, b) => (b.mexido || 0) - (a.mexido || 0));
-  if (!l.length) buscaOrc = ''; area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro" data-faz="tabela">Tabela de preços</button><button class="btn btn-claro" data-faz="ferragens">Ferragens</button>${NUVEM && cofre ? '<button class="btn btn-claro" data-mem="abre">Memória da IA</button>' : ''}<button class="btn btn-claro" data-faz="abrir">Anexar projeto</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button></div></div>
+  if (!l.length) buscaOrc = ''; area.innerHTML = `<div class="lista-orc"><div class="g-cab"><div><div class="eyebrow" id="cofreDiz">${textoCofre()}</div><h2>Orçamentos</h2></div><div class="faz-o">${cofre && !cofreAberto ? '<button class="btn btn-claro" data-faz="link">Copiar meu link</button>' : ''}<button class="btn btn-claro so-mais" data-faz="tabela">Tabela de preços</button><button class="btn btn-claro so-mais" data-faz="ferragens">Ferragens</button>${NUVEM && cofre ? '<button class="btn btn-claro so-mais" data-mem="abre">Memória da IA</button>' : ''}<button class="btn btn-claro" data-faz="abrir">Anexar projeto</button><button class="btn btn-cobre" data-faz="novo">+ Novo orçamento</button><button type="button" class="btn-link mais-l">Tabela de preços, ferragens e mais</button></div></div>
   <div id="lidoG" hidden></div>${l.length ? `${l.length > 3 ? `<input type="search" id="buscaOrcs" class="bo-c" placeholder="Procurar por cliente ou ambiente" aria-label="Procurar orçamento" value="${esc(buscaOrc)}">` : ''}<ul class="salvos" id="listaOrcs">${cartoesOrc(l)}</ul>` : `<div class="sem">${buscandoO ? 'Buscando os orçamentos salvos...' : cofreFalhou ? 'Não consegui buscar os orçamentos. Confira a internet e abra de novo.' : 'Nenhum orçamento ainda. Comece um novo ou anexe o projeto do cliente.'}</div>`}
   ${guardados.length ? `<details class="arq-o"><summary>Orçamentos arquivados (${guardados.length})</summary><ul>${guardados.map(o => `<li><strong>${esc(nomeO(o))}</strong><button data-volta="${esc(o.id)}">Voltar para a lista</button><button class="limpar" data-exclui="${esc(o.id)}">Apagar de vez</button></li>`).join('')}</ul></details>` : ''}
-  <p class="nota">${cofre && cofreAberto ? 'Por enquanto, quem abre esta página vê e edita estes orçamentos.' : cofre ? 'Os orçamentos aparecem em todos os aparelhos em que você abriu o seu link particular. Não passe esse link para clientes: ele mostra os custos.' : 'Os orçamentos ficam só neste computador e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo.' + (NUVEM ? '' : '')}</p>
+  <p class="nota">${cofre && cofreAberto ? 'Por enquanto, quem abre esta página vê e edita estes orçamentos.' : cofre ? 'Os orçamentos aparecem em todos os aparelhos em que você abriu o seu link particular. Não passe esse link para clientes: ele mostra os custos.' : 'Os orçamentos ficam só neste aparelho e neste navegador. Use "Salvar cópia" dentro de cada um para guardar o arquivo.' + (NUVEM ? '' : '')}</p>
   <div class="banco"><div class="g-cab"><div><div class="eyebrow">Para reaproveitar</div><h2>Banco de módulos</h2></div><input type="search" id="buscaBanco" placeholder="Nome, letra ou cliente" aria-label="Procurar módulo" value="${esc(buscaBanco)}"></div><p class="nota" style="margin:0 0 14px">Toque num módulo para girar, abrir as portas e ver as peças. Num orçamento, mude largura, altura ou fundo e o custo se refaz.</p>${fora ? `<button class="btn btn-claro todos-b" data-faz="todos">Salvar no banco ${fora > 1 ? `os ${fora} módulos` : 'o módulo'} dos orçamentos que ainda não ${fora > 1 ? 'estão' : 'está'} aqui</button>` : ''}<div id="cartoesBanco">${cartoesBanco()}</div>${mb.length ? `<details class="arq-o"><summary>Módulos arquivados (${mb.length})</summary><ul>${mb.map(r => `<li><strong>${esc(r.mods[0].n)}</strong><small>${medO(r.mods[0])}</small><button data-volta="${esc(r.id)}">Voltar para o banco</button></li>`).join('')}</ul></details>` : ''}</div></div>`;
   cartaoLido();
 }
@@ -9946,7 +10010,8 @@ let janO = null; // { o, k, m, novos } k = -1: modulo novo
 let MP = null, mpN = 0, mpSeco = false; // MP: { id, c: codigo do modulo, sub, pc, onde, pilha, base, av, ruim, quer, dq }; mpN: quantos passos do Voltar do aparelho sao desta pagina
 const MP_SUB = { med: 'Medidas', den: 'Gavetas, portas e prateleiras', pec: 'Peças', peca: 'Peça', nova: 'Pôr uma peça a mais', cha: 'Chapas e cores', fer: 'Ferragens', duv: 'Dúvidas', refaz: 'Antes e agora', mais: 'Preço, 3D e mais' }, MP_CIMA = { peca: 'pec', nova: 'pec', refaz: 'den' };
 const mpO = () => MP && orcs.get(MP.id), mpK = () => { const o = mpO(); return o ? o.mods.findIndex(m => m.c === MP.c) : -1; }, mpAberta = () => !!MP && !$('fundoOrc').hidden && !!$('fundoOrc').querySelector('.mp');
-const mpFundo = () => $('fundoOrc').hidden ? 0 : !MP ? 0 : 1 + (MP.sub ? MP_CIMA[MP.sub] ? 2 : 1 : 0) + (mpAberta() ? 0 : 1);
+const hdNo3D = () => !!(hdAberta() && hdJ.ver && !hdJ.direto && !hdJ.folha && !$('hdLista')); // a ferragem em 3D foi aberta a partir da lista: o Voltar devolve a lista
+const mpFundo = () => $('fundoOrc').hidden ? 0 : !MP ? 0 : 1 + (MP.sub ? MP_CIMA[MP.sub] ? 2 : 1 : 0) + (mpAberta() ? 0 : hdNo3D() ? 2 : 1);
 const mpSnap = o => ({ itens: structuredClone(o.itens), mods: o.mods.map(m => ({ ...structuredClone({ ...m, foto: undefined }), foto: m.foto })), pg: structuredClone(o.pg), av: structuredClone(o.av) }), mpTx = s => JSON.stringify([s.itens, s.mods.map(({ foto, ...r }) => r)]);
 const mpIc = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`, MP_V = mpIc('m15 18-6-6 6-6'), MP_F = mpIc('m9 18 6-6-6-6'), MP_MA = mpIc('M5 12h14M12 5v14'), MP_ME = mpIc('M5 12h14');
 const plO = (n, s, p) => `${qtO(n)} ${n === 1 ? s : p}`, MP_NOMES = { gav: ['gaveta', 'gavetas'], portas: ['porta', 'portas'], prat: ['prateleira', 'prateleiras'], cab: ['cabideiro', 'cabideiros'], mp: ['porta no maleiro', 'portas no maleiro'], mt: ['prateleira no maleiro', 'prateleiras no maleiro'] };
@@ -10032,7 +10097,7 @@ const mpLembra = o => { mpPassos = { o, pilha: MP.pilha, marca: tmMarca(o), foi:
   const P = mpPassos; if (!P || P.o !== o || !P.pilha.length) return null; const mk = tmMarca(o); if (mk !== P.marca) { const s = mpSnap(o); if (mpTx(s) === mpTx(P.foi)) return null; P.pilha.push({ o, antes: P.foi, chave: '', tx: 'Mudança feita na folha', c: P.pilha[P.pilha.length - 1].c, q: 0 }); P.marca = mk; P.foi = s; } return P.pilha; };
 function mpDesfaz(outra) { // outra: refaz o que acabou de ser desfeito
   if (!outra && MP.sub === 'refaz') { mpCima(); MP.av = 'Nada mudou: a troca não foi feita.'; MP.ruim = 0; mpPinta(); return; } const de = outra ? MP.refaz : MP.pilha, u = (de || []).pop(), o = mpO(); if (!u) return; if (u.o !== o) { MP.pilha = []; MP.refaz = []; MP.av = 'Não dá para desfazer: este orçamento mudou em outro aparelho.'; MP.ruim = 1; mpPinta(); return; }
-  const volta = { ...u, antes: mpSnap(o), chave: '', q: 0 }; if (outra) MP.pilha.push(volta); else (MP.refaz = MP.refaz || []).push(volta); Object.assign(o, u.antes); if (u.c !== MP.c && o.mods.some(m => m.c === u.c)) { MP.c = u.c; MP.sub = ''; MP.base = contasO(o).mods[mpK()].custo; } mpLembra(o); mgGuarda = new WeakMap(); orcDesenhado = ''; guardaOrc(o); MP.av = `${outra ? 'Refeito' : 'Desfeito'}${u.tx ? ': ' + u.tx.split('. ')[0].replace(/^./, c => c.toLowerCase()) : ''}${u.en && !outra ? '. O que a página aprendeu continua: para esquecer, abra Dúvidas' : ''}`; MP.ruim = 0; { const v = []; for (const i of o.itens) { const x = volta.antes.itens.find(y => y.id === i.id); if (x && x.p !== i.p && i.p != null) { i.qd = Date.now(); v.push(i); } } if (v.length) naTabela(v); } if (!MP.pilha.length && mpK() >= 0) { const c = contasO(o); MP.base = c.mods[mpK()].custo; MP.tudo = c.custo; } MP.volta = !outra; MP.quer = null; if (MP.sub === 'refaz' || MP.sub === 'peca' && !mpPeca()) MP.sub = MP_CIMA[MP.sub]; mpPinta();
+  const volta = { ...u, antes: mpSnap(o), chave: '', q: 0 }; if (outra) MP.pilha.push(volta); else (MP.refaz = MP.refaz || []).push(volta); Object.assign(o, u.antes); if (u.c !== MP.c && o.mods.some(m => m.c === u.c)) { MP.c = u.c; MP.sub = ''; MP.base = contasO(o).mods[mpK()].custo; } mpLembra(o); mgGuarda = new WeakMap(); orcDesenhado = ''; guardaOrc(o); MP.av = `${outra ? 'Refeito' : 'Desfeito'}${u.tx ? ': ' + u.tx.split('. ')[0].replace(/^./, c => c.toLowerCase()) : ''}${u.en && !outra ? '. O que a página aprendeu continua: para esquecer, abra Dúvidas' : ''}`; MP.ruim = 0; { const v = []; for (const i of o.itens) { const x = volta.antes.itens.find(y => y.id === i.id); if (x && x.p !== i.p && i.p != null) { i.qd = Date.now(); v.push(i); } } if (v.length) naTabela(v); } if (!MP.pilha.length && mpK() >= 0) { const c = contasO(o); MP.base = c.mods[mpK()].custo; MP.tudo = c.custo; MP.ch = c.chapas; } MP.volta = !outra; MP.quer = null; if (MP.sub === 'refaz' || MP.sub === 'peca' && !mpPeca()) MP.sub = MP_CIMA[MP.sub]; mpPinta();
 }
 const mpRefaz = (txt, muda, chave) => mpMuda(txt, (o, k) => { let ruim; const ok = refazMod(o, k, p => { ruim = muda(p); }); return typeof ruim === 'string' ? ruim : ok ? null : 'Não consegui montar o módulo assim. Ele ficou como estava.'; }, chave);
 function mpEscala(p, f) { p.V.forEach(v => { if (v.hg) v.hg = v.hg.map(h => Math.round(h * f * 10) / 10); if (v.alt) v.alt = v.alt.map(a => Math.round(a * f)); if (v.pg) v.pg = v.pg.map(h => h > 0 ? Math.max(40, Math.round((h + 2) * f - 2)) : h); }); }
@@ -10126,7 +10191,7 @@ function mpTocou(c) { // tocou numa peca do desenho: na tela das gavetas, escolh
 }
 const mpTxAb = (M, ab) => (ab ? 'Fechar ' : 'Abrir ') + (M.caixas.some(c => c.porta || c.frente && c.gav == null) ? 'portas' : 'gavetas');
 const mpGiro = () => { if (p3 && p3.de === 'mp' && MP && MP.v3) { MP.v3.rx = p3.rx; MP.v3.ry = p3.ry; } }; // o desenho refeito fica no mesmo giro
-function mpPe(o, k) { if (MP.sub === 'refaz' && MP.quer && MP.quer.c) return '<button type="button" class="mp-nao" data-mp="cima">Deixar como estava</button><button type="button" class="mp-ok" data-mp="aceita">Trocar por este</button>'; const c = contasO(o), x = c.mods[k], d = cent(x.custo - MP.base), dt = cent(c.custo - MP.tudo), n = o.mods[k].v || 1; return `<div><small>${n > 1 ? `Custo dos ${n} iguais` : 'Custo deste módulo'}${Math.abs(d) >= .01 ? ` · ${d > 0 ? '+' : '−'} ${rs(Math.abs(d))}` : ''}</small>${Math.abs(dt - d) >= 1 ? `<small>No orçamento todo: ${dt > 0 ? '+' : '−'} ${rs(Math.abs(dt))}</small>` : ''}<strong>${rs(x.custo)}</strong>${x.falta ? '<button type="button" class="mp-lk" data-mp="precos">falta preço</button>' : ''}</div><button type="button" class="mp-ok" data-mp="cima">Pronto</button>`; }
+function mpPe(o, k) { if (MP.sub === 'refaz' && MP.quer && MP.quer.c) return '<button type="button" class="mp-nao" data-mp="cima">Deixar como estava</button><button type="button" class="mp-ok" data-mp="aceita">Trocar por este</button>'; const c = contasO(o), x = c.mods[k], d = cent(x.custo - MP.base), dt = cent(c.custo - MP.tudo), n = o.mods[k].v || 1; return `<div><small>${n > 1 ? `Custo dos ${n} iguais` : 'Custo deste módulo'}${Math.abs(d) >= .01 ? ` · ${d > 0 ? '+' : '−'} ${rs(Math.abs(d))}` : ''}</small>${Math.abs(dt - d) >= 1 ? `<small>No orçamento todo: ${dt > 0 ? '+' : '−'} ${rs(Math.abs(dt))}${(x => typeof x === 'number' && x ? `, com ${Math.abs(x)} ${Math.abs(x) > 1 ? 'chapas' : 'chapa'} a ${x > 0 ? 'mais' : 'menos'}` : '')(c.chapas - MP.ch)}</small>` : ''}<strong>${rs(x.custo)}</strong>${x.falta ? '<button type="button" class="mp-lk" data-mp="precos">falta preço</button>' : ''}</div><button type="button" class="mp-ok" data-mp="cima">Pronto</button>`; }
 let mpAvT = 0; const mpAv = () => { clearTimeout(mpAvT); const M = MP, t = MP.av; if (t) mpAvT = setTimeout(() => { const e = $('fundoOrc').querySelector('.mp-avc'); if (MP === M && MP.av === t && e && !e.contains(document.activeElement)) e.innerHTML = ''; }, MP.ruim ? 9000 : 5000); return mpAvH(); };
 const mpAvH = () => MP.av ? `<div class="mp-av${MP.ruim ? ' ruim' : ''}" role="status"><span>${esc(MP.av)}</span>${MP.ruim ? '' : MP.novo && /^Duplicado/.test(MP.av) ? `<button type="button" data-mp="novo|${esc(MP.novo)}">Abrir o novo</button>` : MP.volta && MP.refaz && MP.refaz.length ? '<button type="button" data-mp="refeito">Refazer</button>' : MP.pilha.length && !/^(Refeito|Nada mudou)/.test(MP.av) ? '<button type="button" data-mp="desf">Desfazer</button>' : ''}</div>` : '';
 function mpVaos() { // os botoes dos vaos e as alturas das gavetas, junto com a tela de vaos que ja existe
@@ -10155,10 +10220,10 @@ document.addEventListener('click', e => { const a = mpCampo(), b = a && e.target
 window.addEventListener('resize', () => { if (mpAberta() && p3 && p3.de === 'mp') pinta3(); });
 const mpGuarda = () => { while (MP && mpN < mpFundo() && !soMovelQR()) try { history.pushState({ mob: 2 }, ''); mpN++; } catch { break; } }; // sempre depois de um toque, senao o Android pula o passo
 function mpAbre(id, k, sub = '') {
-  const o = orcs.get(id), m = o && o.mods[k]; if (!m) return; codUnico(o); codM(m); MP = { id, ob: o, c: m.c, sub, pc: null, onde: null, pilha: mpTem(o) || [], base: contasO(o).mods[k].custo, tudo: contasO(o).custo, av: '', ruim: 0, quer: null, dq: 0, vs: 0 }; duvJ = null; $('fundoOrc').firstElementChild.innerHTML = ''; mpPinta(true);
+  const o = orcs.get(id), m = o && o.mods[k]; if (!m) return; codUnico(o); codM(m); MP = { id, ob: o, c: m.c, sub, pc: null, onde: null, pilha: mpTem(o) || [], base: contasO(o).mods[k].custo, tudo: contasO(o).custo, ch: contasO(o).chapas, av: '', ruim: 0, quer: null, dq: 0, vs: 0 }; duvJ = null; $('fundoOrc').firstElementChild.innerHTML = ''; mpPinta(true);
 }
 function mpCima() { // um nivel acima. O campo em que a pessoa escrevia vale antes de sair
-  if (!MP) return; const a = document.activeElement; if (a && a.matches('.mp input, .mp textarea')) a.blur(); if (!mpAberta()) { fechaJan(); return; } if (!MP.sub) { fechaJan(); return; } MP.sub = MP_CIMA[MP.sub] || ''; MP.quer = null; if (!MP.ruim) MP.av = ''; const y = MP.rol && MP.rol[MP.sub]; mpPinta(true); if (y) $('fundoOrc').firstElementChild.scrollTop = y; const v = MP.de && $('fundoOrc').querySelector(`[data-mp="${CSS.escape(MP.de)}"]`); if (v) v.focus({ preventScroll: true });
+  if (!MP) return; const a = document.activeElement; if (a && a.matches('.mp input, .mp textarea')) a.blur(); if (!mpAberta()) { if (hdNo3D()) hdParaLista(); else fechaJan(); return; } if (!MP.sub) { fechaJan(); return; } MP.sub = MP_CIMA[MP.sub] || ''; MP.quer = null; if (!MP.ruim) MP.av = ''; const y = MP.rol && MP.rol[MP.sub]; mpPinta(true); if (y) $('fundoOrc').firstElementChild.scrollTop = y; const v = MP.de && $('fundoOrc').querySelector(`[data-mp="${CSS.escape(MP.de)}"]`); if (v) v.focus({ preventScroll: true });
 }
 function mpDesce(sub, de) { MP.rol = { ...MP.rol, [MP.sub]: $('fundoOrc').firstElementChild.scrollTop }; MP.de = de; MP.sub = sub; mpPinta(true); }
 function mpFechou(era) { // fechou uma janela: se foi outra, por cima da pagina, a pagina volta
@@ -10198,7 +10263,7 @@ $('fundoOrc').addEventListener('submit', async e => {
   MP.nova = null; MP.sub = 'pec'; mpMuda(`${n}: posta no módulo`, (o, k) => { mpFixa(o, k); const m = o.mods[k]; let i = o.itens.find(i => i.id === v); if (!i) { const x = precosSalvos(o).get(v.slice(4)); if (!x) return 'Não achei esta chapa na tabela.'; i = { ...x, id: 'n' + novoPid(), g: 'Chapas', q: null, s: null, r: null, qm: null, novoP: undefined, e: '', o: '', fita: '', larga: '' }; o.itens.push(i); } m.mao = m.mao || { e: [], nv: 0 }; m.pc.push({ n: n.slice(0, 80), q, a, b, m: i.id, f: fita ? i.fita || '' : '', fa: fita && i.fita ? 2 : 0, fb: fita && i.fita ? 2 : 0, l: [null, 0, null, 0], c: undefined, e: 0 }); m.mao.nv++; });
 });
 document.addEventListener('click', e => {
-  const l = e.target.closest('[data-lm]'); if (l) { const d = l.dataset.lm, faz = { volta: 'lista', modulo: 'modulo' }[d]; if (faz) { const b = document.querySelector(`#orcamento .barra-orc [data-faz=${faz}]`); if (b) b.click(); return; } if (d === 'desf') { const o = orcs.get(orcAberto), l = mpTem(o), u = l && l[l.length - 1]; if (!u) { refazO(); return; } mpAbre(o.id, Math.max(0, o.mods.findIndex(m => m.c === u.c))); mpDesfaz(); return; } if (d === 'folha' || d === 'lista') { verFolhaO = d === 'folha'; gravar('verFolha', verFolhaO ? '1' : ''); refazO(); scrollTo(0, 0); } else if (d === 'mais') { const b = document.querySelector('#orcamento .barra-orc'); if (b) b.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } else mpAbre(orcAberto, +d); return; }
+  const l = e.target.closest('[data-lm]'); if (l) { const d = l.dataset.lm, faz = { volta: 'lista', modulo: 'modulo' }[d]; if (faz) { const b = document.querySelector(`#orcamento .barra-orc [data-faz=${faz}]`); if (b) b.click(); return; } if (d === 'desf') { const o = orcs.get(orcAberto), l = mpTem(o), u = l && l[l.length - 1]; if (!u) { refazO(); return; } mpAbre(o.id, Math.max(0, o.mods.findIndex(m => m.c === u.c))); mpDesfaz(); return; } if (d === 'folha' || d === 'lista') { if (celO()) { vaiNavO(d === 'folha' ? 'cli' : 'mod'); return; } verFolhaO = d === 'folha'; refazO(); scrollTo(0, 0); } else if (d === 'mais' && celO()) { const falta = contasO(orcs.get(orcAberto)).venda == null; GC = GC && 'r'; vaiNavO('custo'); const i = falta && document.querySelector('.barra-orc [data-k="pct.ganho"]'); if (i) i.focus({ preventScroll: true }); } else if (d === 'mais') { const b = document.querySelector('#orcamento .barra-orc'); if (b) b.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } else mpAbre(orcAberto, +d); return; }
   const ab = e.target.closest('[data-mpabre]'); if (ab) { mpAbre(orcAberto, +ab.dataset.mpabre); return; } const b = e.target.closest('[data-mp]'); if (!b || !mpAberta() || b.disabled) return; const [q, a, ...r] = b.dataset.mp.split('|'), c = r.join('|'); const tq = MP.tq; if (tq && ['aceita', 'dobra', 'cima'].includes(q) && Date.now() - tq.t < 350 && Math.hypot(e.clientX - tq.x, e.clientY - tq.y) < 60) { tq.t = Date.now(); return; } MP.tq = q === 'aceita' || q === 'dobra' ? { t: Date.now(), x: e.clientX, y: e.clientY } : null; MP.av = ''; MP.ruim = 0; MP.volta = false;
   if (q === 'refeito') mpDesfaz(true); else if (q === 'cima') mpCima(); else if (q === 'desf') mpDesfaz(); else if (q === 'sub') mpDesce(a, b.dataset.mp); else if (q === 'pula') { MP.dq = (MP.dq || 0) + 1; mpPinta(); }
   else if (q === 'vai') { const o = mpO(), n = o.mods.length, k = (mpK() + +a + n) % n, p = MP.pilha; mpAbre(o.id, k); MP.pilha = p; mpPinta(true); const f = $('fundoOrc').querySelector(`[data-mp="vai|${a}"]`); if (f) f.focus({ preventScroll: true }); }
@@ -10218,13 +10283,14 @@ document.addEventListener('click', e => {
   else if (q === 'tira') { const o = mpO(), k = mpK(), m = o.mods[k]; if (!confirm(`Tirar "${m.n}" deste orçamento?`)) return; const antes = structuredClone(o); mpEmpilha(o, mpSnap(o), '', `${m.n}: saiu do orçamento`); o.mods.splice(k, 1); mpLembra(o); tmVolta = { id: o.id, antes, depois: tmMarca(o), r: 5 }; mgGuarda = new WeakMap(); guardaOrc(o, true); fechaJan(); setTimeout(() => { recado(`${m.n}: saiu do orçamento.`); $('desfazer').insertAdjacentHTML('beforeend', '<button data-trocam="volta">Desfazer</button>'); }); }
 });
 // ---- a lista curta dos modulos, no celular, no lugar das folhas ----
-let verFolhaO = ler('verFolha') === '1';
+let verFolhaO = ler('folhaO') === '1';
 function lmLista(o, c) {
-  if (orcCliente || !o.mods.length) return ''; if (verFolhaO) return '<button type="button" class="mp-bt larga" data-lm="lista">Ver a lista de módulos</button>'; const est = o.mods.map((m, k) => m.v === 0 ? 0 : mpDuvs(o, k).length);
+  const cab = (t, s) => `<div class="lm-cab"><button type="button" data-lm="volta" aria-label="Voltar para os orçamentos">${MP_V}</button><div><h2>${esc(nomeO(o))}</h2><p>${t}</p></div>${s}</div>`, sv = `<em class="mp-sv${mpSv()[1] ? ' grave' : ''}">${mpSv()[0]}</em>`;
+  if (!o.mods.length) return orcCliente ? '' : cab('Orçamento novo', sv); if (orcCliente) return celO() ? cab('O que o cliente recebe', '') : ''; if (verFolhaO) return celO() ? cab('Custo e ganho', sv) + (GC ? `<div class="gc-o" role="group" aria-label="Parte do custo">${[['r', 'Resumo'], ['m', 'Por módulo'], ['p', 'Preços']].map(([k, t]) => `<button type="button" data-gc="${k}" aria-pressed="${GC === k}">${t}</button>`).join('')}</div>` : '') : '<button type="button" class="mp-bt larga" data-lm="lista">Ver a lista de módulos</button>'; const est = o.mods.map((m, k) => m.v === 0 ? 0 : mpDuvs(o, k).length);
   return `<section class="lm"><div class="lm-cab"><button type="button" data-lm="volta" aria-label="Voltar para os orçamentos">${MP_V}</button><div><h2>${esc(nomeO(o))}</h2><p>${plO(o.mods.length, 'módulo', 'módulos')} · toque em um para mexer</p></div><em class="mp-sv${mpSv()[1] ? ' grave' : ''}">${mpSv()[0]}</em></div>${pgTenta(() => (g => g ? camDif(g.a, o) : '')(camGer(o)), '') ? `<p class="mp-info"><b>O projeto ficou velho:</b> o orçamento mudou depois dele. Gere de novo antes de cortar.</p>` : ''}${pgTenta(() => csReguas(o), '')}${0 && mpTem(o) ? `<button type="button" class="mp-bt larga lm-j" data-lm="desf">Desfazer${(u => u.tx ? ': ' + esc(u.tx.split('. ')[0].replace(/^./, c => c.toLowerCase())) : ' a última mudança')(mpTem(o).slice(-1)[0])}</button>` : ''}
   <ul>${o.mods.map((m, k) => { const x = c.mods[k], ch = o.id + '|' + k; return `<li${m.v === 0 ? ' class="fora"' : ''}><button type="button" class="lm-b" data-lm="${k}"><span class="lm-d">${mpFrente(m, o.itens, { w: 60, h: 56 }) || `<b>${esc(m.s || String(k + 1))}</b>`}</span><span class="lm-t"><b>${m.s ? `<i>${esc(m.s)}</i> ` : ''}${esc(m.n)}${m.v > 1 ? ` (${m.v} iguais)` : ''}</b><small>${medO(m) || plO(m.pc.reduce((s, p) => s + p.q, 0), 'peça', 'peças')}</small>${contaNc(m) ? `<small>${esc(contaNc({ ...m, v: 1 }))}${m.v > 1 ? ' em cada um' : ''}</small>` : ''}${(s => s ? `<em class="${s[2]}">${esc(s[0])}</em>` : '')(m.c ? duvDe(m.c).map(r => estD(r, marcaE(ch))).find(z => z[2] !== 'fim') : null)}${est[k] ? `<em>${plO(est[k], 'dúvida', 'dúvidas')}</em>` : ''}</span><span class="lm-p">${rs(x.custo)}${x.falta ? '<small>falta preço</small>' : ''}</span></button></li>`; }).join('')}</ul>
   ${(pgTenta(() => conjuntosO(o), null) || []).map((j, i) => `<button type="button" class="mp-bt larga lm-j" data-conj="o|${i}">Ver em 3D: ${esc(j.nome || 'móvel inteiro')}</button>`).join('')}
-  ${(v => v >= .01 ? `<p class="mp-nota">Fora dos módulos, no orçamento: ${rs(v)}.</p>` : '')(cent(c.custo - c.mods.reduce((s, x) => s + x.custo, 0)))}<div class="lm-tot">${mpTem(o) ? `<button type="button" class="lm-df" data-lm="desf">Desfazer${(u => u.tx ? ': ' + esc(u.tx.split('. ')[0].replace(/^./, c => c.toLowerCase())) : ' a última mudança')(mpTem(o).slice(-1)[0])}</button>` : ''}<div><small>${c.faltam ? 'Custo parcial' : 'Custo'}</small><b>${rs(c.custo)}</b></div><div><small>Venda</small><b>${c.venda == null ? 'falta o ganho' : rs(c.venda)}</b></div><button type="button" class="mp-bt" data-lm="mais">Ganho e mais</button></div><p class="mp-nota">A chapa inteira é dividida entre os módulos que usam ela: mudar um mexe um pouco no custo dos outros.</p><div class="mp-2"><button type="button" class="mp-bt" data-lm="modulo">+ Pôr um módulo</button><button type="button" class="mp-bt" data-lm="folha">Ver a folha</button></div></section>`;
+  ${(v => v >= .01 ? `<p class="mp-nota">Fora dos módulos, no orçamento: ${rs(v)}.</p>` : '')(cent(c.custo - c.mods.reduce((s, x) => s + x.custo, 0)))}<div class="lm-tot">${mpTem(o) ? `<button type="button" class="lm-df" data-lm="desf">Desfazer${(u => u.tx ? ': ' + esc(u.tx.split('. ')[0].replace(/^./, c => c.toLowerCase())) : ' a última mudança')(mpTem(o).slice(-1)[0])}</button>` : ''}<div><small>${c.faltam ? 'Custo parcial' : 'Custo'}</small><b>${rs(c.custo)}</b></div><div><small>Venda</small><b>${c.venda == null ? 'falta o ganho' : rs(c.venda)}</b></div><button type="button" class="mp-bt" data-lm="mais">${c.venda == null ? 'Pôr o ganho' : 'Ver o custo'}</button></div><p class="mp-nota">A chapa inteira é dividida entre os módulos que usam ela: mudar um mexe um pouco no custo dos outros.</p><div class="mp-2"><button type="button" class="mp-bt" data-lm="modulo">+ Pôr um módulo</button><button type="button" class="mp-bt" data-lm="folha">${celO() ? 'Ver a folha do cliente' : 'Ver a folha'}</button></div></section>`;
 }
 const fechaJan = () => { if (saiDuv()) return; const mpE = mpAberta(); if (janC && janC.ed == null && !janC.mp && janC.p0 && JSON.stringify(janC.p) !== janC.p0 && !confirm('Sair sem pôr este módulo no orçamento?')) return; if (janC && janC.ed != null && janC.r && JSON.stringify(janC.p) !== janC.p0 && !confirm('Sair sem guardar o que você mudou neste móvel?')) return; if (janT) { const de = janT.de, anda = janL && janL.indo; rascT = janT; janT = null; if (de === 'l' && janI && !anda) { if (!(janL && janL.rede)) janL = null; janelaLido(); return; } } if (janE && janE.aberta && parDe(janE.ch)) { voltaErro(); return; } if (janC && janC.ed != null && janI) { janC = p3 = null; janelaLido(); return; } if (janI && !$('fundoOrc').hidden && $('fundoOrc').querySelector('.lido')) setTimeout(() => { if (!janI) return; prontoLer(janI.l.length); }); p3 = janC = janR = null; const p = janP; if (p && document.activeElement && $('fundoOrc').contains(document.activeElement)) document.activeElement.blur(); $('fundoOrc').hidden = true; janO = janP = null; if (p) setTimeout(() => { if (vista === 'orcamento' && orcs.has(orcAberto)) refazO(); }); document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = false; }); duvJ = null; avisaD(); mpFechou(mpE); };
 function abreJan(html, larga = false) { const j = $('fundoOrc'); if (mpAberta() && mpO()) MP.ida = { o: mpO(), s: mpSnap(mpO()) }; j.firstElementChild.classList.remove('jan-mp'); j.firstElementChild.classList.toggle('jan-larga', larga); j.firstElementChild.innerHTML = html; j.hidden = false; document.querySelectorAll('body > :not(#fundoOrc):not(script)').forEach(e => { e.inert = true; }); j.firstElementChild.scrollTop = 0; const f = j.querySelector('[data-fecha]'); if (f) f.focus(); avisaD(); }
@@ -10467,7 +10533,7 @@ function hdItem(v, o, novos) { // a ferragem do banco vira item do orcamento; se
 }
 function hdProcura(campo, tipo, q = '') { hdJanela(tipo, q, { jan: janO, campo, y: $('fundoOrc').firstElementChild.scrollTop }); }
 function hdVolta(cod) { if (hdJ.esc.troca) { if (cod) hdConfirma('hd|' + cod); else { hdJ = hdT = null; fechaJan(); } return; } // volta ao modulo como estava; com codigo, escolhe a ferragem no mesmo campo
-  const { jan, campo, y } = hdJ.esc, { o, k, m, novos, av } = jan; hdJ = null; janO = jan; janelaMod(o, k, m, novos); janO.av = av; pintaConta(); $('fundoOrc').firstElementChild.scrollTop = y;
+  const { jan, campo, y } = hdJ.esc, { o, k, m, novos, av } = jan; hdJ = null; if (jan.mp && MP && mpK() >= 0) { if (hdV) { h3.solta(hdV.c); hdV = null; } MP.ida = null; mpPinta(true); } else { janO = jan; janelaMod(o, k, m, novos); janO.av = av; pintaConta(); } $('fundoOrc').firstElementChild.scrollTop = y;
   const s = $('fundoOrc').querySelector(campo); if (!s) return; if (cod) { s.add(new Option('', 'hd|' + cod)); s.value = 'hd|' + cod; s.dispatchEvent(new Event('change', { bubbles: true })); } $('fundoOrc').querySelector(campo)?.focus({ preventScroll: true });
 }
 $('fundoOrc').addEventListener('change', e => { // antes dos outros: "Procurar no banco" nao e uma ferragem
@@ -11020,11 +11086,11 @@ $('fundoOrc').addEventListener('change', e => { if (!hdT || !e.target.closest('.
 $('fundoOrc').addEventListener('input', e => { if (!hdT || e.target.id !== 'hdTPreco') return; const v = lerNum(e.target.value), ruim = Number.isNaN(v); e.target.classList.toggle('ruim', ruim); e.target.setAttribute('aria-invalid', ruim); if (!ruim) { hdT.preco = v; hdPintaT(); } });
 ligaPalco();
 $('orcamento').addEventListener('focusout', e => { if (!e.target.dataset.k) return; saiuDoPreco(e); setTimeout(() => { if (vista !== 'orcamento' || !orcs.has(orcAberto)) return; if (passouO()) refazO(); else pintaOrc(); }); }); // ao sair do campo, o numero fica no formato certo
-$('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); const l = [...$('orcamento').querySelectorAll('.folha input.ed')], n = l[l.indexOf(e.target) + 1]; (n || e.target).focus(); if (n) n.select(); else e.target.blur(); } });
+$('orcamento').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.k) { e.preventDefault(); if (telaPeq()) { e.target.blur(); return; } const l = [...$('orcamento').querySelectorAll('.folha input.ed')], n = l[l.indexOf(e.target) + 1]; (n || e.target).focus(); if (n) n.select(); else e.target.blur(); } });
 $('orcamento').addEventListener('click', e => {
   const fp = e.target.closest('.li.fp'), b = e.target.closest('button') || fp && fp.querySelector('[data-falta]'), d = b ? b.dataset : {}, o = orcs.get(orcAberto);
   if (cliqueBanco(e)) return;
-  if (d.abre) { orcAberto = d.abre; orcCliente = false; orcAviso = ''; pintaOrc(); scrollTo(0, 0); }
+  if (d.abre) { guardaT(); orcAberto = d.abre; orcCliente = false; verFolhaO = ler('folhaO') === '1'; orcAviso = ''; pintaOrc(); scrollTo(0, 0); entraT('orcamento', 'entra-lado'); }
   else if (d.lixo) { const x = orcs.get(d.lixo); if (x.apr && !confirm(`"${nomeO(x)}" está aprovado${x.apr.v ? ` por ${rs(x.apr.v)}` : ''}. Tirar da lista mesmo assim? Ele fica nos arquivados.`)) return; x.arq = 1; naTabela(x.itens.filter(cadastravel), 1); guardaOrc(x, true); if (orcAberto === x.id) { orcAberto = null; scrollTo(0, 0); } orcDesenhado = ''; pintaOrc(); recado(`${nomeO(x)} foi para os arquivados, no fim da lista.`); $('desfazer').insertAdjacentHTML('beforeend', `<button data-volta2="${esc(x.id)}">Desfazer</button>`); $('desfazer').querySelector('[data-volta2]').onclick = () => { const y = orcs.get(x.id); if (!y) return; delete y.arq; guardaOrc(y, true); orcDesenhado = ''; atualizar(); recado(`${nomeO(y)} voltou.`); }; }
   else if (d.exclui) { const x = orcs.get(d.exclui); if (!confirm(`${x.apr ? `ATENÇÃO: este orçamento está aprovado${x.apr.v ? ` por ${rs(x.apr.v)}` : ''}.\n\n` : ''}Apagar de vez o orçamento de "${nomeO(x)}"? Ele sai da lista${cofre ? ' em todos os seus aparelhos' : ''} e não dá para desfazer. Os módulos salvos no banco continuam lá.`)) return; for (const i of x.itens) if (cadastravel(i)) naTabela([i], i.qd || 1); comOrcs('readwrite', l => l.delete(x.id)).then(async () => { orcs.delete(x.id); if (orcAberto === x.id) { orcAberto = null; orcDesenhado = ''; scrollTo(0, 0); } atualizar(); recado(`Orçamento de ${x.cliente || 'sem nome'} excluído.`); if (cofre) { const item = await itemCofre(x.id), poe = () => gravar('cofreSaem', JSON.stringify([...saemO().filter(y => y.item !== item), { item, nv: x.nv || '', pl: (x.pl || []).map(p => p.i) }])); poe(); await indoCofre; poe(); pedeCofre(0); } /* se ainda estava subindo, espera acabar e tira a versao que subiu */ }, () => alert('Não consegui excluir. Tente de novo.')); }
   else if (d.banco) usaBanco(d.banco);
@@ -11037,7 +11103,7 @@ $('orcamento').addEventListener('click', e => {
   else if (d.faz === 'link') { const l = SITE + '#o=' + cofre, diz = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copiar meu link'; }, 2500); }; navigator.clipboard.writeText(l).then(() => diz('Link copiado'), () => prompt('Copie o seu link particular:', l)); }
   else if (d.faz === 'novo') { orcAberto = orcNovo().id; orcCliente = false; pintaOrc(); scrollTo(0, 0); }
   else if (!o) return;
-  else if (d.faz === 'lista') { orcAberto = null; pintaOrc(); scrollTo(0, 0); }
+  else if (d.faz === 'lista') listaT();
   else if (d.faz === 'custo' || d.faz === 'cliente') { orcCliente = d.faz === 'cliente'; pintaOrc(); }
   else if (d.faz === 'modulo') escolheMod();
   else if (d.faz === 'lado') janelaPares(o);
@@ -11056,6 +11122,45 @@ $('fotoOrc').onchange = async e => {
   } catch { alert('Não consegui abrir esta imagem. Tente PNG ou JPG.'); }
 };
 
+// ---------- celular com cara de aplicativo (dono, 29/12/2026) ----------
+const celO = () => matchMedia('(max-width: 820px) and (min-height: 501px)').matches, IC_O = { mod: '<path d="M4 4.500h7v7H4zM13 4.500h7v7h-7zM4 13.500h7v6H4zM13 13.500h7v6h-7z"/>', custo: '<circle cx="12" cy="12" r="8.500"/><path d="M14.800 9c-.6-1-1.600-1.400-2.800-1.400-1.600 0-2.800.8-2.800 2.100 0 3 5.800 1.500 5.800 4.500 0 1.300-1.300 2.200-3 2.200-1.400 0-2.500-.5-3.100-1.600M12 6v12"/>', cli: '<circle cx="12" cy="8" r="3.700"/><path d="M4.500 20c.7-4 3.600-6 7.500-6s6.800 2 7.500 6"/>', mais: '<path d="M4 7h16M4 12h16M4 17h16"/>' };
+const rolouT = {}, ondeT = () => vista === 'orcamento' ? orcAberto && orcs.has(orcAberto) ? `o|${orcAberto}|${orcCliente ? 'cli' : verFolhaO ? 'custo' + GC : 'mod'}` : 'lista' : `${vista}|${planilhas[0] ? planilhas[0].pid || planilhas[0].id : ''}`; // onde a pessoa estava em cada tela
+const guardaT = () => { if (telaPeq()) rolouT[ondeT()] = scrollY; }, voltaT = () => { const y = telaPeq() && rolouT[ondeT()] || 0; scrollTo(0, y); if (y) requestAnimationFrame(() => scrollTo(0, y)); };
+function entraT(q, como = 'entra') { const e = typeof q === 'string' ? $(q) : q; if (!e || !telaPeq()) return; e.classList.remove('entra', 'entra-lado', 'entra-volta'); void e.offsetWidth; e.classList.add(como); clearTimeout(e.tE); e.tE = setTimeout(() => e.classList.remove(como), 320); } // sai a classe: o que e fixo na tela nao pode ficar preso
+function pintaNavO() { // dentro de um orcamento, no celular: Modulos, Custo, Cliente e Mais. Sem modulo ainda, so o comeco
+  const o = vista === 'orcamento' && orcs.get(orcAberto), n = $('navO'), cl = document.body.classList, nav = !!o && o.mods.length > 0 && celO(), abas = !$('lateral').hidden && [...$('abas').children].filter(b => !b.hidden).length > 1;
+  cl.toggle('nav-o', nav); cl.toggle('com-nav', nav || abas); cl.toggle('cli-o', !!o && orcCliente); cl.toggle('vazio-o', !!o && !o.mods.length && !orcCliente && celO()); cl.toggle('tem-lista', temLista()); n.classList.toggle('on', nav); if (!nav) { n.innerHTML = ''; $('folhaO').hidden = true; return; }
+  const q = orcCliente ? 'cli' : verFolhaO ? 'custo' : 'mod', f = pgTenta(() => contasO(o).faltam, 0) || 0, h = [['mod', 'Módulos'], ['custo', 'Custo'], ['cli', 'Proposta'], ['mais', 'Mais']].map(([k, t]) => `<button type="button" data-nav="${k}"${k === q ? ' aria-current="page"' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC_O[k]}</svg><span>${t}</span>${k === 'custo' && f ? `<i aria-label="${f} sem preço">${f}</i>` : ''}</button>`).join('');
+  if (n.dataset.h !== h || !n.innerHTML) { n.innerHTML = h; n.dataset.h = h; }
+}
+function vaiNavO(k) {
+  if (k === 'mais') { const p = document.querySelector('#orcamento #maisOrc'), f = $('folhaO'); if (!p) return; f.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Mais">${[...p.querySelectorAll('button')].map((b, i) => `<button type="button" class="${b.classList.contains('limpar') ? 'limpar' : ''}" data-fo="${i}">${esc(b.textContent)}</button>`).join('')}</div>`; f.hidden = false; return; }
+  const era = ondeT(); guardaT(); orcCliente = k === 'cli'; verFolhaO = k === 'custo'; if (k === 'custo' && !GC && ler('folhaO') !== '1') GC = 'r'; if (ondeT() === era) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  orcDesenhado = ''; pintaOrc(); voltaT(); entraT('orcamento');
+}
+$('navO').addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (b) vaiNavO(b.dataset.nav); });
+$('folhaO').addEventListener('click', e => { const b = e.target.closest('[data-fo]'), f = $('folhaO'); f.hidden = true; if (b) { const x = document.querySelectorAll('#orcamento #maisOrc button')[+b.dataset.fo]; if (x) x.click(); } });
+document.addEventListener('focusin', e => { const i = e.target; if (telaPeq() && i.tagName === 'INPUT' && i.value && (i.type === 'number' || /numeric|decimal/.test(i.inputMode))) setTimeout(() => { if (document.activeElement === i) try { i.select(); } catch {} }); }); // tocar num numero ja marca ele: digitar troca, em vez de emendar no fim
+document.addEventListener('touchstart', () => {}, { passive: true }); // sem isto o Safari nao mostra o botao apertado
+document.addEventListener('toggle', e => { const d = e.target; if (d.open && d.matches && d.matches('.prob details')) requestAnimationFrame(() => d.scrollIntoView({ block: 'center', behavior: 'smooth' })); }, true); // as opcoes do problema abriam abaixo da tela
+let instalaE = null; addEventListener('beforeinstallprompt', e => { instalaE = e; $('instalaJa').hidden = false; }); $('instalaJa').onclick = () => { if (instalaE) instalaE.prompt(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('folhaO').hidden) $('folhaO').hidden = true; }); addEventListener('resize', () => pintaNavO()); if (telaPeq()) $('privado').open = false; else $('privado').open = true;
+$('orcamento').addEventListener('click', e => {
+  const m = e.target.closest('.mais-l'), a = e.target.closest('[data-amb]'), c = e.target.closest('[data-criaj]'), o = orcs.get(orcAberto);
+  if (m) { const f = m.closest('.faz-o'), on = f.classList.toggle('tudo'); m.textContent = on ? 'Menos opções' : 'Tabela de preços, ferragens e mais'; }
+  if (a && o) { o.ambiente = a.dataset.amb; guardaOrc(o); a.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === a)); const i = $('orcamento').querySelector('[data-nk=ambiente]'); if (i) i.value = o.ambiente; }
+  if (celO() && !c && e.target.closest('[data-faz=modulo], [data-lm=modulo]') && !bancoMods().length) { const n = $('fundoOrc').querySelector('[data-cria]'); if (n) n.click(); } // banco vazio: vai direto para criar pelas medidas
+  if (c) { const b = document.querySelector('#orcamento .barra-orc [data-faz=modulo]'); if (b) b.click(); const n = $('fundoOrc').querySelector('[data-cria]'); if (n) n.click(); }
+});
+$('orcamento').addEventListener('click', e => { const b = e.target.closest('button[data-gc]'); if (!b) return; guardaT(); GC = b.dataset.gc; pintaOrc(); voltaT(); entraT('orcamento'); });
+$('orcamento').addEventListener('input', e => { const k = e.target.dataset.nk, o = orcs.get(orcAberto); if (k && o) { o[k] = e.target.value; guardaOrc(o); } });
+const comecoO = o => `<div class="so-cel"><h2>Para quem é?</h2><div class="co-q"><label>Cliente<input type="text" data-nk="cliente" autocomplete="off" placeholder="Nome do cliente" value="${esc(o.cliente || '')}"></label><label>Ambiente<input type="text" data-nk="ambiente" autocomplete="off" value="${esc(o.ambiente || '')}"></label><div class="co-a">${['Cozinha', 'Quarto', 'Banheiro', 'Sala', 'Lavanderia'].map(a => `<button type="button" data-amb="${a}" aria-pressed="${o.ambiente === a}">${a}</button>`).join('')}</div></div><h2>Ponha o primeiro móvel</h2><div class="co-b"><button type="button" class="btn btn-cobre" data-criaj>Criar pelas medidas</button>${bancoMods().length ? '<button type="button" class="btn btn-claro" data-faz="modulo">Usar um módulo pronto</button>' : ''}<button type="button" class="btn btn-claro" data-faz="abrir">Anexar projeto ou foto</button></div></div>`;
+addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); let deManual = false; document.addEventListener('click', e => { if (e.target.closest('.ps-mais')) deManual = true; else if (e.target.closest('.abas button')) deManual = false; }, true);
+const voltaPs = () => { const b = vista === 'manual' && document.querySelector('.ps-pe button:not(:disabled)'); if (b && /Voltar/.test(b.textContent)) return () => b.click(); if (deManual && vista === 'montagem') return () => { deManual = false; irPara('manual'); }; return null; };
+const voltaQR = () => { // pelo QR: o que o Voltar do aparelho fecha antes de sair da pagina
+  if ($('barra').classList.contains('aberta')) return () => abreProjetos(false); const p = document.querySelector('.ficha .prob details[open]'); if (p) return () => { p.open = false; };
+  const ps = voltaPs(); if (ps) return ps; if (vista === 'manual') return () => irPara('montagem'); const x = document.querySelector('.ficha:not([hidden]) .fecha-f, .ficha:not([hidden]) [aria-label^=Fechar]'); return cena.sel && x ? () => x.click() : null;
+};
 (async () => {
   const g = /^#g=([\w-]+)(?:&([mp]=\d+))?$/.exec(location.hash); // veio do endereco antigo com o que estava guardado la
   if (g) {
